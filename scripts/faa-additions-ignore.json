@@ -82,6 +82,8 @@
     "fenfluramine hydrochloride": "Salt name; our fenfluramine entry is the drug.",
     "levothyroxine sodium": "Salt name; our levothyroxine entry is the drug.",
     "liothyronine sodium": "Salt name; our liothyronine entry is the drug.",
-    "acceptable": "Allergy page wording ('... acceptable ...'), not a medication. It had been hidden by an alias target list until 2026-10-13."
+    "acceptable": "Allergy page wording ('... acceptable ...'), not a medication. It had been hidden by an alias target list until 2026-10-13.",
+    "diabenase": "FAA misspelling on the diabetes acceptable-combinations page ('chlorpropamide (Diabenase)'); our chlorpropamide entry carries Diabinese, which is what a pilot's search finds.",
+    "inflect": "FAA truncation on the Arthritis CACI worksheet ('infliximab (Inflect, Remicade, Renflexis)'); our infliximab entry carries Inflectra."
   }
 }

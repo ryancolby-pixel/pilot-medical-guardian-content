@@ -5086,7 +5086,8 @@
     "brandNames": [
       "Pataday",
       "Patanol",
-      "Patanase"
+      "Patanase",
+      "Pazeo"
     ],
     "category": "Antihistamine (allergy)",
     "faaStatus": "acceptable",
@@ -7001,7 +7002,8 @@
   {
     "genericName": "cetirizine",
     "brandNames": [
-      "Zyrtec"
+      "Zyrtec",
+      "Zerviate"
     ],
     "category": "Antihistamine (allergy)",
     "faaStatus": "conditional",
@@ -7030,7 +7032,8 @@
   {
     "genericName": "chlorpheniramine",
     "brandNames": [
-      "Chlor-Trimeton"
+      "Chlor-Trimeton",
+      "Coricidin"
     ],
     "category": "Sedating antihistamine (allergy)",
     "faaStatus": "conditional",
@@ -7208,7 +7211,8 @@
   {
     "genericName": "clonidine",
     "brandNames": [
-      "Catapres"
+      "Catapres",
+      "Clorpres"
     ],
     "category": "Central alpha-agonist (hypertension)",
     "faaStatusDescription": "The FAA lists \"Clonidine (ex. Catapres/Clorpres)\" as DO NOT ISSUE, under UNACCEPTABLE HTN Medications, as a single agent or in any combination product. That is what the FAA publishes, not a determination about you. Worth raising with the physician who prescribed it and with your AME, well before your exam.",
@@ -7405,8 +7409,8 @@
     "envelope": {
       "code": "med-dicyclomine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-10-06T17:52:00Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Version 07/29/2026: Do Not Issue / Do Not Fly section preamble and DNI table (pp. 615 to 616), CACI Colitis Worksheet (p. 201, updated 04/29/2026), and AASI for Colitis (Ulcerative or Crohn's Disease) or Irritable Bowel Syndrome (p. 683). Dicyclomine is not named anywhere in the Guide.",
+      "lastVerified": "2026-11-28T17:00:00Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Version 11/18/2026: Do Not Issue / Do Not Fly section preamble and DNI table (pp. 634 to 635), CACI Colitis Worksheet (p. 218, updated 11/18/2026), and AASI for Colitis (Ulcerative or Crohn's Disease) or Irritable Bowel Syndrome (IBS) (p. 701). Dicyclomine is not named anywhere in the Guide.",
       "sourceURL": "https://www.faa.gov/ame_guide/pharm/dni_dnf/"
     }
   },
@@ -7414,7 +7418,8 @@
     "genericName": "diethylpropion",
     "brandNames": [
       "Tenuate",
-      "Tenuate Dospan"
+      "Tenuate Dospan",
+      "Tempanil"
     ],
     "category": "Sympathomimetic (weight loss)",
     "faaStatus": "notAcceptable",
@@ -8145,7 +8150,8 @@
   {
     "genericName": "fluoxetine",
     "brandNames": [
-      "Prozac"
+      "Prozac",
+      "Sarafem"
     ],
     "category": "SSRI antidepressant",
     "faaStatus": "caseByCase",
@@ -8852,7 +8858,8 @@
     "genericName": "lisinopril",
     "brandNames": [
       "Prinivil",
-      "Zestril"
+      "Zestril",
+      "Qbrelis"
     ],
     "category": "ACE inhibitor (hypertension)",
     "faaStatus": "conditional",
@@ -8987,7 +8994,8 @@
   {
     "genericName": "lovastatin",
     "brandNames": [
-      "Mevacor"
+      "Mevacor",
+      "Altoprev"
     ],
     "category": "Statin (cholesterol)",
     "faaStatusDescription": "Allowed in the FAA MedGuide. Wait 24 hours after the first dose.\n\nBrands: Altoprev, Mevacor [INTL]\nUnderlying condition: Hypercholesterolemia\nFrequency limit: As prescribed\nInitial wait (after first dose): 24 hours\nSubsequent wait (after each dose): None\nDiscontinuation wait (after final dose): None\n\nThe FAA defines allowed as \"acceptable for use while performing flight or safety-related duties, provided the condition is stable/aeromedically acceptable and no adverse side effects are present.\"\n\nMedGuide says \"medications with minimal systemic effects may be shortened.\"\n\nMedGuide adds that \"an extended observation period may be required to verify clinical stability of the condition\" and that it is not \"the sole basis in making aeromedical determinations\".\n\nCholesterol Medications page, updated August 27, 2025:\nInitial wait (after first dose): 48 hours\n\nSource: FAA MedGuide, version 1.0, updated October 27, 2026.\n\nThat is what the FAA publishes, not a determination about you.",
@@ -9468,7 +9476,8 @@
     "genericName": "nifedipine",
     "brandNames": [
       "Procardia",
-      "Adalat"
+      "Adalat",
+      "Procardia XL"
     ],
     "category": "Calcium channel blocker (hypertension)",
     "faaStatus": "conditional",
@@ -9644,7 +9653,8 @@
     "brandNames": [
       "OxyContin",
       "Roxicodone",
-      "Percocet"
+      "Percocet",
+      "Percodan"
     ],
     "category": "Opioid analgesic",
     "faaStatus": "conditional",
@@ -11038,7 +11048,9 @@
     "genericName": "verapamil",
     "brandNames": [
       "Calan",
-      "Verelan"
+      "Verelan",
+      "Isoptin SR",
+      "Covera HS"
     ],
     "category": "Calcium channel blocker (hypertension)",
     "faaStatus": "conditional",
@@ -11375,5 +11387,39 @@
     },
     "faaStatus": "conditional",
     "preFlightWaitHours": 36
+  },
+  {
+    "genericName": "meloxicam + rizatriptan",
+    "brandNames": [
+      "Symbravo"
+    ],
+    "category": "Triptan combination (migraine relief)",
+    "faaStatus": "conditional",
+    "faaStatusDescription": "Migraine relief, occasional use: 24-hour no-fly after each dose.\n\nListed as: \"meloxicam + rizatriptan (Symbravo)\" under \"Combinations\" in the \"CACI ACCEPTABLE - Migraine Relief/Rescue Medication\" table.\nMigraine Medication page (updated August 26, 2026): post-dose observation 24 hours.\nUse: \"ACCEPTABLE when used occasionally. Unacceptable for daily use.\"\n\"If multiple relief medications are required on a recurring basis to stop symptoms, this is considered a complicated migraine, and the AME should Defer.\"\n\nSource: FAA Migraine Medication, updated August 26, 2026.\n\nThat is what the FAA publishes, not a determination about you.",
+    "envelope": {
+      "code": "med-meloxicam-rizatriptan",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-11-28T17:00:00Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners: Migraine Medication (updated 08/26/2026)",
+      "sourceURL": "https://www.faa.gov/ame_guide/media/Migraine_Medication.pdf"
+    },
+    "treatedConditionNote": "The migraine condition itself is the FAA's primary interest."
+  },
+  {
+    "genericName": "sumatriptan + naproxen",
+    "brandNames": [
+      "Treximet"
+    ],
+    "category": "Triptan combination (migraine relief)",
+    "faaStatus": "conditional",
+    "faaStatusDescription": "Migraine relief, occasional use: 24-hour no-fly after each dose.\n\nListed as: \"sumatriptan + naproxen (Treximet)\" under \"Combinations\" in the \"CACI ACCEPTABLE - Migraine Relief/Rescue Medication\" table.\nMigraine Medication page (updated August 26, 2026): post-dose observation 24 hours.\nUse: \"ACCEPTABLE when used occasionally. Unacceptable for daily use.\"\n\"If multiple relief medications are required on a recurring basis to stop symptoms, this is considered a complicated migraine, and the AME should Defer.\"\n\nSource: FAA Migraine Medication, updated August 26, 2026.\n\nThat is what the FAA publishes, not a determination about you.",
+    "envelope": {
+      "code": "med-sumatriptan-naproxen",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-11-28T17:00:00Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners: Migraine Medication (updated 08/26/2026)",
+      "sourceURL": "https://www.faa.gov/ame_guide/media/Migraine_Medication.pdf"
+    },
+    "treatedConditionNote": "The migraine condition itself is the FAA's primary interest."
   }
 ]

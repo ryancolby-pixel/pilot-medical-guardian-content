@@ -73,6 +73,12 @@ DRUG_LISTS = ["https://www.faa.gov/ame_guide/media/Migraine_Medication.pdf",
 PAIR = re.compile(r"\b([A-Za-z][A-Za-z\-]{3,}(?: [A-Za-z][A-Za-z\-]{3,})?)\s*\*?\s*[\(\[]\s*([A-Z][A-Za-z0-9\- ]{1,30})")
 BULLET = re.compile(r"(?m)^\s*(?:•|o|-)\s+([a-z][a-z\-]{4,})\b")
 ACRONYM = re.compile(r"^[A-Z0-9]{2,6}\b")
+# Brands (added 2026-11-28, Hub 11/23 finding): PAIR keys on the generic before the parenthesis, so a brand
+# we lacked (Sarafem for fluoxetine, Qbrelis, Isoptin SR, Covera HS) never surfaced. Read the WHOLE
+# parenthetical, split it into names, and require each capitalised brand to be one of our names too.
+PAREN = re.compile(r"\b([A-Za-z][A-Za-z\-]{3,})\s*\*?\s*[\(\[]([^\)\]\n]{1,90})[\)\]]")
+BRAND_SPLIT = re.compile(r",|;|/|\band\b|\bor\b")
+BRAND_OK = re.compile(r"^[A-Z][A-Za-z\-]+(?: [A-Z][A-Za-z\-]*)?$")
 SEARCHED = ("genericName",)
 
 
@@ -104,6 +110,27 @@ def candidates(text: str, bullets: bool) -> set[str]:
     return out
 
 
+def brand_candidates(text: str, generics: set[str]) -> set[str]:
+    """Brands the FAA writes in parentheses right after a generic we carry, e.g. "fluoxetine (Prozac, Sarafem)".
+    Gated on the generic so condition words in parentheses ("Headache (Cluster)") are never read as brands."""
+    out = set()
+    for m in PAREN.finditer(text):
+        if m.group(1).lower() not in generics:
+            continue
+        for part in BRAND_SPLIT.split(m.group(2)):
+            b = " ".join(part.split()).strip(" .*")
+            if BRAND_OK.match(b) and not ACRONYM.match(b) and b.lower() not in BRAND_STOP:
+                out.add(b.lower())
+    return out
+
+
+BRAND_STOP = {"updated", "see", "note", "oral", "tablet", "tablets", "injection", "injectable", "generic", "brand"}
+
+
+def squash(name: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", name.lower())
+
+
 def our_text(meds: list[dict] | None = None) -> str:
     parts = []
     for e in meds if meds is not None else json.loads((ROOT / "v1" / "medications.json").read_text()):
@@ -129,6 +156,7 @@ def covered(name: str, ours: str) -> bool:
 
 MEDGUIDE = ROOT / ".fidelity-pinned" / "faa-medguide-v1.json"
 MEDGUIDE_CONTROL = "ibuprofen"
+BRAND_CONTROL = "sarafem"
 
 
 def medguide_rows() -> list[tuple[str, list[str]]]:
@@ -183,6 +211,8 @@ def main() -> int:
                 cited.add(u)
     caci_urls = sorted({u for u in cited if u.lower().endswith(".pdf")} | set(DRUG_LISTS))
     found: dict[str, set[str]] = {}
+    brands: dict[str, set[str]] = {}
+    generics = {m["genericName"].lower() for m in json.loads((ROOT / "v1" / "medications.json").read_text())}
     unreadable = []
     with tempfile.TemporaryDirectory() as tmp:
         for url in [DNI_URL] + caci_urls:
@@ -204,6 +234,8 @@ def main() -> int:
                     return 2
             for c in got:
                 found.setdefault(c, set()).add(name)
+            for b in brand_candidates(text, generics):
+                brands.setdefault(b, set()).add(name)
     if DNI_URL in unreadable or len(unreadable) == len(caci_urls) + 1:
         print(f"Could not read the FAA lists ({len(unreadable)} unreadable). Not a finding.")
         return 2
@@ -215,6 +247,16 @@ def main() -> int:
         return 2
 
     missing = {n: srcs for n, srcs in found.items() if n not in ignore and not covered(n, ours)}
+    # NEGATIVE CONTROL (brands): Sarafem must be READ from the FAA lists, and with it removed from our
+    # names it must come back as missing.
+    if BRAND_CONTROL not in brands or covered(BRAND_CONTROL, ours.replace(BRAND_CONTROL, "x")):
+        print(f"❌ SELF-TEST FAILED: brand '{BRAND_CONTROL}' not read, or not uncovered when removed.")
+        return 2
+    squashed = {squash(x) for x in re.split(r"\s*\n\s*|\s*\|\s*", ours) if x}
+    for b, srcs in brands.items():
+        # Spelling variants count (FAA "ChlorTrimeton" / "Chlor- Trimeton" vs our "Chlor-Trimeton").
+        if b not in ignore and b not in found and not covered(b, ours) and squash(b) not in squashed:
+            missing[f"{b} (brand)"] = srcs
     meds = json.loads((ROOT / "v1" / "medications.json").read_text())
     # NEGATIVE CONTROL (2026-10-13): a drug that survives only as a mention in ANOTHER entry's prose must
     # be reported. carisoprodol is quoted in three muscle-relaxant entries; with its own entry gone it
@@ -234,7 +276,7 @@ def main() -> int:
     for g in medguide_missing(meds):
         if g.lower() not in ignore:
             missing.setdefault(g.lower(), set()).add("FAA MedGuide (pinned table)")
-    stale = sorted(t for t in ignore if t not in found)
+    stale = sorted(t for t in ignore if t not in found and t not in brands)
     print(f"read {2 + len(caci_urls) - len(unreadable)} FAA lists (incl. the pinned MedGuide table), {len(found)} names, "
           f"{len(missing)} not in our medication file")
     for n in sorted(missing):

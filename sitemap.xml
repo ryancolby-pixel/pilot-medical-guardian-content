@@ -115,10 +115,11 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+
   <!-- FAA lookups -->
   <url>
     <loc>https://pilotmedicalguardian.com/faa-medications/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2542,7 +2543,7 @@
   </url>
   <url>
     <loc>https://pilotmedicalguardian.com/faa-medications/dicyclomine.html</loc>
-    <lastmod>2026-10-06</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -3683,6 +3684,18 @@
   <url>
     <loc>https://pilotmedicalguardian.com/faa-medications/zolpidem-sublingual-edluar-intermezzo.html</loc>
     <lastmod>2026-10-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://pilotmedicalguardian.com/faa-medications/meloxicam-rizatriptan.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://pilotmedicalguardian.com/faa-medications/sumatriptan-naproxen.html</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
