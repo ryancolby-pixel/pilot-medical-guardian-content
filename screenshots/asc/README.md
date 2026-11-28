@@ -411,7 +411,9 @@ a run once and would have shipped a duplicated set.
    illegible once framed. The sheet-vs-push defect was invisible in the raws and obvious in the strip.
 3. **⚠️ Seed ONCE.** The demo seeder is not idempotent - a double run gave 4 medications and 4 visits with a
    duplicate Lisinopril. **Read the counts off Home before capturing.** Uninstall, reinstall, launch once with
-   `-PMGSeedDemoData`. 🚫 Do not pass the flag again on a relaunch.
+   `-PMGSeedDemoData`. 🚫 Do not pass the flag again on a relaunch. (iOS 2.5.2 / Mac 1.4.2 Debug builds on: the seeding
+   launch empties the screenshot store first, so a re-seed replaces rather than stacks; relaunch with
+   `-PMGScreenshotStore`, never with no flag, which opens the real store. See `screenshots/README.md`.)
 4. **⚠️ Pin the status bar with `--time` ONLY.** Also overriding battery/cellular put a **green charging battery
    in one shot out of seven**. **Crop the status-bar strip and stack it against a sibling** before believing it
    matches. Clear the override when done.

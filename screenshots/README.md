@@ -172,9 +172,22 @@ If a feature in a shot is removed from the app, remove that shot **and** its
 | `-PMGSeedDemoData` | Inserts the fictional Alex Rivers set before the first frame. Exactly what About -> Developer, Screenshots -> "Load demo data" does. The button stays; this is its scriptable twin. |
 | `-PMGScreenshotStore` | **macOS ONLY, and mandatory there.** Opens an isolated store in a temp directory with **CloudKit off** instead of the pilot's real one. |
 
+📸 **From the iOS 2.5.2 / Mac 1.4.2 Debug builds on (branches `252-testdata-ios`, `142-testdata-mac`), either flag makes a
+"screenshot run", on BOTH platforms:** a test run for every isolation guard (no real store, no CloudKit, no iCloud
+key-value store, no real settings, no notifications), with the shots unchanged. The store is
+`<app container>/tmp/PMGScreenshotStore/screenshots.store` (CloudKit off) on iOS too; the `-PMGSeedDemoData` launch
+EMPTIES it first, so seeding no longer stacks; a relaunch with `-PMGScreenshotStore` alone reopens the same pilot.
+Settings live in their own kept suite `PMGScreenshotRun` (a copy of the real settings made at the seeding launch, so
+`flyingPathway`, the Prep tab and What's New marks never touch the real ones). The What's New sheet and the rating
+prompt no longer appear (test-run behaviour); on iPad, tap Home in the sidebar before the Home shot to clear the
+keyboard focus ring the first frame shows. ⚠️ A relaunch with NO flag now opens the REAL (empty, on a fresh sim)
+store, not the seeded one: always pass `-PMGScreenshotStore` on follow-up launches.
+
 🚨 **`-PMGSeedDemoData` IS INSERT-ONLY.** Run it twice and the shot shows **4 medications,
 4 visits and the SI condition listed twice**. That happened on the first Mac attempt here.
 ⇒ **Erase first, seed once, then relaunch WITHOUT the argument** for any follow-up shots.
+(2.5.2 / 1.4.2 Debug builds on: the seeding launch empties the screenshot store, so a second seed replaces the first
+instead of stacking; follow-up launches pass `-PMGScreenshotStore`, see the box above.)
 
 ### 📱 iPhone / iPad — iOS Simulator
 
@@ -249,6 +262,10 @@ clipped. Scaling to 1620 tall first gives balanced margins.
 
 1. Quit the app, and **prove it** (`pgrep`, not the exit code of `kill`).
 2. `rm -rf ~/Library/Containers/com.ryancolby.PilotMedicalGuardian/Data/tmp/PMGScreenshotStore`
+   and, from 1.4.2 Debug builds, the screenshot settings suite:
+   `rm ~/Library/Containers/com.ryancolby.PilotMedicalGuardian/Data/Library/Preferences/PMGScreenshotRun.plist`.
+   Still diff a fresh `defaults export` of the real domain: StoreKit writes `SKTransactionUpdatesLastChecked` and
+   `SK2PurchaseIntentUpdatesLastChecked` there itself, which no app setting can redirect (restore them as `<real>`).
 3. 🚨 **Building `PMGMac` registers its Safari extension system-wide** and can break the one
    Ryan uses. Remove **only** the registrations your build created, attributing by
    **Timestamp**, and leave his alone. Full procedure: `GOTCHAS_MACOS.md §24`.
