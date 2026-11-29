@@ -1079,7 +1079,15 @@ def patch_lookups():
     s = s.replace("</head>", f'<link rel="stylesheet" href="/site-v2.css?v={V}">\n<script defer src="/faa-lookup.js?v={V}"></script>\n</head>', 1)
     open(p, "w", encoding="utf-8").write(s)
 
+# Last time the generated pages changed in a way a reader sees (main content, links, the app block): 2026-11-29 new
+# titles, A-to-Z links, the "how the app helps" blocks. A page's <lastmod> is the later of this and its own FAA check
+# date. Bump it ONLY for a visible change to the generated pages, never for a CSS or ?v= bump: Google uses lastmod
+# only while it is "consistently and verifiably accurate", and Bing uses it to choose what to recrawl (index audit
+# 2026-11-29: all 674 dates were older than the pages).
+PAGES_CHANGED = "2026-11-29"
+
 def sitemap(urls):
+    urls = [((u, max(lm or PAGES_CHANGED, PAGES_CHANGED)), pr) for (u, lm), pr in urls]
     p = os.path.join(OUT, "sitemap.xml")
     s = open(p, encoding="utf-8").read()
     s = re.sub(r"\s*<!-- FAA lookups -->[\s\S]*?<!-- /FAA lookups -->", "", s)
