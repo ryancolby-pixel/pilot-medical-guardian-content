@@ -123,7 +123,7 @@
 
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/site.css?v=20261127y">
+  <link rel="stylesheet" href="/site.css?v=20261129a">
   <style>
     /* Page-specific bits for the duration guide. */
     .callout {
@@ -213,14 +213,6 @@
     @media (max-width: 699.98px) { .calc-cta .links a.calc-mac { display: none; } }
     /* Press line (Ryan 11/11), now the shared .press-chip (11/27). */
     .page-hero .press-line { margin: 14px 0 0; }
-    /* Desktop QR (Hub 11/29, growth item 3 + Windows review): the homepage hero2-qr, same approved caption and the
-       same ct=web-home-qr baked into the SVG, so all desktop QR installs pool toward Apple's 5-download row.
-       Wide screens with a mouse only: a PC or Mac visitor cannot install from an App Store link. */
-    .desk-qr { display: none; }
-    @media (min-width: 900px) and (hover: hover) {
-      .desk-qr { display: flex; align-items: center; gap: 12px; margin: 14px 0 0; font-size: .9375rem; line-height: 1.4; color: var(--muted); max-width: 40ch; }
-      .desk-qr img { flex: none; width: 92px; height: 92px; border-radius: 8px; background: #fff; padding: 4px; }
-    }
   </style>
   <!-- The calculator needs JS. Without it, hide the box so a no-JS reader sees the table and the
        disclaimer and no dead control. It is NOT hidden by default with JS on, so the browser can
@@ -247,6 +239,7 @@
   <header class="site-nav">
     <div class="container">
       <a class="nav-brand" href="/"><img src="/logo-96.png" alt="Pilot Medical Guardian logo" width="30" height="30"><span>Pilot Medical Guardian</span></a>
+      <a class="nav-cta-sm" href="https://apps.apple.com/app/apple-store/id6772534988?pt=128922811&amp;ct=seo-duration&amp;mt=8" aria-label="Download on the App Store">Download</a>
       <input type="checkbox" id="navtoggle" class="nav-toggle-cb">
       <label for="navtoggle" class="nav-toggle"><svg class="nav-toggle-i" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg><span>Menu</span></label>
       <nav class="nav-links" aria-label="Main">
@@ -351,8 +344,8 @@
       <div class="calc-cta" id="calc-cta">
         <p class="calc-cta-lead"><strong>Want the app to calculate this for you?</strong></p>
         <div class="links">
-          <a class="primary" href="https://apps.apple.com/us/app/pilot-medical-guardian/id6772534988?platform=iphone&amp;pt=128922811&amp;ct=seo-duration&amp;mt=8">iPhone &amp; iPad &rarr;</a>
-          <a class="primary calc-mac" href="https://apps.apple.com/us/app/pilot-medical-guardian/id6772534988?platform=mac&amp;pt=128922811&amp;ct=seo-duration&amp;mt=12">Mac &rarr;</a>
+          <a class="store-badge" href="https://apps.apple.com/us/app/pilot-medical-guardian/id6772534988?platform=iphone&amp;pt=128922811&amp;ct=seo-duration&amp;mt=8"><img src="/assets/badges/app-store.svg" alt="Download on the App Store" width="120" height="40"></a>
+          <a class="store-badge calc-mac" href="https://apps.apple.com/us/app/pilot-medical-guardian/id6772534988?platform=mac&amp;pt=128922811&amp;ct=seo-duration&amp;mt=12"><img src="/assets/badges/mac-app-store.svg" alt="Download on the Mac App Store" width="156" height="40"></a>
         </div>
         <p class="desk-qr"><img src="/assets/qr-app-store.svg" width="92" height="92" alt="QR code that opens Pilot Medical Guardian on the App Store" loading="lazy"><span>On a computer? Point your iPhone or iPad camera here to get the app.</span></p>
         <p class="win-only">Doing MedXPress on this PC? Keep your records in the app on your iPhone, iPad, or Mac. A Chrome or Edge extension then fills in MedXPress here for you to review and submit. <strong>Needs Guardian Pro.</strong> <a href="/windows.html">How it works on a PC</a></p>
@@ -440,8 +433,8 @@
     <div class="card" id="dur-cta">
       <p style="margin-top:0"><strong>These dates are 14 CFR 61.23. Enter your last exam date in Pilot Medical Guardian. The app applies this table (class, age at the exam, end of the month) and counts the days on Home.</strong></p>
       <div class="links">
-        <a class="primary" href="https://apps.apple.com/us/app/pilot-medical-guardian/id6772534988?platform=iphone&amp;pt=128922811&amp;ct=seo-duration&amp;mt=8">iPhone &amp; iPad &rarr;</a>
-        <a class="primary" href="https://apps.apple.com/us/app/pilot-medical-guardian/id6772534988?platform=mac&amp;pt=128922811&amp;ct=seo-duration&amp;mt=12">Mac &rarr;</a>
+        <a class="store-badge" href="https://apps.apple.com/us/app/pilot-medical-guardian/id6772534988?platform=iphone&amp;pt=128922811&amp;ct=seo-duration&amp;mt=8"><img src="/assets/badges/app-store.svg" alt="Download on the App Store" width="120" height="40"></a>
+        <a class="store-badge" href="https://apps.apple.com/us/app/pilot-medical-guardian/id6772534988?platform=mac&amp;pt=128922811&amp;ct=seo-duration&amp;mt=12"><img src="/assets/badges/mac-app-store.svg" alt="Download on the Mac App Store" width="156" height="40"></a>
       </div>
       <p class="fineprint" style="margin-bottom:0;">Free to download. Records stay on your device and your own iCloud.</p>
     </div>
@@ -509,8 +502,8 @@
       </figure>
       <p style="margin-bottom:0">It's an information and record-keeping tool. It shows you the rules and the dates; it doesn't make any determination for you. You stay in control.</p>
       <div class="links">
-        <a class="primary" href="https://apps.apple.com/us/app/pilot-medical-guardian/id6772534988?platform=iphone&amp;pt=128922811&amp;ct=seo-duration&amp;mt=8">iPhone &amp; iPad &rarr;</a>
-        <a class="primary" href="https://apps.apple.com/us/app/pilot-medical-guardian/id6772534988?platform=mac&amp;pt=128922811&amp;ct=seo-duration&amp;mt=12">Mac &rarr;</a>
+        <a class="store-badge" href="https://apps.apple.com/us/app/pilot-medical-guardian/id6772534988?platform=iphone&amp;pt=128922811&amp;ct=seo-duration&amp;mt=8"><img src="/assets/badges/app-store.svg" alt="Download on the App Store" width="120" height="40"></a>
+        <a class="store-badge" href="https://apps.apple.com/us/app/pilot-medical-guardian/id6772534988?platform=mac&amp;pt=128922811&amp;ct=seo-duration&amp;mt=12"><img src="/assets/badges/mac-app-store.svg" alt="Download on the Mac App Store" width="156" height="40"></a>
         <a class="secondary" href="/medxpress-guide.html">Read the MedXPress guide</a>
       </div>
       <p class="fineprint" style="margin-top:12px; margin-bottom:0;">Free to download. Your medical data stays on your device and your own iCloud, and this website never sees it. Here's <a href="/privacy.html">exactly how that works</a>.</p>

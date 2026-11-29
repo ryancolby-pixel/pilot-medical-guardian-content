@@ -219,7 +219,6 @@ a { transition: color .15s ease, background .15s ease, border-color .15s ease, b
 .links a.store-badge { padding: 0; min-height: 0; background: none; border: 0; box-shadow: none; border-radius: 9px; flex: none; line-height: 0; }
 .links a.store-badge img { display: block; height: 44px; width: auto; }
 @media (pointer: fine) { .links a.store-badge img { height: 40px; } }
-.links a.store-badge:hover { opacity: .88; }
 .links a.store-badge:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 @media (prefers-color-scheme: dark) { .links a.secondary { border-color: var(--accent-edge); } }
 @media (max-width: 600px) {
@@ -370,3 +369,33 @@ footer.site-footer { margin-top: 48px; padding: 40px 0 24px; background: var(--c
   .pitch-strip .wrap { flex-direction: column; align-items: flex-start; gap: var(--s2); }
   .pitch-strip a.cta { width: 100%; text-align: center; }
 }
+
+/* Phones: a Download button stays in the header bar beside Menu (Hub 11/29, website conversion audit).
+   The in-menu Download is two taps away, and Chrome and the Google app on iPhone never show Apple's
+   Smart App Banner. The wordmark hides under 480px so the bar fits; the logo stays. */
+.nav-cta-sm { display: none; }
+@media (max-width: 860px) {
+  .nav-cta-sm { display: inline-flex; align-items: center; height: 40px; margin: 0 8px 0 auto; padding: 0 14px;
+    border-radius: var(--radius-chip); color: #fff; background: var(--brand-grad); box-shadow: var(--shadow-cta);
+    font-weight: 600; font-size: .9375rem; line-height: 1; text-decoration: none; white-space: nowrap; }
+  .nav-cta-sm:hover { filter: brightness(1.05); color: #fff; }
+  .nav-cta-sm:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+}
+@media (max-width: 480px) { .nav-brand span { display: none; } }  /* the bar needs ~466px with the wordmark (QA 11/29: 440px iPhones wrapped it) */
+
+/* Desktop QR (Hub 11/29): the homepage hero2-qr as a shared class, same approved caption and the same
+   ct=web-home-qr in the SVG. Wide screens with a mouse only: a computer cannot install from a store link. */
+.desk-qr { display: none; }
+@media (min-width: 900px) and (hover: hover) {
+  .desk-qr { display: flex; align-items: center; gap: 12px; margin: 14px 0 0; font-size: .9375rem; line-height: 1.4; color: var(--muted); max-width: 40ch; }
+  .desk-qr img { flex: none; width: 92px; height: 92px; border-radius: 8px; background: #fff; padding: 4px; }
+}
+
+/* Store badges on small phones (QA 11/29): 40px badges and an 8px gap keep the App Store and Mac App
+   Store pair on one row from 375px (120 + 8 + 156 = 284px). 40px is Apple's minimum badge height.
+   A Mac badge in a top call to action hides on phones, like calc-mac and mx-mac on the guides. */
+@media (max-width: 420px) {
+  .links:has(.store-badge) { gap: 8px; }
+  .links a.store-badge img { height: 40px; }
+}
+@media (max-width: 699.98px) { .links a.store-badge.mac-desk { display: none; } }

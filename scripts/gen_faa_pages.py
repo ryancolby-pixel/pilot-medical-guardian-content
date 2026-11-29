@@ -27,7 +27,7 @@ args = ap.parse_args()
 SRC, OUT = args.src, args.out
 SITE = "https://pilotmedicalguardian.com"
 V = "20261127m"   # cache-buster for site-v2.css, faa-lookup.js, index JSON
-SITE_CSS_V = "20261127y"   # cache-buster for /site.css on every page (static pages via patch_shell)
+SITE_CSS_V = "20261129a"   # cache-buster for /site.css on every page (static pages via patch_shell)
 HOME_CSS_V = "20261127q"   # cache-buster for /site-home.css (home, features, lookups, guides, pricing)
 
 def own_note(s):
@@ -153,6 +153,7 @@ def nav(ct, current=None, exact=False):
     return f"""  <header class="site-nav">
     <div class="container">
       <a class="nav-brand" href="/"><img src="/logo-96.png" alt="Pilot Medical Guardian logo" width="30" height="30"><span>Pilot Medical Guardian</span></a>
+      <a class="nav-cta-sm" href="{appstore(ct)}" aria-label="Download on the App Store">Download</a>
       <input type="checkbox" id="navtoggle" class="nav-toggle-cb">
       <label for="navtoggle" class="nav-toggle"><svg class="nav-toggle-i" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg><span>Menu</span></label>
       <nav class="nav-links" aria-label="Main">

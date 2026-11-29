@@ -115,7 +115,7 @@
 
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/site.css?v=20261127y">
+  <link rel="stylesheet" href="/site.css?v=20261129a">
   <style>
     /* Page-specific bits for the BasicMed guide (mirrors the MedXPress guide). */
     .callout {
@@ -161,14 +161,6 @@
     .prose p a, .card p a { color: var(--accent); }
     .source-note { color: var(--muted); font-size: .875rem; margin-top: 6px; }
     .source-note a { color: var(--accent); }
-    /* Desktop QR (Hub 11/29, growth item 3 + Windows review): the homepage hero2-qr, same approved caption and the
-       same ct=web-home-qr baked into the SVG, so all desktop QR installs pool toward Apple's 5-download row.
-       Wide screens with a mouse only: a PC or Mac visitor cannot install from an App Store link. */
-    .desk-qr { display: none; }
-    @media (min-width: 900px) and (hover: hover) {
-      .desk-qr { display: flex; align-items: center; gap: 12px; margin: 14px 0 0; font-size: .9375rem; line-height: 1.4; color: var(--muted); max-width: 40ch; }
-      .desk-qr img { flex: none; width: 92px; height: 92px; border-radius: 8px; background: #fff; padding: 4px; }
-    }
   </style>
   <!-- Cloudflare Web Analytics (cookieless, no personal data) -->
   <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "35d3d8be8292443fa9f3a2235ccc7aea"}'></script>
@@ -180,6 +172,7 @@
   <header class="site-nav">
     <div class="container">
       <a class="nav-brand" href="/"><img src="/logo-96.png" alt="Pilot Medical Guardian logo" width="30" height="30"><span>Pilot Medical Guardian</span></a>
+      <a class="nav-cta-sm" href="https://apps.apple.com/app/apple-store/id6772534988?pt=128922811&amp;ct=seo-basicmed&amp;mt=8" aria-label="Download on the App Store">Download</a>
       <input type="checkbox" id="navtoggle" class="nav-toggle-cb">
       <label for="navtoggle" class="nav-toggle"><svg class="nav-toggle-i" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg><span>Menu</span></label>
       <nav class="nav-links" aria-label="Main">
@@ -288,8 +281,8 @@
       <p>When it's time for your exam, the app can also <strong>fill the pilot section of the CMEC (Form 8700-2)</strong> from the records you've already entered, free to fill and preview. With Guardian Pro you print or share a clean copy without the watermark to hand your physician. You review and sign it yourself. The app never marks the medical-history checkboxes or makes any determination for you.</p>
       <p style="margin-bottom:0">And if you fly under a regular FAA medical certificate, under BasicMed, or you're moving between them, you can tell the app how you fly and it tracks the right dates for your path.</p>
       <div class="links">
-        <a class="primary" href="https://apps.apple.com/us/app/pilot-medical-guardian/id6772534988?platform=iphone&amp;pt=128922811&amp;ct=seo-basicmed&amp;mt=8">iPhone &amp; iPad &rarr;</a>
-        <a class="primary" href="https://apps.apple.com/us/app/pilot-medical-guardian/id6772534988?platform=mac&amp;pt=128922811&amp;ct=seo-basicmed&amp;mt=12">Mac &rarr;</a>
+        <a class="store-badge" href="https://apps.apple.com/us/app/pilot-medical-guardian/id6772534988?platform=iphone&amp;pt=128922811&amp;ct=seo-basicmed&amp;mt=8"><img src="/assets/badges/app-store.svg" alt="Download on the App Store" width="120" height="40"></a>
+        <a class="store-badge" href="https://apps.apple.com/us/app/pilot-medical-guardian/id6772534988?platform=mac&amp;pt=128922811&amp;ct=seo-basicmed&amp;mt=12"><img src="/assets/badges/mac-app-store.svg" alt="Download on the Mac App Store" width="156" height="40"></a>
         <a class="secondary" href="/medxpress-guide.html">Read the MedXPress guide</a>
         <a class="secondary" href="/faa-medical-duration.html">FAA medical certificate duration</a>
       </div>

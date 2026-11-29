@@ -13,16 +13,13 @@
  * Until SEND_TO is filled in, this file does nothing at all: links behave exactly as if it
  * were not here, and a click logs one console warning so a test click tells you it is unset.
  *
- * SAFETY: navigation must never depend on Google. Every path either navigates immediately or
- * is covered by the timeout below, and a throw anywhere sends the visitor on their way.
+ * SAFETY: navigation must never depend on Google. Since 11/29 the click handler never touches
+ * navigation at all: it fires the conversion as a beacon and the link opens normally.
  */
 (function () {
   'use strict';
 
   var SEND_TO = 'AW-18408761824/jdRECKrRhuocEODT_clE';
-
-  // How long to wait for Google before giving up and navigating anyway.
-  var MAX_WAIT_MS = 900;
 
   /* ------------------------------------------------------------------ *
    * Tell App Store Connect that this visitor came from a Google ad.
@@ -148,18 +145,39 @@
     }
   }
 
+  /* A Mac visitor (Hub 11/29, website conversion audit): links that name no platform open the
+   * iPhone listing, so on a Mac point them at the Mac App Store instead (platform=mac, mt=12). Read
+   * from the browser here only; nothing is stored or sent. iPads report "Macintosh" too, but have
+   * touch points, so maxTouchPoints < 2 leaves them out (checked 11/29: the generic link with
+   * platform=mac&mt=12 renders the Mac listing). Links that already say platform=iphone stay. */
+  function onMac() {
+    try {
+      return /Macintosh/.test(navigator.userAgent || '') && (navigator.maxTouchPoints || 0) < 2;
+    } catch (e) { return false; }
+  }
+
   function retagAppStoreLinks() {
     var links = document.querySelectorAll('a[href*="apps.apple.com"]');
+    var mac = onMac();
     for (var i = 0; i < links.length; i++) {
       var a = links[i];
       try {
         var u = new URL(a.href);
+        var changed = false;
         var authored = u.searchParams.get('ct');
-        if (!authored) continue;                   // no token to replace, leave it alone
-        var next = retagToken(authored);
-        if (!next || next === authored) continue;  // nothing to change
-        u.searchParams.set('ct', next);
-        a.href = u.toString();                     // pt is never touched
+        if (authored) {
+          var next = retagToken(authored);
+          if (next && next !== authored) { u.searchParams.set('ct', next); changed = true; }
+        }
+        if (mac && !u.searchParams.get('platform')) {
+          u.searchParams.set('platform', 'mac');
+          u.searchParams.set('mt', '12');
+          if (a.classList.contains('nav-cta') || a.classList.contains('nav-cta-sm')) {
+            a.setAttribute('aria-label', 'Download on the Mac App Store');
+          }
+          changed = true;
+        }
+        if (changed) a.href = u.toString();        // pt is never touched
       } catch (e) { /* leave the link exactly as authored */ }
     }
   }
@@ -182,10 +200,6 @@
     if (e.defaultPrevented) return;
     if (typeof window.gtag !== 'function') return;   // tag blocked or still loading: leave the link alone
 
-    // Modifier click or middle click opens a new tab. This page is not going away, so record it
-    // and do not touch navigation.
-    var newTab = e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey;
-
     if (!SEND_TO) {
       if (window.console && console.warn) {
         console.warn('[pmg] App Store click not counted: SEND_TO is empty in /ads-conversion.js');
@@ -193,25 +207,10 @@
       return;
     }
 
-    if (newTab) {
-      try { window.gtag('event', 'conversion', { send_to: SEND_TO }); } catch (err) {}
-      return;
-    }
-
-    var url = a.href;
-    var navigated = false;
-    function go() {
-      if (navigated) return;
-      navigated = true;
-      window.location.href = url;
-    }
-
-    try {
-      e.preventDefault();
-      window.gtag('event', 'conversion', { send_to: SEND_TO, event_callback: go });
-      window.setTimeout(go, MAX_WAIT_MS);
-    } catch (err) {
-      go();
-    }
+    // Count the tap WITHOUT holding it (Hub 11/29, website conversion audit). The old code stopped the
+    // link, waited for Google's callback or 900 ms, then navigated by script: every App Store tap was
+    // delayed, and a slow phone could lose it. A beacon is sent even as the page unloads, so the link
+    // simply opens. New-tab clicks are counted the same way.
+    try { window.gtag('event', 'conversion', { send_to: SEND_TO, transport_type: 'beacon' }); } catch (err) {}
   }, true);
 })();
