@@ -45,6 +45,31 @@
   // Organic search referrers. A visitor arriving from one of these typed a query and chose us.
   var SEARCH_HOST = /(^|\.)(google|bing|duckduckgo|yahoo|ecosia|brave|startpage|qwant|yandex|baidu)\./i;
 
+  // Referring sites that get their own ASC row (Hub 11/29, growth analysis): the January Aero Crew
+  // News article, and AI assistants (Copilot cites the site ~1,000 times a week, yet no assistant
+  // showed up in the referrers). Checked BEFORE the search rule: gemini.google.com would otherwise
+  // read as a Google search. ChatGPT usually sends no referrer but adds utm_source=chatgpt.com to
+  // its links, so AI utm sources pool into the same web-ai token instead of splitting under
+  // Apple's 5-download floor.
+  var AI_HOST = /(^|\.)(copilot\.microsoft\.com|chatgpt\.com|chat\.openai\.com|perplexity\.ai|gemini\.google\.com|claude\.ai)$/i;
+  var AI_UTM = /^(chatgpt|openai|perplexity|copilot|gemini|claude)/i;
+  var REFERRER_CT = [
+    [/(^|\.)aerocrewnews\.com$/i, 'web-acn'],
+    [AI_HOST, 'web-ai']
+  ];
+
+  function referrerToken() {
+    try {
+      if (!document.referrer) return null;
+      var h = new URL(document.referrer).hostname;
+      if (h === window.location.hostname) return null;   // internal navigation
+      for (var i = 0; i < REFERRER_CT.length; i++) {
+        if (REFERRER_CT[i][0].test(h)) return REFERRER_CT[i][1];
+      }
+    } catch (e) {}
+    return null;
+  }
+
   function qparam(name) {
     try {
       return new URL(window.location.href).searchParams.get(name);
@@ -72,9 +97,10 @@
    *
    * Precedence, highest first:
    *   1. Google ad (gclid/gbraid/wbraid)  -> 'google-ads'
-   *   2. utm_source on the landing URL    -> 'web-<source>'   e.g. web-linkedin
-   *   3. Arrived from an organic search   -> flip 'web-' to 'seo-'
-   *   4. Anything else                    -> the authored token, untouched
+   *   2. utm_source on the landing URL    -> 'web-<source>'   e.g. web-linkedin (AI tools -> 'web-ai')
+   *   3. A mapped referring site          -> its token       'web-acn', 'web-ai'
+   *   4. Arrived from an organic search   -> flip 'web-' to 'seo-'
+   *   5. Anything else                    -> the authored token, untouched
    *
    * Case 3 is the point of this: pages the SEO cluster targets are already authored 'seo-*',
    * so they are correct either way. The homepage is authored 'web-home', and a search visitor
@@ -90,9 +116,14 @@
     var utm = qparam('utm_source');
 
     if (utm) {
-      var t = 'web-' + slug(utm);
+      var t = AI_UTM.test(utm) ? 'web-ai' : 'web-' + slug(utm);
       remember(t);
       return t;
+    }
+    var ref = referrerToken();
+    if (ref) {
+      remember(ref);
+      return ref;
     }
     if (arrivedFromSearch()) {
       remember('search');
