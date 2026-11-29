@@ -1,0 +1,73 @@
+# Tell Bing (IndexNow) which public pages changed, right after each deploy is LIVE.
+#
+# WHY (Ryan 11/29, "set up IndexNow"): Microsoft Copilot cites this site about 1,000 times a week
+# (Bing Webmaster AI Performance, SEO_METRICS 11/29) and answers from Bing's copy of the page. A
+# corrected FAA page should reach Bing in minutes, not whenever its crawler comes back.
+# Google does not use IndexNow; nothing changes for Google.
+#
+# WHEN: after "Deploy site to Pages" finishes green. That workflow's own last step polls the live
+# site until this deploy is actually published, so by the time this runs, Bing will fetch the new page.
+#
+# WHAT IS SENT: only sitemap.xml URLs whose .html changed since the previous successful deploy
+# (scripts/indexnow.py). No visitor data. The key file at the site root is public by design.
+#
+# QUIET BY DESIGN: a ping is advisory. The script never exits non-zero for IndexNow's answer; a
+# refused ping shows as a warning in the run log, not a red run or an email.
+#
+# One-off full refresh: Actions > IndexNow ping > Run workflow > tick "all".
+
+name: IndexNow ping
+
+on:
+  workflow_run:
+    workflows: ["Deploy site to Pages"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "Submit every sitemap URL (one-off refresh)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the deployed commit
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Ping IndexNow with the pages that changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          ALL: ${{ inputs.all }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+          RUN_ID: ${{ github.event.workflow_run.id || 0 }}
+        run: |
+          set -uo pipefail
+          if [ "${EVENT}" = "workflow_dispatch" ] && [ "${ALL}" = "true" ]; then
+            python3 scripts/indexnow.py --all
+            exit 0
+          fi
+          # The commit of the previous successful deploy (not this one): the range since then is
+          # what this deploy published. A push can carry several commits, so HEAD~1 is not enough.
+          PREV=$(gh run list --repo "${GITHUB_REPOSITORY}" --workflow pages.yml --status success --limit 20 \
+                   --json headSha,databaseId --jq "[.[] | select(.databaseId != ${RUN_ID})][0].headSha // empty")
+          if [ -z "${PREV}" ] || ! git cat-file -e "${PREV}^{commit}" 2>/dev/null; then
+            echo "No earlier successful deploy found in history; nothing to compare, skipping."
+            exit 0
+          fi
+          echo "pages changed between ${PREV} and ${HEAD_SHA}:"
+          python3 scripts/indexnow.py --since "${PREV}" --head "${HEAD_SHA}"
