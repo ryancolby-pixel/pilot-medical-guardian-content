@@ -272,7 +272,7 @@ def head_block(crumb_html, h1, sub=None, extra=""):
 
 APP_LINES = {
     "med": "Pilot Medical Guardian keeps this same FAA medication reference in the app, next to your own medication list.",
-    "cond": "Pilot Medical Guardian keeps your records, your medical certificate dates, and your Special Issuance paperwork organized, so you walk into every exam ready.",
+    "cond": "Pilot Medical Guardian keeps your records and your medical certificate dates organized, so you walk into every exam ready. Special Issuance tracking is part of Guardian Pro.",
     "ame": "Pilot Medical Guardian keeps your records, your medications, and your Item 18 answers organized before you sit down with your AME.",
 }
 def app_line(kind, ct):
