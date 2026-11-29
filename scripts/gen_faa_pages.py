@@ -305,14 +305,67 @@ def brand_str(brands, limit=3):
     if not brands: return ""
     return ", ".join(brands) if len(brands) <= limit else ", ".join(brands[:limit]) + f" and {len(brands) - limit} more"
 
+# Google titles and descriptions (Ryan 11/29 "Yes, publish them"; drafted from Search Console queries by 2 agents,
+# rules from the checker): people search "can pilots take X" and "X faa". Never "approved" or any verdict; the
+# title does not change with a drug's status. Titles <= 60 chars, descriptions <= 155.
+ROUTES = {"topical", "ophthalmic", "nasal", "oral", "inhalation", "inhaled", "implant", "intranasal swab"}
+def med_name_parts(m):
+    g = m["genericName"]
+    brands = [b for b in (m.get("brandNames") or []) if not b.startswith("(")]
+    purpose = None
+    pm = re.match(r"^(.*?)\s*\((for [^)]*)\)$", g)
+    if pm:
+        g, purpose = pm.group(1), pm.group(2)
+    own = None
+    rm = re.match(r"^(.*?)\s*\(([^)]*)\)$", g)
+    if rm:
+        if rm.group(2) in ROUTES:
+            g = f"{rm.group(1)} {rm.group(2)}"
+        else:
+            g, own = rm.group(1), rm.group(2)
+    return g, own, brands, purpose
+
+def med_names(g, own, brands, cap):
+    """Name variants, longest first: own parenthetical (no brands) or up to N brands, then bare."""
+    G = cap1(g) if cap else g
+    if own:
+        out = [f"{G} ({own})"] + ([f"{G} ({brands[0]})"] if brands else []) + [G]
+    else:
+        out = [f"{G} ({', '.join(brands[:k])})" for k in (3, 2, 1) if len(brands) >= k] + [G]
+    return out, brands
+
+def med_title_desc(m):
+    g, own, brands, purpose = med_name_parts(m)
+    unlisted = "Not individually listed" in (m.get("faaStatusDescription") or "")
+    has_date = any(d for _, d in citation_parts(m["envelope"]["sourceCitation"]))
+    names, br = med_names(g, own, brands, cap=True)
+    tsuf = f" {purpose}: What the FAA Says" if purpose else (" for Pilots: FAA AME Guide Reference" if unlisted else " for Pilots: What the FAA Says")
+    cands = [n for n in names if not (own is None and n.count(",") >= 2)]          # titles carry at most 2 brands
+    title = next((n + tsuf for n in cands if len(n + tsuf) <= 60), None)
+    if title is None and brands and len(brands[0] + tsuf) <= 60:
+        title = brands[0] + tsuf
+    title = title or cands[-1] + tsuf
+    dnames, _ = med_names(g, own, brands, cap=False)
+    def d_for(n):
+        who = f"{purpose} in pilots" if purpose else "for pilots"
+        if unlisted:
+            return f"Whether FAA medication lists name {n}, and the AME Guide section cited instead, with the FAA source. For pilots. Information, not advice."
+        if has_date:
+            return f"What the FAA publishes on {n} {who}, with any wait time it lists, the FAA source and its date. Information, not advice."
+        return f"What the FAA publishes on {n} {who}, with any wait time it lists and the FAA source. Information, not advice."
+    desc = next((d_for(n) for n in dnames if len(d_for(n)) <= 155), None)
+    if desc is None and brands:
+        desc = d_for(brands[0]) if len(d_for(brands[0])) <= 155 else None
+    return title, desc or d_for(dnames[-1])
+
 def med_page(m):
     g, slug, env = m["genericName"], slugs[m["genericName"]], m["envelope"]
     G = cap1(g)
     brands = m.get("brandNames") or []
     bshort = brand_str(brands)
     head = f"{G} ({bshort})" if bshort else G
-    title = f"{head} and the FAA medical"
-    desc = (f"{head} and the FAA medical for pilots: the FAA reference text, the FAA source document and its date, "
+    title, desc = med_title_desc(m)
+    _old_desc = (f"{head} and the FAA medical for pilots: the FAA reference text, the FAA source document and its date, "
             f"and when I last checked it. Information, not advice.")
     crumb_html, crumb_ld = crumbs([("Home", "/"), ("FAA medications", "/faa-medications/"), (G, None)])
     text = prose(m["faaStatusDescription"])
@@ -484,9 +537,9 @@ def cond_index():
         f'<span class="d-x">{"PDF" if s["envelope"]["sourceURL"].lower().endswith(".pdf") else "Page"}{I_EXT}</span></a></li>'
         for s in sorted(SI, key=lambda x: sort_key(x["displayName"])))
     crumb_html, crumb_ld = crumbs([("Home", "/"), ("FAA conditions", None)])
-    title = "FAA Disposition Tables and Special Issuance Conditions, A to Z"
-    desc = (f"All {len(DISPO)} FAA AME Guide disposition tables and {len(SI)} Special Issuance conditions, each linked straight "
-            "to the FAA document, with its exam item number and the FAA's date where the FAA gives one. Free, no account.")
+    title = "FAA AME Guide Disposition Tables and Special Issuance, A to Z"
+    desc = (f"All {len(DISPO)} FAA AME Guide disposition tables and {len(SI)} Special Issuance conditions, A to Z: ADHD, sleep apnea, "
+            "syncope and more. Each opens the FAA document.")
     body = tool_band(filter_bar("cl", "cl-none", "Filter FAA conditions by name or exam item", "Filter by condition or exam item", len(DISPO) + len(SI), "entries"))
     body += "\n" + head_block(crumb_html, "FAA conditions, A to Z",
                               "The FAA's own disposition tables from the Guide for Aviation Medical Examiners, plus the Special Issuance conditions the app tracks. Every row opens the FAA document itself. I link, I don't paraphrase.", checked_stamp(DISPO + SI, "row"))
@@ -564,9 +617,26 @@ def ame_state(st):
     n = len(rows); towns = len({c.lower() for c, _ in rows})
     exam = "examiner" if n == 1 else "examiners"; town_w = "town" if towns == 1 else "towns"
     crumb_html, crumb_ld = crumbs([("Home", "/"), ("Find an AME", "/aviation-medical-examiners/"), (name, None)])
-    title = f"Aviation Medical Examiners in {name} ({n} FAA AMEs)"
-    desc = (f"{n} aviation medical examiner listings in {name} from the FAA Designee Locator, by town, with phone numbers, "
-            f"classes examined, Senior AME and HIMS training. Free, no account.")
+    ames = "AME" if n == 1 else "AMEs"
+    title = f"Aviation Medical Examiners in {name}: {n} FAA {ames} by Town"
+    if len(title) > 60 or towns < 3:
+        title = f"Aviation Medical Examiners in {name}: {n} FAA {ames}"
+    if len(title) > 60:
+        title = f"{name} Aviation Medical Examiners: {n} FAA {ames}"
+    if len(title) > 60:
+        title = f"Aviation Medical Examiners in {name}"
+    town_n = collections.Counter(c for c, _ in rows)
+    top = [c for c, _ in sorted(town_n.items(), key=lambda kv: (-kv[1], sort_key(kv[0])))[:2]]
+    h = sum(1 for _, a in rows if a.get("isHIMSTrained"))
+    if towns == 1:
+        pl = "" if n == 1 else "s"
+        desc = (f"Find an AME for your FAA flight physical in {name}: {n} {exam} in {top[0]}, from the FAA Designee Locator. "
+                f"Phone number{pl} and classes.")
+    else:
+        lead = f"Find an AME for your FAA flight physical in {name}: {n} {exam} in {towns} towns, including {top[0]} and {top[1]}."
+        tails = ([f" Phone numbers, classes and {h} HIMS {'AME' if h == 1 else 'AMEs'}.", f" Phone numbers and HIMS {'AME' if h == 1 else 'AMEs'}."]
+                 if h else [" Phone numbers and classes."]) + [" Phone numbers."]
+        desc = next((lead + t for t in tails if len(lead + t) <= 155), lead + tails[-1])
     # One search box per state page: the examiner filter (#aq) below the H1. The site lookup band
     # stays in the markup (its ids are kept) but is hidden here.
     body = tool_band(lookup_bar(), hidden=True) + "\n" + head_block(
@@ -611,9 +681,9 @@ def ame_index():
         f'<span class="d-m">{e(STATES[st])}</span><span class="d-r num">{len(ame_by_state[st])}</span></a></li>'
         for st in sorted(ame_by_state, key=lambda s: STATES[s]))
     crumb_html, crumb_ld = crumbs([("Home", "/"), ("Find an AME", None)])
-    title = f"Find an Aviation Medical Examiner (AME) by State: {total:,} FAA Listings"
-    desc = (f"{total:,} aviation medical examiner listings from the FAA Designee Locator, by state and town, with phone numbers, "
-            "classes examined, Senior AME and HIMS training. Free, no account.")
+    title = f"Find an FAA Aviation Medical Examiner (AME): {total:,} Listings"
+    desc = (f"Search {total:,} FAA aviation medical examiner listings by town or state, with phone numbers, classes examined, "
+            "Senior AME and HIMS training. Free, no account.")
     body = tool_band(lookup_bar("Town, medication, or condition")) + "\n" + head_block(
         crumb_html, "Find an aviation medical examiner",
         f'{total:,} examiner listings, {hims} of them HIMS-trained, from the <a href="{e(LOCATOR)}" rel="noopener">FAA Designee Locator</a>, retrieved {RETRIEVED}. Type a town above, or pick a state.')
