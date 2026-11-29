@@ -1,0 +1,104 @@
+name: Condition pages match the FAA
+
+# Weekly guard for /faa-conditions/<slug>.html (2026-11-29, the ADHD page; Ryan: "Do it now and publish now").
+# Those pages show whole FAA documents word for word (condition-pages/<slug>.json). scripts/check-condition-pages.py
+# fetches every FAA document fresh and checks that every line we show is on its source, in the FAA's order, that
+# nothing on the FAA document is left off, and that every FAA link answers. check-content-fidelity.yml reads only
+# v1/, so without this an FAA edit (the FAA rewrote four of the ADHD documents on 2026-11-18) would leave old
+# FAA wording live on our page.
+#
+# SHIPS QUIET ("1"): Ryan's rule, never tune a new gate in his inbox. While QUIET is "1" a finding goes to the run
+# summary and a warning only: no issue, no email. To arm: let a few scheduled runs come back clean from a runner
+# (the first clean run was on Ryan's Mac, 2026-11-29), then set QUIET to "0". Armed, a finding files ONE issue and
+# ONE email (scripts/file-finding.sh, label condition-page-changed) and stays quiet while unchanged; a clean run
+# closes the issue. The run is red only for a broken instrument (exit 2) or an alert email that did not go out,
+# never for a finding (repo rule: a check that filed its issue ends green).
+#
+# WHAT TO DO WITH A FINDING: read the FAA document, update condition-pages/<slug>.json to its new text and date
+# (whole document, word for word), rebuild with scripts/gen_faa_pages.py, run this check locally, commit, push.
+
+on:
+  schedule:
+    - cron: "30 14 * * 1"    # Mondays 14:30 UTC, after the content fidelity check
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - "condition-pages/**"
+      - "scripts/check-condition-pages.py"
+
+permissions:
+  contents: read
+  issues: write
+
+env:
+  QUIET: "1"
+  SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+  SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+  ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pdfplumber
+        run: pip install --quiet pdfplumber
+
+      - name: Selftest
+        run: python3 scripts/check-condition-pages.py --selftest
+
+      - name: Check every condition page against fresh FAA documents
+        id: check
+        shell: bash
+        run: |
+          set +e
+          python3 scripts/check-condition-pages.py | tee condition-pages-output.txt
+          echo "code=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+
+      - name: Quiet mode, report in the run summary only
+        if: steps.check.outputs.code == '1' && env.QUIET == '1'
+        shell: bash
+        run: |
+          { echo "### Condition pages: FINDING (quiet mode, no issue or email)"; echo; cat condition-pages-report.md; } >> "$GITHUB_STEP_SUMMARY"
+          echo "::warning::A condition page no longer matches its FAA document. See the run summary."
+
+      - name: Open / update the condition page issue
+        id: notify
+        if: steps.check.outputs.code == '1' && env.QUIET != '1'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            echo "A condition page no longer matches the FAA document it copies, as of $(date -u +%Y-%m-%dT%H:%MZ)."
+            echo
+            cat condition-pages-report.md
+          } > condition-pages-comment.md
+          ./scripts/file-finding.sh condition-page-changed b60205 "A condition page no longer matches its FAA document" \
+            "A condition page no longer matches its FAA document" \
+            condition-pages-comment.md "PMG: a condition page no longer matches its FAA document"
+
+      - name: Close the issue when every page matches again
+        if: steps.check.outputs.code == '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          EXISTING=$(gh issue list --state open --label condition-page-changed --author 'github-actions[bot]' --json number --jq '.[0].number' || true)
+          if [ -n "$EXISTING" ]; then
+            gh issue close "$EXISTING" --comment "Every condition page matches its FAA documents again as of $(date -u +%Y-%m-%dT%H:%MZ). Closing."
+          fi
+
+      - name: Fail only on a broken check or an alert email that did not go out
+        if: (steps.check.outputs.code != '0' && steps.check.outputs.code != '1') || steps.notify.outputs.mail_failed == 'true'
+        run: |
+          echo "Condition pages. The check itself errored, or our alert email did NOT send. See the log."
+          exit 1

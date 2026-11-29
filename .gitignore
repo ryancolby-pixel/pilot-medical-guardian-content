@@ -28,3 +28,4 @@ med-claims-output.txt
 # Fetched FAA sources cached by check-content-fidelity.py
 .fidelity-cache/
 content-fidelity-report.md
+condition-pages-report.md

@@ -319,3 +319,39 @@ body.v2:not(.v2-home):not(.v2-hub) { background: var(--v-bg); color: var(--v-ink
 .stamp strong { color: var(--v-ink); font-weight: 650; }
 .stamp-i { flex: none; width: 16px; height: 16px; margin-top: 3px; fill: none; stroke: var(--v-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 @media print { .stamp { border: 1px solid #000 !important; } }
+
+/* Condition pages (/faa-conditions/<slug>.html, 2026-11-29): whole FAA documents, one card per document.
+   CSS only: the FAA text inside .faa-doc is checked verbatim by gen_faa_pages.py --check. */
+.cdoc { margin-top: var(--v-5); }
+.cdoc-h { margin: 0; font-size: 1.25rem; letter-spacing: -.01em; }
+.cdoc, .cdoc-end [id], .toc { scroll-margin-top: calc(var(--v-nav) + var(--v-band-h) + 16px); }
+.cdoc > .trust { margin: 6px 0 12px; }
+.faa-doc .faa-h { margin: 0 0 4px; font-weight: 700; font-size: 1rem; letter-spacing: .01em; }
+.faa-doc .faa-h + p:not(.faa-h) { margin-top: 12px; }
+.faa-list { margin: 0 0 var(--v-2); padding-left: 1.4em; }
+.faa-list li { margin: 0 0 8px; font-size: 1.0625rem; line-height: 1.6; color: var(--v-ink); overflow-wrap: anywhere; }
+.faa-list li > .faa-list, .answer > .faa-text .faa-list li > p { margin: 8px 0 0; font-size: 1.0625rem; }
+.faa-plain { list-style: none; padding-left: 0; }
+.faa-plain .faa-plain { padding-left: 1.4em; }
+.faa-box { list-style: square; }
+.faa-bullet { list-style: disc; }
+.faa-circle { list-style: circle; }
+.faa-doc .doc-links { margin: 4px 0 var(--v-2); }
+.faa-doc .doc-links li { border-bottom: 1px solid var(--v-line); }
+.faa-doc .doc-links li > a:first-child { border-bottom: 0; }
+.doc-links a.on-page { display: inline-flex; min-height: 32px; padding: 0 0 8px; border-bottom: 0; font-size: .875rem; font-weight: 600; }
+.cdoc-end { margin-top: var(--v-5); }
+.toc { margin: var(--v-2) 0 0; font-size: .9375rem; }
+.toc .t-k { margin: 0 0 2px; font-size: .875rem; color: var(--v-muted); }
+.toc ul { margin: 0; padding: 0; list-style: none; }
+.toc li { margin: 0; }
+.toc a { display: inline-flex; align-items: center; min-height: 36px; color: var(--v-accent); text-decoration: none; }
+.toc a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.answer > .fine { margin-top: var(--v-2); }
+.faa-doc a.inl { color: var(--v-accent); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+@media print {
+  .doc-links a.on-page, .toc, .src-meta a[href="#on-this-page"] { display: none; }
+  .answer.cdoc > .faa-text { break-inside: auto; }
+  .cdoc-h, .cdoc > .trust { break-after: avoid; }
+  .cdoc + .cdoc { break-before: page; }
+}

@@ -9,7 +9,12 @@ chips: any status stays inside the cited prose, in body color.
 Usage:
   python3 gen_faa_pages.py [--src CONTENT_REPO] [--out SITE_DIR]   build everything
   python3 gen_faa_pages.py --check [--src ...] [--out ...]          exit 1 if any built
-      medication page's FAA text differs from the JSON (for CI)
+      medication page's FAA text differs from the JSON, or any condition page's FAA text
+      differs from condition-pages/<slug>.json (for CI)
+
+Condition pages (/faa-conditions/<slug>.html, from 2026-11-29): whole FAA documents copied word for word from
+condition-pages/<slug>.json (outside v1/, never in the app). scripts/check-condition-pages.py re-checks them against
+fresh FAA fetches; --check here only proves the built page shows exactly the JSON's text.
 
 Layout of this file: helpers -> page shell -> medications -> conditions ->
 examiners -> lookup index -> homepage -> sitemap -> check -> main.
@@ -26,7 +31,7 @@ ap.add_argument("--check", action="store_true", help="verify built pages against
 args = ap.parse_args()
 SRC, OUT = args.src, args.out
 SITE = "https://pilotmedicalguardian.com"
-V = "20261127m"   # cache-buster for site-v2.css, faa-lookup.js, index JSON
+V = "20261129c"   # cache-buster for site-v2.css, faa-lookup.js, index JSON
 SITE_CSS_V = "20261129a"   # cache-buster for /site.css on every page (static pages via patch_shell)
 HOME_CSS_V = "20261127q"   # cache-buster for /site-home.css (home, features, lookups, guides, pricing)
 
@@ -88,6 +93,10 @@ def prose(text):
     return "\n".join("<p>" + "<br>".join(e(l) for l in p.split("\n")) + "</p>" for p in paras)
 
 DATE_RE = re.compile(r"(?:updated|Updated)\s+(\d{2})[/-](\d{2})[/-](\d{4})")
+def no_dash(s):
+    """Our citation text uses an em dash in places (v1 sourceCitation); public pages never show one (CLAUDE.md)."""
+    return re.sub(r"\s*\u2014\s*", ", ", s)
+
 def citation_parts(cit):
     """Split a multi-source citation on '; FAA' boundaries -> [(text, (y,m,d)|None)]."""
     out = []
@@ -396,7 +405,7 @@ def med_page(m):
               f'<button type="button" class="cp" data-copy="{e(n)}" aria-label="Copy {e(n)}">'
               f'<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h.5"/></svg>'
               f'<span class="cp-l">Copy</span></button></div>')
-    cites = "".join(f'<li>{e(t)}</li>' for t, _ in parts)
+    cites = "".join(f'<li>{e(no_dash(t))}</li>' for t, _ in parts)
     links = ""
     if m.get("links"):
         links = ('<h2 class="h-s">Related FAA documents</h2><ul class="doc-links">' + "".join(
@@ -409,6 +418,9 @@ def med_page(m):
     nearby = ('<p class="related"><span class="t-k">Nearby, A to Z</span> ' + ", ".join(
         f'<a href="/faa-medications/{slugs[x["genericName"]]}.html">{e(cap1(x["genericName"]))}</a>' for x in az_neighbors(m))
         + f', <a href="/faa-medications/">all {len(MEDS)} medications</a></p>')
+    cps = [cp for cp in CPAGES if m in cp_meds(cp)]
+    if cps:
+        related += "".join(f'<p class="related"><span class="t-k">FAA documents</span> <a href="{cpage_url(cp)}">{e(cp["h1"])}</a></p>' for cp in cps)
     body = tool_band(lookup_bar()) + "\n" + head_block(crumb_html, e(title), extra=f'<p class="meta-line">{e(meta)}</p>{trust}{mx}')
     body += f"""
   <div class="v2-main">
@@ -439,7 +451,7 @@ def med_page(m):
         # Substance, not Drug: schema.org Drug is a Product subtype, so Google read every page as a
         # Product snippet missing offers/review/aggregateRating (Rich Results Test 2026-11-16). We sell nothing here.
         "about": {"@type": "Substance", "name": g, **({"alternateName": brands} if brands else {})},
-        "citation": [{"@type": "CreativeWork", "name": t, "url": env["sourceURL"]} for t, _ in parts],
+        "citation": [{"@type": "CreativeWork", "name": no_dash(t), "url": env["sourceURL"]} for t, _ in parts],
         "publisher": {"@type": "Organization", "name": "Pilot Medical Guardian", "url": SITE + "/"},
     }]}
     return page(f"/faa-medications/{slug}.html", title, desc, body, ld, "seo-med", "med", env["lastVerified"][:10])
@@ -549,7 +561,7 @@ def cond_index():
       <div id="cl">
       {az_nav(letters)}
       {no_match('cl-none', 'Try another word from the condition’s name, or an exam item number.')}
-      <section class="dg" data-group id="si"><h2 class="dg-h dg-h-l">Special Issuance conditions <span class="num">{len(SI)}</span></h2><p class="dg-note">Each opens the FAA’s page for it. More in my <a href="/special-issuance.html">FAA Special Issuance guide</a>.</p><ul class="dense dense-c">{si_rows}</ul></section>
+      <section class="dg" data-group id="si"><h2 class="dg-h dg-h-l">Special Issuance conditions <span class="num">{len(SI)}</span></h2><p class="dg-note">Each opens the FAA’s page for it.{cp_note()} More in my <a href="/special-issuance.html">FAA Special Issuance guide</a>.</p><ul class="dense dense-c">{si_rows}</ul></section>
       <h2 class="dg-h dg-h-l" id="tables">FAA disposition tables <span class="num">{len(DISPO)}</span></h2>
       {"".join(secs)}
       </div>
@@ -564,6 +576,165 @@ def cond_index():
         "@type": "CollectionPage", "name": title, "description": desc, "url": SITE + "/faa-conditions/",
         "numberOfItems": len(DISPO) + len(SI)}]}
     return page("/faa-conditions/index.html", title, desc, body, ld, "seo-conditions", "cond", max(x["envelope"]["lastVerified"] for x in DISPO + SI)[:10])
+
+# ---------------------------------------------------------------- condition pages (whole FAA documents)
+# Ryan 2026-11-29 ("Do it now and publish now", ADHD first): one page per condition showing the FAA's own documents
+# word for word, each block ONE FAA document with its link and the FAA's date. Our only wording: title,
+# description, h1, lead, block labels and the page furniture below. Rules: docs repo CONTENT_PIPELINE2.md,
+# "Public condition pages". Fidelity: scripts/check-condition-pages.py (fresh fetch, every line on its source,
+# nothing on the FAA document left off). The hub rows still open faa.gov; the hub's note links these pages.
+_CP_DIR = os.path.join(SRC, "condition-pages")
+CPAGES = ([json.load(open(os.path.join(_CP_DIR, f), encoding="utf-8")) for f in sorted(os.listdir(_CP_DIR)) if f.endswith(".json")]
+          if os.path.isdir(_CP_DIR) else [])
+
+def cpage_url(cp): return f"/faa-conditions/{cp['slug']}.html"
+
+# Condition pages only (NEUTRAL elsewhere is unchanged): the copied FAA documents themselves describe AME and FAA
+# actions (issue, defer), so "Your AME decides" alone would be narrower than the text below it (review 11/29).
+COND_NEUTRAL = "This is what the FAA publishes, not a determination about you. Only your AME and the FAA can decide."
+COND_FINE = ("Each document below is the FAA's text, word for word, with the FAA's bold type and links. Colors, underlines "
+             "and check boxes are simplified. The \u201cRead it on this page\u201d and \u201cBack\u201d links are mine. Links with an arrow open the FAA's site.")
+
+def cp_note():
+    if not CPAGES:
+        return ""
+    return (" Copied word for word on this site: " + ", ".join(
+        f'<a href="{cpage_url(cp)}">{e(cp["name"])}</a>' for cp in sorted(CPAGES, key=lambda c: sort_key(c["name"]))) + ".")
+
+def cp_meds(cp):
+    k = cp.get("medCategory")
+    return sorted((m for m in MEDS if k and k in (m.get("category") or "")), key=lambda m: sort_key(m["genericName"]))
+
+_MARK = re.compile(r"\{b\}|\{/b\}|\{a:[^}]*\}|\{/a\}")
+def _plain(t): return _MARK.sub("", t)
+_LOCAL = {}   # FAA URL -> block id on the page being built: the FAA's own links to a document copied on the same page jump to it
+def _md(line):
+    """Escape one line of FAA text, then turn the FAA's own {b}bold{/b} and {a:URL}links{/a} into HTML."""
+    out = []
+    for tok in re.split(r"(\{b\}|\{/b\}|\{a:[^}]*\}|\{/a\})", line):
+        if tok == "{b}": out.append("<strong>")
+        elif tok == "{/b}": out.append("</strong>")
+        elif tok.startswith("{a:"):
+            u = tok[3:-1]
+            if u in _LOCAL:
+                out.append(f'<a class="inl" href="#{e(_LOCAL[u])}">')
+            else:
+                out.append(f'<a class="inl" href="{e(u)}" rel="noopener">')
+                out.append("\x00ext")
+        elif tok == "{/a}":
+            out.append("</a>")
+        else:
+            out.append(e(tok))
+    h = "".join(out)
+    # the external-link arrow goes just before the closing tag of an external link
+    while "\x00ext" in h:
+        i = h.index("\x00ext"); j = h.index("</a>", i)
+        h = h[:i] + h[i + 4:j] + I_EXT + h[j:]
+    return h
+def _br(t): return "<br>".join(_md(l) for l in t.split("\n"))
+
+def cnode(nd):
+    """One node of an FAA document: FAA heading line, paragraph, the FAA's link list, or a list (FAA numbering kept as text)."""
+    if "h" in nd:
+        return f'<p class="faa-h">{_br(nd["h"])}</p>'
+    if "p" in nd:
+        return f"<p>{_br(nd['p'])}</p>"
+    if "links" in nd:
+        lis = []
+        for ln in nd["links"]:
+            on = f'<a class="on-page" href="#{e(ln["on"])}">Read it on this page</a>' if ln.get("on") else ""
+            lis.append(f'<li><a href="{e(ln["u"])}" rel="noopener">{e(ln["t"])}{I_EXT}</a>{on}</li>')
+        return '<ul class="doc-links">' + "".join(lis) + "</ul>"
+    if "list" in nd:
+        lis = []
+        for it in nd["items"]:
+            if isinstance(it, str):
+                lis.append(f"<li>{_br(it)}</li>")
+            else:
+                lis.append(f"<li>{_br(it['text'])}" + "".join(cnode(x) for x in it.get("sub", [])) + "</li>")
+        return f'<ul class="faa-list faa-{e(nd["list"])}">' + "".join(lis) + "</ul>"
+    raise ValueError(f"unknown condition-page node {sorted(nd)}")
+
+def cunits(nodes):
+    """Every string a block shows, in order (what --check compares the built page with)."""
+    for nd in nodes:
+        if "h" in nd: yield _plain(nd["h"])
+        elif "p" in nd: yield _plain(nd["p"])
+        elif "links" in nd: yield from (ln["t"] for ln in nd["links"])
+        else:
+            for it in nd["items"]:
+                if isinstance(it, str): yield _plain(it)
+                else:
+                    yield _plain(it["text"]); yield from cunits(it.get("sub", []))
+
+def cond_page(cp):
+    slug, ct, checked = cp["slug"], "seo-" + cp["slug"], cp["checked"][:10]
+    crumb_html, crumb_ld = crumbs([("Home", "/"), ("FAA conditions", "/faa-conditions/"), (cp["name"], None)])
+    stale = (TODAY - datetime.date.fromisoformat(checked)).days > STALE_DAYS
+    stamp = (f'<p class="stamp"><svg class="stamp-i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>'
+             f'<span><strong>FAA sources checked {iso_nice(checked)}.</strong> Dates on individual entries when the FAA provides one.</span></p>')
+    meds = cp_meds(cp)
+    _LOCAL.clear(); _LOCAL.update({b["url"]: b["id"] for b in cp["blocks"]})
+    toc = ('<nav class="toc" id="on-this-page" aria-label="On this page"><p class="t-k">On this page</p><ul>' + "".join(
+        f'<li><a href="#{e(b["id"])}">{e(b["label"])}</a></li>' for b in cp["blocks"])
+        + (f'<li><a href="#meds">{e(cp["name"])} medications</a></li>' if meds else "") + "</ul></nav>")
+    blocks = []
+    for b in cp["blocks"]:
+        y, mo, da = b["date"].split("-")
+        kind = "PDF" if b["kind"] == "pdf" else "page"
+        trust = (f'<p class="trust"><span><span class="t-k">FAA {kind} dated</span> <time datetime="{b["date"]}">{short_date(y, mo, da)}</time></span>'
+                 f'<span><span class="t-k">Checked</span> <time datetime="{checked}">{iso_short(checked)}</time></span>'
+                 f'<a href="{e(b["url"])}" rel="noopener">FAA {kind}{I_EXT}</a></p>')
+        old = (f'\n          <p class="src-meta"><strong>Re-check pending.</strong> It has been more than {STALE_DAYS} days since my last check. '
+               f'Rely on the FAA source linked above.</p>') if stale else ""
+        blocks.append(f"""
+      <section class="answer cdoc" id="{e(b['id'])}" aria-labelledby="{e(b['id'])}-h">
+        <h2 class="cdoc-h" id="{e(b['id'])}-h">{e(b['label'])}</h2>
+        {trust}
+        <div class="faa-text faa-doc" data-src="{e(b['url'])}">
+<!-- faa:{b['id']} -->
+{"".join(cnode(n) for n in b['content'])}
+<!-- /faa:{b['id']} -->
+        </div>
+        <div class="src">
+          <p class="src-h">Source</p>
+          <ul class="src-list"><li>{e(b['cite'])}</li><li>FAA date: {e(b['dateText'])}</li></ul>
+          <p class="src-meta"><a href="{e(b['url'])}" rel="noopener">Open the FAA {kind}{I_EXT}</a><span class="src-url">{e(b['url'].replace('https://', ''))}</span></p>
+          <p class="src-meta">I last checked this word for word against the FAA's copy on {iso_nice(checked)}.</p>{old}
+          <p class="src-meta"><a href="#on-this-page">Back to the list of documents</a></p>
+        </div>
+      </section>""")
+    medsec = ""
+    if meds:
+        medsec = (f'<h2 class="h-s" id="meds">{e(cp["name"])} medications in the free lookup</h2>'
+                  '<p class="related"><span class="t-k">The FAA reference text, one page per medication</span> ' + ", ".join(
+                      f'<a href="/faa-medications/{slugs[m["genericName"]]}.html">{e(cap1(m["genericName"]))}</a>' for m in meds) + "</p>")
+    body = tool_band(lookup_bar()) + "\n" + head_block(crumb_html, e(cp["h1"]), e(cp["lead"]), stamp)
+    body += f"""
+  <div class="v2-main">
+    <div class="wrap wide">
+      <div class="answer">
+        <p class="neutral">{COND_NEUTRAL}</p>
+        <p class="fine">{COND_FINE}</p>
+        {toc}
+      </div>{"".join(blocks)}
+      <div class="answer cdoc-end">
+        {medsec}
+        {related_links(("/special-issuance.html", "/medxpress-checklist.html"), ("/faa-conditions/", "/faa-medications/", "/aviation-medical-examiners/"))}
+        {app_line('cond', ct)}
+      </div>
+    </div>
+  </div>
+  </main>"""
+    ab = cp.get("about") or {}
+    ld = {"@context": "https://schema.org", "@graph": [crumb_ld, {
+        "@type": "MedicalWebPage", "name": cp["title"], "description": cp["description"], "url": SITE + cpage_url(cp),
+        "lastReviewed": checked,
+        **({"about": {"@type": "MedicalCondition", "name": ab["name"], **({"alternateName": ab["alternateName"]} if ab.get("alternateName") else {})}} if ab.get("name") else {}),
+        "citation": [{"@type": "CreativeWork", "name": b["cite"], "url": b["url"], "dateModified": b["date"]} for b in cp["blocks"]],
+        "publisher": {"@type": "Organization", "name": "Pilot Medical Guardian", "url": SITE + "/"},
+    }]}
+    return page(cpage_url(cp), cp["title"], cp["description"], body, ld, ct, "cond", checked)
 
 # ---------------------------------------------------------------- AMEs
 STATES = {"AK": "Alaska", "AL": "Alabama", "AR": "Arkansas", "AZ": "Arizona", "CA": "California", "CO": "Colorado",
@@ -883,7 +1054,25 @@ def check():
         if not blk or blk.group(1) != want:
             print("DIFFERS", m["genericName"]); bad += 1
     print(f"check: {len(MEDS) - bad} of {len(MEDS)} medication pages match the JSON exactly")
-    return 1 if bad else 0
+    def flat(h):
+        h = re.sub(r'<a class="on-page"[^>]*>[\s\S]*?</a>', " ", h)
+        h = re.sub(r"<svg\b[\s\S]*?</svg>", "", h)
+        h = re.sub(r"</?(?:strong|a)\b[^>]*>", "", h)   # inline: no word break
+        return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h))).strip()
+    cbad = 0
+    for cp in CPAGES:
+        p = os.path.join(OUT, cpage_url(cp).lstrip("/"))
+        try:
+            doc = open(p, encoding="utf-8").read()
+        except FileNotFoundError:
+            print("MISSING", p); cbad += 1; continue
+        for b in cp["blocks"]:
+            blk = re.search(rf"<!-- faa:{re.escape(b['id'])} -->\n([\s\S]*?)\n<!-- /faa:{re.escape(b['id'])} -->", doc)
+            want = re.sub(r"\s+", " ", " ".join(cunits(b["content"]))).strip()
+            if not blk or flat(blk.group(1)) != want:
+                print("DIFFERS", cp["slug"], b["id"]); cbad += 1
+    print(f"check: {len(CPAGES)} condition page(s), {cbad} block(s) differ from condition-pages/")
+    return 1 if bad or cbad else 0
 
 def main():
     if args.check:
@@ -893,6 +1082,7 @@ def main():
     urls = [(med_index(), "0.8")]
     urls += [(med_page(m), "0.6") for m in MEDS]
     urls.append((cond_index(), "0.8"))
+    urls += [(cond_page(cp), "0.7") for cp in CPAGES]
     url, total, hims = ame_index()
     urls.append((url, "0.8"))
     urls += [(ame_state(st), "0.6") for st in sorted(ame_by_state)]
@@ -902,7 +1092,7 @@ def main():
     patch_home(home_section(total))
     patch_lookups()
     sitemap(urls)
-    print(f"meds {len(MEDS)}, conditions 1 ({len(DISPO)} tables, {len(SI)} SI), AME index + {len(ame_by_state)} states "
+    print(f"meds {len(MEDS)}, conditions 1 ({len(DISPO)} tables, {len(SI)} SI) + {len(CPAGES)} condition page(s), AME index + {len(ame_by_state)} states "
           f"({total} listings), sitemap +{len(urls)} urls")
     if ame_oddities:
         print("AME location oddities:", ame_oddities)
