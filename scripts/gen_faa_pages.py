@@ -31,7 +31,7 @@ ap.add_argument("--check", action="store_true", help="verify built pages against
 args = ap.parse_args()
 SRC, OUT = args.src, args.out
 SITE = "https://pilotmedicalguardian.com"
-V = "20261129c"   # cache-buster for site-v2.css, faa-lookup.js, index JSON
+V = "20261129d"   # cache-buster for site-v2.css, faa-lookup.js, index JSON
 SITE_CSS_V = "20261129a"   # cache-buster for /site.css on every page (static pages via patch_shell)
 HOME_CSS_V = "20261127q"   # cache-buster for /site-home.css (home, features, lookups, guides, pricing)
 
@@ -290,6 +290,52 @@ def app_line(kind, ct):
             f'<span>{APP_LINES[kind]} Your health data stays on your device and your own iCloud. '
             f'<a href="{appstore(ct)}">Free to download on the App Store</a></span></p>')
 
+# "How the app helps" blocks on the lookup pages. Wording approved by Ryan 2026-11-29 ("Ok go ahead"), drafted by the
+# lookup-pages-app-copy workflow against the LIVE app (iOS 2.5.1 main a2f10765, Mac 1.4.1 mac-companion c368db0b):
+# every claim is free in the app unless the same sentence names Guardian Pro. Never claim an unreleased build here.
+# Claim changes need Ryan's read. Placed after the FAA answer so the FAA text stays first on a phone.
+PRO = '<a href="/pricing.html">Guardian Pro</a>'
+_FILL = ("You review every field and submit it yourself. Your first MedXPress autofill is free for 7 days from your "
+         f"first Fill. After that, autofill every renewal is part of {PRO}.")
+_DEFER = ("If the FAA defers your medical, you can track the letter in the app too: the date, the response time it "
+          "states and what it asks for. Free.")
+_NOT_ADVICE = ("The app tracks the cited FAA requirements and your progress against them. It does not decide your "
+               "eligibility or tell you what to do.")
+APP_BLOCKS = {
+    "med": ("Getting MedXPress ready?", [
+        "Pilot Medical Guardian keeps this same FAA medication reference in the app, next to your own medication list. "
+        "Your list is still there at your next renewal. Free.",
+        "The app can also fill your medications into MedXPress Item 17. " + _FILL]),
+    "cond": ("Tracking a Special Issuance?", [
+        "Open any of these {n_si} conditions in Pilot Medical Guardian to read what the FAA asks for, with the source. Free.",
+        f"With {PRO}, you track your own. See what's coming up for your condition, from the FAA's published requirements. "
+        "Store physician letters and test results. Track what you've sent to the FAA, and get alerted when those "
+        "requirements change.",
+        _DEFER, _NOT_ADVICE]),
+    "adhd": ("Gathering your ADHD paperwork?", [
+        "ADHD is one of the Special Issuance conditions in Pilot Medical Guardian. Open it to read what the FAA asks for, "
+        "with each item cited to its FAA source and a link to the FAA's own ADHD page. Free.",
+        f"With {PRO}, you track your ADHD Special Issuance: mark each item done, keep your specialist's report and test "
+        "results with the item they belong to, and add your Authorization dates from your FAA letter.",
+        _DEFER, _NOT_ADVICE]),
+    "ame": ("Booking your exam?", [
+        "You submit Form 8500-8 through FAA MedXPress before your AME exam. Pilot Medical Guardian keeps your records, "
+        "your medications, and your Item 18 answers organized before you sit down with your AME. Free.",
+        "The app can also autofill MedXPress Items 1 to 19 from your own records. " + _FILL]),
+    "ame-index": ("Looking for an AME near you?", [
+        "This same list of {total} FAA examiner listings is in Pilot Medical Guardian, and I refresh it about once a "
+        "month. Tap Use Current Location to sort it by distance from you, on your device. You can show only "
+        "HIMS-trained AMEs and save your own AME. Free."]),
+}
+def app_block(kind, ct, **fill):
+    """The approved "how the app helps" block: heading, paragraphs, then the privacy line and the store link."""
+    h, paras = APP_BLOCKS[kind]
+    body = "".join(f"<p>{x.format(**fill) if fill else x}</p>" for x in paras)
+    return (f'<section class="app-block" id="app" aria-labelledby="app-h"><h2 class="app-h" id="app-h">{e(h)}</h2>{body}'
+            f'<p class="app-line"><img src="/logo-96.png" alt="" width="24" height="24" loading="lazy">'
+            f'<span>Your health data stays on your device and your own iCloud. '
+            f'<a href="{appstore(ct)}">Free to download on the App Store</a></span></p></section>')
+
 def related_links(guides, lookups):
     """Related-links card (site.css .related-links): existing guide and lookup labels only."""
     def col(eyebrow, hrefs, links):
@@ -436,11 +482,11 @@ def med_page(m):
           <p class="src-meta">I last checked this against the FAA source on {checked_long}.</p>{stale}
         </div>
         <p class="neutral">{neutral}</p>
+        {app_block('med', 'seo-med')}
         {links}
         {related}
         {nearby}
         {related_links(("/medxpress-guide.html", "/medxpress-checklist.html"), ("/aviation-medical-examiners/",))}
-        {app_line('med', 'seo-med')}
       </div>
     </div>
   </div>
@@ -499,7 +545,9 @@ def med_index():
             "and its date. Free, no account. Information, not advice.")
     body = tool_band(filter_bar("dl", "dl-none", "Filter medications by brand or generic name", "Filter by brand or generic name", len(MEDS), "medications"))
     body += "\n" + head_block(crumb_html, "Medication list for FAA medicals",
-                              "Every entry shows the FAA reference text the app uses, the FAA document it cites, and its date when the FAA gives one. Information, not advice: your AME decides.", checked_stamp(MEDS, "entry"))
+                              "Every entry shows the FAA reference text the app uses, the FAA document it cites, and its date when the FAA gives one. "
+                              f'In <a href="{appstore("seo-med-index")}">Pilot Medical Guardian</a>, that same reference sits next to your own medication list, free. '
+                              "Information, not advice: your AME decides.", checked_stamp(MEDS, "entry"))
     body += f"""
   <div class="v2-main">
     <div class="wrap wide">
@@ -509,7 +557,7 @@ def med_index():
       {"".join(secs)}
       </div>
       <p class="neutral">{NEUTRAL}</p>
-      {app_line('med', 'seo-med-index')}
+      {app_block('med', 'seo-med-index')}
     </div>
   </div>
   </main>"""
@@ -554,21 +602,21 @@ def cond_index():
             "syncope and more. Each opens the FAA document.")
     body = tool_band(filter_bar("cl", "cl-none", "Filter FAA conditions by name or exam item", "Filter by condition or exam item", len(DISPO) + len(SI), "entries"))
     body += "\n" + head_block(crumb_html, "FAA conditions, A to Z",
-                              "The FAA's own disposition tables from the Guide for Aviation Medical Examiners, plus the Special Issuance conditions the app tracks. Every row opens the FAA document itself. I link, I don't paraphrase.", checked_stamp(DISPO + SI, "row"))
+                              "The FAA's own disposition tables from the Guide for Aviation Medical Examiners, plus the Special Issuance conditions in the app. Every row opens the FAA document itself. I link, I don't paraphrase.", checked_stamp(DISPO + SI, "row"))
     body += f"""
   <div class="v2-main">
     <div class="wrap wide">
       <div id="cl">
       {az_nav(letters)}
       {no_match('cl-none', 'Try another word from the condition’s name, or an exam item number.')}
-      <section class="dg" data-group id="si"><h2 class="dg-h dg-h-l">Special Issuance conditions <span class="num">{len(SI)}</span></h2><p class="dg-note">Each opens the FAA’s page for it.{cp_note()} More in my <a href="/special-issuance.html">FAA Special Issuance guide</a>.</p><ul class="dense dense-c">{si_rows}</ul></section>
+      <section class="dg" data-group id="si"><h2 class="dg-h dg-h-l">Special Issuance conditions <span class="num">{len(SI)}</span></h2><p class="dg-note">Each opens the FAA’s page for it.{cp_note()} In the app, reading what the FAA asks for on each of these is free. Tracking your own Special Issuance is part of {PRO}. More in my <a href="/special-issuance.html">FAA Special Issuance guide</a>.</p><ul class="dense dense-c">{si_rows}</ul></section>
       <h2 class="dg-h dg-h-l" id="tables">FAA disposition tables <span class="num">{len(DISPO)}</span></h2>
       {"".join(secs)}
       </div>
       <p class="fine">Titles, item numbers and dates are as the FAA publishes them. Links open faa.gov.</p>
       <p class="neutral">{NEUTRAL}</p>
+      {app_block('cond', 'seo-conditions', n_si=len(SI))}
       {related_links(("/special-issuance.html", "/faa-medical-duration.html"), ("/faa-medications/",))}
-      {app_line('cond', 'seo-conditions')}
     </div>
   </div>
   </main>"""
@@ -677,7 +725,8 @@ def cond_page(cp):
     _LOCAL.clear(); _LOCAL.update({b["url"]: b["id"] for b in cp["blocks"]})
     toc = ('<nav class="toc" id="on-this-page" aria-label="On this page"><p class="t-k">On this page</p><ul>' + "".join(
         f'<li><a href="#{e(b["id"])}">{e(b["label"])}</a></li>' for b in cp["blocks"])
-        + (f'<li><a href="#meds">{e(cp["name"])} medications</a></li>' if meds else "") + "</ul></nav>")
+        + (f'<li><a href="#meds">{e(cp["name"])} medications</a></li>' if meds else "")
+        + '<li><a href="#app">In Pilot Medical Guardian</a></li></ul></nav>')
     blocks = []
     for b in cp["blocks"]:
         y, mo, da = b["date"].split("-")
@@ -719,9 +768,9 @@ def cond_page(cp):
         {toc}
       </div>{"".join(blocks)}
       <div class="answer cdoc-end">
+        {app_block(slug if slug in APP_BLOCKS else 'cond', ct, n_si=len(SI))}
         {medsec}
         {related_links(("/special-issuance.html", "/medxpress-checklist.html"), ("/faa-conditions/", "/faa-medications/", "/aviation-medical-examiners/"))}
-        {app_line('cond', ct)}
       </div>
     </div>
   </div>
@@ -832,8 +881,8 @@ def ame_state(st):
         <tbody>{"".join(ame_row(c, a) for c, a in rows)}</tbody>
       </table>
       <p class="fine">Names, clinics, towns, phone numbers, classes and HIMS training are as the FAA Designee Locator lists them. I leave out street and email addresses.</p>
+      {app_block('ame', 'seo-ame')}
       {related_links(("/medxpress-checklist.html", "/faa-medical-duration.html"), ("/faa-medications/",))}
-      {app_line('ame', 'seo-ame')}
       <p class="fine"><a href="/aviation-medical-examiners/">All states and territories</a></p>
     </div>
   </div>
@@ -864,8 +913,8 @@ def ame_index():
       <h2 class="dg-h dg-h-l">States and territories <span class="num">{len(ame_by_state)}</span></h2>
       <ul class="dense dense-cols">{rows}</ul>
       <p class="fine">I leave out street and email addresses.</p>
+      {app_block('ame-index', 'seo-ame-index', total=f"{total:,}")}
       {related_links(("/medxpress-checklist.html", "/faa-medical-duration.html"), ("/faa-medications/",))}
-      {app_line('ame', 'seo-ame-index')}
     </div>
   </div>
   </main>"""

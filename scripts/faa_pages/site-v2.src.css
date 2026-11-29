@@ -355,3 +355,13 @@ body.v2:not(.v2-home):not(.v2-hub) { background: var(--v-bg); color: var(--v-ink
   .cdoc-h, .cdoc > .trust { break-after: avoid; }
   .cdoc + .cdoc { break-before: page; }
 }
+
+/* "How the app helps" blocks on the lookup pages (Ryan 11/29). Site content, not FAA text and not an ad:
+   neutral card, no accent border (the FAA text cards carry the accent), no image, never sticky. */
+.app-block { margin: var(--v-4) 0 0; padding: 16px 18px 6px; border: 1px solid var(--v-line); border-radius: var(--v-r-l); background: var(--v-surface); max-width: 70ch; }
+.app-block .app-h { margin: 0 0 8px; font-size: 1.125rem; letter-spacing: -.01em; color: var(--v-ink); }
+.app-block p { margin: 0 0 10px; font-size: 1rem; line-height: 1.6; color: var(--v-ink); }
+.app-block a { color: var(--v-accent); font-weight: 600; }
+.app-block .app-line { margin: 12px 0 10px; padding-top: 10px; }
+.app-block { scroll-margin-top: calc(var(--v-nav) + var(--v-band-h) + 16px); }
+@media print { .app-block { display: none; } }
