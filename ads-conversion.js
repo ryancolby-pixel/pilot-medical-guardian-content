@@ -48,8 +48,9 @@
   // read as a Google search. ChatGPT usually sends no referrer but adds utm_source=chatgpt.com to
   // its links, so AI utm sources pool into the same web-ai token instead of splitting under
   // Apple's 5-download floor.
-  var AI_HOST = /(^|\.)(copilot\.microsoft\.com|chatgpt\.com|chat\.openai\.com|perplexity\.ai|gemini\.google\.com|claude\.ai)$/i;
-  var AI_UTM = /^(chatgpt|openai|perplexity|copilot|gemini|claude)/i;
+  // 11/29 later: also Microsoft 365 Copilot, Copilot in Edge's sidebar, Meta AI, Grok, DeepSeek, Mistral and You.com.
+  var AI_HOST = /(^|\.)(copilot\.microsoft\.com|copilot\.cloud\.microsoft|m365\.cloud\.microsoft|edgeservices\.bing\.com|chatgpt\.com|chat\.openai\.com|perplexity\.ai|gemini\.google\.com|claude\.ai|meta\.ai|grok\.com|chat\.deepseek\.com|chat\.mistral\.ai|you\.com)$/i;
+  var AI_UTM = /^(chatgpt|openai|perplexity|copilot|gemini|claude|meta\.ai|grok|deepseek|mistral|you\.com)/i;
   var REFERRER_CT = [
     [/(^|\.)aerocrewnews\.com$/i, 'web-acn'],
     [AI_HOST, 'web-ai']
