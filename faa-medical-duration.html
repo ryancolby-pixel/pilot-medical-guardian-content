@@ -229,6 +229,17 @@
   <!-- Cloudflare Web Analytics (cookieless, no personal data) -->
   <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "35d3d8be8292443fa9f3a2235ccc7aea"}'></script>
   <meta name="apple-itunes-app" content="app-id=6772534988, affiliate-data=pt=128922811&amp;ct=web-banner&amp;mt=8">
+  <!-- Windows-only next step (Ryan 11/29 "Yes, add it"): the browser's own platform hint, read here and
+       never stored or sent. Sets html[data-os=win] before first paint so nothing jumps. -->
+  <script>(function(){try{var d=navigator.userAgentData,p=(d&&d.platform)||"",u=navigator.userAgent||"";if(p==="Windows"||/Windows NT/.test(u))document.documentElement.setAttribute("data-os","win")}catch(e){}})();</script>
+  <style>
+    .win-only { display: none; }
+    @media (min-width: 900px) and (hover: hover) {
+      html[data-os="win"] .win-only { display: block; margin: 10px 0 0; font-size: .9375rem; line-height: 1.45; color: var(--muted); max-width: 52ch; }
+    }
+    html[data-os="win"] .hero2 .win-only { color: rgba(255,255,255,.85); margin-left: auto; margin-right: auto; }
+    html[data-os="win"] .hero2 .win-only a { color: #fff; }
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -344,6 +355,7 @@
           <a class="primary calc-mac" href="https://apps.apple.com/us/app/pilot-medical-guardian/id6772534988?platform=mac&amp;pt=128922811&amp;ct=seo-duration&amp;mt=12">Mac &rarr;</a>
         </div>
         <p class="desk-qr"><img src="/assets/qr-app-store.svg" width="92" height="92" alt="QR code that opens Pilot Medical Guardian on the App Store" loading="lazy"><span>On a computer? Point your iPhone or iPad camera here to get the app.</span></p>
+        <p class="win-only">Doing MedXPress on this PC? Keep your records in the app on your iPhone, iPad, or Mac. A Chrome or Edge extension then fills in MedXPress here for you to review and submit. <strong>Needs Guardian Pro.</strong> <a href="/windows.html">How it works on a PC</a></p>
         <p class="fineprint" style="margin-bottom:0;">Free to download. Records stay on your device and your own iCloud.</p>
       </div>
     </div>
