@@ -213,6 +213,14 @@
     @media (max-width: 699.98px) { .calc-cta .links a.calc-mac { display: none; } }
     /* Press line (Ryan 11/11), now the shared .press-chip (11/27). */
     .page-hero .press-line { margin: 14px 0 0; }
+    /* Desktop QR (Hub 11/29, growth item 3 + Windows review): the homepage hero2-qr, same approved caption and the
+       same ct=web-home-qr baked into the SVG, so all desktop QR installs pool toward Apple's 5-download row.
+       Wide screens with a mouse only: a PC or Mac visitor cannot install from an App Store link. */
+    .desk-qr { display: none; }
+    @media (min-width: 900px) and (hover: hover) {
+      .desk-qr { display: flex; align-items: center; gap: 12px; margin: 14px 0 0; font-size: .9375rem; line-height: 1.4; color: var(--muted); max-width: 40ch; }
+      .desk-qr img { flex: none; width: 92px; height: 92px; border-radius: 8px; background: #fff; padding: 4px; }
+    }
   </style>
   <!-- The calculator needs JS. Without it, hide the box so a no-JS reader sees the table and the
        disclaimer and no dead control. It is NOT hidden by default with JS on, so the browser can
@@ -335,6 +343,7 @@
           <a class="primary" href="https://apps.apple.com/us/app/pilot-medical-guardian/id6772534988?platform=iphone&amp;pt=128922811&amp;ct=seo-duration&amp;mt=8">iPhone &amp; iPad &rarr;</a>
           <a class="primary calc-mac" href="https://apps.apple.com/us/app/pilot-medical-guardian/id6772534988?platform=mac&amp;pt=128922811&amp;ct=seo-duration&amp;mt=12">Mac &rarr;</a>
         </div>
+        <p class="desk-qr"><img src="/assets/qr-app-store.svg" width="92" height="92" alt="QR code that opens Pilot Medical Guardian on the App Store" loading="lazy"><span>On a computer? Point your iPhone or iPad camera here to get the app.</span></p>
         <p class="fineprint" style="margin-bottom:0;">Free to download. Records stay on your device and your own iCloud.</p>
       </div>
     </div>
