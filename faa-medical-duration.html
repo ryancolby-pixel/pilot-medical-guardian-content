@@ -223,7 +223,7 @@
   <meta name="apple-itunes-app" content="app-id=6772534988, affiliate-data=pt=128922811&amp;ct=web-banner&amp;mt=8">
   <!-- Windows-only next step (Ryan 11/29 "Yes, add it"): the browser's own platform hint, read here and
        never stored or sent. Sets html[data-os=win] before first paint so nothing jumps. -->
-  <script>(function(){try{var d=navigator.userAgentData,p=(d&&d.platform)||"",u=navigator.userAgent||"";if(p==="Windows"||/Windows NT/.test(u))document.documentElement.setAttribute("data-os","win")}catch(e){}})();</script>
+  <script>(function(){try{var d=navigator.userAgentData,p=(d&&d.platform)||"",u=navigator.userAgent||"",e=document.documentElement;if(p==="Windows"||/Windows NT/.test(u))e.setAttribute("data-os","win");else if(/Macintosh/.test(u)&&(navigator.maxTouchPoints||0)<2)e.setAttribute("data-os","mac")}catch(x){}})();</script>
   <style>
     .win-only { display: none; }
     @media (min-width: 900px) and (hover: hover) {
@@ -231,6 +231,14 @@
     }
     html[data-os="win"] .hero2 .win-only { color: rgba(255,255,255,.85); margin-left: auto; margin-right: auto; }
     html[data-os="win"] .hero2 .win-only a { color: #fff; }
+    /* Mac visitors (Ryan 11/29 "Yes to both"): Mac App Store badge first, plus one Mac line. iPads report
+       "Macintosh" too but have touch points, so they are left out. */
+    .mac-only { display: none; }
+    @media (min-width: 900px) and (hover: hover) {
+      html[data-os="mac"] .mac-only { display: block; margin: 10px 0 0; font-size: .9375rem; line-height: 1.45; color: var(--muted); max-width: 52ch; }
+    }
+    html[data-os="mac"] .hero2 .mac-only { color: rgba(255,255,255,.85); margin-left: auto; margin-right: auto; }
+    html[data-os="mac"] a.store-badge[href*="platform=mac"] { order: -1; }
   </style>
 </head>
 <body>
@@ -342,13 +350,14 @@
            so no link was added or lost. Mac is hidden under 700px (phones); the mid-page and footer pairs
            still carry Mac. -->
       <div class="calc-cta" id="calc-cta">
-        <p class="calc-cta-lead"><strong>Want the app to calculate this for you?</strong></p>
+        <p class="calc-cta-lead"><strong>Put your exam date in the app. It counts down the days on Home, with reminders on iPhone and iPad.</strong></p>
         <div class="links">
           <a class="store-badge" href="https://apps.apple.com/us/app/pilot-medical-guardian/id6772534988?platform=iphone&amp;pt=128922811&amp;ct=seo-duration&amp;mt=8"><img src="/assets/badges/app-store.svg" alt="Download on the App Store" width="120" height="40"></a>
           <a class="store-badge calc-mac" href="https://apps.apple.com/us/app/pilot-medical-guardian/id6772534988?platform=mac&amp;pt=128922811&amp;ct=seo-duration&amp;mt=12"><img src="/assets/badges/mac-app-store.svg" alt="Download on the Mac App Store" width="156" height="40"></a>
         </div>
         <p class="desk-qr"><img src="/assets/qr-app-store.svg" width="92" height="92" alt="QR code that opens Pilot Medical Guardian on the App Store" loading="lazy"><span>On a computer? Point your iPhone or iPad camera here to get the app.</span></p>
         <p class="win-only">Doing MedXPress on this PC? Keep your records in the app on your iPhone, iPad, or Mac. A Chrome or Edge extension then fills in MedXPress here for you to review and submit. <strong>Needs Guardian Pro.</strong> <a href="/windows.html">How it works on a PC</a></p>
+        <p class="mac-only">On a Mac? The Mac app installs right here. What you enter on your iPhone is already there, through your own iCloud.</p>
         <p class="fineprint" style="margin-bottom:0;">Free to download. Records stay on your device and your own iCloud.</p>
       </div>
     </div>
@@ -429,6 +438,7 @@
     </div>
 
     <p>Renewing? You submit Form 8500-8 through <a href="/medxpress-guide.html">FAA MedXPress</a> before your AME exam.</p>
+    <p>Pilot Medical Guardian <a href="/faa-medxpress-app.html">autofills MedXPress</a> Items 1 to 19 from your own records. Your first MedXPress autofill is free for 7 days from your first Fill. After that, autofill every renewal is part of Guardian Pro.</p>
 
     <div class="card" id="dur-cta">
       <p style="margin-top:0"><strong>These dates are 14 CFR 61.23. Enter your last exam date in Pilot Medical Guardian. The app applies this table (class, age at the exam, end of the month) and counts the days on Home.</strong></p>

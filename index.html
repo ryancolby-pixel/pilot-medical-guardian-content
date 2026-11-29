@@ -83,7 +83,7 @@
   <meta name="apple-itunes-app" content="app-id=6772534988, affiliate-data=pt=128922811&amp;ct=web-banner&amp;mt=8">
   <!-- Windows-only next step (Ryan 11/29 "Yes, add it"): the browser's own platform hint, read here and
        never stored or sent. Sets html[data-os=win] before first paint so nothing jumps. -->
-  <script>(function(){try{var d=navigator.userAgentData,p=(d&&d.platform)||"",u=navigator.userAgent||"";if(p==="Windows"||/Windows NT/.test(u))document.documentElement.setAttribute("data-os","win")}catch(e){}})();</script>
+  <script>(function(){try{var d=navigator.userAgentData,p=(d&&d.platform)||"",u=navigator.userAgent||"",e=document.documentElement;if(p==="Windows"||/Windows NT/.test(u))e.setAttribute("data-os","win");else if(/Macintosh/.test(u)&&(navigator.maxTouchPoints||0)<2)e.setAttribute("data-os","mac")}catch(x){}})();</script>
   <style>
     .win-only { display: none; }
     @media (min-width: 900px) and (hover: hover) {
@@ -91,6 +91,14 @@
     }
     html[data-os="win"] .hero2 .win-only { color: rgba(255,255,255,.85); margin-left: auto; margin-right: auto; }
     html[data-os="win"] .hero2 .win-only a { color: #fff; }
+    /* Mac visitors (Ryan 11/29 "Yes to both"): Mac App Store badge first, plus one Mac line. iPads report
+       "Macintosh" too but have touch points, so they are left out. */
+    .mac-only { display: none; }
+    @media (min-width: 900px) and (hover: hover) {
+      html[data-os="mac"] .mac-only { display: block; margin: 10px 0 0; font-size: .9375rem; line-height: 1.45; color: var(--muted); max-width: 52ch; }
+    }
+    html[data-os="mac"] .hero2 .mac-only { color: rgba(255,255,255,.85); margin-left: auto; margin-right: auto; }
+    html[data-os="mac"] a.store-badge[href*="platform=mac"] { order: -1; }
   </style>
 <link rel="stylesheet" href="/site-v2.css?v=20261127m">
 <script defer src="/faa-lookup.js?v=20261127m"></script>
@@ -147,6 +155,7 @@
         <figure class="hero2-devices-img"><img src="/screenshots/devices-home.webp?v=20261127b" srcset="/screenshots/devices-home-800.webp?v=20261127b 800w, /screenshots/devices-home-1200.webp?v=20261127b 1200w, /screenshots/devices-home-1600.webp?v=20261127b 1600w, /screenshots/devices-home.webp?v=20261127b 2400w" sizes="(min-width: 1110px) 490px, (min-width: 761px) 50vw, 100vw" width="2400" height="1350" loading="eager" fetchpriority="high" decoding="async" alt="Pilot Medical Guardian on Mac, iPad and iPhone, each on the Home screen showing the days left on the medical certificate"><figcaption>Mac, iPad and iPhone.</figcaption></figure>
         <p class="hero2-qr"><img src="/assets/qr-app-store.svg" width="92" height="92" alt="QR code that opens Pilot Medical Guardian on the App Store" loading="lazy"><span>On a computer? Point your iPhone or iPad camera here to get the app.</span></p>
         <p class="win-only">Doing MedXPress on this PC? Keep your records in the app on your iPhone, iPad, or Mac. A Chrome or Edge extension then fills in MedXPress here for you to review and submit. <strong>Needs Guardian Pro.</strong> <a href="/windows.html">How it works on a PC</a></p>
+        <p class="mac-only">On a Mac? The Mac app installs right here. What you enter on your iPhone is already there, through your own iCloud.</p>
       </div>
     </div>
   </section>

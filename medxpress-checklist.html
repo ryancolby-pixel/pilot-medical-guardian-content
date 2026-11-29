@@ -233,6 +233,19 @@
   <!-- Cloudflare Web Analytics (cookieless, no personal data) -->
   <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "35d3d8be8292443fa9f3a2235ccc7aea"}'></script>
   <meta name="apple-itunes-app" content="app-id=6772534988, affiliate-data=pt=128922811&amp;ct=web-banner&amp;mt=8">
+  <!-- Platform hint (Ryan 11/29): read in the browser, never stored or sent. Sets html[data-os] before first
+       paint so nothing jumps: "win" gets the PC line, "mac" gets the Mac badge first and the Mac line. -->
+  <script>(function(){try{var d=navigator.userAgentData,p=(d&&d.platform)||"",u=navigator.userAgent||"",e=document.documentElement;if(p==="Windows"||/Windows NT/.test(u))e.setAttribute("data-os","win");else if(/Macintosh/.test(u)&&(navigator.maxTouchPoints||0)<2)e.setAttribute("data-os","mac")}catch(x){}})();</script>
+  <style>
+    /* Mac visitors (Ryan 11/29 "Yes to both"): Mac App Store badge first, plus one Mac line. iPads report
+       "Macintosh" too but have touch points, so they are left out. */
+    .mac-only { display: none; }
+    @media (min-width: 900px) and (hover: hover) {
+      html[data-os="mac"] .mac-only { display: block; margin: 10px 0 0; font-size: .9375rem; line-height: 1.45; color: var(--muted); max-width: 52ch; }
+    }
+    html[data-os="mac"] .hero2 .mac-only { color: rgba(255,255,255,.85); margin-left: auto; margin-right: auto; }
+    html[data-os="mac"] a.store-badge[href*="platform=mac"] { order: -1; }
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -431,6 +444,7 @@
       <a class="secondary" href="/medxpress-guide.html">Read the full MedXPress guide</a>
     </div>
       <p class="desk-qr"><img src="/assets/qr-app-store.svg" width="92" height="92" alt="QR code that opens Pilot Medical Guardian on the App Store" loading="lazy"><span>On a computer? Point your iPhone or iPad camera here to get the app.</span></p>
+      <p class="mac-only">On a Mac? The Mac app installs right here. What you enter on your iPhone is already there, through your own iCloud.</p>
 
     <span class="eyebrow">Quick answers</span>
     <h2>FAQ</h2>
