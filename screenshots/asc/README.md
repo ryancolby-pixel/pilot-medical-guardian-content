@@ -148,6 +148,29 @@ still holds and this shot does not violate it.
 
 ### The eight slots (order since 2026-11-13), and what is actually IN frame
 
+### 2026-11-30 — iOS 2.5.2 (82) / Mac 1.4.2 (47): Mac all 8, slot 3 on the four mobile sets, site hero + two Features images
+From main `a7906cf0` / mac-companion `756f57ee` (Debug builds; the Mac one built as 1.4.99 into Xcode's own DerivedData).
+- **Mac, all 8 changed:** buttons pass (grey secondary buttons, no icons in push buttons, one blue button per region, "..." on
+  buttons that open windows; Prep bottom bar: regular instruction line, grey counts, Fill MedXPress the only blue), no empty
+  band under the citation rail, darker CACI teal, demo street "123 Example St" on slot 1. Slot 8 now has the SIDEBAR row
+  focused (blue) and the result row grey: with the result list focused its blue row drew the subtitle dark grey on blue and
+  hid the icon (app bug, reported to the Hub), so that look was not used.
+- **iPhone (6.9 + 6.5), iPad, Duo outer, Duo inner: slot 3 Item 18 changed** (FAA CACI Worksheet card title and icon now
+  darker teal; on iPad the rest of the frame is pixel-identical). **Kept 2 and 4 on every set:** no CACI element in frame;
+  a fresh capture differs only by date drift (243 days vs 255/251, SI due dates) and, on a fresh simulator, the "Turn on
+  reminders" card (notification permission not asked yet; the card dates from 11/13, it is state, not new UI).
+- Sims: fresh iPhone 17 (27.2) and iPhone Duo (27.1) created for the pass, iPad Pro 13" M5 `D87AD152` erased; `--time 9:41`
+  (iPad `2026-11-13T14:41:00.000Z`), `-PMGSeedDemoData -compedPro YES -PMGHidePCRows YES` once.
+- ⚠️ **Duo raws:** `simctl io <udid> screenshot --display=<port UUID>` (find the 1398x2034 outer and 2853x2007 inner ports
+  with `simctl io <udid> enumerate`); some ports HANG, so wrap each try in `perl -e 'alarm 12; exec @ARGV' ...`. The
+  simulator tool's own screenshot draws the camera cutout: never use it as a raw.
+- ⚠️ **Mac capture notes:** the Share window opened in the background is not key; `Window > Share with AME/FAA` did not fix
+  it, a background click on its empty title bar while the app was frontmost did. Keyboard focus (list selection blue vs grey)
+  can only be moved with the app in the BACKGROUND on the same Space; a full-screen app in front blocks it.
+- **Website (same claims, image refresh only):** `mac-medxpress.webp` (Features, from slot 1), the homepage hero
+  `devices-home*.webp` (Mac + iPad + iPhone Home, 243 days on all three) and Features `home.webp` (243, to match the hero);
+  cache keys `?v=20261130`. Alt text re-read: still accurate.
+
 ### 2026-11-22 (later) — iOS 2.5.0 / Mac 1.4.0: demo AME renamed; slots 5 and 6 re-taken on all four sets, uploaded to ASC
 From `inapp-fill-ios` 0abf287e / `inapp-fill-mac` cbfd1361 (Support; Ryan: "upload them to ASC", confirmed in this session).
 The Share placeholder is now "e.g. Dr. Jane Doe, MD" and the demo certificate's AME is "Dr. Doe" (both were a real AME's name).
