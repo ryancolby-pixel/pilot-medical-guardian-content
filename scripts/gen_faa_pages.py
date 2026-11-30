@@ -17,9 +17,11 @@ Condition pages (/faa-conditions/<slug>.html, from 2026-11-29): whole FAA docume
 condition-pages/<slug>.json (outside v1/, never in the app). scripts/check-condition-pages.py re-checks them against
 fresh FAA fetches; --check here only proves the built page shows exactly the JSON's text.
 
-MedGuide table (/faa-medications/medguide.html, from 2026-11-30): every FAA MedGuide row for pilots, word for word,
-from the pinned capture .fidelity-pinned/faa-medguide-v1.json. The build FAILS CLOSED on any row that is not
-User = Pilot, Use = ALLOW, and on dates that no longer describe the pinned rows (see the MedGuide section).
+MedGuide table (/faa-medications/medguide.html, from 2026-11-30): every FAA MedGuide row for pilots at the last re-read,
+word for word, from the pinned capture .fidelity-pinned/faa-medguide-v1.json. The build FAILS CLOSED on any row that
+is not User = Pilot, Use = ALLOW, on a re-read that does not record the FAA's own word that no other Use exists
+(MG_USE_SEEN), and on dates that no longer describe the pinned rows (see the MedGuide section). This script never
+fetches the FAA: a new MedGuide date reaches it only when someone edits the pinned file or source-dates.json.
 
 Layout of this file: helpers -> page shell -> medications -> conditions -> MedGuide table ->
 examiners -> lookup index -> homepage -> sitemap -> check -> main.
@@ -274,10 +276,13 @@ def lookup_bar(placeholder="Medication, condition, or town"):
         <p class="sr lk-status" role="status" aria-live="polite"></p>
       </form>"""
 
-def filter_bar(target, empty_id, label, placeholder, total, unit):
-    return f"""<div class="lk lk-filter" data-filter="{target}" data-empty="{empty_id}">
+def filter_bar(target, empty_id, label, placeholder, total, unit, stay=False):
+    """stay=True (MedGuide table): Enter only closes the keyboard. Its rows have no link or several, so "open the first
+    link" (the lists' Enter) would open another drug's page ("zinc" opened the AREDS2 page, reviewer 11/30)."""
+    st, hint = (' data-enter="stay"', "done") if stay else ("", "go")
+    return f"""<div class="lk lk-filter" data-filter="{target}" data-empty="{empty_id}"{st}>
         <label class="sr" for="lk-f">{e(label)}</label>
-        <div class="lk-field">{I_SEARCH}<input id="lk-f" name="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="{e(placeholder)}" aria-describedby="lk-count"></div>
+        <div class="lk-field">{I_SEARCH}<input id="lk-f" name="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="{hint}" placeholder="{e(placeholder)}" aria-describedby="lk-count"></div>
         <p class="lk-count" id="lk-count" aria-live="polite" data-unit="{e(unit)}">{total:,} {e(unit)}</p>
       </div>"""
 
@@ -957,6 +962,11 @@ def cond_page(cp):
 # The FAA's Use column is left off (the plan: no colors or badges), so the build FAILS CLOSED: any row that is not
 # Use = ALLOW for User = Pilot stops it. MedGuide 1.0 lists allowed medications only and the FAA says later versions
 # add conditional and unacceptable ones, which must never land in this table looking like the rest (critic's gap).
+# The capture is filtered to Use = ALLOW, and that filter would DROP such a row before the row check sees it, so each
+# re-read must also record what the FAA showed about Use that day (MG_USE_SEEN, mg_use_problems; reviewer 11/30).
+# NOTHING HERE WATCHES THE FAA: this script never fetches. The Monday digest (check-source-freshness.py) flags a new
+# MedGuide date and never advances source-dates.json itself; until someone re-reads the table, the page keeps its rows
+# and dates. A stop here also stops the Pages deploy, app content (v1/) included (.github/workflows/pages.yml).
 # Our wording: title, description, h1, lead, the column labels (the FAA MedGuide page's own terms), the letter
 # headings, the "On this site" links, the fine print and the source box. Claim changes need Ryan's read.
 # A row links to an entry only when that entry shows this row's own MedGuide values, form by form (mg_link_ok).
@@ -964,10 +974,11 @@ def cond_page(cp):
 MG_FILE = os.path.join(SRC, ".fidelity-pinned", "faa-medguide-v1.json")
 MG_URL = "https://www.faa.gov/ame_guide/medguide"
 MG_PATH = "/faa-medications/medguide.html"
-MG_CT = "seo-medguide"
+MG_CT = "seo-med"   # pooled with the medication pages (the plan: no new App Store tags); --check refuses any other ct
 # The dates the page shows. When the FAA's MedGuide date changes: re-read the table in a browser session Ryan approves
-# (README method), replace the pinned file if any row changed, add the re-read to its "reverified" note, advance
-# source-dates.json, then update these together. The build stops while they disagree with the pinned file or the registry.
+# (README method), replace the pinned file if any row changed, add the re-read to its "reverified" note, record
+# MG_USE_SEEN, advance source-dates.json, then update these together. The build stops while they disagree with the
+# pinned file or the registry.
 MG_VERSION = "1.0"                                           # the FAA page: "This is version 1.0 of the MedGuide."
 MG_FAA_DATE = "2026-10-27"
 MG_FAA_DATE_TEXT = "Last updated: Tuesday, October 27, 2026"  # the FAA page's own date line (curl, 2026-11-29)
@@ -976,6 +987,20 @@ MG_ROWS_CHECKED = "2026-11-02"   # every row re-read against the 10/27 page, byt
 MG_ROWS_SHA = "f1db2fdf66a8d15c8b2686f039eb13a719931a55c04d36ecc09c9cab1ae3ab3e"   # mg_sha() of those rows
 MG_CHANGED = "2026-11-30"        # this page's own wording last changed (sitemap lastmod floor)
 MG_ALLOW = ("\U0001F7E2", "ALLOW")   # the green dot is what the FAA's viewer returned for every row of the Use = ALLOW capture
+# Why "All N rows ... for pilots" is true although the capture is filtered to Use = ALLOW: the FAA's own word that this
+# version has no other kind. MG_USE_NOTE is the FAA page's line this page relies on; MG_USE_SEEN is what was last SEEN,
+# pasted as found, with the day: "viewer" = the Use choices the viewer's filter offered, "page" = the NOTE line (curl).
+# Every re-read records both on the day of the re-read (mg_use_problems). A choice other than ALLOW, or a changed NOTE,
+# stops the build until Ryan rules on what the page shows (a conditional or unacceptable row must never look like these).
+MG_USE_NOTE = ("NOTE: This version of the guide only shows those medications that are allowed. Subsequent versions of "
+               "this tool will also show conditional and unacceptable medications.")
+MG_USE_SEEN = {
+    "viewer": ("2026-10-25", ("ALLOW",)),   # docs FAA_CHANGE_LOG_2026.md section 9: "Use Status still only ALLOW"
+    "page": ("2026-11-29", "NOTE: This version of the guide only shows those medications that are allowed. Subsequent "
+                           "versions of this tool will also show conditional and unacceptable medications."),   # curl, page dated 10/27
+}
+MG_USE_UNRECORDED = "2026-11-02"   # the one re-read that did not record the viewer's Use choices (content b4a596b); the
+                                   # 10/25 re-check before it did, and the FAA's 10/27 NOTE covers its version. Not reusable.
 MG_ROW_KEYS = {"drugs", "cond", "freq", "wait", "use", "link", "link2", "body"}
 MG_ROW_OPTIONAL = {"user": "Pilot", "useStatus": "ALLOW"}    # a later capture may name these per row; any other field stops the build
 MG_DOTS, MG_TILDE = "·" * 16, "~" * 29                  # the FAA's two divider lines inside the wait cell
@@ -984,24 +1009,30 @@ MG_WAIT_LABELS = ("Initial:", "Initial/Subsequent:", "Subsequent:", "Discontinua
 # DRAFT wording for Ryan's read (nothing here is live until he says so).
 MG_NAME = "FAA MedGuide table"
 MG_TITLE = "FAA MedGuide Medication List for Pilots, With Wait Times"
-MG_DESC = ("All {n} FAA MedGuide rows for pilots, word for word: drugs, brands, condition, frequency and wait times, "
-           "with the FAA's date. Information, not advice.")
+# "All {n}" is tied to my last check (reviewer 11/30): the page keeps its rows until a re-read, so a present-tense
+# "shows" could go false the day the FAA adds rows. The link sentence is gone: it was untrue for 2 rows (Flonase, Litfulo).
+MG_DESC = ("All {n} FAA MedGuide rows for pilots as of {chk}, word for word: drugs, brands, condition, frequency and "
+           "wait times. Information, not advice.")
 MG_H1 = "The FAA MedGuide for pilots, in the FAA's words"
-MG_LEAD = ("All {n} rows the FAA's MedGuide shows for pilots, copied word for word: drugs and brand names, underlying "
-           "condition, frequency and wait times. The FAA's rules for using the MedGuide and its definitions are on the "
-           "FAA's MedGuide page, which I link rather than copy. Where I have a page for a medication, its row links to it.")
+MG_LEAD = ("All {n} rows the FAA's MedGuide showed for pilots when I last checked it, copied word for word: drugs and "
+           "brand names, underlying condition, frequency and wait times. The FAA's rules for using the MedGuide and its "
+           "definitions are on the FAA's MedGuide page, which I link rather than copy.")
 MG_COLS = ("Drug(s)", "Underlying Condition", "Frequency", "Wait Times")
 MG_FINE = ("Each row is the FAA's text, word for word. The FAA's Use column is not shown. The A to Z order, the column "
            "labels, the letter headings and the “On this site” links are mine, and the FAA's dotted and wavy divider lines are "
            "drawn as plain lines. Links with an arrow open the FAA's site.")
-MG_METHOD = ("I copied these rows from the FAA's MedGuide on {cap}, with the FAA's User filter set to Pilot, and last "
-             "checked them row by row against the FAA's table on {chk}.")
+MG_METHOD = ("I copied these rows from the FAA's MedGuide on {cap}, with the FAA's filters set to “Pilot” and “ALLOW”, "
+             "and last checked them row by row against the FAA's table on {chk}.")   # both filters (README: User = Pilot, Use = ALLOW)
 MG_NONE = ('Try the generic or brand name, or check the spelling. The <a href="/faa-medications/">medication list</a> '
            "has more names. If a medication is in neither, ask your AME.")
 MG_OUR = "On this site"
 MG_HUB = "Copied word for word on this site:"   # the conditions hub's own phrase (cp_note)
 MG_FILTER_LABEL = "Filter the FAA MedGuide rows by drug, brand or condition"   # screen readers
 MG_FILTER_HINT = "Filter by drug or condition"                                 # fits a 375 px phone
+# The plan's "one approved app line": app_line('med') (live on every medication page 11/15 to 11/29), not the block.
+
+def mg_desc(n):
+    return MG_DESC.format(n=n, chk=iso_short(MG_ROWS_CHECKED))
 
 def mg_sha(rows):
     import hashlib
@@ -1091,6 +1122,26 @@ def mg_dates_problems(d):
         p.append(f"MG_FAA_DATE_TEXT {MG_FAA_DATE_TEXT!r} is not the FAA's line for {MG_FAA_DATE}")
     if not (MG_CAPTURED <= MG_ROWS_CHECKED <= TODAY.isoformat() and MG_FAA_DATE <= MG_ROWS_CHECKED):
         p.append("the capture, FAA and check dates are out of order")
+    return p + mg_use_problems(MG_USE_SEEN, MG_ROWS_CHECKED, TODAY.isoformat())
+
+def mg_use_problems(seen, checked, today):
+    """The FAA's own word that the Use = ALLOW capture holds every Pilot row, seen at the re-read the page dates.
+    A capture filtered to Use = ALLOW cannot contain a conditional or unacceptable row, so the row check alone would
+    never notice the FAA adding them: this is what does (fail closed)."""
+    p, v, pg = [], seen.get("viewer"), seen.get("page")
+    if not v or tuple(v[1]) != ("ALLOW",):
+        p.append(f"the FAA viewer's Use choices were seen as {list(v[1]) if v else None}, not only 'ALLOW': rows of another "
+                 "kind may exist and a Use = ALLOW capture leaves them out (Ryan's ruling first)")
+    if not pg or pg[1] != MG_USE_NOTE:
+        p.append(f"the FAA page's NOTE was seen as {pg[1] if pg else None!r}, not the line this page relies on (MG_USE_NOTE; "
+                 "Ryan's ruling first)")
+    for k, x in (("viewer", v), ("page", pg)):
+        if x and not (re.fullmatch(r"\d{4}-\d{2}-\d{2}", x[0]) and x[0] <= today):
+            p.append(f"MG_USE_SEEN[{k!r}] has a bad date {x[0]!r}")
+    if pg and pg[0] < checked:
+        p.append(f"the FAA page's NOTE was last seen {pg[0]}, before the re-read on {checked}: read it again (curl {MG_URL})")
+    if v and v[0] < checked and checked != MG_USE_UNRECORDED:
+        p.append(f"the FAA viewer's Use choices were last seen {v[0]}, before the re-read on {checked}: record them at the re-read")
     return p
 
 def mg_load():
@@ -1107,7 +1158,11 @@ def mg_load():
                  "\nThis page shows the FAA's Pilot rows with Use = ALLOW only, word for word, with the dates in MG_* "
                  "(scripts/gen_faa_pages.py). A row of another kind needs Ryan's ruling on what the page shows "
                  "before it can be built. New rows or new dates: re-read the table (docs repo "
-                 "content/audit/2026-10-05-medguide/README.md), then update the pinned file, source-dates.json and MG_* together.")
+                 "content/audit/2026-10-05-medguide/README.md), record what the FAA showed about Use that day "
+                 "(MG_USE_SEEN), then update the pinned file, source-dates.json and MG_* together."
+                 "\nWHILE THIS STOPS, THE PAGES DEPLOY STOPS TOO, app content (v1/) included. If only source-dates.json's "
+                 "MedGuide date moved ahead of a re-read, put it back to unblock the deploy: the Monday digest keeps "
+                 "flagging the FAA's new date until the table is re-read.")
     return d
 
 def mg_rows(d):
@@ -1282,7 +1337,7 @@ def mg_page(d):
              f'<a href="{MG_URL}" rel="noopener">FAA MedGuide{I_EXT}</a></p>')
     stale = (f'\n          <p class="src-meta"><strong>Re-check pending.</strong> It has been more than {STALE_DAYS} days since my last check. '
              f'Rely on the FAA source linked above.</p>') if (TODAY - datetime.date.fromisoformat(MG_ROWS_CHECKED)).days > STALE_DAYS else ""
-    body = tool_band(filter_bar("mg", "mg-none", MG_FILTER_LABEL, MG_FILTER_HINT, n, "rows"))
+    body = tool_band(filter_bar("mg", "mg-none", MG_FILTER_LABEL, MG_FILTER_HINT, n, "rows", stay=True))
     body += "\n" + head_block(crumb_html, e(MG_H1), e(MG_LEAD.format(n=n)), trust)
     body += f"""
   <div class="v2-main">
@@ -1303,13 +1358,13 @@ def mg_page(d):
           <p class="src-meta"><a href="{MG_URL}" rel="noopener">Open the FAA MedGuide{I_EXT}</a><span class="src-url">{e(MG_URL.replace('https://', ''))}</span></p>
           <p class="src-meta">{e(MG_METHOD.format(cap=iso_nice(MG_CAPTURED), chk=iso_nice(MG_ROWS_CHECKED)))}</p>{stale}
         </div>
-        {app_block('med', MG_CT)}
+        {app_line('med', MG_CT)}
         {related_links(("/medxpress-guide.html", "/special-issuance.html"), ("/faa-medications/", "/faa-conditions/", "/aviation-medical-examiners/"))}
       </div>
     </div>
   </div>
   </main>"""
-    desc = MG_DESC.format(n=n)
+    desc = mg_desc(n)
     ld = {"@context": "https://schema.org", "@graph": [crumb_ld, {
         "@type": "MedicalWebPage", "name": MG_TITLE, "description": desc, "url": SITE + MG_PATH, "lastReviewed": MG_ROWS_CHECKED,
         "citation": [{"@type": "CreativeWork", "name": cite, "url": MG_URL, "dateModified": MG_FAA_DATE}],
@@ -1406,6 +1461,20 @@ def mg_controls():
             bad.append(f"comparator missed {what}")
     if mg_cell_lines(mg_wait_html(r0["wait"])) != w["wait"]:
         bad.append("the wait cell does not read back as the FAA's lines")
+    # The Use evidence: a capture filtered to Use = ALLOW cannot hold a row of another kind, so the row check above can
+    # never see the FAA add one. mg_use_problems must refuse each way that could slip through.
+    V, P, D = ("2026-12-01", ("ALLOW",)), ("2026-12-01", MG_USE_NOTE), "2026-12-01"
+    if mg_use_problems({"viewer": V, "page": P}, D, D):
+        bad.append(f"Use evidence refused a good re-read: {mg_use_problems({'viewer': V, 'page': P}, D, D)}")
+    for what, seen in (("a viewer offering CONDITIONAL", {"viewer": (D, ("ALLOW", "CONDITIONAL")), "page": P}),
+                       ("a viewer offering no choice", {"viewer": (D, ()), "page": P}),
+                       ("a changed FAA NOTE", {"viewer": V, "page": (D, MG_USE_NOTE.replace("only shows those medications that are allowed", "shows allowed, conditional and unacceptable medications"))}),
+                       ("no Use record", {}),
+                       ("a NOTE read before the re-read", {"viewer": V, "page": ("2026-11-29", MG_USE_NOTE)}),
+                       ("viewer choices not recorded at the re-read", {"viewer": ("2026-10-25", ("ALLOW",)), "page": P}),
+                       ("a date in the future", {"viewer": V, "page": ("2099-01-01", MG_USE_NOTE)})):
+        if not mg_use_problems(seen, D, D):
+            bad.append(f"Use evidence accepted {what}")
     return bad
 
 def mg_check():
@@ -1440,12 +1509,20 @@ def mg_check():
         for want in (MG_FAA_DATE_TEXT, iso_nice(MG_CAPTURED), iso_nice(MG_ROWS_CHECKED), f"version {MG_VERSION}", MG_URL):
             if e(want) not in doc:
                 bad.append(f"the page does not show {want!r}")
-    # Our own wording: the condition pages' rules (scripts/check-condition-pages.py, OUR OWN WORDS) and the title and
-    # description lengths every lookup page keeps.
+        cts = set(re.findall(r"ct=([A-Za-z0-9_-]+)", doc))
+        if cts != {"seo-med"}:
+            bad.append(f"App Store tags on the page are {sorted(cts)}, not only the pooled seo-med (the plan: no new tags)")
+        if doc.count('class="app-line"') != 1 or 'class="app-block"' in doc:
+            bad.append("the page does not carry exactly the one approved app line")
+        if not re.search(r'<div class="lk lk-filter" data-filter="mg" data-empty="mg-none" data-enter="stay">[\s\S]{0,700}?enterkeyhint="done"', doc):
+            bad.append("the filter bar does not keep Enter on the page (data-enter=stay, enterkeyhint=done)")
+    # Our own wording: the condition pages' rules (scripts/check-condition-pages.py, OUR OWN WORDS), the plan's "never
+    # 'approved', 'allowed' or 'safe' in our own words", and the title and description lengths every lookup page keeps.
     banned = ["instead", "stricter", "easier", "harder", "better", "worse", "faster", "slower", "than the", "should",
-              "recommend", "you need", "you must", "qualify", "eligible", "disqualif", "pass", "fail", "approved", "approval"]
+              "recommend", "you need", "you must", "qualify", "eligible", "disqualif", "pass", "fail", "approved", "approval",
+              "allowed", "safe"]
     n = len((d.get("rows") or []))
-    for where, s in (("name", MG_NAME), ("title", MG_TITLE), ("description", MG_DESC.format(n=n)), ("h1", MG_H1),
+    for where, s in (("name", MG_NAME), ("title", MG_TITLE), ("description", mg_desc(n)), ("h1", MG_H1),
                      ("lead", MG_LEAD.format(n=n)), ("column labels", " ".join(MG_COLS)), ("fine print", MG_FINE),
                      ("source box", MG_METHOD), ("no-match line", re.sub(r"<[^>]+>", "", MG_NONE)), ("link label", MG_OUR),
                      ("hub line", MG_HUB)):
@@ -1454,8 +1531,8 @@ def mg_check():
         for w in banned:
             if re.search(r"\b" + re.escape(w), s.lower()):
                 bad.append(f"our {where} uses {w!r}: {s!r}")
-    if len(MG_TITLE) > 60 or len(MG_DESC.format(n=n)) > 155:
-        bad.append(f"title {len(MG_TITLE)} chars (max 60), description {len(MG_DESC.format(n=n))} chars (max 155)")
+    if len(MG_TITLE) > 60 or len(mg_desc(n)) > 155:
+        bad.append(f"title {len(MG_TITLE)} chars (max 60), description {len(mg_desc(n))} chars (max 155)")
     hub = os.path.join(OUT, "faa-medications", "index.html")
     try:
         n_hub = open(hub, encoding="utf-8").read().count(f'href="{MG_PATH}"')
