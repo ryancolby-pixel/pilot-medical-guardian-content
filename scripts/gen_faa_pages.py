@@ -21,10 +21,11 @@ MedGuide table (/faa-medications/medguide.html, from 2026-11-30): every FAA MedG
 word for word, from the pinned capture .fidelity-pinned/faa-medguide-v1.json. The build FAILS CLOSED on any row that
 is not User = Pilot, Use = ALLOW, on a re-read that does not record what the FAA showed about Use that day
 (MG_USE_SEEN), and on dates that no longer describe the pinned rows (see the MedGuide section). One narrow exception:
-when MG_USE_SEEN shows the FAA itself changed (a Use choice other than ALLOW, or a NOTE other than MG_USE_NOTE), the
-page is still built, with a "Re-check pending" line in place of its "All N rows" claim, and the build and --check
-print a warning instead of failing, so the Pages deploy (app content v1/ included) goes on. This script never
-fetches the FAA: a new MedGuide date reaches it only when someone edits the pinned file or source-dates.json.
+when the records show the FAA itself changed after the re-read (MG_USE_SEEN: a Use choice other than ALLOW, or a NOTE
+other than MG_USE_NOTE; source-dates.json: a newer FAA MedGuide date than the rows were checked against), the page
+is still built, with a "Re-check pending" line in place of its "All N rows" claim, and the build and --check print a
+warning instead of failing, so the Pages deploy (app content v1/ included) goes on. This script never fetches the
+FAA: a change reaches it only when someone records it in MG_USE_SEEN, the pinned file or source-dates.json.
 
 Layout of this file: helpers -> page shell -> medications -> conditions -> MedGuide table ->
 examiners -> lookup index -> homepage -> sitemap -> check -> main.
@@ -970,9 +971,10 @@ def cond_page(cp):
 # NOTHING HERE WATCHES THE FAA: this script never fetches. The Monday digest (check-source-freshness.py) flags a new
 # MedGuide date and never advances source-dates.json itself; until someone re-reads the table, the page keeps its rows
 # and dates. A stop here also stops the Pages deploy, app content (v1/) included (.github/workflows/pages.yml). So
-# the FAA-side change MG_USE_SEEN records (a Use choice other than ALLOW, or a NOTE other than MG_USE_NOTE) is a
-# NARROW stop: the page is built with the Re-check pending line in place of its "All N rows" claim (mg_lead, mg_desc),
-# a warning is printed (mg_warn), and the build and --check do not fail for that alone. Every other stop stays.
+# an FAA-side change the records show (mg_findings: a Use choice other than ALLOW or a NOTE other than MG_USE_NOTE in
+# MG_USE_SEEN, or a newer FAA date in source-dates.json, committed from the digest before the re-read) is a NARROW
+# stop: the page is built with the Re-check pending line in place of its "All N rows" claim (mg_lead, mg_desc), a
+# warning is printed (mg_warn), and the build and --check do not fail for that alone. Every other stop stays.
 # Our wording: title, description, h1, lead, the column labels (the FAA MedGuide page's own terms), the letter
 # headings, the "On this site" links, the fine print and the source box. Claim changes need Ryan's read.
 # A row links to an entry only when that entry shows this row's own MedGuide values, form by form (mg_link_ok).
@@ -984,7 +986,8 @@ MG_CT = "seo-med"   # pooled with the medication pages (the plan: no new App Sto
 # The dates the page shows. When the FAA's MedGuide date changes: re-read the table in a browser session Ryan approves
 # (README method), replace the pinned file if any row changed, add the re-read to its "reverified" note, record
 # MG_USE_SEEN, advance source-dates.json, then update these together. The build stops while they disagree with the
-# pinned file or the registry.
+# pinned file, or with the registry by a missing, malformed, future or older date. A newer FAA date there (the
+# digest's, committed before the re-read) puts the page in Re-check pending instead (mg_reg_findings).
 MG_VERSION = "1.0"                                           # the FAA page: "This is version 1.0 of the MedGuide."
 MG_FAA_DATE = "2026-10-27"
 MG_FAA_DATE_TEXT = "Last updated: Tuesday, October 27, 2026"  # the FAA page's own date line (curl, 2026-11-29)
@@ -1000,6 +1003,10 @@ MG_ALLOW = ("\U0001F7E2", "ALLOW")   # the green dot is what the FAA's viewer re
 # re-read (mg_use_findings). A choice other than ALLOW, or a NOTE other than MG_USE_NOTE, takes "All N rows" off the
 # page (Re-check pending goes in its place) until Ryan rules on what the page shows and the table is re-read. The rows
 # stay, and a conditional or unacceptable row still never enters them (mg_problems stops the build on one).
+# Both are compared as a reader sees them (mg_words): spacing, line breaks, non-breaking spaces, HTML entities and
+# tags, and letter case are a paste slip, not an FAA change (reviewer 11/30: a trailing space put a false "the FAA's
+# MedGuide page has changed" on the page). Any other difference in words is an FAA change. Tableau's own "(All)" entry
+# is not a Use choice: leave it out.
 MG_USE_NOTE = ("NOTE: This version of the guide only shows those medications that are allowed. Subsequent versions of "
                "this tool will also show conditional and unacceptable medications.")
 MG_USE_SEEN = {
@@ -1123,7 +1130,8 @@ def mg_problems(d):
     return p
 
 def mg_dates_problems(d):
-    """The page's dates must describe the rows it shows: the pinned rows, its re-read note and the FAA date registry."""
+    """The page's dates must describe the rows it shows: the pinned rows, its re-read note and the FAA date registry
+    (a newer FAA date there is not a problem but the narrow stop: mg_findings)."""
     p = []
     if mg_sha(d["rows"]) != MG_ROWS_SHA:
         p.append("the pinned rows changed since the dates on this page were set (MG_ROWS_SHA)")
@@ -1131,20 +1139,56 @@ def mg_dates_problems(d):
     for want in (MG_ROWS_CHECKED, MG_FAA_DATE, "version " + MG_VERSION):
         if want not in note:
             p.append(f"the pinned file's 'reverified' note does not say {want!r}")
-    try:
-        with open(os.path.join(SRC, "source-dates.json"), encoding="utf-8") as f:
-            reg = ((json.load(f).get("sources") or {}).get(MG_URL) or {}).get("faaLastUpdated")
-    except (OSError, ValueError):
-        reg = None
-    if reg != MG_FAA_DATE:
-        p.append(f"source-dates.json has the MedGuide at {reg!r}; this page's rows were checked against {MG_FAA_DATE}")
     y, mo, da = MG_FAA_DATE.split("-")
     day = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")[datetime.date(int(y), int(mo), int(da)).weekday()]
     if MG_FAA_DATE_TEXT != f"Last updated: {day}, {nice_date(y, mo, da)}":
         p.append(f"MG_FAA_DATE_TEXT {MG_FAA_DATE_TEXT!r} is not the FAA's line for {MG_FAA_DATE}")
     if not (MG_CAPTURED <= MG_ROWS_CHECKED <= TODAY.isoformat() and MG_FAA_DATE <= MG_ROWS_CHECKED):
         p.append("the capture, FAA and check dates are out of order")
-    return p + mg_use_findings(MG_USE_SEEN, MG_ROWS_CHECKED, TODAY.isoformat())[0]
+    return p + mg_findings(MG_USE_SEEN, mg_reg(), MG_ROWS_CHECKED, MG_FAA_DATE, TODAY.isoformat())[0]
+
+def mg_reg():
+    """The FAA MedGuide date source-dates.json records (the Monday digest's registry), or None if it records none."""
+    try:
+        with open(os.path.join(SRC, "source-dates.json"), encoding="utf-8") as f:
+            return ((json.load(f).get("sources") or {}).get(MG_URL) or {}).get("faaLastUpdated")
+    except (OSError, ValueError, AttributeError):
+        return None
+
+def mg_words(s):
+    """What a reader sees of pasted text, to tell a paste slip from an FAA change: tags dropped, HTML entities decoded
+    (the FAA's page has &nbsp;), every run of whitespace (line breaks and non-breaking spaces too) one space, letter
+    case ignored. Any other difference stays a difference."""
+    return " ".join(html.unescape(re.sub(r"<[^>]*>", "", s)).split()).casefold()
+
+def mg_findings(seen, reg, checked, faa_date, today):
+    """(record problems, FAA changes) from every record of what the FAA showed: the Use evidence (mg_use_findings) and
+    the registry's FAA date (mg_reg_findings). Record problems stop the build and fail --check. FAA changes put the
+    page in Re-check pending (mg_recheck) and never fail the build or --check on their own."""
+    use, regd = mg_use_findings(seen, checked, today), mg_reg_findings(reg, faa_date, today)
+    return use[0] + regd[0], use[1] + regd[1]
+
+def mg_reg_findings(reg, faa_date, today):
+    """(record problems, FAA changes) for reg, the FAA MedGuide date source-dates.json records, against faa_date, the
+    FAA date the pinned rows were checked against (MG_FAA_DATE). The Monday digest flags a new FAA date and someone
+    commits it there, maybe before the table is re-read: a newer date is an FAA change (the narrow stop; the page's
+    rows and dates stay those of the re-read, which they describe). A missing, malformed or future date, or one older
+    than faa_date, is a record problem and stops the build."""
+    try:
+        ok = isinstance(reg, str) and bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}", reg)) and bool(datetime.date.fromisoformat(reg))
+    except ValueError:
+        ok = False
+    if not ok:
+        return [f"source-dates.json has the MedGuide at {reg!r}, not a YYYY-MM-DD date: record the FAA's own date"], []
+    if reg > today:
+        return [f"source-dates.json has the MedGuide at {reg}, after today ({today})"], []
+    if reg < faa_date:
+        return [f"source-dates.json has the MedGuide at {reg}, before {faa_date}, the FAA date this page's rows were "
+                "checked against"], []
+    if reg > faa_date:
+        return [], [f"source-dates.json has the FAA's MedGuide page dated {reg}, after {faa_date}, the version these rows "
+                    "were checked against: rows may have been added, removed or changed"]
+    return [], []
 
 def mg_use_findings(seen, checked, today):
     """(record problems, FAA changes) for the FAA's own word that the Use = ALLOW capture holds every Pilot row, seen
@@ -1153,15 +1197,16 @@ def mg_use_findings(seen, checked, today):
     Record problems stop the build and fail --check (fail closed): a missing or malformed record, a bad or future date,
     a record older than the re-read. FAA changes are the NARROW stop: the viewer offered a Use choice other than
     ALLOW, or the page's NOTE is not MG_USE_NOTE. They take the "All N rows" claim off the page (mg_lead, mg_desc) and
-    print a warning (mg_warn), and never fail the build or --check on their own."""
+    print a warning (mg_warn), and never fail the build or --check on their own. Both are compared as a reader sees
+    them (mg_words), so a slip in spacing or letter case is neither."""
     hard, faa, v, pg = [], [], seen.get("viewer"), seen.get("page")
     def day_ok(x):
         return isinstance(x, str) and bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}", x)) and x <= today
     if not (isinstance(v, (tuple, list)) and len(v) == 2 and isinstance(v[1], (tuple, list))
-            and all(isinstance(c, str) and c.strip() for c in v[1])):
+            and all(isinstance(c, str) and mg_words(c) for c in v[1])):
         hard.append(f"MG_USE_SEEN['viewer'] is {v!r}, not (day, the Use choices the FAA viewer offered): record them at the re-read")
         v = None
-    if not (isinstance(pg, (tuple, list)) and len(pg) == 2 and (pg[1] is None or (isinstance(pg[1], str) and pg[1].strip()))):
+    if not (isinstance(pg, (tuple, list)) and len(pg) == 2 and (pg[1] is None or (isinstance(pg[1], str) and mg_words(pg[1])))):
         hard.append(f"MG_USE_SEEN['page'] is {pg!r}, not (day, the FAA page's NOTE as found, or None if it has none): "
                     f"read it at the re-read (curl {MG_URL})")
         pg = None
@@ -1172,24 +1217,31 @@ def mg_use_findings(seen, checked, today):
         hard.append(f"the FAA page's NOTE was last seen {pg[0]}, before the re-read on {checked}: read it again (curl {MG_URL})")
     if v and day_ok(v[0]) and v[0] < checked and checked != MG_USE_UNRECORDED:
         hard.append(f"the FAA viewer's Use choices were last seen {v[0]}, before the re-read on {checked}: record them at the re-read")
-    if v and tuple(v[1]) != ("ALLOW",):
+    if v and {mg_words(c) for c in v[1]} != {mg_words("ALLOW")}:
         faa.append(f"the FAA viewer's Use choices were seen as {list(v[1])} on {v[0]}, not only 'ALLOW': rows of another kind "
                    "may exist and a Use = ALLOW capture leaves them out")
-    if pg and pg[1] != MG_USE_NOTE:
+    if pg and (pg[1] is None or mg_words(pg[1]) != mg_words(MG_USE_NOTE)):
         faa.append(f"the FAA page's NOTE was seen as {pg[1]!r} on {pg[0]}, not the line this page relies on (MG_USE_NOTE)")
     return hard, faa
 
 def mg_recheck():
-    """The FAA changes MG_USE_SEEN records (mg_use_findings): [] while the page may make its "All N rows" claim."""
-    return mg_use_findings(MG_USE_SEEN, MG_ROWS_CHECKED, TODAY.isoformat())[1]
+    """The FAA changes the records show (mg_findings): [] while the page may make its "All N rows" claim."""
+    return mg_findings(MG_USE_SEEN, mg_reg(), MG_ROWS_CHECKED, MG_FAA_DATE, TODAY.isoformat())[1]
+
+def mg_recheck_days():
+    """The days of the records behind Re-check pending, for the sitemap lastmod: the MG_USE_SEEN days, and the
+    registry's newer FAA date (the earliest day that change can have been recorded)."""
+    reg = mg_reg()
+    return [MG_USE_SEEN[k][0] for k in ("viewer", "page")] + ([reg] if mg_reg_findings(reg, MG_FAA_DATE, TODAY.isoformat())[1] else [])
 
 def mg_warn(recheck, n, step):
     """The narrow stop's alarm: loud, never fatal. A GitHub Actions warning (shown on the run's summary page) and a
     banner in the log."""
     say = (f"The MedGuide page is built with the Re-check pending line in place of its 'All {n} rows' claim (lead and "
            "description); the rows and every other check are unchanged. This does not stop the build, --check or the Pages "
-           "deploy. Next: Ryan rules on what the page shows, then the table is re-read (docs repo "
-           "content/audit/2026-10-05-medguide/README.md) and MG_USE_SEEN, MG_USE_NOTE and the pinned file are updated together.")
+           "deploy, and nothing clears it on its own. Next: the table is re-read (docs repo "
+           "content/audit/2026-10-05-medguide/README.md), then the pinned file, MG_* and MG_USE_SEEN are updated together. "
+           "A Use choice other than ALLOW or a new NOTE needs Ryan's ruling on what the page shows first.")
     # No ':' or ',' in the title: GitHub reads them as workflow-command syntax there.
     print(f"::warning title=MedGuide table Re-check pending::{'; '.join(recheck)}. {say}", flush=True)
     bar = "!" * 100
@@ -1213,10 +1265,10 @@ def mg_load():
                  "before it can be built. New rows or new dates: re-read the table (docs repo "
                  "content/audit/2026-10-05-medguide/README.md), record what the FAA showed about Use that day "
                  "(MG_USE_SEEN), then update the pinned file, source-dates.json and MG_* together. (A recorded FAA change "
-                 "alone, a Use choice other than ALLOW or a new NOTE, never stops this: the page shows Re-check pending.)"
-                 "\nWHILE THIS STOPS, THE PAGES DEPLOY STOPS TOO, app content (v1/) included. If only source-dates.json's "
-                 "MedGuide date moved ahead of a re-read, put it back to unblock the deploy: the Monday digest keeps "
-                 "flagging the FAA's new date until the table is re-read.")
+                 "alone never stops this: a Use choice other than ALLOW, a new NOTE or a newer FAA date in "
+                 "source-dates.json puts the page in Re-check pending instead.)"
+                 "\nWHILE THIS STOPS, THE PAGES DEPLOY STOPS TOO, app content (v1/) included. To unblock it, fix what the "
+                 "reasons above name, or undo the half-done update.")
     recheck = mg_recheck()
     if recheck:
         mg_warn(recheck, len(d["rows"]), "the build")
@@ -1428,9 +1480,9 @@ def mg_page(d, recheck=()):
         "citation": [{"@type": "CreativeWork", "name": cite, "url": MG_URL, "dateModified": MG_FAA_DATE}],
         "publisher": {"@type": "Organization", "name": "Pilot Medical Guardian", "url": SITE + "/"},
     }]}
-    # The re-check line is a visible change, so lastmod moves up to the newest MG_USE_SEEN day (on or after the day
-    # the FAA change was recorded).
-    lastmod = max([MG_ROWS_CHECKED, MG_CHANGED] + ([MG_USE_SEEN[k][0] for k in ("viewer", "page")] if recheck else []))
+    # The re-check line is a visible change, so lastmod moves up to the newest day of the records behind it
+    # (mg_recheck_days: an MG_USE_SEEN day, or the registry's newer FAA date).
+    lastmod = max([MG_ROWS_CHECKED, MG_CHANGED] + (mg_recheck_days() if recheck else []))
     out = page(MG_PATH, MG_TITLE, desc, body, ld, MG_CT, "med", lastmod)
     print(f"MedGuide table: {n} rows (FAA version {MG_VERSION}, {MG_FAA_DATE_TEXT}; captured {MG_CAPTURED}, rows checked "
           f"{MG_ROWS_CHECKED}); {n_linked} rows link to {len(pages)} medication pages; {len(unlinked)} without a link"
@@ -1564,20 +1616,53 @@ def mg_controls():
                        ("a viewer without ALLOW", {"viewer": (D, ("CONDITIONAL", "UNACCEPTABLE")), "page": P}),
                        ("a changed FAA NOTE", {"viewer": V, "page": (D, NEW)}),
                        ("a NOTE gone from the FAA page", {"viewer": V, "page": (D, None)}),
+                       ("a NOTE with a sentence added", {"viewer": V, "page": (D, MG_USE_NOTE + " Version 2.0 also shows conditional medications.")}),
+                       ("a NOTE with its second sentence gone", {"viewer": V, "page": (D, MG_USE_NOTE.split(". ")[0] + ".")}),
                        ("both at once", {"viewer": (D, ("ALLOW", "CONDITIONAL", "UNACCEPTABLE")), "page": (D, NEW)})):
         hard, faa = mg_use_findings(seen, D, D)
         if not faa or hard:
             bad.append(f"Use evidence did not make {what} a Re-check pending alone: changes {faa}, stops {hard}")
+    # A paste slip is neither an FAA change nor a stop (mg_words; reviewer 11/30): the page must not say the FAA's page
+    # changed when only the pasting did.
+    for what, seen in (("a NOTE with a trailing space", {"viewer": V, "page": (D, MG_USE_NOTE + " ")}),
+                       ("a NOTE broken over two lines", {"viewer": V, "page": (D, MG_USE_NOTE.replace(". ", ".\n    ", 1))}),
+                       ("a NOTE with non-breaking spaces", {"viewer": V, "page": (D, MG_USE_NOTE.replace(" ", "\xa0", 3))}),
+                       ("a NOTE pasted from curl with &nbsp; and its <em> tag", {"viewer": V, "page": (D, f"<em>{MG_USE_NOTE.replace('. ', '.&nbsp; ', 1)}</em>")}),
+                       ("a NOTE in other letter case", {"viewer": V, "page": (D, MG_USE_NOTE.replace("NOTE: This", "Note: this"))}),
+                       ("a Use choice with a trailing space", {"viewer": (D, ("ALLOW ",)), "page": P}),
+                       ("a Use choice in lower case", {"viewer": (D, ("allow",)), "page": P}),
+                       ("a Use choice pasted twice", {"viewer": (D, ("ALLOW", " Allow")), "page": P})):
+        if mg_use_findings(seen, D, D) != ([], []):
+            bad.append(f"Use evidence took {what} for more than a paste slip: {mg_use_findings(seen, D, D)}")
     for what, seen in (("no Use record", {}),
                        ("a NOTE read before the re-read", {"viewer": V, "page": ("2026-11-29", MG_USE_NOTE)}),
                        ("a changed NOTE read before the re-read", {"viewer": V, "page": ("2026-11-29", NEW)}),
                        ("viewer choices not recorded at the re-read", {"viewer": ("2026-10-25", ("ALLOW",)), "page": P}),
                        ("a date in the future", {"viewer": V, "page": ("2099-01-01", MG_USE_NOTE)}),
                        ("a NOTE left blank", {"viewer": V, "page": (D, " ")}),
+                       ("a NOTE of markup only", {"viewer": V, "page": (D, "<em>&nbsp;</em>")}),
+                       ("a Use choice of only &nbsp;", {"viewer": (D, ("ALLOW", "&nbsp;")), "page": P}),
                        ("choices pasted as one string", {"viewer": (D, "ALLOW"), "page": P}),
                        ("a record with no day", {"viewer": ("ALLOW",), "page": P})):
         if not mg_use_findings(seen, D, D)[0]:
             bad.append(f"Use evidence did not stop the build on {what}")
+    # The registry's FAA date (mg_reg_findings; reviewer 11/30): a newer one than the rows were checked against is an
+    # FAA change, the same one is fine, anything else stops the build. mg_findings carries both kinds of evidence.
+    F = "2026-10-27"
+    for what, reg, want in (("the rows' own FAA date", F, (0, 0)), ("a newer FAA date", "2026-11-20", (0, 1)),
+                            ("a newer FAA date of today", D, (0, 1)), ("an older FAA date", "2026-10-01", (1, 0)),
+                            ("no FAA date", None, (1, 0)), ("a date after today", "2026-12-02", (1, 0)),
+                            ("a date with a one-digit day", "2026-11-2", (1, 0)), ("a date that does not exist", "2026-11-31", (1, 0)),
+                            ("the FAA's own date line", "Tuesday, October 27, 2026", (1, 0)), ("a number", 20261120, (1, 0))):
+        if tuple(len(x) for x in mg_reg_findings(reg, F, D)) != want:
+            bad.append(f"registry date check got {what} wrong: {mg_reg_findings(reg, F, D)}")
+    for what, seen, reg, want in (("a good re-read", {"viewer": V, "page": P}, F, (0, 0)),
+                                  ("a newer FAA date alone", {"viewer": V, "page": P}, "2026-11-20", (0, 1)),
+                                  ("a newer FAA date and a changed NOTE", {"viewer": V, "page": (D, NEW)}, "2026-11-20", (0, 2)),
+                                  ("a changed NOTE and an older FAA date", {"viewer": V, "page": (D, NEW)}, "2026-10-01", (1, 1)),
+                                  ("a newer FAA date and no Use record", {}, "2026-11-20", (2, 1))):
+        if tuple(len(x) for x in mg_findings(seen, reg, D, F, D)) != want:
+            bad.append(f"mg_findings got {what} wrong: {mg_findings(seen, reg, D, F, D)}")
     # The claim follows the evidence (mg_lead, mg_desc), and --check catches a page that does not (mg_claim_problems).
     for rc in ([], ["an FAA change"]):
         lead, desc = mg_lead(7, rc), mg_desc(7, rc)
