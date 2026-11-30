@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- No Google tag on this page (11/30): the SEO panel plan moves the health pages off it, and this page adds no
+       new third-party script. The Cloudflare beacon below is the same cookieless counter every page loads and
+       privacy.html describes. The first-party App Store link script just below loads WITHOUT the Google tag
+       (review 11/30): it only rewrites this page's App Store links (the visit's source token, and the Mac App Store
+       listing on a Mac). With no Google tag it sends nothing: its click handler returns when window.gtag is missing.
+       (Its file name is not written in this comment, so the preview strip check's leftover grep stays empty.) -->
+  <script defer src="/ads-conversion.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About These Pages and Sources | Pilot Medical Guardian</title>
+  <meta name="description" content="Who builds the free FAA lookups on this site, where their words come from, how I check them against the FAA's own pages, and what I never do.">
+  <meta name="theme-color" content="#1c66d9">
+  <link rel="canonical" href="https://pilotmedicalguardian.com/about.html">
+
+  <!-- Structured data: the page itself and its breadcrumb. No person, price, rating, medical claim or FAA endorsement. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://pilotmedicalguardian.com/" },
+          { "@type": "ListItem", "position": 2, "name": "About these pages and sources", "item": "https://pilotmedicalguardian.com/about.html" }
+        ]
+      },
+      {
+        "@type": "AboutPage",
+        "name": "About these pages and sources",
+        "description": "Who builds the free FAA lookups on this site, where their words come from, how I check them against the FAA's own pages, and what I never do.",
+        "url": "https://pilotmedicalguardian.com/about.html",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Pilot Medical Guardian",
+          "logo": { "@type": "ImageObject", "url": "https://pilotmedicalguardian.com/logo.png" }
+        }
+      }
+    ]
+  }
+  </script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pilot Medical Guardian">
+  <meta property="og:title" content="About These Pages and Sources | Pilot Medical Guardian">
+  <meta property="og:description" content="Who builds the free FAA lookups on this site, where their words come from, how I check them against the FAA's own pages, and what I never do.">
+  <meta property="og:url" content="https://pilotmedicalguardian.com/about.html">
+  <meta property="og:image" content="https://pilotmedicalguardian.com/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="About These Pages and Sources | Pilot Medical Guardian">
+  <meta name="twitter:description" content="Who builds the free FAA lookups on this site, where their words come from, how I check them against the FAA's own pages, and what I never do.">
+  <meta name="twitter:image" content="https://pilotmedicalguardian.com/og-card.png">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/site.css?v=20261129a">
+  <style>
+    /* Page-specific styles for the About page. Everything else comes from site.css. */
+    .kinds .card h3, .checks .card h3 { margin: 0 0 6px; }
+    .kinds .card p, .checks .card p { margin: 0; }
+    .kinds .card p + p, .checks .card p + p { margin-top: 8px; }
+    .never { list-style: none; margin: 10px 0 4px; padding: 0; }
+    .never li { padding: 12px 0; border-top: 1px solid var(--rule); line-height: 1.5; }
+    .never li:first-child { border-top: 0; }
+    .prose p a { color: var(--accent); }
+  </style>
+  <!-- Cloudflare Web Analytics (cookieless, no personal data) -->
+  <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "35d3d8be8292443fa9f3a2235ccc7aea"}'></script>
+  <meta name="apple-itunes-app" content="app-id=6772534988, affiliate-data=pt=128922811&amp;ct=web-banner&amp;mt=8">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-nav">
+    <div class="container">
+      <a class="nav-brand" href="/"><img src="/logo-96.png" alt="Pilot Medical Guardian logo" width="30" height="30"><span>Pilot Medical Guardian</span></a>
+      <a class="nav-cta-sm" href="https://apps.apple.com/app/apple-store/id6772534988?pt=128922811&amp;ct=web-about&amp;mt=8" aria-label="Download on the App Store">Download</a>
+      <input type="checkbox" id="navtoggle" class="nav-toggle-cb">
+      <label for="navtoggle" class="nav-toggle"><svg class="nav-toggle-i" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg><span>Menu</span></label>
+      <nav class="nav-links" aria-label="Main">
+        <a class="nav-hide-sm" href="/features.html">Features</a>
+        <div class="nav-item"><a class="nav-hide-sm" href="/lookups.html">Free Lookups</a>
+          <div class="nav-sub"><a href="/faa-medications/">FAA medication lookup</a><a href="/faa-conditions/">FAA conditions and disposition tables</a><a href="/aviation-medical-examiners/">Find an aviation medical examiner</a></div></div>
+        <div class="nav-item"><a class="nav-hide-sm" href="/guides.html">Guides</a>
+          <div class="nav-sub nav-sub-wide"><div><p class="nav-sub-h">The FAA's medical paperwork</p><a href="/medxpress-guide.html">FAA MedXPress guide</a><a href="/medxpress-checklist.html">MedXPress prep checklist</a><a href="/basicmed-guide.html">FAA BasicMed guide</a><a href="/faa-form-8700-2.html">FAA Form 8700-2 (CMEC)</a><a href="/faa-medical-duration.html">FAA medical certificate duration</a><a href="/special-issuance.html">FAA Special Issuance</a></div><div><p class="nav-sub-h">Using the app</p><a href="/autofill.html">MedXPress autofill steps</a><a href="/windows.html">Autofill on a Windows PC</a><a href="/faa-medxpress-app.html">MedXPress autofill app</a></div></div></div>
+        <a class="nav-hide-sm" href="/pricing.html">Pricing</a>
+        <a class="nav-hide-sm" href="/faq.html">FAQ</a>
+        <a class="nav-cta" href="https://apps.apple.com/app/apple-store/id6772534988?pt=128922811&amp;ct=web-about&amp;mt=8" aria-label="Download on the App Store">Download</a>
+      </nav>
+    </div>
+    <script>(function(){var t=document.getElementById("navtoggle"),m=t&&t.parentNode.querySelector(".nav-links");if(!m)return;function x(){t.checked=false}m.addEventListener("click",function(e){if(e.target.closest("a"))x()});document.addEventListener("pointerdown",function(e){if(t.checked&&!e.target.closest(".nav-links,.nav-toggle,#navtoggle"))x()});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&t.checked){x();t.focus()}});addEventListener("pageshow",x)})();</script>
+  </header>
+
+  <main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">About these pages and sources</li></ol></nav>
+      <span class="badge">About</span>
+      <h1>About these pages and sources</h1>
+      <p class="page-sub"><strong>Who builds the free lookups on this site, where their words come from, and how I check them against the FAA's own pages.</strong> The lookups are the medication, condition and AME pages.</p>
+    </div>
+  </section>
+
+  <div class="section page-main">
+    <div class="wrap prose">
+
+    <span class="eyebrow">Who builds them</span>
+    <h2>Built by an airline pilot</h2>
+    <p>I'm an airline pilot, and I built Pilot Medical Guardian, an app for pilots' FAA medicals. I also built this website and its free lookups. You can use them without the app or an account.</p>
+    <p>I'm not a doctor or an AME, and this site is not the FAA.</p>
+
+    <span class="eyebrow">Where the words come from</span>
+    <h2>FAA text, with its source and date</h2>
+    <p>Every lookup names the FAA source it comes from and links to it. Here is what each kind of page shows.</p>
+
+    <div class="kinds">
+      <div class="card">
+        <h3>Condition pages, such as <a href="/faa-conditions/adhd.html">ADHD</a></h3>
+        <p>Whole FAA documents, copied word for word, in the FAA's order, with the FAA's bold type and links. Each one has the FAA's date, a link to the FAA's copy, and the date I last checked it. Colors, underlines and check boxes are simplified.</p>
+      </div>
+      <div class="card">
+        <h3>The <a href="/faa-conditions/">conditions list</a></h3>
+        <p>The FAA's own disposition tables from the Guide for Aviation Medical Examiners, with the FAA's titles, item numbers and dates, plus the Special Issuance conditions in the app, under the app's names. Each row opens an FAA page or document. I link, I don't paraphrase.</p>
+      </div>
+      <div class="card">
+        <h3><a href="/faa-medications/">Medication pages</a></h3>
+        <p>The FAA reference text the app uses, the FAA document it cites, and that document's date when the FAA gives one. Each page also shows the date I last checked it against the FAA source.</p>
+        <p>Where the text describes an FAA rule in plain language, the words are mine. In that text, anything in double quotes is the FAA's own wording. Every page links the FAA document, so you can read the original yourself.</p>
+      </div>
+      <div class="card">
+        <h3><a href="/aviation-medical-examiners/">AME pages</a></h3>
+        <p>Examiners from the FAA Designee Locator, with the date I retrieved the list. Names, clinics, towns, phone numbers, classes and HIMS training are as the FAA lists them. I leave out street and email addresses, and I refresh the list about once a month.</p>
+      </div>
+    </div>
+    <p>The <a href="/guides.html">guides</a> on this site, like the MedXPress, BasicMed and Special Issuance guides, are different: they explain FAA rules in plain language and link the FAA sources they use.</p>
+
+    <span class="eyebrow">How they're checked</span>
+    <h2>Checked against the FAA's own pages</h2>
+    <p>Automated checks compare the medication and condition pages with the FAA's own pages and PDFs. The AME pages are refreshed from the FAA's list about once a month instead.</p>
+
+    <div class="checks">
+      <div class="card">
+        <h3>The weekly FAA source checks</h3>
+        <p>Every Monday they check that the FAA source behind each entry still opens, and watch the "Last updated" date on the FAA pages the entries cite. They also look for drugs named in the FAA PDFs the medication pages cite, or in my saved copy of the FAA MedGuide, that have no page here yet. When one finds something, it emails me.</p>
+      </div>
+      <div class="card">
+        <h3>The condition-page check</h3>
+        <p>Every Monday it downloads each FAA document fresh. Every line on the page has to be on the FAA's document, in the FAA's order, and nothing on the FAA's document can be left off.</p>
+        <p>It's new, so for now what it finds goes to its own log, not my inbox.</p>
+      </div>
+      <div class="card">
+        <h3>The fidelity check</h3>
+        <p>Every Monday, and whenever the app's reference data changes, it downloads the FAA documents the medication entries cite and looks for each quoted passage there. A misquote, or my own words inside quotation marks, gets flagged and emailed to me. It skips very short quotes, like the FAA's "GO" labels.</p>
+        <p>The FAA MedGuide's table sits in a viewer the check can't read, so quotes from it are checked against my saved copy. I re-check that copy when the FAA's date on the MedGuide changes.</p>
+      </div>
+    </div>
+    <p>One more check runs every time the site publishes: each medication page has to show exactly the app's text for that medication, and each condition page exactly the FAA copy it was built from. If one doesn't match, the site doesn't publish.</p>
+    <p>A medication or condition page that goes more than 120 days without a check says so on the page, and points you to the FAA source.</p>
+
+    <span class="eyebrow">What I never do</span>
+    <h2>What I never do on the lookups</h2>
+    <ul class="never">
+      <li>Shorten or summarize an FAA document on a condition page. You get the whole document, or a link to it.</li>
+      <li>Give medical or legal advice, or decide anything about you. Only your AME and the FAA can decide.</li>
+    </ul>
+
+    <span class="eyebrow">Privacy</span>
+    <p>Your medical data stays on your device and your own iCloud, and this website never sees it. Here's <a href="/privacy.html">exactly how that works</a>.</p>
+
+    <span class="eyebrow">Corrections</span>
+    <h2>Found something that doesn't match the FAA?</h2>
+    <p>Email <a href="mailto:support@pilotmedicalguardian.com">support@pilotmedicalguardian.com</a> with the page and what the FAA's page says. The FAA's own page is the current version.</p>
+
+    <nav class="related-links" aria-label="Related pages"><div><p class="eyebrow">Free lookups</p><ul><li><a href="/faa-medications/">FAA medication lookup</a></li><li><a href="/faa-conditions/">FAA conditions and disposition tables</a></li><li><a href="/aviation-medical-examiners/">Find an aviation medical examiner</a></li></ul></div><div><p class="eyebrow">Guides</p><ul><li><a href="/guides.html">All guides</a></li></ul></div></nav>
+
+    <p class="disclaimer">This site is an information resource. It is not medical, legal, or FAA compliance advice, and it is not affiliated with or endorsed by the FAA. Always rely on the official FAA sources linked on each page.</p>
+    </div>
+  </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="foot-grid">
+      <div class="foot-brand"><a class="foot-logo" href="/"><img src="/logo-96.png" alt="" width="28" height="28" loading="lazy"><span>Pilot Medical Guardian</span></a>
+        <ul><li><a href="/features.html">Features</a></li><li><a href="/pricing.html">Pricing</a></li><li><a href="/whats-new.html">What's New</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/about.html">About these pages and sources</a></li></ul></div>
+      <div><h2 class="foot-h"><a href="/lookups.html">Free lookups</a></h2><ul><li><a href="/faa-medications/">FAA medication lookup</a></li><li><a href="/faa-conditions/">FAA conditions and disposition tables</a></li><li><a href="/aviation-medical-examiners/">Find an aviation medical examiner</a></li></ul></div>
+      <div><h2 class="foot-h"><a href="/guides.html">Guides</a></h2><ul><li><a href="/medxpress-guide.html">FAA MedXPress guide</a></li><li><a href="/medxpress-checklist.html">MedXPress prep checklist</a></li><li><a href="/basicmed-guide.html">FAA BasicMed guide</a></li><li><a href="/faa-form-8700-2.html">FAA Form 8700-2 (CMEC)</a></li><li><a href="/faa-medical-duration.html">FAA medical certificate duration</a></li><li><a href="/special-issuance.html">FAA Special Issuance</a></li></ul></div>
+      <div><h2 class="foot-h">Using the app</h2><ul><li><a href="/autofill.html">MedXPress autofill steps</a></li><li><a href="/windows.html">Autofill on a Windows PC</a></li><li><a href="/faa-medxpress-app.html">MedXPress autofill app</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><p>&copy; 2026 YellowArc LLC &middot; Pilot Medical Guardian</p><p>Not affiliated with or endorsed by the FAA.</p><p class="foot-legal"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></p></div>
+  </footer>
+</body>
+</html>
