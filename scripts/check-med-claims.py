@@ -20,6 +20,14 @@ THE THREE CHECKS
 A. FALSE ABSENCE. Any entry asserting the FAA does not name it, grepped against the
    live DO NOT ISSUE / DO NOT FLY tables. A hit is a factual contradiction. HARD FAIL.
 
+   A2 (added 2026-11-30) re-tests the same claim on the other two FAA sources the 11
+   scoped notes name ("does not name X in CACI, Do Not Issue / Do Not Fly, or the
+   Antidepressant Protocol"): the CACI documents and the Antidepressant Protocol's
+   medication list. Until then only a one-off hand run had checked them (docs repo,
+   content/audit/2026-10-06-caci-drugs/reverify.py, group A), and the web pages now
+   show that line under "My note" with its checked date. REPORT ONLY until A2_GATED
+   is set (see there).
+
 B. ORPHAN CACI FLAG. isCACI:true must correspond to a condition that actually has a
    CACI worksheet in caci_worksheets.json. Two datasets in this repo describe the same
    thing and nothing has ever compared them. HARD FAIL.
@@ -77,6 +85,18 @@ UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
 # A string we know is on the DNI/DNF tables. If this is not found, the extractor
 # is broken and every negative result from it is meaningless.
 DNI_CONTROL = "diphenhydramine"
+
+# A2: the scoped absence claim, its two other sources, and a known-present control for each.
+# The CACI list is the same FIXED, citation-built list check-faa-additions.py reads (caci_worksheets.json's
+# sourceURL and worksheetURL, plus every FAA PDF a medication entry cites), narrowed to the CACI documents.
+# Never a search of faa.gov. The Antidepressant list is the one our 17 antidepressant entries cite.
+SCOPED_CLAIM = "in CACI, Do Not Issue / Do Not Fly, or the Antidepressant Protocol"
+ANTIDEP_URL = "https://www.faa.gov/ame_guide/media/Antidepressant_Medications.pdf"
+A2_CONTROLS = (("CACI_weight_loss_management.pdf", "semaglutide"), ("Antidepressant_Medications.pdf", "sertraline"))
+# QUIET UNTIL CALIBRATED (house rule: never tune a gate in Ryan's inbox). While False, an A2 hit,
+# an unreadable document or a failed control is printed and kept in the notes, and changes neither
+# the exit code nor the issue and email. Set True after one clean scheduled Monday run in CI.
+A2_GATED = False
 
 # Phrases that mean "we are telling the pilot the FAA does not name this drug".
 ABSENCE_MARKERS = (
@@ -195,6 +215,30 @@ def self_test(worksheet_names: list[str]) -> None:
                      f"'diabetes' vs 'Prediabetes' trap")
 
 
+def quietly(fn, *args):
+    """Run fn; while A2 is not gated, move any FAIL or WARN line it adds into the notes (report only)."""
+    nf, nw = len(failures), len(warnings)
+    out = fn(*args)
+    if not A2_GATED:
+        moved = failures[nf:] + warnings[nw:]
+        del failures[nf:]
+        del warnings[nw:]
+        notes.extend(f"A2 (report only): {x}" for x in moved)
+    return out
+
+
+def a2_caci_urls(meds: list[dict], worksheets: list[dict]) -> list[str]:
+    """The CACI documents: every caci_worksheets.json URL, plus every cited FAA PDF named *CACI*."""
+    urls = set()
+    for w in worksheets:
+        urls |= {w.get("envelope", {}).get("sourceURL") or "", w.get("worksheetURL") or ""}
+    for m in meds:
+        for u in [m["envelope"].get("sourceURL") or ""] + [l.get("url", "") for l in m.get("links") or []]:
+            if "faa.gov/" in u and "caci" in u.rsplit("/", 1)[-1].lower():
+                urls.add(u)
+    return sorted(u for u in urls if u.lower().endswith(".pdf"))
+
+
 # ---------------------------------------------------------------------------
 
 def main() -> int:
@@ -245,6 +289,47 @@ def main() -> int:
             print(f"   contradictions: {len(hits)}")
     if not a_ran:
         print("   NOT VERIFIED (see warnings)")
+    print()
+
+    # ---- CHECK A2: the scoped claim's CACI and Antidepressant sources ----------
+    print("A2. FALSE ABSENCE in the CACI documents and the Antidepressant Protocol's list"
+          + ("" if A2_GATED else " (REPORT ONLY: changes no exit code yet)"))
+    a2 = [m for m in meds if m.get("informationalOnly") or SCOPED_CLAIM in (m.get("informationalNote") or "")]
+    docs, unread = {}, []
+    for url in a2_caci_urls(meds, worksheets) + [ANTIDEP_URL]:
+        name = url.rsplit("/", 1)[-1]
+        dest = tmp / ("a2_" + re.sub(r"[^A-Za-z0-9.]+", "_", name))
+        t = quietly(pdf_text, dest) if quietly(fetch, url, dest) else ""
+        if len(re.sub(r"\s", "", t)) < 200:   # image-only or failed: absence there proves nothing
+            unread.append(name)
+            continue
+        # Rejoin a name the PDF broke across a line ("amio-\ndarone") before matching.
+        docs[name] = re.sub(r"\s+", " ", re.sub(r"(?<=[a-z])-\s*\n\s*(?=[a-z])", "", t.lower()))
+    a2_issues = [f"CONTROL FAILED: {w!r} not found in {d}. Every A2 negative is meaningless."
+                 for d, w in A2_CONTROLS if w not in docs.get(d, "")]
+    if unread:
+        a2_issues.append(f"could not read {len(unread)} of {len(unread) + len(docs)} A2 documents: {', '.join(unread)}")
+    hits, control_ok = [], not any(x.startswith("CONTROL FAILED") for x in a2_issues)
+    if control_ok:
+        print(f"   controls ok ({', '.join(f'{w!r} in {d}' for d, w in A2_CONTROLS)})")
+        for m in a2:
+            for n in names_of(m):
+                d = next((d for d, low in docs.items() if re.search(rf"(?<![a-z]){re.escape(n)}(?![a-z])", low)), None)
+                if d:
+                    hits.append(f"FALSE ABSENCE: {m['envelope']['code']} ({m.get('genericName')}) claims the FAA does "
+                                f"not name it in CACI or the Antidepressant Protocol, but {n!r} appears in {d}")
+                    break
+    print(f"   {len(a2)} entries make the claim; read {len(docs)} documents")
+    print(f"   contradictions: {len(hits)}" if control_ok else "   NOT VERIFIED (control failed)")
+    for x in a2_issues:
+        print(f"   {x}")
+        (warnings if A2_GATED else notes).append(x if A2_GATED else f"A2 (report only): {x}")
+    for h in hits:
+        if A2_GATED:
+            failures.append(h)
+        else:
+            print(f"   WOULD FAIL once gated: {h}")
+            notes.append(f"A2 (report only): {h}")
     print()
 
     # ---- CHECK B: orphan CACI flags ---------------------------------------
@@ -334,6 +419,9 @@ def main() -> int:
         print(f"note: {n}")
     for w in warnings:
         print(f"WARN: {w}")
+    a2_notes = sum(n.startswith("A2 (report only)") for n in notes)
+    if a2_notes:
+        print(f"A2 (report only): {a2_notes} item(s) above. They change no exit code until A2_GATED is set.")
     print()
 
     # Emit the report + fingerprint the workflow consumes. Same contract as

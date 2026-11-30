@@ -31,7 +31,7 @@ ap.add_argument("--check", action="store_true", help="verify built pages against
 args = ap.parse_args()
 SRC, OUT = args.src, args.out
 SITE = "https://pilotmedicalguardian.com"
-V = "20261130r"   # cache-buster for site-v2.css, faa-lookup.js, index JSON
+V = "20261130note"   # cache-buster for site-v2.css, faa-lookup.js, index JSON
 SITE_CSS_V = "20261129a"   # cache-buster for /site.css on every page (static pages via patch_shell)
 HOME_CSS_V = "20261127q"   # cache-buster for /site-home.css (home, features, lookups, guides, pricing)
 
@@ -413,9 +413,49 @@ def med_names(g, own, brands, cap):
         out = [f"{G} ({', '.join(brands[:k])})" for k in (3, 2, 1) if len(brands) >= k] + [G]
     return out, brands
 
+# Entries whose faaStatusDescription holds no FAA words (SEO panel plan week 1, Ryan 11/30 "Yes go"): that sentence is
+# OURS, and informationalNote is always ours (own_note). Both render under "My note" with the checked date, and such a
+# page has no box labeled "FAA reference text". 13 on 11/30:
+# - is_unlisted: amiodarone, buspirone, ciprofloxacin, colchicine, digoxin, dofetilide, febuxostat, flecainide,
+#   levofloxacin, methimazole, propylthiouracil, sotalol ("Not individually listed in an FAA medication list...");
+# - bupropion: no faaStatus and nothing quoted, only our pointer to the four products the FAA lists separately.
+# NOT covered: the framing sentences we write beside quoted FAA words on other pages ("That is what the FAA publishes,
+# not a determination about you." and the like) still sit in their FAA box, and --check does not test them.
+# Web pages only: v1/ is unchanged (the app reads it). DRAFT wording for Ryan: "My note" and its "Checked <date>" line.
+_QUOTE = re.compile(r'["“”]')
+def is_unlisted(m):
+    """The 12 "not individually listed" entries. Either signal counts, so a data change that drops one still keeps our
+    words out of the FAA box. Titles and meta descriptions use only this test (bupropion's stay as they are)."""
+    return bool(m.get("informationalOnly")) or "Not individually listed" in (m.get("faaStatusDescription") or "")
+
+def ours_only(m):
+    """True when faaStatusDescription holds no FAA words: an unlisted entry, or one with no faaStatus and no quoted text
+    (bupropion on 11/30). The four weight-loss drugs with no faaStatus quote the FAA, so their FAA box stays."""
+    return is_unlisted(m) or (m.get("faaStatus") is None and not _QUOTE.search(m.get("faaStatusDescription") or ""))
+
+def faa_part(m):
+    """What the FAA box shows: the JSON's FAA part ("" when the entry has none)."""
+    return "" if ours_only(m) else m["faaStatusDescription"]
+
+_SENT_DASH = re.compile(r"\s*\u2014\s*([a-z])")
+def note_part(m):
+    """Our sentences for "My note": an ours_only description, then informationalNote. No em dash on a public page
+    (CLAUDE.md): the unlisted line's em dash becomes a full stop ("list. Informational only"), as v1 dofetilide reads."""
+    parts = ([m["faaStatusDescription"]] if ours_only(m) else []) + ([own_note(m["informationalNote"])] if m.get("informationalNote") else [])
+    return no_dash(_SENT_DASH.sub(lambda g: ". " + g.group(1).upper(), "\n\n".join(parts)))
+
+def note_inner(m):
+    """The inside of the "My note" section ("" when the entry has no note of ours); --check compares it too."""
+    t = note_part(m)
+    if not t:
+        return ""
+    lv = m["envelope"]["lastVerified"]
+    return ('          <h2 class="my-note-h" id="my-note-h">My note</h2>\n'
+            f'          <p class="my-note-d">Checked <time datetime="{lv[:10]}">{iso_nice(lv)}</time></p>\n{prose(t)}')
+
 def med_title_desc(m):
     g, own, brands, purpose = med_name_parts(m)
-    unlisted = "Not individually listed" in (m.get("faaStatusDescription") or "")
+    unlisted = is_unlisted(m)
     has_date = any(d for _, d in citation_parts(m["envelope"]["sourceCitation"]))
     names, br = med_names(g, own, brands, cap=True)
     tsuf = f" {purpose}: What the FAA Says" if purpose else (" for Pilots: FAA AME Guide Reference" if unlisted else " for Pilots: What the FAA Says")
@@ -447,10 +487,14 @@ def med_page(m):
     _old_desc = (f"{head} and the FAA medical for pilots: the FAA reference text, the FAA source document and its date, "
             f"and when I last checked it. Information, not advice.")
     crumb_html, crumb_ld = crumbs([("Home", "/"), ("FAA medications", "/faa-medications/"), (G, None)])
-    text = prose(m["faaStatusDescription"])
-    neutral = "Your AME decides." if "not a determination about you" in (m["faaStatusDescription"] + (m.get("informationalNote") or "")) else NEUTRAL
-    if m.get("informationalNote"):
-        text += "\n" + prose(own_note(m["informationalNote"]))
+    faa, inner = faa_part(m), note_inner(m)
+    note = f'<section class="my-note" aria-labelledby="my-note-h">\n{inner}\n        </section>' if inner else ""
+    box = f'        <section class="faa-text" aria-label="FAA reference text">\n{prose(faa)}\n        </section>' if faa else ""
+    # The FAA box keeps its source attached underneath and "My note" goes below both. With no FAA text, the note takes
+    # the box's place, above the source it points to ("cited below").
+    top, below = (box, f"\n        {note}" if note else "") if faa else (f"        {note}", "")
+    # With no FAA text on the page, "This is what the FAA publishes" would not be true: the short line only.
+    neutral = "Your AME decides." if not faa or "not a determination about you" in (faa + note_part(m)) else NEUTRAL
     parts = citation_parts(env["sourceCitation"])
     dates = []
     for _, d in parts:
@@ -496,15 +540,13 @@ def med_page(m):
   <div class="v2-main">
     <div class="wrap wide">
       <div class="answer">
-        <section class="faa-text" aria-label="FAA reference text">
-{text}
-        </section>
+{top}
         <div class="src">
           <p class="src-h">Source</p>
           <ul class="src-list">{cites}</ul>
           <p class="src-meta"><a href="{e(env['sourceURL'])}" rel="noopener">Open the FAA source{I_EXT}</a><span class="src-url">{e(env['sourceURL'].replace('https://', ''))}</span></p>
           <p class="src-meta">I last checked this against the FAA source on {checked_long}.</p>{stale}
-        </div>
+        </div>{below}
         <p class="neutral">{neutral}</p>
         {app_block('med', 'seo-med')}
         {links}
@@ -524,7 +566,9 @@ def med_page(m):
         "citation": [{"@type": "CreativeWork", "name": no_dash(t), "url": env["sourceURL"]} for t, _ in parts],
         "publisher": {"@type": "Organization", "name": "Pilot Medical Guardian", "url": SITE + "/"},
     }]}
-    return page(f"/faa-medications/{slug}.html", title, desc, body, ld, "seo-med", "med", env["lastVerified"][:10])
+    # sitemap lastmod: the pages whose FAA box became "My note" changed for a reader on NOTE_CHANGED; no other page did.
+    lastmod = max(env["lastVerified"][:10], NOTE_CHANGED) if ours_only(m) else env["lastVerified"][:10]
+    return page(f"/faa-medications/{slug}.html", title, desc, body, ld, "seo-med", "med", lastmod)
 
 # Internal links so Google finds every medication page (Hub 11/29, Ryan: "Get the SEO numbers up ASAP").
 # URL Inspection 11/29: only 204 of 597 medication pages indexed; 282 "Discovered, not indexed", 111 unknown.
@@ -662,13 +706,17 @@ def med_index():
     title = f"Pilot Medication List: FAA References for {len(MEDS)} Medications"
     if len(title) > 60:
         title = "Pilot Medication List: FAA References, A to Z"
+    # DRAFT for Ryan (claim change, with the "My note" pages): "the reference text and its FAA source", not "the FAA
+    # reference text and its source", since on the ours_only pages that text is my note. /lookups.html's Medications
+    # card reuses this description (patch_lookups).
     desc = (f"Looking for an FAA medication list? Search {len(MEDS)} medications by brand or generic name and see "
-            "the FAA reference text and its source. Information, not advice.")
+            "the reference text and its FAA source. Information, not advice.")
     if len(desc) > 155:
         desc = desc.replace(f"Search {len(MEDS)} medications", "Look up a medication")
     body = tool_band(filter_bar("dl", "dl-none", "Filter medications by brand or generic name", "Filter by brand or generic name", len(MEDS), "medications"))
     body += "\n" + head_block(crumb_html, "Medication list for FAA medicals", MED_INDEX_LEAD.format(n=len(MEDS)) +
-                              "Every entry shows the FAA reference text the app uses, the FAA document it cites, and its date when the FAA gives one. "
+                              "Every entry shows the reference text the app uses, the FAA document it cites, and its date when the FAA gives one. "
+                              f"On {sum(map(ours_only, MEDS))} entries that text is my own note, shown under “My note”. "   # DRAFT for Ryan
                               f'In <a href="{appstore("seo-med-index")}">Pilot Medical Guardian</a>, that same reference sits next to your own medication list, free. '
                               "Information, not advice: your AME decides.", checked_stamp(MEDS, "entry"), tail=MED_INDEX_FAA)
     body += f"""
@@ -689,7 +737,7 @@ def med_index():
     ld = {"@context": "https://schema.org", "@graph": [crumb_ld, {
         "@type": "CollectionPage", "name": title, "description": desc, "url": SITE + "/faa-medications/", "numberOfItems": len(MEDS)}]}
     return page("/faa-medications/index.html", title, desc, body, ld, "seo-med", "med",
-                max(max(x["envelope"]["lastVerified"] for x in MEDS)[:10], MED_INDEX_CHANGED))
+                max(max(x["envelope"]["lastVerified"] for x in MEDS)[:10], MED_INDEX_CHANGED, NOTE_CHANGED))   # the lead's "My note" line
 
 # ---------------------------------------------------------------- conditions
 def dispo_meta(d):
@@ -1445,6 +1493,9 @@ def patch_lookups():
 # 2026-11-29: all 674 dates were older than the pages).
 PAGES_CHANGED = "2026-11-29"
 AME_CHANGED = "2026-11-30"   # the near-me finder on the AME index and 56 state pages (visible change)
+# The 13 medication pages whose FAA box became "My note" (ours_only). Set it to the day that change goes live: a
+# PAGES_CHANGED bump would re-date all 596 medication pages.
+NOTE_CHANGED = "2026-11-30"
 
 def sitemap(urls):
     urls = [((u, max(lm or PAGES_CHANGED, PAGES_CHANGED)), pr) for (u, lm), pr in urls]
@@ -1458,19 +1509,37 @@ def sitemap(urls):
 
 # ---------------------------------------------------------------- check (CI)
 def check():
-    """Every medication page's FAA text block must equal the JSON prose, verbatim."""
-    bad = 0
+    """Every medication page's FAA box must equal the JSON's FAA part, verbatim, and an ours_only page must have no FAA
+    box. The "Not individually listed" line, every informationalNote line and every line of an ours_only description
+    must never sit in an FAA box, and "My note" must show exactly them, with no em dash. What it does NOT test: the
+    framing sentences we write beside quoted FAA words on other pages (e.g. "That is what the FAA publishes, not a
+    determination about you."), which are part of those pages' FAA part."""
+    bad = n_note = n_nobox = 0
     for m in MEDS:
         p = os.path.join(OUT, "faa-medications", slugs[m["genericName"]] + ".html")
         try:
             doc = open(p, encoding="utf-8").read()
         except FileNotFoundError:
             print("MISSING", p); bad += 1; continue
-        blk = re.search(r'<section class="faa-text"[^>]*>\n([\s\S]*?)\n        </section>', doc)
-        want = prose(m["faaStatusDescription"]) + ("\n" + prose(own_note(m["informationalNote"])) if m.get("informationalNote") else "")
-        if not blk or blk.group(1) != want:
-            print("DIFFERS", m["genericName"]); bad += 1
-    print(f"check: {len(MEDS) - bad} of {len(MEDS)} medication pages match the JSON exactly")
+        faa, inner = faa_part(m), note_inner(m)
+        boxes = re.findall(r'<section class="faa-text"[^>]*>\n([\s\S]*?)\n        </section>', doc)
+        notes = re.findall(r'<section class="my-note"[^>]*>\n([\s\S]*?)\n        </section>', doc)
+        why = []
+        if doc.count('class="faa-text"') != (1 if faa else 0) or boxes != ([prose(faa)] if faa else []):
+            why.append("the FAA box is not the JSON's FAA part" if faa else "an FAA box on a page with no FAA text")
+        if doc.count('class="my-note"') != (1 if inner else 0) or notes != ([inner] if inner else []):
+            why.append("My note is not the JSON's own wording")
+        ours = own_note(m.get("informationalNote")) + ("\n" + m["faaStatusDescription"] if ours_only(m) else "")
+        ours = [e(l) for l in ours.split("\n") if l.strip()]
+        if any("Not individually listed" in b or any(l in b for l in ours) for b in boxes):
+            why.append("our own wording inside the FAA box")
+        if "\u2014" in "".join(notes):
+            why.append("an em dash in My note")
+        if why:
+            print("DIFFERS", m["genericName"] + ":", "; ".join(why)); bad += 1
+        n_note += bool(inner); n_nobox += not faa
+    print(f"check: {len(MEDS) - bad} of {len(MEDS)} medication pages match the JSON exactly "
+          f"(FAA box = the JSON's FAA part; {n_note} with My note, {n_nobox} with no FAA text and no FAA box)")
     def flat(h):
         h = re.sub(r'<a class="on-page"[^>]*>[\s\S]*?</a>', " ", h)
         h = re.sub(r"<svg\b[\s\S]*?</svg>", "", h)
