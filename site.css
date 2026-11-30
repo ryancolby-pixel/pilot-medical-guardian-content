@@ -300,6 +300,22 @@ p { margin: 8px 0; color: var(--text); text-wrap: pretty; }
 .related-links a { display: flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--accent); text-decoration: none; }
 .related-links a:hover { text-decoration: underline; }
 
+/* "Medications pilots look up": one paragraph of medication page links on six pages, written by
+   scripts/gen_faa_pages.py from scripts/data/crawl_seeds.json. Plain text links, so it reads right even
+   before these rules load. Each name and its dot wrap as one piece (inside only when wider than the line);
+   taller lines on touch screens give each name room to be tapped. */
+.med-seeds { margin: 22px 0 6px; font-size: .9375rem; line-height: 1.9; color: var(--muted); }
+.med-seeds strong { color: var(--text); font-weight: 650; }
+.med-seeds > span { display: inline-block; max-width: 100%; }
+.med-seeds [aria-hidden="true"] { color: var(--muted); }
+.med-seeds a, .med-seeds-all a { color: var(--accent); text-decoration: none; }
+.med-seeds a:hover, .med-seeds-all a:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (pointer: coarse) { .med-seeds { line-height: 2.15; } }
+.med-seeds-all { margin: 0 0 6px; font-weight: 600; }
+.med-seeds-all a { display: inline-flex; align-items: center; min-height: 44px; }
+.lookup-home .med-seeds { max-width: 640px; margin: var(--s4) auto 0; text-align: center; }
+.v2-main .med-seeds { margin: 0 0 var(--s6); }   /* the medication list: first thing in the main area, above Browse by type */
+
 /* Stacked table on phones: each row becomes a small card, labels from data-label. */
 @media (max-width: 600px) {
   table.stack-sm thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

@@ -2,7 +2,8 @@
 """Generate the free FAA reference pages on pilotmedicalguardian.com (live 2026-11-15).
 
 Reads this repo's validated v1/ JSON and writes static pages into the repo root
-(faa-medications/, faa-conditions/, aviation-medical-examiners/, sitemap block, homepage section), plus /faa-lookup-index.json and /faa-lookup.js.
+(faa-medications/, faa-conditions/, aviation-medical-examiners/, sitemap block, homepage section), plus /faa-lookup-index.json and /faa-lookup.js,
+and the "Medications pilots look up" row (scripts/data/crawl_seeds.json) into six pages' MED SEEDS blocks.
 FAA text is rendered VERBATIM from the JSON (html-escaped only). No verdict
 chips: any status stays inside the cited prose, in body color.
 
@@ -529,18 +530,14 @@ def med_page(m):
 # Internal links so Google finds every medication page (Hub 11/29, Ryan: "Get the SEO numbers up ASAP").
 # URL Inspection 11/29: only 204 of 597 medication pages indexed; 282 "Discovered, not indexed", 111 unknown.
 # Each page linked to ~4 others; now each also links its 4 A-to-Z neighbors on each side, so every page has
-# inbound links from 8 others, and the homepage links the most-searched ones.
+# inbound links from 8 others. The most-searched pages Google had not read get the "Medications pilots look up"
+# row on six pages it rereads (patch_med_seeds, near the end of this file).
 _AZ = []
 def az_neighbors(m, n=4):
     if not _AZ:
         _AZ.extend(sorted(MEDS, key=lambda x: sort_key(x["genericName"])))
     i, L = _AZ.index(m), len(_AZ)
     return [_AZ[(i + k) % L] for k in list(range(-n, 0)) + list(range(1, n + 1))]
-
-# The 12 medication pages with the most Google impressions Nov 15 to 27 (Search Console, page filter
-# /faa-medications/), linked from the homepage lookup section. Refresh by hand about monthly.
-POPULAR_MEDS = ["cyclobenzaprine", "atogepant", "tadalafil", "oseltamivir", "rizatriptan", "amoxicillin",
-                "acetaminophen", "naproxen", "azithromycin", "prednisone", "omeprazole", "lamotrigine"]
 
 # Browse by type (Hub 11/30, Ryan: "DRIVE UP THE DOWNLOADS!": make /faa-medications/ the hub for "faa medication
 # list" searches). DRAFT wording for Ryan. The category field is our own wording (320 values); this folds them into
@@ -637,7 +634,8 @@ def no_match(id_, tail):
     return f'<p id="{id_}" class="empty" hidden><b>No match for “<span data-q></span>”.</b> {tail}</p>'
 
 # The hub's own last visible change (sitemap lastmod; PAGES_CHANGED stays for changes to every generated page).
-# 2026-11-30: Browse by type and the FAA MedGuide line. Set it to the day a hub change goes live.
+# 2026-11-30: Browse by type and the FAA MedGuide line. Set it to the day a hub change goes live. The
+# "Medications pilots look up" row at the top carries its own date ("changed" in crawl_seeds.json); the later wins.
 MED_INDEX_CHANGED = "2026-11-30"
 
 def med_index():
@@ -674,6 +672,8 @@ def med_index():
     body += f"""
   <div class="v2-main">
     <div class="wrap wide">
+      {SEED_OPEN}
+      {SEED_CLOSE}
       {types_block()}
       <h2 class="dg-h dg-h-l" id="a-z">A to Z</h2>
       {az_nav(letters)}
@@ -689,7 +689,7 @@ def med_index():
     ld = {"@context": "https://schema.org", "@graph": [crumb_ld, {
         "@type": "CollectionPage", "name": title, "description": desc, "url": SITE + "/faa-medications/", "numberOfItems": len(MEDS)}]}
     return page("/faa-medications/index.html", title, desc, body, ld, "seo-med", "med",
-                max(max(x["envelope"]["lastVerified"] for x in MEDS)[:10], MED_INDEX_CHANGED))
+                max(max(x["envelope"]["lastVerified"] for x in MEDS)[:10], MED_INDEX_CHANGED, SEEDS["changed"]))
 
 # ---------------------------------------------------------------- conditions
 def dispo_meta(d):
@@ -1302,9 +1302,8 @@ def write_assets():
 
 # ---------------------------------------------------------------- homepage
 def home_section(ame_total):
-    by_slug = {v: k for k, v in slugs.items()}
-    POP = '<span aria-hidden="true">·</span>'.join(
-        f'<a href="/faa-medications/{sl}.html">{e(cap1(by_slug[sl]))}</a>' for sl in POPULAR_MEDS if sl in by_slug)
+    # The "Medications pilots look up" block (patch_med_seeds fills it) took the place of the 12-drug "Popular:" row,
+    # whose pages Google had all indexed (SEO panel plan week 1).
     # 11/30: one condition page on the homepage, the ADHD page, by its own name, right after Conditions.
     CP = "".join(f'<span aria-hidden="true">|</span><a href="{cpage_url(cp)}">{e(cp["name"])}</a>'
                  for cp in CPAGES if cp["slug"] == "adhd")
@@ -1316,7 +1315,8 @@ def home_section(ame_total):
       {lookup_bar()}
       <p class="lk-links"><a href="/faa-medications/"><span class="num">{len(MEDS)}</span> medications</a><span aria-hidden="true">·</span><a href="/faa-conditions/#tables"><span class="num">{len(DISPO)}</span> FAA tables</a><span aria-hidden="true">·</span><a href="/faa-conditions/#si"><span class="num">{len(SI)}</span> Special Issuance conditions</a><span aria-hidden="true">·</span><a href="/aviation-medical-examiners/"><span class="num">{ame_total:,}</span> examiners</a></p>
       <p class="lk-links lk-plain"><a href="/faa-medications/">Medications</a><span aria-hidden="true">|</span><a href="/faa-conditions/">Conditions</a>{CP}<span aria-hidden="true">|</span><a href="/aviation-medical-examiners/">Find an AME</a><span aria-hidden="true">|</span><a href="/lookups.html">All free lookups &rarr;</a></p>
-      <p class="lk-links lk-plain"><span>Popular:</span>{POP}</p>
+      {SEED_OPEN}
+      {SEED_CLOSE}
     </div>
   </section>
 """
@@ -1438,6 +1438,65 @@ def patch_lookups():
     s = s.replace("</head>", f'<link rel="stylesheet" href="/site-v2.css?v={V}">\n<script defer src="/faa-lookup.js?v={V}"></script>\n</head>', 1)
     open(p, "w", encoding="utf-8").write(s)
 
+# ---------------------------------------------------------------- "Medications pilots look up" (6 pages)
+# SEO panel plan week 1 (Ryan 11/30 "Yes go"; docs repo growth/2026-11-30-seo-panel-plan.md): ONE fixed row, no
+# rotation, of the medication pages Google had not indexed on 11/29 that have measured pilot search demand, linked
+# from six pages Google rereads every few days so its crawler reaches them sooner. Who is in it, in what order and
+# why: the _about lines of scripts/data/crawl_seeds.json, the row's only home. patch_med_seeds() is its one writer:
+# it fills the MED SEEDS block on each page in SEED_PAGES (home_section and med_index write an empty block; the
+# static pages carry theirs by hand, outside any FAA text and outside the FAQ's search markup) and stops the build
+# if a page has lost its block. Names only, spelled exactly as v1/medications.json spells them, brand first: no FAA
+# status, no verdict, nothing that reads as an FAA list. The heading and the link wording are DRAFTS for Ryan.
+# site.css carries the .med-seeds rules. SITE_CSS_V was NOT bumped for them on purpose: a bump rewrites every page,
+# and the git-dated sitemap would then re-date static pages that did not change. GitHub Pages serves site.css with
+# max-age=600, and before the new rules arrive the row is a plain paragraph of links.
+SEEDS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "crawl_seeds.json"), encoding="utf-8"))
+SEED_OPEN = "<!-- MED SEEDS: generated by scripts/gen_faa_pages.py from scripts/data/crawl_seeds.json -->"
+SEED_CLOSE = "<!-- /MED SEEDS -->"
+SEED_RE = re.compile(r"^([ \t]*)<!-- MED SEEDS\b[^\n]*-->\n[\s\S]*?<!-- /MED SEEDS -->", re.M)
+# page -> whether the medication list link follows the row (the plan: the duration page and Items 17/18/19).
+SEED_PAGES = {"index.html": False, "faa-medical-duration.html": True, "medxpress-guide.html": True,
+              "faq.html": False, "lookups.html": False, "faa-medications/index.html": False}
+SEED_NEVER = re.compile(r"\b(?:approved|allowed|acceptable|safe)\b|[\u2013\u2014]", re.I)   # never in our own words here
+
+def seed_links():
+    """(href, label) per entry, in the data file's order, checked against v1/ and the index-request CONTROL list."""
+    by_slug = {slugs[m["genericName"]]: m for m in MEDS}
+    control, out = set(SEEDS["control"]["slugs"]), []
+    for d in SEEDS["drugs"]:
+        s, b = d["slug"], d.get("brands") or []
+        m = by_slug.get(s)
+        assert m, f"crawl_seeds.json: no medication page {s}.html"
+        assert s not in control, f"crawl_seeds.json: {s} is a CONTROL page of the index-request test; never link it"
+        assert all(x in (m.get("brandNames") or []) for x in b), f"crawl_seeds.json: {s}: {b} not as v1/ spells its brands"
+        names = (", ".join(b[:-1]) + " and " + b[-1]) if len(b) > 1 else "".join(b)
+        out.append((f"/faa-medications/{s}.html", f'{names} ({m["genericName"]})' if names else cap1(m["genericName"])))
+    hrefs = [h for h, _ in out]
+    assert len(set(hrefs)) == len(hrefs), "crawl_seeds.json: a page is in the row twice"
+    for t in [SEEDS["heading"], SEEDS["listLink"]] + [n for _, n in out]:
+        assert not SEED_NEVER.search(t), f"crawl_seeds.json: {t!r} says what our own wording never says"
+    return out
+
+def seed_row(indent, list_link):
+    """One <span> per name, its separator dot inside it and held to the name by a no-break space, so a line never
+    starts with a dot and a dot never sits alone on a line (site.css .med-seeds)."""
+    links, dot = seed_links(), '&nbsp;<span aria-hidden="true">·</span>'
+    units = " ".join(f'<span><a href="{h}">{e(n)}</a>{dot if i < len(links) - 1 else ""}</span>' for i, (h, n) in enumerate(links))
+    row = f'{indent}<p class="med-seeds"><strong>{e(SEEDS["heading"])}:</strong> {units}</p>'
+    if list_link:
+        row += f'\n{indent}<p class="med-seeds-all"><a href="/faa-medications/">{e(SEEDS["listLink"])}</a></p>'
+    return row
+
+def patch_med_seeds():
+    """Write the row into the one MED SEEDS block on each page in SEED_PAGES. Idempotent."""
+    for name, list_link in SEED_PAGES.items():
+        p = os.path.join(OUT, name)
+        s = open(p, encoding="utf-8").read()
+        n = len(SEED_RE.findall(s))
+        assert n == 1, f"{name}: needs exactly one MED SEEDS block, found {n}"
+        s = SEED_RE.sub(lambda m: f"{m.group(1)}{SEED_OPEN}\n{seed_row(m.group(1), list_link)}\n{m.group(1)}{SEED_CLOSE}", s)
+        open(p, "w", encoding="utf-8").write(s)
+
 # Last time the generated pages changed in a way a reader sees (main content, links, the app block): 2026-11-29 new
 # titles, A-to-Z links, the "how the app helps" blocks. A page's <lastmod> is the later of this and its own FAA check
 # date. Bump it ONLY for a visible change to the generated pages, never for a CSS or ?v= bump: Google uses lastmod
@@ -1548,6 +1607,7 @@ def main():
     patch_shell()
     patch_home(home_section(total))
     patch_lookups()
+    patch_med_seeds()
     sitemap(urls)
     print(f"meds {len(MEDS)}, conditions 1 ({len(DISPO)} tables, {len(SI)} SI) + {len(CPAGES)} condition page(s), AME index + {len(ame_by_state)} states "
           f"({total} listings, {n_near} in the near-me file, {n_placed} with a position), sitemap +{len(urls)} urls")
