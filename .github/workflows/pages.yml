@@ -28,6 +28,15 @@ name: Deploy site to Pages
 on:
   push:
     branches: [main]
+  # WEEKLY REBUILD WITH NO PUSH (review 11/30). The "Re-check pending" line on a medication, condition or MedGuide
+  # page more than 120 days past its last check is computed at build time (gen_faa_pages.py TODAY), and the About
+  # page says such a page says so. Without a schedule the line would wait for the next push to main (21 medication
+  # pages pass 120 days on 2027-01-13). Mondays, after the weekly FAA checks; a push rebuilds sooner. Weekly, not
+  # daily: 3 of the last 60 deploys went red on GitHub's own publish delay, and each red scheduled run is a GitHub
+  # email. Same commit, so the IndexNow ping after it finds no changed pages and sends nothing.
+  # check-watchdog.py reads this cron (double quotes required), so a schedule that stops firing gets reported.
+  schedule:
+    - cron: "50 17 * * 1"
   workflow_dispatch:
 
 # KEEP THE ACTIONS ON CURRENT MAJORS. GitHub runners switched to Node 24 by
