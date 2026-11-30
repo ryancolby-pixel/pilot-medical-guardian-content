@@ -220,6 +220,32 @@ body.v2:not(.v2-home):not(.v2-hub) { background: var(--v-bg); color: var(--v-ink
   .tool-band .lk-count { display: none; }
 }
 
+/* Browse by type (medication hub): an index of types, two across on a phone. A type opens in place, across the
+   whole row, to its medication links (one open at a time where the browser supports details[name]). Hidden while
+   the filter has text, so the filtered rows sit right under the header. */
+.types { margin: 0 0 var(--v-4); }
+.ty-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(14rem, calc(50% - 8px)), 1fr)); column-gap: var(--v-2); border-top: 1px solid var(--v-line); }
+.ty { min-width: 0; border-bottom: 1px solid var(--v-line); }
+.ty[open] { grid-column: 1 / -1; }
+.ty > summary { display: block; position: relative; min-height: 44px; padding: 11px 24px 11px 4px; line-height: 1.35; color: var(--v-accent); cursor: pointer; list-style: none; }
+.ty > summary::-webkit-details-marker { display: none; }
+.ty > summary::after { content: ""; position: absolute; right: 8px; top: 50%; width: 6px; height: 6px; margin-top: -5px; border-right: 2px solid var(--v-muted); border-bottom: 2px solid var(--v-muted); transform: rotate(45deg); }
+.ty > summary:hover { background: var(--v-hover); }
+.ty > summary:hover h3 { text-decoration: underline; text-underline-offset: 3px; }
+.ty > summary:focus-visible { outline-offset: -2px; }
+.ty h3 { display: inline; margin: 0; font-size: .9375rem; font-weight: 600; letter-spacing: 0; line-height: 1.35; color: inherit; overflow-wrap: anywhere; }
+.ty-n { margin-left: 6px; font-size: .875rem; color: var(--v-muted); font-variant-numeric: tabular-nums; }
+.ty[open] > summary { background: var(--v-tint); }
+.ty[open] > summary::after { margin-top: -1px; transform: rotate(225deg); border-color: var(--v-accent); }
+.ty-l { list-style: none; margin: 0; padding: var(--v-1) 4px var(--v-2); columns: 5 8.75rem; column-gap: var(--v-2); }
+.ty-l li { break-inside: avoid; }
+.ty-l a { display: block; padding: 6px 0; font-size: .9375rem; color: var(--v-accent); text-decoration: none; overflow-wrap: anywhere; }
+.ty-l a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ty-l span { font-size: .875rem; color: var(--v-muted); }
+@media (pointer: coarse) { .ty-l a { padding: 11px 0; } }
+body:has(#lk-f:not(:placeholder-shown)) .types { display: none; }
+@media print { .v2 .types { display: none !important; } }
+
 /* Examiner table */
 .ame-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px var(--v-2); margin: 0 0 var(--v-2); }
 .ame-tools .lk-field { flex: 1 1 260px; }
