@@ -31,7 +31,7 @@ ap.add_argument("--check", action="store_true", help="verify built pages against
 args = ap.parse_args()
 SRC, OUT = args.src, args.out
 SITE = "https://pilotmedicalguardian.com"
-V = "20261129d"   # cache-buster for site-v2.css, faa-lookup.js, index JSON
+V = "20261129e"   # cache-buster for site-v2.css, faa-lookup.js, index JSON
 SITE_CSS_V = "20261129a"   # cache-buster for /site.css on every page (static pages via patch_shell)
 HOME_CSS_V = "20261127q"   # cache-buster for /site-home.css (home, features, lookups, guides, pricing)
 
@@ -815,13 +815,17 @@ def tel(p):
     return ("+1" + d) if len(d) == 10 else ("+" + d if d else "")
 def state_slug(st): return slugify(STATES[st])
 
-def ame_row(city, a):
+def ame_flags(a):
+    """Classes text plus the Class I / Senior AME / HIMS flags, shared by the state tables and the near-me data."""
     tags = [t for t in (a.get("examStyleIndicators") or []) if t != "HIMS-trained"]
+    return tags, any(t.startswith("Class I,") for t in tags), "Senior AME" in tags, bool(a.get("isHIMSTrained"))
+
+def ame_row(city, a):
+    tags, c1, sr, hims = ame_flags(a)
     cls = " · ".join(tags)
-    hims = bool(a.get("isHIMSTrained"))
     flags = ""
-    if any(t.startswith("Class I,") for t in tags): flags += " data-c1"
-    if "Senior AME" in tags: flags += " data-sr"
+    if c1: flags += " data-c1"
+    if sr: flags += " data-sr"
     if hims: flags += " data-h"
     k = f'{a["name"]} {a.get("clinicName") or ""} {city}' + (" hims" if hims else "")
     clinic = f'<span class="a-c">{e(a["clinicName"])}</span>' if a.get("clinicName") else ""
@@ -861,7 +865,8 @@ def ame_state(st):
     # stays in the markup (its ids are kept) but is hidden here.
     body = tool_band(lookup_bar(), hidden=True) + "\n" + head_block(
         crumb_html, f"Aviation medical examiners in {e(name)}",
-        f'{n} {exam} in {towns} {town_w}, from the <a href="{e(LOCATOR)}" rel="noopener">FAA Designee Locator</a>, retrieved {RETRIEVED}. Call the office to confirm details before you book.')
+        f'{n} {exam} in {towns} {town_w}, from the <a href="{e(LOCATOR)}" rel="noopener">FAA Designee Locator</a>, retrieved {RETRIEVED}. Call the office to confirm details before you book.',
+        NEAR_LINK)
     body += f"""
   <div class="v2-main">
     <div class="wrap wide">
@@ -893,6 +898,54 @@ def ame_state(st):
         "isBasedOn": {"@type": "WebPage", "name": "FAA Designee Locator", "url": LOCATOR}, "numberOfItems": n}]}
     return page(f"/aviation-medical-examiners/{state_slug(st)}.html", title, desc, body, ld, "seo-ame", "ame", AMES[0]["envelope"]["lastVerified"][:10])
 
+# ---------------------------------------------------------------- near-me finder (AME index)
+# Concept approved by Ryan 2026-11-18 (FEEDBACK.md:88 item 1). Visible wording below is a DRAFT for his read.
+# Privacy: the visitor's position is read by the browser only after a tap on the button, used only inside the
+# page (faa-lookup.src.js Near), never sent, stored or put in the URL. The data file carries only what the
+# state pages already show, with coordinates ROUNDED to 2 decimals (about 1 km), never the exact ones.
+NEAR_JSON = "aviation-medical-examiners/ame-near.json"
+NEAR_LINK = '<p class="v2-near"><a href="/aviation-medical-examiners/#near">Find the aviation medical examiners nearest you</a></p>'
+I_LOC = ('<svg class="nr-i" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="5.5"/>'
+         '<circle cx="10" cy="10" r="1.75"/><path d="M10 2v2.5M10 15.5V18M2 10h2.5M15.5 10H18"/></svg>')
+
+def near_rows():
+    """One row per listing with coordinates: name, clinic, town, state, phone, Class I, Senior AME, HIMS,
+    lat and lon rounded to 2 decimals, state page slug. Same values and order as the state tables."""
+    out = []
+    for st in sorted(ame_by_state):
+        for city, a in sorted(ame_by_state[st], key=lambda r: (sort_key(r[0]), sort_key(r[1]["name"]))):
+            lat, lon = a.get("latitude"), a.get("longitude")
+            if not isinstance(lat, (int, float)) or not isinstance(lon, (int, float)) or (not lat and not lon):
+                continue
+            _, c1, sr, h = ame_flags(a)
+            out.append([a["name"], a.get("clinicName") or "", city, st, a.get("phone") or "",
+                        int(c1), int(sr), int(h), round(lat, 2), round(lon, 2), state_slug(st)])
+    return out
+
+def write_near():
+    rows = near_rows()
+    with open(os.path.join(OUT, NEAR_JSON), "w", encoding="utf-8") as f:
+        json.dump({"v": V, "r": rows}, f, ensure_ascii=False, separators=(",", ":"))
+    return len(rows)
+
+def near_finder():
+    return f"""<section class="near" id="near" aria-labelledby="near-h" data-near="/{NEAR_JSON}?v={V}">
+        <h2 class="dg-h dg-h-l" id="near-h">Find an AME near you</h2>
+        <div class="nr-row">
+          <button type="button" class="nr-go" aria-describedby="nr-priv">{I_LOC}<span>Use my location</span></button>
+          <p class="nr-priv" id="nr-priv">Your location stays on your device. The distance is worked out in this page and nothing is sent anywhere.</p>
+        </div>
+        <p class="nr-status" role="status" aria-live="polite"></p>
+        <div class="nr-out" hidden>
+          <fieldset class="tg nr-tg"><legend class="sr">Show only</legend>
+            <label><input type="checkbox" value="c1"><span>Class I</span></label>
+            <label><input type="checkbox" value="sr"><span>Senior AME</span></label>
+            <label><input type="checkbox" value="h"><span>HIMS</span></label>
+          </fieldset>
+          <ol class="nr-list" aria-labelledby="near-h"></ol>
+        </div>
+      </section>"""
+
 def ame_index():
     total = sum(len(v) for v in ame_by_state.values())
     hims = sum(1 for v in ame_by_state.values() for _, a in v if a.get("isHIMSTrained"))
@@ -910,6 +963,7 @@ def ame_index():
     body += f"""
   <div class="v2-main">
     <div class="wrap wide">
+      {near_finder()}
       <h2 class="dg-h dg-h-l">States and territories <span class="num">{len(ame_by_state)}</span></h2>
       <ul class="dense dense-cols">{rows}</ul>
       <p class="fine">I leave out street and email addresses.</p>
@@ -1129,7 +1183,22 @@ def check():
             if not blk or flat(blk.group(1)) != want:
                 print("DIFFERS", cp["slug"], b["id"]); cbad += 1
     print(f"check: {len(CPAGES)} condition page(s), {cbad} block(s) differ from condition-pages/")
-    return 1 if bad or cbad else 0
+    # Near-me data: 11 fields, coordinates rounded to 2 decimals, nothing the state pages do not show.
+    nbad = 0
+    try:
+        near = json.load(open(os.path.join(OUT, NEAR_JSON), encoding="utf-8"))["r"]
+    except (FileNotFoundError, KeyError, ValueError):
+        print("MISSING or unreadable", NEAR_JSON); near, nbad = [], 1
+    streets = {(a.get("streetAddress") or "").strip().lower() for a in AMES} - {""}
+    for r in near:
+        ok = (len(r) == 11 and all(isinstance(r[i], (int, float)) and round(r[i], 2) == r[i] for i in (8, 9))
+              and not any(isinstance(x, str) and ("@" in x or x.strip().lower() in streets) for x in r))
+        if not ok:
+            print("NEAR ROW", r[:4]); nbad += 1
+    if near and near != near_rows():
+        print("NEAR DIFFERS from the directory data"); nbad += 1
+    print(f"check: {len(near)} near-me rows, {nbad} problem(s)")
+    return 1 if bad or cbad or nbad else 0
 
 def main():
     if args.check:
@@ -1143,6 +1212,7 @@ def main():
     url, total, hims = ame_index()
     urls.append((url, "0.8"))
     urls += [(ame_state(st), "0.6") for st in sorted(ame_by_state)]
+    n_near = write_near()
     write_index()
     write_assets()
     patch_shell()
@@ -1150,7 +1220,7 @@ def main():
     patch_lookups()
     sitemap(urls)
     print(f"meds {len(MEDS)}, conditions 1 ({len(DISPO)} tables, {len(SI)} SI) + {len(CPAGES)} condition page(s), AME index + {len(ame_by_state)} states "
-          f"({total} listings), sitemap +{len(urls)} urls")
+          f"({total} listings, {n_near} in the near-me file), sitemap +{len(urls)} urls")
     if ame_oddities:
         print("AME location oddities:", ame_oddities)
 
