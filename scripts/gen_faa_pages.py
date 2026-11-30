@@ -10,13 +10,18 @@ Usage:
   python3 gen_faa_pages.py [--src CONTENT_REPO] [--out SITE_DIR]   build everything
   python3 gen_faa_pages.py --check [--src ...] [--out ...]          exit 1 if any built
       medication page's FAA text differs from the JSON, or any condition page's FAA text
-      differs from condition-pages/<slug>.json (for CI)
+      differs from condition-pages/<slug>.json, or the MedGuide table differs from the pinned
+      MedGuide rows (for CI)
 
 Condition pages (/faa-conditions/<slug>.html, from 2026-11-29): whole FAA documents copied word for word from
 condition-pages/<slug>.json (outside v1/, never in the app). scripts/check-condition-pages.py re-checks them against
 fresh FAA fetches; --check here only proves the built page shows exactly the JSON's text.
 
-Layout of this file: helpers -> page shell -> medications -> conditions ->
+MedGuide table (/faa-medications/medguide.html, from 2026-11-30): every FAA MedGuide row for pilots, word for word,
+from the pinned capture .fidelity-pinned/faa-medguide-v1.json. The build FAILS CLOSED on any row that is not
+User = Pilot, Use = ALLOW, and on dates that no longer describe the pinned rows (see the MedGuide section).
+
+Layout of this file: helpers -> page shell -> medications -> conditions -> MedGuide table ->
 examiners -> lookup index -> homepage -> sitemap -> check -> main.
 Output is deterministic: stable sort orders, dates taken from the data.
 """
@@ -31,7 +36,7 @@ ap.add_argument("--check", action="store_true", help="verify built pages against
 args = ap.parse_args()
 SRC, OUT = args.src, args.out
 SITE = "https://pilotmedicalguardian.com"
-V = "20261130r"   # cache-buster for site-v2.css, faa-lookup.js, index JSON
+V = "20261130mg"  # cache-buster for site-v2.css, faa-lookup.js, index JSON
 SITE_CSS_V = "20261129a"   # cache-buster for /site.css on every page (static pages via patch_shell)
 HOME_CSS_V = "20261127q"   # cache-buster for /site-home.css (home, features, lookups, guides, pricing)
 
@@ -674,6 +679,7 @@ def med_index():
     body += f"""
   <div class="v2-main">
     <div class="wrap wide">
+      <p class="dg-note mg-hub">{MG_HUB} <a href="{MG_PATH}">{e(MG_NAME)}</a>.</p>
       {types_block()}
       <h2 class="dg-h dg-h-l" id="a-z">A to Z</h2>
       {az_nav(letters)}
@@ -941,6 +947,526 @@ def cond_page(cp):
         "publisher": {"@type": "Organization", "name": "Pilot Medical Guardian", "url": SITE + "/"},
     }]}
     return page(cpage_url(cp), cp["title"], cp["description"], body, ld, ct, "cond", checked)
+
+# ---------------------------------------------------------------- FAA MedGuide table (one page: the FAA's own rows)
+# Ryan 2026-11-30 ("Yes go" to the SEO panel plan, week 2, and approvals list 6.3, which also counts as his ruling to
+# show the MedGuide rows as a table, word for word). The FAA MedGuide (faa.gov/ame_guide/medguide) is a Tableau viewer
+# that search engines cannot read row by row, and curl gets 403 from it, so the rows come from the pinned capture the
+# fidelity checks already read (.fidelity-pinned/faa-medguide-v1.json). Method and history: docs repo
+# content/audit/2026-10-05-medguide/README.md and FAA_CHANGE_LOG_2026.md sections 9 and 14. Nothing is fetched here.
+# The FAA's Use column is left off (the plan: no colors or badges), so the build FAILS CLOSED: any row that is not
+# Use = ALLOW for User = Pilot stops it. MedGuide 1.0 lists allowed medications only and the FAA says later versions
+# add conditional and unacceptable ones, which must never land in this table looking like the rest (critic's gap).
+# Our wording: title, description, h1, lead, the column labels (the FAA MedGuide page's own terms), the letter
+# headings, the "On this site" links, the fine print and the source box. Claim changes need Ryan's read.
+# A row links to an entry only when that entry shows this row's own MedGuide values, form by form (mg_link_ok).
+# --check proves the built page shows exactly the pinned rows (mg_check, with negative controls).
+MG_FILE = os.path.join(SRC, ".fidelity-pinned", "faa-medguide-v1.json")
+MG_URL = "https://www.faa.gov/ame_guide/medguide"
+MG_PATH = "/faa-medications/medguide.html"
+MG_CT = "seo-medguide"
+# The dates the page shows. When the FAA's MedGuide date changes: re-read the table in a browser session Ryan approves
+# (README method), replace the pinned file if any row changed, add the re-read to its "reverified" note, advance
+# source-dates.json, then update these together. The build stops while they disagree with the pinned file or the registry.
+MG_VERSION = "1.0"                                           # the FAA page: "This is version 1.0 of the MedGuide."
+MG_FAA_DATE = "2026-10-27"
+MG_FAA_DATE_TEXT = "Last updated: Tuesday, October 27, 2026"  # the FAA page's own date line (curl, 2026-11-29)
+MG_CAPTURED = "2026-10-05"       # rows read from the FAA's viewer (README, "TABLE CAPTURED 2026-10-05"; content 91f1f71)
+MG_ROWS_CHECKED = "2026-11-02"   # every row re-read against the 10/27 page, byte-identical (content b4a596b)
+MG_ROWS_SHA = "f1db2fdf66a8d15c8b2686f039eb13a719931a55c04d36ecc09c9cab1ae3ab3e"   # mg_sha() of those rows
+MG_CHANGED = "2026-11-30"        # this page's own wording last changed (sitemap lastmod floor)
+MG_ALLOW = ("\U0001F7E2", "ALLOW")   # the green dot is what the FAA's viewer returned for every row of the Use = ALLOW capture
+MG_ROW_KEYS = {"drugs", "cond", "freq", "wait", "use", "link", "link2", "body"}
+MG_ROW_OPTIONAL = {"user": "Pilot", "useStatus": "ALLOW"}    # a later capture may name these per row; any other field stops the build
+MG_DOTS, MG_TILDE = "·" * 16, "~" * 29                  # the FAA's two divider lines inside the wait cell
+MG_WAIT_LABELS = ("Initial:", "Initial/Subsequent:", "Subsequent:", "Discontinuation:")
+
+# DRAFT wording for Ryan's read (nothing here is live until he says so).
+MG_NAME = "FAA MedGuide table"
+MG_TITLE = "FAA MedGuide Medication List for Pilots, With Wait Times"
+MG_DESC = ("All {n} FAA MedGuide rows for pilots, word for word: drugs, brands, condition, frequency and wait times, "
+           "with the FAA's date. Information, not advice.")
+MG_H1 = "The FAA MedGuide for pilots, in the FAA's words"
+MG_LEAD = ("All {n} rows the FAA's MedGuide shows for pilots, copied word for word: drugs and brand names, underlying "
+           "condition, frequency and wait times. The FAA's rules for using the MedGuide and its definitions are on the "
+           "FAA's MedGuide page, which I link rather than copy. Where I have a page for a medication, its row links to it.")
+MG_COLS = ("Drug(s)", "Underlying Condition", "Frequency", "Wait Times")
+MG_FINE = ("Each row is the FAA's text, word for word. The FAA's Use column is not shown. The A to Z order, the column "
+           "labels, the letter headings and the “On this site” links are mine, and the FAA's dotted and wavy divider lines are "
+           "drawn as plain lines. Links with an arrow open the FAA's site.")
+MG_METHOD = ("I copied these rows from the FAA's MedGuide on {cap}, with the FAA's User filter set to Pilot, and last "
+             "checked them row by row against the FAA's table on {chk}.")
+MG_NONE = ('Try the generic or brand name, or check the spelling. The <a href="/faa-medications/">medication list</a> '
+           "has more names. If a medication is in neither, ask your AME.")
+MG_OUR = "On this site"
+MG_HUB = "Copied word for word on this site:"   # the conditions hub's own phrase (cp_note)
+MG_FILTER_LABEL = "Filter the FAA MedGuide rows by drug, brand or condition"   # screen readers
+MG_FILTER_HINT = "Filter by drug or condition"                                 # fits a 375 px phone
+
+def mg_sha(rows):
+    import hashlib
+    return hashlib.sha256(json.dumps(rows, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")).hexdigest()
+
+def mg_cells(r):
+    """(generic, brands, condition, frequency, wait lines) of one pinned row. ValueError for any cell shape this page
+    has never shown, so a new FAA layout stops the build instead of rendering half right."""
+    m = re.fullmatch(r"\nGeneric:\n([^\n]+)\n\nBrand Name:\n([^\n]+)", r["drugs"])
+    if not m:
+        raise ValueError("the Drug(s) cell is not 'Generic:' then 'Brand Name:'")
+    c, f = re.fullmatch(r"\n([^\n]+)", r["cond"]), re.fullmatch(r"\n([^\n]+)", r["freq"])
+    if not c or not f:
+        raise ValueError("the condition or frequency cell is not one line")
+    lines, prev = [l.strip() for l in r["wait"].split("\n") if l.strip()], "start"
+    for l in lines:
+        if l in MG_WAIT_LABELS:
+            if prev == "label":
+                raise ValueError(f"wait label {l!r} follows a label with no value")
+            prev = "label"
+        elif l.startswith("- "):
+            if prev not in ("label", "value"):
+                raise ValueError(f"wait value {l!r} is not under a label")
+            prev = "value"
+        elif l in (MG_DOTS, MG_TILDE):
+            if prev != "value":
+                raise ValueError("a divider line does not follow a value")
+            prev = "sep"
+        else:
+            raise ValueError(f"wait line {l!r} is not a label, a '- ' value or one of the two divider lines")
+    if prev != "value":
+        raise ValueError("the wait cell does not end with a value")
+    return m.group(1).strip(), m.group(2).strip(), c.group(1).strip(), f.group(1).strip(), lines
+
+def mg_problems(d):
+    """Every reason the pinned file cannot be shown as this page; [] when it can (fail closed)."""
+    if not isinstance(d, dict):
+        return ["the pinned file is not a JSON object"]
+    p = []
+    if d.get("user") != "Pilot":
+        p.append(f"the capture's User filter is {d.get('user')!r}, not 'Pilot'")
+    if d.get("useStatus") != "ALLOW":
+        p.append(f"the capture's Use filter is {d.get('useStatus')!r}, not 'ALLOW'")
+    if d.get("source") != MG_URL:
+        p.append(f"the capture's source is {d.get('source')!r}, not {MG_URL}")
+    rows = d.get("rows")
+    if not isinstance(rows, list) or not rows:
+        return p + ["the pinned file has no rows"]
+    for i, r in enumerate(rows, 1):
+        if not isinstance(r, dict):
+            p.append(f"row {i} is not an object"); continue
+        missing, extra = MG_ROW_KEYS - set(r), set(r) - MG_ROW_KEYS - set(MG_ROW_OPTIONAL)
+        if missing or extra:
+            p.append(f"row {i}: fields missing {sorted(missing)}, unknown {sorted(extra)}"); continue
+        if r["use"] not in MG_ALLOW:
+            p.append(f"row {i}: Use is {r['use']!r}, not ALLOW")
+        for k, want in MG_ROW_OPTIONAL.items():
+            if k in r and r[k] != want:
+                p.append(f"row {i}: {k} is {r[k]!r}, not {want!r}")
+        if not all(isinstance(r[k], str) for k in ("drugs", "cond", "freq", "wait")):
+            p.append(f"row {i}: a cell is not text"); continue
+        try:
+            mg_cells(r)
+        except ValueError as x:
+            p.append(f"row {i}: {x}")
+    return p
+
+def mg_dates_problems(d):
+    """The page's dates must describe the rows it shows: the pinned rows, its re-read note and the FAA date registry."""
+    p = []
+    if mg_sha(d["rows"]) != MG_ROWS_SHA:
+        p.append("the pinned rows changed since the dates on this page were set (MG_ROWS_SHA)")
+    note = d.get("reverified") or ""
+    for want in (MG_ROWS_CHECKED, MG_FAA_DATE, "version " + MG_VERSION):
+        if want not in note:
+            p.append(f"the pinned file's 'reverified' note does not say {want!r}")
+    try:
+        with open(os.path.join(SRC, "source-dates.json"), encoding="utf-8") as f:
+            reg = ((json.load(f).get("sources") or {}).get(MG_URL) or {}).get("faaLastUpdated")
+    except (OSError, ValueError):
+        reg = None
+    if reg != MG_FAA_DATE:
+        p.append(f"source-dates.json has the MedGuide at {reg!r}; this page's rows were checked against {MG_FAA_DATE}")
+    y, mo, da = MG_FAA_DATE.split("-")
+    day = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")[datetime.date(int(y), int(mo), int(da)).weekday()]
+    if MG_FAA_DATE_TEXT != f"Last updated: {day}, {nice_date(y, mo, da)}":
+        p.append(f"MG_FAA_DATE_TEXT {MG_FAA_DATE_TEXT!r} is not the FAA's line for {MG_FAA_DATE}")
+    if not (MG_CAPTURED <= MG_ROWS_CHECKED <= TODAY.isoformat() and MG_FAA_DATE <= MG_ROWS_CHECKED):
+        p.append("the capture, FAA and check dates are out of order")
+    return p
+
+def mg_load():
+    """The pinned capture, or stop the build (nothing is written) with every reason and what to do."""
+    try:
+        with open(MG_FILE, encoding="utf-8") as f:
+            d = json.load(f)
+    except (OSError, ValueError) as x:
+        sys.exit(f"MedGuide table: STOPPED, cannot read {MG_FILE}: {x}")
+    stop = mg_problems(d)
+    stop += [] if stop else mg_dates_problems(d)
+    if stop:
+        sys.exit("MedGuide table: STOPPED, nothing was built.\n  - " + "\n  - ".join(stop) +
+                 "\nThis page shows the FAA's Pilot rows with Use = ALLOW only, word for word, with the dates in MG_* "
+                 "(scripts/gen_faa_pages.py). A row of another kind needs Ryan's ruling on what the page shows "
+                 "before it can be built. New rows or new dates: re-read the table (docs repo "
+                 "content/audit/2026-10-05-medguide/README.md), then update the pinned file, source-dates.json and MG_* together.")
+    return d
+
+def mg_rows(d):
+    """The pinned rows, A to Z by generic name (our order; the capture's order is the FAA dropdown's)."""
+    out = []
+    for r in d["rows"]:
+        g, b, c, f, w = mg_cells(r)
+        out.append({"r": r, "g": g, "b": b, "c": c, "f": f, "w": w})
+    out.sort(key=lambda x: (sort_key(x["g"]), x["g"], x["b"], x["c"], x["f"], x["r"]["wait"]))
+    return out
+
+# How a medication entry shows a MedGuide row (docs repo content/audit/2026-10-05-medguide/apply_medguide.py table():
+# brands de-duplicated, "(no brand)" dropped, "; " shown as ", ", each wait on one line). An entry CARRIES a row when
+# these lines sit in its faaStatusDescription one after another, as one whole block.
+MG_ENTRY_WAIT = {"Initial/Subsequent:": "Initial and subsequent wait: ", "Initial:": "Initial wait (after first dose): ",
+                 "Subsequent:": "Subsequent wait (after each dose): ", "Discontinuation:": "Discontinuation wait (after final dose): "}
+def mg_entry_block(x):
+    brands = []
+    for s in x["b"].split(";"):
+        s = s.strip()
+        if s and s != "(no brand)" and s not in brands:
+            brands.append(s)
+    out = (["Brands: " + ", ".join(brands)] if brands else []) + [
+        "Underlying condition: " + x["c"].replace("; ", ", "), "Frequency limit: " + x["f"]]
+    lab, vals = None, []
+    for l in x["w"]:
+        if l in (MG_DOTS, MG_TILDE):
+            continue
+        if l in MG_ENTRY_WAIT:
+            if lab:
+                out.append(MG_ENTRY_WAIT[lab] + " ".join(vals))
+            lab, vals = l, []
+        else:
+            vals.append(l[2:].strip())
+    return out + [MG_ENTRY_WAIT[lab] + " ".join(vals)]
+
+def mg_block_at(m, block):
+    """Line index where the entry shows this block as a whole block, or None."""
+    T, n = (m.get("faaStatusDescription") or "").split("\n"), len(block)
+    for i in range(len(T) - n + 1):
+        if T[i:i + n] == block and not (i and T[i - 1].startswith(("Brands: ", "Underlying condition: ", "Frequency limit: "))):
+            return i
+    return None
+
+# Forms. MedGuide names rows by form ("cetirizine (ophthalmic)" is in it, oral Zyrtec is not), and the 10/05 audit got
+# exact-name matching wrong twice, so a row links to an entry only when the entry shows this row's own values AND
+# (1) any form in the entry's name is the row's form, and (2) an entry not named by form labels the block with the
+# row's form (or shows only this one MedGuide row, for a product the row names by brand).
+MG_ROUTES = {"topical": "topical", "ophthalmic": "ophthalmic", "nasal": "nasal", "oral": "oral", "inhalation": "inhalation",
+             "inhaled": "inhalation", "percutaneous": "percutaneous", "injection": "injection", "rectal enema": "rectal enema",
+             "intranasal swab": "intranasal swab", "implant": "implant", "injection, oral": "injection, oral"}
+MG_FORM_WORDS = {"ophthalmic": ("eye drop", "(ophthalmic)"), "nasal": ("nasal",), "topical": ("topical",),
+                 "oral": ("oral", "patch"),   # the FAA lists the Nicoderm CQ patch as "nicotine (oral)"
+                 "inhalation": ("inhal",), "percutaneous": ("percutaneous",), "injection": ("injection",),
+                 "rectal enema": ("rectal enema",), "intranasal swab": ("swab",), "implant": ("implant",),
+                 "injection, oral": ("injection, oral",)}
+_MG_ROUTE_RE = re.compile(r"\((" + "|".join(sorted(map(re.escape, MG_ROUTES), key=len, reverse=True)) + r")\)")
+def mg_route(name):
+    m = _MG_ROUTE_RE.search(name or "")
+    return MG_ROUTES[m.group(1)] if m else None
+
+def _mg_norm(s): return re.sub(r"\s+", " ", re.sub(r"\[[A-Z]+\]", "", s or "")).strip().lower()
+def mg_names(x):
+    """The row's own names: each ';' synonym (with and without its form) and its brands, normalized."""
+    g = x["g"][len("Any combination of:"):] if x["g"].startswith("Any combination of:") else x["g"]
+    names = {_mg_norm(x["g"])}
+    for s in g.split(";"):
+        if s.strip():
+            names |= {_mg_norm(s), _mg_norm(_MG_ROUTE_RE.sub("", s))}
+    brands = {_mg_norm(s) for s in x["b"].split(";") if s.strip() and s.strip() != "(no brand)"}
+    return names, brands
+
+def mg_link_ok(x, m):
+    """(True, "") when entry m may be linked from row x, else (False, why). Used to build the links and, again, by --check."""
+    block = mg_entry_block(x)
+    at = mg_block_at(m, block)
+    if at is None:
+        return False, "the entry does not show this row's MedGuide values"
+    names, brands = mg_names(x)
+    lines = (m.get("faaStatusDescription") or "").split("\n")
+    named = (("MedGuide lists it as: " + x["g"]) in lines
+             or bool({_mg_norm(m["genericName"]), _mg_norm(_MG_ROUTE_RE.sub("", m["genericName"]))} & names)
+             or bool({_mg_norm(s) for s in (m.get("brandNames") or [])} & brands))
+    if not named:
+        return False, "the entry does not name this row's drug or brands"
+    rr, er = mg_route(x["g"]), mg_route(m["genericName"])
+    if er and er != rr:
+        return False, f"the entry is named for another form ({m['genericName']})"
+    if rr and not er:
+        prev = next((l for l in reversed(lines[:at]) if l.strip()), "")
+        label = prev.startswith(("Form: ", "MedGuide lists it as: ")) or ", in the FAA MedGuide" in prev
+        if label:
+            if not any(w in prev.lower() for w in MG_FORM_WORDS[rr]):
+                return False, f"the entry labels this block {prev!r}, not the row's form ({rr})"
+        else:
+            single = sum(l.startswith("Underlying condition: ") for l in lines) == 1
+            own = {_mg_norm(s) for s in (m.get("brandNames") or [])}
+            if not (single and own and own <= brands):
+                return False, f"the entry does not label this block with the row's form ({rr})"
+    return True, ""
+
+def mg_links(x):
+    return sorted((m for m in MEDS if mg_link_ok(x, m)[0]), key=lambda m: sort_key(m["genericName"]))
+
+def mg_unlinked_why(x):
+    """For the build log: why a row has no link (an entry that shows the row but fails the form rule, or none)."""
+    why = [f"{m['genericName']}: {w}" for m in MEDS for ok, w in [mg_link_ok(x, m)]
+           if not ok and mg_block_at(m, mg_entry_block(x)) is not None]
+    return "; ".join(why) or "no entry shows this row"
+
+def mg_wait_html(raw):
+    """The wait cell, line for line: FAA labels and '- ' values as written, its two divider lines as rules."""
+    parts, para = [], []
+    def flush():
+        if para:
+            parts.append('<p class="mg-wp">' + "<br>".join(para) + "</p>"); para.clear()
+    for l in raw.split("\n"):
+        s = l.strip()
+        if not s:
+            flush()
+        elif s in (MG_DOTS, MG_TILDE):
+            flush(); parts.append(f'<hr class="mg-sep {"mg-dots" if s == MG_DOTS else "mg-tilde"}">')
+        elif s in MG_WAIT_LABELS:
+            para.append(f'<span class="mg-wl">{e(s)}</span>')
+        else:
+            para.append(f'<span class="mg-wv">{e(s)}</span>')
+    flush()
+    return "".join(parts)
+
+def mg_row_html(x, rid, links):
+    our = ""
+    if links:
+        our = (f'<p class="mg-our"><span class="t-k">{MG_OUR}</span> ' + ", ".join(
+            f'<a href="/faa-medications/{slugs[m["genericName"]]}.html">{e(cap1(m["genericName"]))}</a>' for m in links) + "</p>")
+    k = " ".join([x["g"], x["b"], x["c"]] + [m["genericName"] for m in links])
+    return (f'<li class="mg-row" id="{rid}" data-k="{e(k)}">'
+            f'<div class="mg-c mg-c-d"><div class="mg-v" data-c="drugs"><p class="mg-wl">Generic:</p><h3 class="mg-g">{e(x["g"])}</h3>'
+            f'<p class="mg-wl">Brand Name:</p><p class="mg-b">{e(x["b"])}</p></div></div>'
+            f'<div class="mg-c mg-c-c"><p class="mg-k">{e(MG_COLS[1])}</p><div class="mg-v" data-c="cond"><p>{e(x["c"])}</p></div></div>'
+            f'<div class="mg-c mg-c-f"><p class="mg-k">{e(MG_COLS[2])}</p><div class="mg-v" data-c="freq"><p>{e(x["f"])}</p></div></div>'
+            f'<div class="mg-c mg-c-w"><p class="mg-k">{e(MG_COLS[3])}</p><div class="mg-v" data-c="wait">{mg_wait_html(x["r"]["wait"])}</div></div>'
+            f"{our}</li>")
+
+def mg_page(d):
+    xs = mg_rows(d)
+    groups, ids = collections.defaultdict(list), collections.Counter()
+    for x in xs:
+        groups[letter_of(x["g"])].append(x)
+    letters = sorted(groups, key=lambda L: (L == "#", L))
+    head = '<div class="mg-hd" aria-hidden="true">' + "".join(f"<span>{e(c)}</span>" for c in MG_COLS) + "</div>"
+    secs, n_linked, pages, unlinked = [], 0, set(), []
+    for L in letters:
+        lis = []
+        for x in groups[L]:
+            s = slugify(x["g"])
+            base = "mg-" + ((s if len(s) <= 48 else s[:49].rsplit("-", 1)[0]) or "row")   # anchors cut at a word
+            ids[base] += 1
+            links = mg_links(x)
+            n_linked += bool(links); pages |= {m["genericName"] for m in links}
+            if not links:
+                unlinked.append(f"{x['g']} | {x['b']} ({mg_unlinked_why(x)})")
+            lis.append(mg_row_html(x, base if ids[base] == 1 else f"{base}-{ids[base]}", links))
+        secs.append(f'<section class="dg" data-group id="l-{"num" if L == "#" else L}"><h2 class="dg-h">{L}</h2>'
+                    f'{head}<ul class="mg-list">{"".join(lis)}</ul></section>')
+    n = len(xs)
+    crumb_html, crumb_ld = crumbs([("Home", "/"), ("FAA medications", "/faa-medications/"), (MG_NAME, None)])
+    fy, fm, fd = MG_FAA_DATE.split("-")
+    cite = f"FAA MedGuide, Guide for Aviation Medical Examiners (version {MG_VERSION}, updated {fm}-{fd}-{fy})"
+    trust = (f'<p class="trust"><span><span class="t-k">FAA MedGuide</span> version {e(MG_VERSION)}</span>'
+             f'<span><span class="t-k">FAA page dated</span> <time datetime="{MG_FAA_DATE}">{iso_short(MG_FAA_DATE)}</time></span>'
+             f'<span><span class="t-k">Rows checked</span> <time datetime="{MG_ROWS_CHECKED}">{iso_short(MG_ROWS_CHECKED)}</time></span>'
+             f'<a href="{MG_URL}" rel="noopener">FAA MedGuide{I_EXT}</a></p>')
+    stale = (f'\n          <p class="src-meta"><strong>Re-check pending.</strong> It has been more than {STALE_DAYS} days since my last check. '
+             f'Rely on the FAA source linked above.</p>') if (TODAY - datetime.date.fromisoformat(MG_ROWS_CHECKED)).days > STALE_DAYS else ""
+    body = tool_band(filter_bar("mg", "mg-none", MG_FILTER_LABEL, MG_FILTER_HINT, n, "rows"))
+    body += "\n" + head_block(crumb_html, e(MG_H1), e(MG_LEAD.format(n=n)), trust)
+    body += f"""
+  <div class="v2-main">
+    <div class="wrap wide">
+      <div class="answer">
+        <p class="neutral">{COND_NEUTRAL}</p>
+        <p class="fine">{e(MG_FINE)}</p>
+      </div>
+      {az_nav(letters)}
+      <div id="mg" class="mg">
+      {no_match('mg-none', MG_NONE)}
+      {"".join(secs)}
+      </div>
+      <div class="answer mg-end">
+        <div class="src">
+          <p class="src-h">Source</p>
+          <ul class="src-list"><li>{e(cite)}</li><li>FAA date: {e(MG_FAA_DATE_TEXT)}</li></ul>
+          <p class="src-meta"><a href="{MG_URL}" rel="noopener">Open the FAA MedGuide{I_EXT}</a><span class="src-url">{e(MG_URL.replace('https://', ''))}</span></p>
+          <p class="src-meta">{e(MG_METHOD.format(cap=iso_nice(MG_CAPTURED), chk=iso_nice(MG_ROWS_CHECKED)))}</p>{stale}
+        </div>
+        {app_block('med', MG_CT)}
+        {related_links(("/medxpress-guide.html", "/special-issuance.html"), ("/faa-medications/", "/faa-conditions/", "/aviation-medical-examiners/"))}
+      </div>
+    </div>
+  </div>
+  </main>"""
+    desc = MG_DESC.format(n=n)
+    ld = {"@context": "https://schema.org", "@graph": [crumb_ld, {
+        "@type": "MedicalWebPage", "name": MG_TITLE, "description": desc, "url": SITE + MG_PATH, "lastReviewed": MG_ROWS_CHECKED,
+        "citation": [{"@type": "CreativeWork", "name": cite, "url": MG_URL, "dateModified": MG_FAA_DATE}],
+        "publisher": {"@type": "Organization", "name": "Pilot Medical Guardian", "url": SITE + "/"},
+    }]}
+    out = page(MG_PATH, MG_TITLE, desc, body, ld, MG_CT, "med", max(MG_ROWS_CHECKED, MG_CHANGED))
+    print(f"MedGuide table: {n} rows (FAA version {MG_VERSION}, {MG_FAA_DATE_TEXT}; captured {MG_CAPTURED}, rows checked "
+          f"{MG_ROWS_CHECKED}); {n_linked} rows link to {len(pages)} medication pages; {len(unlinked)} without a link"
+          + "".join(f"\n    no link: {u}" for u in unlinked))
+    return out
+
+def mg_cell_lines(h):
+    """A built cell's HTML back to the FAA's lines (what --check compares): divider rules become the FAA's divider
+    lines, line breaks become new lines, tags are dropped, blank lines are dropped."""
+    h = h.replace('<hr class="mg-sep mg-dots">', "\n" + MG_DOTS + "\n").replace('<hr class="mg-sep mg-tilde">', "\n" + MG_TILDE + "\n")
+    h = html.unescape(re.sub(r"<[^>]+>", "", re.sub(r"<br>|</p>|</h3>", "\n", h)))
+    return [l.strip() for l in h.split("\n") if l.strip()]
+
+def mg_want(x):
+    """The FAA's own lines for each cell of one row, blank lines dropped (the --check reference)."""
+    return {"drugs": [l.strip() for l in x["r"]["drugs"].split("\n") if l.strip()], "cond": [x["c"]], "freq": [x["f"]], "wait": x["w"]}
+
+_MG_ROW_RE = re.compile(r'<li class="mg-row" id="[^"]*" data-k="[^"]*">([\s\S]*?)</li>')
+_MG_CELL_RE = re.compile(r'<div class="mg-v" data-c="(drugs|cond|freq|wait)">([\s\S]*?)</div>')
+def mg_page_rows(doc):
+    """[(cells {name: lines}, link hrefs, leftover text)] for every row on a built page."""
+    out = []
+    for inner in _MG_ROW_RE.findall(doc):
+        cells = _MG_CELL_RE.findall(inner)
+        hrefs = re.findall(r'<a href="([^"]+)"', "".join(re.findall(r'<p class="mg-our">[\s\S]*?</p>', inner)))
+        rest = _MG_CELL_RE.sub("", re.sub(r'<p class="mg-(?:k|our)">[\s\S]*?</p>', "", inner))
+        out.append(([(c, mg_cell_lines(h)) for c, h in cells], hrefs, html.unescape(re.sub(r"<[^>]+>", "", rest)).strip()))
+    return out
+
+def mg_compare(page_rows, xs):
+    """Differences between a built page's rows and the pinned rows (in page order); [] when they match exactly."""
+    bad = []
+    if len(page_rows) != len(xs):
+        bad.append(f"the page shows {len(page_rows)} rows, the pinned file has {len(xs)}")
+    for i, (x, (cells, hrefs, rest)) in enumerate(zip(xs, page_rows), 1):
+        want = mg_want(x)
+        if [c for c, _ in cells] != ["drugs", "cond", "freq", "wait"]:
+            bad.append(f"row {i} ({x['g']}): cells {[c for c, _ in cells]}")
+            continue
+        for c, lines in cells:
+            if lines != want[c]:
+                bad.append(f"row {i} ({x['g']}): {c} shows {lines}, the FAA's is {want[c]}")
+        if rest:
+            bad.append(f"row {i} ({x['g']}): text outside the FAA's cells: {rest[:80]!r}")
+        exp = [f"/faa-medications/{slugs[m['genericName']]}.html" for m in mg_links(x)]
+        if hrefs != exp:
+            bad.append(f"row {i} ({x['g']}): links {hrefs}, expected {exp}")
+    return bad
+
+def mg_controls():
+    """Negative controls, run on every --check: each instrument must catch what it exists to catch."""
+    bad = []
+    r0 = {"drugs": "\nGeneric:\nzzdrug (ophthalmic)\n\nBrand Name:\nZzbrand", "cond": "\nDry eye", "freq": "\nAs prescribed",
+          "wait": f"\nInitial:\n- 24 hours\n{MG_DOTS}\nSubsequent:\n- None\n{MG_TILDE}\n\nDiscontinuation:\n- None\n\n",
+          "use": MG_ALLOW[0], "link": "%null%", "link2": "%null%", "body": "OPHTHALMOLOGY (EYES)"}
+    good = {"source": MG_URL, "user": "Pilot", "useStatus": "ALLOW", "rows": [r0]}
+    if mg_problems(good):
+        bad.append(f"validator refused a good row: {mg_problems(good)}")
+    for what, d in (("a non-ALLOW row", {**good, "rows": [{**r0, "use": "\U0001F7E1"}]}),
+                    ("a row for FAA ATCS", {**good, "rows": [{**r0, "user": "FAA ATCS"}]}),
+                    ("a row with Use CONDITIONAL", {**good, "rows": [{**r0, "useStatus": "CONDITIONAL"}]}),
+                    ("an ATCS capture", {**good, "user": "FAA ATCS"}),
+                    ("a capture of every Use", {**good, "useStatus": None}),
+                    ("a row with an unknown field", {**good, "rows": [{**r0, "status": "UNACCEPTABLE"}]}),
+                    ("a new wait layout", {**good, "rows": [{**r0, "wait": "\nInitial:\n- 24 hours\nNote: see AME\n"}]})):
+        if not mg_problems(d):
+            bad.append(f"validator accepted {what}")
+    x = mg_rows(good)[0]
+    blk = "\n".join(mg_entry_block(x))
+    other = "Brands: Zzoral\nUnderlying condition: Dry eye\nFrequency limit: As prescribed\nInitial wait (after first dose): 48 hours\nSubsequent wait (after each dose): None\nDiscontinuation wait (after final dose): None"
+    def ent(name, text, brands=("Zzbrand",)): return {"genericName": name, "brandNames": list(brands), "faaStatusDescription": text}
+    cases = [("labeled form block", ent("zzdrug", f"Summary.\n\nForm: oral\n{other}\n\nForm: eye drops\n{blk}\n\nSource."), True),
+             ("single-product entry", ent("zzdrug", f"Summary.\n\n{blk}\n\nSource."), True),
+             ("entry named for another form", ent("zzdrug (oral)", f"Summary.\n\n{blk}"), False),
+             ("unlabeled block in a two-form entry", ent("zzdrug", f"Summary.\n\n{other}\n\n{blk}", ("Zzbrand", "Zzoral")), False),
+             ("block labeled with another form", ent("zzdrug", f"Form: topical\n{blk}\n\nForm: oral\n{other}"), False),
+             ("entry that only names the drug", ent("zzdrug", "Zzbrand is mentioned on another FAA page."), False),
+             ("entry for another drug with the same values", ent("yydrug", f"Summary.\n\n{blk}", ("Yybrand",)), False)]
+    for what, m, want in cases:
+        if mg_link_ok(x, m)[0] != want:
+            bad.append(f"link rule got {what} wrong")
+    page_ok = [([(c, l) for c, l in mg_want(x).items()], [], "")]
+    if mg_compare(page_ok, [x]):
+        bad.append("comparator failed a correct row")
+    w = mg_want(x); w2 = {**w, "wait": [l.replace("24 hours", "12 hours") for l in w["wait"]]}
+    for what, rows in (("a changed word", [([(c, l) for c, l in w2.items()], [], "")]), ("a missing row", []),
+                       ("text added to a row", [([(c, l) for c, l in w.items()], [], "Recommended")])):
+        if not mg_compare(rows, [x]):
+            bad.append(f"comparator missed {what}")
+    if mg_cell_lines(mg_wait_html(r0["wait"])) != w["wait"]:
+        bad.append("the wait cell does not read back as the FAA's lines")
+    return bad
+
+def mg_check():
+    """--check: the built MedGuide page shows exactly the pinned rows, every link passes the form rule, our wording
+    has no dash, and the medication list links the page once. Returns the number of problems."""
+    bad = [f"CONTROL {b}" for b in mg_controls()]
+    try:
+        with open(MG_FILE, encoding="utf-8") as f:
+            d = json.load(f)
+    except (OSError, ValueError) as x:
+        print("MedGuide: cannot read", MG_FILE, x); return 1
+    unusable = mg_problems(d)
+    bad += unusable or mg_dates_problems(d)
+    p = os.path.join(OUT, MG_PATH.lstrip("/"))
+    try:
+        doc = open(p, encoding="utf-8").read()
+    except FileNotFoundError:
+        doc = None; bad.append(f"MISSING {p}")
+    if doc is not None and not unusable:
+        xs = mg_rows(d)
+        bad += mg_compare(mg_page_rows(doc), xs)
+        for x in xs:
+            for m in mg_links(x):
+                ok, why = mg_link_ok(x, m)
+                if not ok or not os.path.exists(os.path.join(OUT, "faa-medications", slugs[m["genericName"]] + ".html")):
+                    bad.append(f"link {x['g']} -> {m['genericName']}: {why or 'page missing'}")
+        if "—" in doc:
+            bad.append("an em dash is on the page")
+        ours = re.sub(r'<div class="mg-v" data-c="[a-z]+">[\s\S]*?</div>| data-k="[^"]*"', "", doc)   # FAA cells and their filter keys
+        if "–" in ours:
+            bad.append("an en dash is in our own wording")
+        for want in (MG_FAA_DATE_TEXT, iso_nice(MG_CAPTURED), iso_nice(MG_ROWS_CHECKED), f"version {MG_VERSION}", MG_URL):
+            if e(want) not in doc:
+                bad.append(f"the page does not show {want!r}")
+    # Our own wording: the condition pages' rules (scripts/check-condition-pages.py, OUR OWN WORDS) and the title and
+    # description lengths every lookup page keeps.
+    banned = ["instead", "stricter", "easier", "harder", "better", "worse", "faster", "slower", "than the", "should",
+              "recommend", "you need", "you must", "qualify", "eligible", "disqualif", "pass", "fail", "approved", "approval"]
+    n = len((d.get("rows") or []))
+    for where, s in (("name", MG_NAME), ("title", MG_TITLE), ("description", MG_DESC.format(n=n)), ("h1", MG_H1),
+                     ("lead", MG_LEAD.format(n=n)), ("column labels", " ".join(MG_COLS)), ("fine print", MG_FINE),
+                     ("source box", MG_METHOD), ("no-match line", re.sub(r"<[^>]+>", "", MG_NONE)), ("link label", MG_OUR),
+                     ("hub line", MG_HUB)):
+        if re.search("—|–|--", s):
+            bad.append(f"our {where} uses a dash: {s!r}")
+        for w in banned:
+            if re.search(r"\b" + re.escape(w), s.lower()):
+                bad.append(f"our {where} uses {w!r}: {s!r}")
+    if len(MG_TITLE) > 60 or len(MG_DESC.format(n=n)) > 155:
+        bad.append(f"title {len(MG_TITLE)} chars (max 60), description {len(MG_DESC.format(n=n))} chars (max 155)")
+    hub = os.path.join(OUT, "faa-medications", "index.html")
+    try:
+        n_hub = open(hub, encoding="utf-8").read().count(f'href="{MG_PATH}"')
+    except FileNotFoundError:
+        n_hub = 0
+    if n_hub != 1:
+        bad.append(f"the medication list links the MedGuide table {n_hub} times, not once")
+    for b in bad:
+        print("MEDGUIDE", b)
+    print(f"check: MedGuide table, {len(d.get('rows') or [])} pinned rows, {len(bad)} problem(s)")
+    return len(bad)
 
 # ---------------------------------------------------------------- AMEs
 STATES = {"AK": "Alaska", "AL": "Alabama", "AR": "Arkansas", "AZ": "Arizona", "CA": "California", "CO": "Colorado",
@@ -1528,14 +2054,19 @@ def check():
         print("MISSING or unreadable", ZIP_JSON); zf, nbad = [], nbad + 1
     print(f"check: {len(near)} near-me rows of {total} listings ({sum(1 for r in near if r[7] is None)} with no position: "
           f"{'; '.join(none) or 'none'}), {len(zf) // 3} ZIP points, {nbad} problem(s)")
-    return 1 if bad or cbad or nbad else 0
+    mbad = mg_check()
+    return 1 if bad or cbad or nbad or mbad else 0
 
 def main():
     if args.check:
         sys.exit(check())
+    medguide = mg_load()   # fails closed BEFORE anything is deleted or written
+    if "medguide" in slugs.values():
+        sys.exit("MedGuide table: a medication page is already named medguide.html")
     for d in ("faa-medications", "faa-conditions", "aviation-medical-examiners"):
         shutil.rmtree(os.path.join(OUT, d), ignore_errors=True)
     urls = [(med_index(), "0.8")]
+    urls.append((mg_page(medguide), "0.7"))
     urls += [(med_page(m), "0.6") for m in MEDS]
     urls.append((cond_index(), "0.8"))
     urls += [(cond_page(cp), "0.7") for cp in CPAGES]

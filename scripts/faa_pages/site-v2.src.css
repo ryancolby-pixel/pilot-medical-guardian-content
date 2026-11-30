@@ -435,3 +435,48 @@ body:has(#lk-f:not(:placeholder-shown)) .types { display: none; }
 .app-block .app-line { margin: 12px 0 10px; padding-top: 10px; }
 .app-block { scroll-margin-top: calc(var(--v-nav) + var(--v-band-h) + 16px); }
 @media print { .app-block { display: none; } }
+
+/* FAA MedGuide table (/faa-medications/medguide.html, 2026-11-30): one card per FAA row on a phone, a four-column
+   row on a wide screen. Only .mg-v holds FAA text (gen_faa_pages.py --check reads it back word for word); the cell
+   labels (.mg-k), the column header (.mg-hd) and the "On this site" line (.mg-our) are ours. No colors or badges. */
+.mg-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--v-line); }
+.mg-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "d d" "c f" "w w" "o o";
+  gap: 12px var(--v-2); padding: 14px 4px 16px; border-bottom: 1px solid var(--v-line);
+  scroll-margin-top: calc(var(--v-az-top, calc(var(--v-nav) + var(--v-band-h))) + 64px); }
+.mg-row:target { background: var(--v-tint); }
+.mg-c-d { grid-area: d; } .mg-c-c { grid-area: c; } .mg-c-f { grid-area: f; } .mg-c-w { grid-area: w; } .mg-our { grid-area: o; }
+.mg-c { min-width: 0; }
+.mg-k, .mg-hd span { margin: 0 0 2px; font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--v-muted); }
+.mg-v p { margin: 0; font-size: 1rem; line-height: 1.5; color: var(--v-ink); overflow-wrap: anywhere; }
+.mg-v .mg-wl { font-size: .8125rem; color: var(--v-muted); }
+.mg-v p.mg-wl + .mg-g { margin-top: 0; }
+.mg-g { margin: 0 0 6px; font-size: 1.0625rem; font-weight: 650; line-height: 1.35; letter-spacing: -.005em; color: var(--v-ink); overflow-wrap: anywhere; }
+.mg-v .mg-b { color: var(--v-ink-2); font-size: .9375rem; }
+.mg-sep { height: 0; margin: 6px 0; border: 0; border-top: 1px dotted var(--v-line-strong); }
+.mg-tilde { border-top-style: solid; }
+.mg-wp + .mg-wp { margin-top: 2px; }
+.mg-our { margin: 0; font-size: .9375rem; line-height: 1.6; color: var(--v-ink-2); }
+.mg-our .t-k { color: var(--v-muted); margin-right: 4px; }
+.mg-our a { color: var(--v-accent); font-weight: 600; text-decoration: none; display: inline-block; padding: 4px 0; }
+.mg-our a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.mg-hd { display: none; }
+.mg { margin-top: var(--v-3); }   /* keeps the first letter clear of the fine print while the A to Z bar hides during a filter */
+.mg-end { margin-top: var(--v-4); }
+.mg-hub { margin: 0 0 var(--v-2); }
+@media (max-width: 899px) {
+  /* label and value side by side, so each wait reads as one line on a phone */
+  .mg-wp { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 0 8px; align-items: baseline; }
+  .mg-wp br { display: none; }
+  .mg-wp .mg-wl { grid-column: 1; }
+  .mg-wp .mg-wv { grid-column: 2; }
+}
+@media (max-width: 359px) { .mg-row { grid-template-columns: minmax(0, 1fr); grid-template-areas: "d" "c" "f" "w" "o"; } }
+@media (min-width: 900px) {
+  .mg-row, .mg-hd { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, .8fr) minmax(0, 1.1fr); gap: 0 var(--v-3); }
+  .mg-row { grid-template-areas: "d c f w" "o c f w"; grid-template-rows: auto 1fr; }
+  .mg-our { align-self: start; margin-top: 4px; }
+  .mg-hd { display: grid; padding: 6px 4px; }
+  .mg-hd span { margin: 0; }
+  .mg-k { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+}
+@media print { .mg-row { break-inside: avoid; } .mg-hd { display: none; } .mg-k { position: static; width: auto; height: auto; margin: 0; clip: auto; } }
