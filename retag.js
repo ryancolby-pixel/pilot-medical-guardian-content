@@ -13,11 +13,13 @@
  * On a Mac it also points links that name no platform at the Mac App Store listing.
  *
  * PRIVACY
- * It reads only this page's address, document.referrer and the browser's user agent, inside the
- * browser. Nothing is sent anywhere: no request, no beacon, no image, no cookie. To carry a visit's
- * source from the landing page to the page where the visitor taps Download, it keeps one short token
- * (like 'web-post-site-1' or 'search') in sessionStorage, which stays in this browser tab and is gone
- * when the tab closes. pt is never touched: without it ASC collects nothing.
+ * It reads only this page's address, document.referrer, the browser's user agent and touch support,
+ * and its own sessionStorage token, all inside the browser. The script sends nothing: no request, no
+ * beacon, no image, no cookie. To carry a visit's source from the landing page to the page where the
+ * visitor taps Download, it keeps one short token (like 'web-post-site-1' or 'search') in
+ * sessionStorage, which stays in this browser tab and is gone when the tab closes. The only thing that
+ * leaves the page is the App Store link the visitor taps, carrying that token as its ct.
+ * pt is never touched: without it ASC collects nothing.
  *
  * WHERE IT LOADS
  * Every generated page (scripts/gen_faa_pages.py, page()) and every hand-written page that loads the

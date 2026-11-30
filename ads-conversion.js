@@ -18,8 +18,9 @@
  *
  * GOOGLE'S PART ONLY (11/30). The App Store link tagging that used to live here (the ct token from
  * a Google ad, utm_source, Aero Crew News, AI assistants or a search referrer, and the Mac listing)
- * moved to /retag.js, which makes no network calls and loads on every page. This file loads only on
- * the pages that still load the Google tag, right before /retag.js. Do not copy token rules back here.
+ * moved to /retag.js, which makes no network calls. /retag.js loads on every generated page and on
+ * every page that loads this file. This file loads only on the pages that still load the Google tag,
+ * right before /retag.js. Do not copy token rules back here.
  */
 (function () {
   'use strict';
