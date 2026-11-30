@@ -170,6 +170,12 @@ From main `a7906cf0` / mac-companion `756f57ee` (Debug builds; the Mac one built
 - **Website (same claims, image refresh only):** `mac-medxpress.webp` (Features, from slot 1), the homepage hero
   `devices-home*.webp` (Mac + iPad + iPhone Home, 243 days on all three) and Features `home.webp` (243, to match the hero);
   cache keys `?v=20261130`. Alt text re-read: still accurate.
+- **ASC: uploaded 11/30** (Ryan in chat: "You can upload there when done"), via the Media Manager. iOS 2.5.2: slot 3 replaced on
+  iPhone with Dynamic Island (large display, `iphone-69-v2`), iPhone Duo (`duo-inner-v2`) and iPad 13" (`ipad-v2`); macOS 1.4.2:
+  all 8 replaced. App previews, header asset and every text field untouched; nothing submitted. Old screenshots stay in the
+  Asset Library. Media Manager tips: Remove asks for a confirm; an upload lands LAST; reorder with the keyboard (focus the
+  tile, Space, one arrow per step with a pause between, Space), mouse drags do not register; the Mac upload field is
+  re-created after every file, so look it up again before each upload.
 
 ### 2026-11-22 (later) — iOS 2.5.0 / Mac 1.4.0: demo AME renamed; slots 5 and 6 re-taken on all four sets, uploaded to ASC
 From `inapp-fill-ios` 0abf287e / `inapp-fill-mac` cbfd1361 (Support; Ryan: "upload them to ASC", confirmed in this session).
