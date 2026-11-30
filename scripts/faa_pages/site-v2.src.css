@@ -62,6 +62,7 @@ body.v2:not(.v2-home):not(.v2-hub) { background: var(--v-bg); color: var(--v-ink
 .v2-head h1 { font-size: var(--fs-h1); line-height: 1.12; letter-spacing: -.028em; font-weight: 700; margin: var(--v-1) 0 0; text-wrap: balance; overflow-wrap: anywhere; color: var(--v-ink); }
 .v2-sub { margin: var(--v-1) 0 0; max-width: 68ch; color: var(--v-ink-2); font-size: 1rem; }
 .v2-sub a { color: var(--v-accent); }
+.v2-sub .nw { white-space: nowrap; }   /* keeps "FAA-approved." from breaking at its hyphen */
 .v2-main { padding: var(--v-3) 0 var(--v-5); }
 .tool-band + main#main { scroll-margin-top: var(--v-az-top, calc(var(--v-nav) + var(--v-band-h))); }   /* skip link: clear the nav and the lookup band */
 
@@ -221,8 +222,8 @@ body.v2:not(.v2-home):not(.v2-hub) { background: var(--v-bg); color: var(--v-ink
 }
 
 /* Browse by type (medication hub): an index of types, two across on a phone. A type opens in place, across the
-   whole row, to its medication links (one open at a time where the browser supports details[name]). Hidden while
-   the filter has text, so the filtered rows sit right under the header. */
+   whole row, to its medication links; each opens and closes on its own (no details[name], see types_block()).
+   Hidden while the filter has text, so the filtered rows sit right under the header. */
 .types { margin: 0 0 var(--v-4); }
 .ty-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(14rem, calc(50% - 8px)), 1fr)); column-gap: var(--v-2); border-top: 1px solid var(--v-line); }
 .ty { min-width: 0; border-bottom: 1px solid var(--v-line); }

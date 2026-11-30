@@ -268,15 +268,17 @@ def filter_bar(target, empty_id, label, placeholder, total, unit):
 def tool_band(inner, hidden=False):
     return f'  <div class="tool-band"{" hidden" if hidden else ""}><div class="wrap wide">{inner}</div></div>'
 
-def head_block(crumb_html, h1, sub=None, extra=""):
-    """Opens <main id="main"> so the skip link lands on the breadcrumb and H1; the page body closes it."""
+def head_block(crumb_html, h1, sub=None, extra="", tail=""):
+    """Opens <main id="main"> so the skip link lands on the breadcrumb and H1; the page body closes it.
+    tail: a second short paragraph after the sub (the medication hub's FAA MedGuide line)."""
     s = f'<p class="v2-sub">{sub}</p>' if sub else ""
+    t = f'<p class="v2-sub">{tail}</p>' if tail else ""
     return f"""  <main id="main">
   <header class="v2-head">
     <div class="wrap wide">
       {crumb_html}
       <h1>{h1}</h1>
-      {extra if 'class="stamp"' in extra else ""}{s}{"" if 'class="stamp"' in extra else extra}
+      {extra if 'class="stamp"' in extra else ""}{s}{"" if 'class="stamp"' in extra else extra}{t}
     </div>
   </header>"""
 
@@ -566,6 +568,13 @@ MED_TYPE_RULES = [(re.compile(rx), k) for rx, k in (
     (r"nsaid|analgesic|antipyretic|cox-2", "pain"), (r"supplement|vitamin|iron|magnesium|calcium|potassium", "vitamins"))]
 MED_INDEX_LEAD = '{n} medications, <a href="#types">by type</a> and <a href="#a-z">A to Z</a>. '   # DRAFT for Ryan
 TYPES_NOTE = "My own grouping, not the FAA’s. Open a type to see its medications."                  # DRAFT for Ryan
+# The FAA's own medication list, linked, never quoted (CONTENT_PIPELINE2.md 0.6: link to the FAA, don't host). People
+# searching "faa medication list" often want it, and the hub never pointed to it. Both halves are the app's shipped
+# Medications screen wording ("About medication status", MedicationsView.swift): the "FAA-approved" sentence and the
+# "Open the FAA MedGuide" link. DRAFT for Ryan.
+MEDGUIDE = "https://www.faa.gov/ame_guide/medguide"
+MED_INDEX_FAA = ('Nothing here means a medication is <span class="nw">“FAA-approved.”</span> '
+                 f'<a href="{MEDGUIDE}" rel="noopener">Open the FAA MedGuide{I_EXT}</a>')
 unplaced_types = set()
 
 def med_type(cat):
@@ -579,7 +588,11 @@ def med_type(cat):
 
 def types_block():
     """Hub section: one entry per type (A to Z, Other last); an entry opens in place to its medications' links.
-    Names only, first brand muted, no status. Outside #dl, so the filter never counts these links twice."""
+    Names only, first brand muted, no status. Outside #dl, so the filter never counts these links twice.
+    No details[name]: one-open-at-a-time closed a long list ABOVE the tapped type, and on a phone that threw the
+    tapped header off the top of the screen (375x812 touch emulation: Allergy open, Diabetes tapped at 400 px, its
+    header landed at -698 px with scroll anchoring and -721 px without, which is iOS Safari before 27). Each type
+    opens and closes on its own; several can be open at once."""
     groups = collections.defaultdict(list)
     for m in sorted(MEDS, key=lambda x: sort_key(x["genericName"])):
         groups[med_type(m["category"])].append(m)
@@ -588,7 +601,7 @@ def types_block():
         g, b = m["genericName"], [x for x in (m.get("brandNames") or []) if not x.startswith("(")]
         return e(cap1(g)) + (f" <span>({e(b[0])})</span>" if b and "(" not in g else "")
     chips = "".join(
-        f'<details class="ty" name="ty" id="t-{k}"><summary><h3>{e(MED_TYPES[k])}</h3><span class="ty-n">{len(groups[k])}</span></summary>'
+        f'<details class="ty" id="t-{k}"><summary><h3>{e(MED_TYPES[k])}</h3><span class="ty-n">{len(groups[k])}</span></summary>'
         f'<ul class="ty-l">' + "".join(f'<li><a href="/faa-medications/{slugs[m["genericName"]]}.html">{name(m)}</a></li>' for m in groups[k])
         + "</ul></details>" for k in order)
     return (f'<section class="types" aria-labelledby="types"><h2 class="dg-h dg-h-l" id="types">Browse by type</h2>'
@@ -602,7 +615,7 @@ def no_match(id_, tail):
     return f'<p id="{id_}" class="empty" hidden><b>No match for “<span data-q></span>”.</b> {tail}</p>'
 
 # The hub's own last visible change (sitemap lastmod; PAGES_CHANGED stays for changes to every generated page).
-# 2026-11-30: Browse by type. Set it to the day a hub change goes live.
+# 2026-11-30: Browse by type and the FAA MedGuide line. Set it to the day a hub change goes live.
 MED_INDEX_CHANGED = "2026-11-30"
 
 def med_index():
@@ -627,7 +640,7 @@ def med_index():
     body += "\n" + head_block(crumb_html, "Medication list for FAA medicals", MED_INDEX_LEAD.format(n=len(MEDS)) +
                               "Every entry shows the FAA reference text the app uses, the FAA document it cites, and its date when the FAA gives one. "
                               f'In <a href="{appstore("seo-med-index")}">Pilot Medical Guardian</a>, that same reference sits next to your own medication list, free. '
-                              "Information, not advice: your AME decides.", checked_stamp(MEDS, "entry"))
+                              "Information, not advice: your AME decides.", checked_stamp(MEDS, "entry"), tail=MED_INDEX_FAA)
     body += f"""
   <div class="v2-main">
     <div class="wrap wide">
