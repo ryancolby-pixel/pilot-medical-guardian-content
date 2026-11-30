@@ -60,6 +60,9 @@ from datetime import datetime, timezone
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REGISTRY = ROOT / "source-dates.json"
+# The site's MedGuide table copies this page's rows (scripts/gen_faa_pages.py, MG_URL). A newer
+# date for it here puts that page in Re-check pending until the table is re-read.
+MEDGUIDE_URL = "https://www.faa.gov/ame_guide/medguide"
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/126.0 Safari/537.36")
 TIMEOUT = 30
@@ -259,6 +262,22 @@ def main() -> int:
         "correct it. A CDN publish reaches every installed build on its next refresh, so "
         "a correction ships the same day with no app build and no App Review.",
         "",
+    ]
+    # The site's MedGuide table is built from a pinned copy of this page's rows, not from v1/,
+    # so the entries above do not name it (reviewer 11/30).
+    if any(m[0] == MEDGUIDE_URL for m in moved):
+        report += [
+            "**The MedGuide table page too.** The site's MedGuide table "
+            "(`faa-medications/medguide.html`, built by `scripts/gen_faa_pages.py`) copies the "
+            "FAA MedGuide's rows word for word. Once the new date is committed to "
+            "`source-dates.json`, that page "
+            "shows a Re-check pending line in place of its \"All N rows\" claim, and the deploy "
+            "goes on. It clears only after the table itself is re-read (docs repo "
+            "`content/audit/2026-10-05-medguide/README.md`) and the pinned file, `MG_*` and "
+            "`MG_USE_SEEN` are updated together.",
+            "",
+        ]
+    report += [
         "**Do not bulk-update the dates to silence this.** The registry is the memory of "
         "what we have actually read. Re-seeding without reading is how this check becomes "
         "the thing it was built to prevent.",

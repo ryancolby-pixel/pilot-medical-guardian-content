@@ -142,10 +142,14 @@
       if (none) { none.hidden = n > 0; var w = none.querySelector('[data-q]'); if (w) w.textContent = inp.value.trim(); }
       if (az) az.hidden = !!q;
     }
+    /* data-enter="stay" (MedGuide table): a row has no link or several, so the first link can be another drug's page.
+       There Enter (Done on a phone keyboard) only closes the keyboard; the list is already filtered. */
+    var stay = root.getAttribute('data-enter') === 'stay';
     inp.addEventListener('input', run);
     inp.addEventListener('keydown', function (e) {
       var f = first();
-      if (e.key === 'Enter' && f && inp.value) { e.preventDefault(); location.href = f.href; }
+      if (e.key === 'Enter' && stay) { e.preventDefault(); inp.blur(); }
+      else if (e.key === 'Enter' && f && inp.value) { e.preventDefault(); location.href = f.href; }
       else if (e.key === 'ArrowDown' && f) { e.preventDefault(); f.focus(); }
       else if (e.key === 'Escape') { inp.value = ''; run(); }
     });
