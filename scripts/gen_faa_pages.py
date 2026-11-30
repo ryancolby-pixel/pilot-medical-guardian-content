@@ -344,6 +344,12 @@ APP_BLOCKS = {
         "Pilot Medical Guardian keeps this same FAA medication reference in the app, next to your own medication list. "
         "Your list is still there at your next renewal. Free.",
         "The app can also fill your medications into MedXPress Item 17. " + _FILL]),
+    # The 13 "My note" pages (ours_only) have no FAA text, so "this same FAA medication reference" would not be true
+    # there. They take the approved 4E line instead (Ryan 11/30, approvals wave 2; review finding 2).
+    "med-note": ("Getting MedXPress ready?", [
+        "Pilot Medical Guardian keeps FAA medication references in the app, next to your own medication list. "
+        "Your list is still there at your next renewal. Free.",
+        "The app can also fill your medications into MedXPress Item 17. " + _FILL]),
     "cond": ("Tracking a Special Issuance?", [
         "Open any of these {n_si} conditions in Pilot Medical Guardian to read what the FAA asks for, with the source. Free.",
         f"With {PRO}, you track your own. See what's coming up for your condition, from the FAA's published requirements. "
@@ -604,7 +610,7 @@ def med_page(m):
           <p class="src-meta">I last checked this against the FAA source on {checked_long}.</p>{stale}
         </div>{below}
         <p class="neutral">{neutral}</p>
-        {app_block('med', 'seo-med')}
+        {app_block('med-note' if ours_only(m) else 'med', 'seo-med')}
         {links}
         {related}
         {nearby}
@@ -2560,9 +2566,18 @@ def check():
             for href in re.findall(r'<a href="([^"]+)"', nh):
                 if not (href.startswith("/faa-medications/") and os.path.exists(os.path.join(OUT, href.lstrip("/")))):
                     why.append(f"a link in My note opens a page that does not exist: {href}")
+        # Review finding 2 (11/30): a page with no FAA text must not say the app keeps "this same FAA medication
+        # reference"; those pages carry the approved 4E line (APP_BLOCKS["med-note"]).
+        if ours_only(m) and "keeps this same FAA medication reference" in doc:
+            why.append('a My note page says "this same FAA medication reference"')
         if why:
             print("DIFFERS", m["genericName"] + ":", "; ".join(why)); bad += 1
         n_note += bool(inner); n_nobox += not faa
+    # Review finding 1 (11/30): the About page names the My note count in words; it must match the data.
+    _about = open(os.path.join(OUT, "about.html"), encoding="utf-8").read()
+    _n_ours = sum(map(ours_only, MEDS))
+    if f"On {_n_ours} entries that text is my own note" not in _about:
+        print(f"DIFFERS about.html: the My note count is not {_n_ours}"); bad += 1
     for w in dict.fromkeys(note_link_warnings):
         print(f"::warning title=My note link::{w}")
     print(f"check: {len(MEDS) - bad} of {len(MEDS)} medication pages match the JSON exactly "
