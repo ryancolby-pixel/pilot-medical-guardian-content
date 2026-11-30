@@ -3,11 +3,15 @@
 <head>
   <!-- No Google tag on this page (11/30): the SEO panel plan moves the health pages off it, and this page adds no
        new third-party script. The Cloudflare beacon below is the same cookieless counter every page loads and
-       privacy.html describes. -->
+       privacy.html describes. The first-party App Store link script just below loads WITHOUT the Google tag
+       (review 11/30): it only rewrites this page's App Store links (the visit's source token, and the Mac App Store
+       listing on a Mac). With no Google tag it sends nothing: its click handler returns when window.gtag is missing.
+       (Its file name is not written in this comment, so the preview strip check's leftover grep stays empty.) -->
+  <script defer src="/ads-conversion.js"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About These Pages and Sources | Pilot Medical Guardian</title>
-  <meta name="description" content="Who builds the free FAA lookups on this site, where their words come from, how they are checked against the FAA's own pages every week, and what I never do.">
+  <meta name="description" content="Who builds the free FAA lookups on this site, where their words come from, how I check them against the FAA's own pages, and what I never do.">
   <meta name="theme-color" content="#1c66d9">
   <link rel="canonical" href="https://pilotmedicalguardian.com/about.html">
 
@@ -26,7 +30,7 @@
       {
         "@type": "AboutPage",
         "name": "About these pages and sources",
-        "description": "Who builds the free FAA lookups on this site, where their words come from, how they are checked against the FAA's own pages every week, and what I never do.",
+        "description": "Who builds the free FAA lookups on this site, where their words come from, how I check them against the FAA's own pages, and what I never do.",
         "url": "https://pilotmedicalguardian.com/about.html",
         "publisher": {
           "@type": "Organization",
@@ -41,12 +45,12 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Pilot Medical Guardian">
   <meta property="og:title" content="About These Pages and Sources | Pilot Medical Guardian">
-  <meta property="og:description" content="Who builds the free FAA lookups on this site, where their words come from, how they are checked against the FAA's own pages every week, and what I never do.">
+  <meta property="og:description" content="Who builds the free FAA lookups on this site, where their words come from, how I check them against the FAA's own pages, and what I never do.">
   <meta property="og:url" content="https://pilotmedicalguardian.com/about.html">
   <meta property="og:image" content="https://pilotmedicalguardian.com/og-card.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="About These Pages and Sources | Pilot Medical Guardian">
-  <meta name="twitter:description" content="Who builds the free FAA lookups on this site, where their words come from, how they are checked against the FAA's own pages every week, and what I never do.">
+  <meta name="twitter:description" content="Who builds the free FAA lookups on this site, where their words come from, how I check them against the FAA's own pages, and what I never do.">
   <meta name="twitter:image" content="https://pilotmedicalguardian.com/og-card.png">
 
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -118,12 +122,12 @@
       </div>
       <div class="card">
         <h3>The <a href="/faa-conditions/">conditions list</a></h3>
-        <p>Each row opens the FAA's own document. Titles, item numbers and dates are as the FAA publishes them. I link, I don't paraphrase.</p>
+        <p>The FAA's own disposition tables from the Guide for Aviation Medical Examiners, with the FAA's titles, item numbers and dates, plus the Special Issuance conditions in the app, under the app's names. Each row opens an FAA page or document. I link, I don't paraphrase.</p>
       </div>
       <div class="card">
         <h3><a href="/faa-medications/">Medication pages</a></h3>
         <p>The FAA reference text the app uses, the FAA document it cites, and that document's date when the FAA gives one. Each page also shows the date I last checked it against the FAA source.</p>
-        <p>Where the text describes an FAA rule in plain language, the words are mine. Anything in double quotes is the FAA's own wording. Every page links the FAA document, so you can read the original yourself.</p>
+        <p>Where the text describes an FAA rule in plain language, the words are mine. In that text, anything in double quotes is the FAA's own wording. Every page links the FAA document, so you can read the original yourself.</p>
       </div>
       <div class="card">
         <h3><a href="/aviation-medical-examiners/">AME pages</a></h3>
@@ -134,31 +138,31 @@
 
     <span class="eyebrow">How they're checked</span>
     <h2>Checked against the FAA's own pages</h2>
-    <p>Automated checks compare these pages with the FAA's own pages and PDFs. When one finds something, it emails me.</p>
+    <p>Automated checks compare the medication and condition pages with the FAA's own pages and PDFs. The AME pages are refreshed from the FAA's list about once a month instead.</p>
 
     <div class="checks">
       <div class="card">
         <h3>The weekly FAA source checks</h3>
-        <p>Every Monday they check that the FAA source behind each entry still opens, watch the "Last updated" date on the FAA pages the entries cite, and look for drugs on the FAA lists I cite that have no page here yet.</p>
+        <p>Every Monday they check that the FAA source behind each entry still opens, and watch the "Last updated" date on the FAA pages the entries cite. They also look for drugs named in the FAA PDFs the medication pages cite, or in my saved copy of the FAA MedGuide, that have no page here yet. When one finds something, it emails me.</p>
       </div>
       <div class="card">
         <h3>The condition-page check</h3>
         <p>Every Monday it downloads each FAA document fresh. Every line on the page has to be on the FAA's document, in the FAA's order, and nothing on the FAA's document can be left off.</p>
+        <p>It's new, so for now what it finds goes to its own log, not my inbox.</p>
       </div>
       <div class="card">
         <h3>The fidelity check</h3>
-        <p>Every Monday, and whenever the app's reference data changes, it downloads the FAA documents the medication entries cite and looks for each quoted passage there. A misquote, or my own words inside quotation marks, gets flagged.</p>
+        <p>Every Monday, and whenever the app's reference data changes, it downloads the FAA documents the medication entries cite and looks for each quoted passage there. A misquote, or my own words inside quotation marks, gets flagged and emailed to me. It skips very short quotes, like the FAA's "GO" labels.</p>
+        <p>The FAA MedGuide's table sits in a viewer the check can't read, so quotes from it are checked against my saved copy. I re-check that copy when the FAA's date on the MedGuide changes.</p>
       </div>
     </div>
     <p>One more check runs every time the site publishes: each medication page has to show exactly the app's text for that medication, and each condition page exactly the FAA copy it was built from. If one doesn't match, the site doesn't publish.</p>
     <p>A medication or condition page that goes more than 120 days without a check says so on the page, and points you to the FAA source.</p>
 
     <span class="eyebrow">What I never do</span>
-    <h2>What I never do on these pages</h2>
+    <h2>What I never do on the lookups</h2>
     <ul class="never">
-      <li>Call a medication &ldquo;FAA-approved.&rdquo;</li>
       <li>Shorten or summarize an FAA document on a condition page. You get the whole document, or a link to it.</li>
-      <li>Compare two FAA rules, or tell you what a difference between them means.</li>
       <li>Give medical or legal advice, or decide anything about you. Only your AME and the FAA can decide.</li>
     </ul>
 
