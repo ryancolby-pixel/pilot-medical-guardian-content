@@ -7,7 +7,8 @@
  * the download there instead of under the page token. Precedence, highest first:
  *   1. A Google ad click (gclid, gbraid or wbraid in the address) -> 'google-ads'
  *   2. utm_source in the landing address  -> 'web-<source>', e.g. web-post-site-1 (AI tools -> 'web-ai')
- *   3. A mapped referring site            -> its token: 'web-acn' (Aero Crew News), 'web-ai' (AI assistants)
+ *   3. A mapped referring site            -> its token: 'web-acn' (Aero Crew News), 'web-ai' (AI assistants),
+ *                                            'web-links' (the December link outreach sites, pooled)
  *   4. Arrived from an organic search     -> a 'web-' token becomes 'seo-' ('seo-' tokens are already right)
  *   5. Anything else                      -> the token the page was written with, untouched
  * On a Mac it also points links that name no platform at the Mac App Store listing.
@@ -49,9 +50,20 @@
   // 11/29 later: also Microsoft 365 Copilot, Copilot in Edge's sidebar, Meta AI, Grok, DeepSeek, Mistral and You.com.
   var AI_HOST = /(^|\.)(copilot\.microsoft\.com|copilot\.cloud\.microsoft|m365\.cloud\.microsoft|edgeservices\.bing\.com|chatgpt\.com|chat\.openai\.com|perplexity\.ai|gemini\.google\.com|claude\.ai|meta\.ai|grok\.com|chat\.deepseek\.com|chat\.mistral\.ai|you\.com)$/i;
   var AI_UTM = /^(chatgpt|openai|perplexity|copilot|gemini|claude|meta\.ai|grok|deepseek|mistral|you\.com)/i;
+  // 11/30 (Hub, link outreach Dec 8 to 12): the 7 sites asked to link a free page here. They pool
+  // into ONE token, web-links, because each alone would sit under Apple's 5-download floor. Two of
+  // the 7 are EAA chapters, which all live on chapters.eaa.org, and a browser sends only the host,
+  // so a visit from any EAA chapter page pools here too. Each name is anchored to the whole domain,
+  // (^|\.)name$: www. and other subdomains match, suu.edu.evil.com and notsuu.edu do not.
+  // LAST in REFERRER_CT on purpose, so Aero Crew News and the AI assistants are always decided
+  // first. Like every referrer rule it runs before the search rule; that is safe because no search
+  // engine uses any of these domains. Ad clicks and utm_source are settled before any referrer
+  // rule, so this never overrides them.
+  var LINK_HOST = /(^|\.)(chapters\.eaa\.org|suu\.edu|michiganflyers\.org|uca\.edu|flyhaa\.com|usaviationacademy\.com)$/i;
   var REFERRER_CT = [
     [/(^|\.)aerocrewnews\.com$/i, 'web-acn'],
-    [AI_HOST, 'web-ai']
+    [AI_HOST, 'web-ai'],
+    [LINK_HOST, 'web-links']
   ];
 
   // The referring host, or null when there is none or it is this site (internal navigation).
