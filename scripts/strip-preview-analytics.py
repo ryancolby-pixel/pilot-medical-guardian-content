@@ -1,8 +1,10 @@
 """Strip analytics from a PREVIEW COPY of the site (never the repo itself) before a QA deploy (11/27).
-Every page carries the Google Ads tag and the Cloudflare Web Analytics beacon, so QA page loads on a
-preview count as real visits. Usage: copy the site to a scratch dir (rsync, excluding .git and scripts/),
-then: python3 -I scripts/strip-preview-analytics.py <copy-dir>; rm <copy-dir>/ads-conversion.js;
-grep -rlE "googletagmanager|gtag[(]|cloudflareinsights|ads-conversion" <copy-dir> must print nothing."""
+Every page carries the Cloudflare Web Analytics beacon and the hand-written pages also carry the Google Ads
+tag, so QA page loads on a preview count as real visits. Usage: copy the site to a scratch dir (rsync,
+excluding .git and scripts/), then: python3 -I scripts/strip-preview-analytics.py <copy-dir>;
+rm <copy-dir>/ads-conversion.js;
+grep -rlE "googletagmanager|gtag[(]|cloudflareinsights|ads-conversion" <copy-dir> must print nothing.
+/retag.js stays in the copy on purpose: it makes no network calls, and it is what tags the App Store links."""
 import re, sys, pathlib
 root = pathlib.Path(sys.argv[1])
 pat = re.compile(r'[ \t]*<script\b([^>]*)>(.*?)</script>[ \t]*\n?', re.S | re.I)

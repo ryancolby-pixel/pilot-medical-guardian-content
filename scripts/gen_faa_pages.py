@@ -114,6 +114,14 @@ GTAG = """  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18
     gtag('config', 'AW-18408761824');
   </script>
   <script defer src="/ads-conversion.js"></script>"""
+# The Google tag is opt-in (page(..., gtag=True)) and no generated page opts in. The AME pages dropped it 11/30 with
+# the near-me finder (it reads location); the medication and condition pages dropped it 11/30 too (Ryan, approvals
+# list item 6.4), because their addresses name a health topic. App Store link tagging (ct from a Google ad,
+# utm_source, Aero Crew News, AI assistants, search; the Mac listing) lives in /retag.js: no network calls, no
+# cookies. It loads on every generated page, and patch_shell() adds it to any static page that loads Google's part.
+NO_GTAG = "  <!-- No Google tag on this page. App Store links are tagged by /retag.js, which makes no network calls and sets no cookies. -->"
+ADS_TAG = '  <script defer src="/ads-conversion.js"></script>'
+RETAG_TAG = '  <script defer src="/retag.js"></script>'
 CF = """  <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "35d3d8be8292443fa9f3a2235ccc7aea"}'></script>"""
 
 def appstore(ct):
@@ -193,12 +201,13 @@ def footer(extra=""):
     <div class="foot-bottom"><p>&copy; 2026 YellowArc LLC &middot; Pilot Medical Guardian</p><p>Not affiliated with or endorsed by the FAA.</p><p class="foot-legal"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></p>{extra}</div>
   </footer>"""
 
-def page(path, title, desc, body, ld, ct, current=None, lastmod=None, gtag=True):
+def page(path, title, desc, body, ld, ct, current=None, lastmod=None, gtag=False):
     canonical = SITE + path.replace("index.html", "")
     doc = f"""<!doctype html>
 <html lang="en">
 <head>
-{GTAG if gtag else "  <!-- No Google tag on the AME pages: the near-me finder reads location (Ryan 11/30, 'Yes, drop the tag'). -->"}
+{GTAG if gtag else NO_GTAG}
+{RETAG_TAG}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{e(title)}</title>
@@ -1345,6 +1354,11 @@ def patch_shell():
         # (c) CSS cache keys
         s = re.sub(r'/site\.css\?v=[^"]*"', f'/site.css?v={SITE_CSS_V}"', s)
         s = re.sub(r'/site-home\.css\?v=[^"]*"', f'/site-home.css?v={HOME_CSS_V}"', s)
+        # (c2) a page that loads Google's part (the Google Ads click count) also loads /retag.js, the tag-free
+        #      App Store link tagging that moved out of it 11/30; without it a utm, AI or Aero Crew News visit
+        #      would file under the page token. Adds the line only when it is missing, so it is idempotent.
+        if ADS_TAG in s and RETAG_TAG not in s:
+            s = s.replace(ADS_TAG, ADS_TAG + "\n" + RETAG_TAG, 1)
         # (d) skip link to <main id="main">
         if re.search(r"<main(?![^>]*\sid=)[^>]*>", s) and 'id="main"' not in s:
             s = re.sub(r"<main(?![^>]*\sid=)([^>]*)>", r'<main\1 id="main">', s, count=1)
