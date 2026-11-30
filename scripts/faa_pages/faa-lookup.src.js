@@ -69,9 +69,11 @@
         return;
       }
       last = q;
+      /* FAA conditions: x[3], when there, is the page on this site that copies that FAA document word for word
+         (ADHD); it opens here, with no faa.gov tag. Otherwise x[2] is the faa.gov page. */
       var G = [
         ['Medications', find(IDX.m, q, 6), function (x, n) { return opt(n, '/faa-medications/' + x[2] + '.html', cap(x[0]), x[1], false); }],
-        ['FAA conditions', find(IDX.c, q, 5), function (x, n) { return opt(n, x[2].indexOf('http') === 0 ? x[2] : 'https://www.faa.gov/' + x[2], x[0], x[1], true); }],
+        ['FAA conditions', find(IDX.c, q, 5), function (x, n) { return x[3] ? opt(n, x[3], x[0], x[1], false) : opt(n, x[2].indexOf('http') === 0 ? x[2] : 'https://www.faa.gov/' + x[2], x[0], x[1], true); }],
         ['Examiners by town', find(IDX.t, q, 5), function (x, n) { return opt(n, '/aviation-medical-examiners/' + x[2] + '.html#q=' + encodeURIComponent(x[0]), x[0] + ', ' + x[1], x[3] + (x[3] === 1 ? ' examiner' : ' examiners'), false); }]
       ];
       var h = '', n = 0;

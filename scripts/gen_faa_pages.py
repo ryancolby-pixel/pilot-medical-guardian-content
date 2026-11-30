@@ -633,6 +633,7 @@ def cond_index():
 # description, h1, lead, block labels and the page furniture below. Rules: docs repo CONTENT_PIPELINE2.md,
 # "Public condition pages". Fidelity: scripts/check-condition-pages.py (fresh fetch, every line on its source,
 # nothing on the FAA document left off). The hub rows still open faa.gov; the hub's note links these pages.
+# The lookup opens the page for a condition whose FAA document it copies (write_index, 11/30).
 _CP_DIR = os.path.join(SRC, "condition-pages")
 CPAGES = ([json.load(open(os.path.join(_CP_DIR, f), encoding="utf-8")) for f in sorted(os.listdir(_CP_DIR)) if f.endswith(".json")]
           if os.path.isdir(_CP_DIR) else [])
@@ -1106,12 +1107,22 @@ def ame_index():
 def write_index():
     m = [[x["genericName"], ", ".join(x.get("brandNames") or []), slugs[x["genericName"]]]
          for x in sorted(MEDS, key=lambda x: sort_key(x["genericName"]))]
+    # 11/30: a condition whose FAA document a condition page copies word for word (ADHD: the AME Guide's ADHD page)
+    # opens that page from the lookup, as x[3]. x[2] stays the faa.gov path, so a cached older faa-lookup.js still
+    # opens faa.gov, never a broken link.
+    copied = {}
+    for cp in CPAGES:
+        for b in cp["blocks"]:
+            copied.setdefault(b["url"].rstrip("/"), cpage_url(cp))
+    def cond(name, sub, url):
+        x = [name, sub, url.replace("https://www.faa.gov/", "")]
+        return x + [copied[url.rstrip("/")]] if url.rstrip("/") in copied else x
     c = []
     for d in sorted(DISPO, key=lambda x: sort_key(x["title"])):
         item_s, _ = dispo_meta(d)
-        c.append([d["title"], item_s or "FAA disposition table", d["envelope"]["sourceURL"].replace("https://www.faa.gov/", "")])
+        c.append(cond(d["title"], item_s or "FAA disposition table", d["envelope"]["sourceURL"]))
     for s in sorted(SI, key=lambda x: sort_key(x["displayName"])):
-        c.append([s["displayName"], "Special Issuance", s["envelope"]["sourceURL"].replace("https://www.faa.gov/", "")])
+        c.append(cond(s["displayName"], "Special Issuance", s["envelope"]["sourceURL"]))
     cnt = collections.Counter()
     for st, v in ame_by_state.items():
         for city, _ in v:
