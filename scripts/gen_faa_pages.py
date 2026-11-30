@@ -542,9 +542,17 @@ def med_index():
                         f'<span class="d-r">{e(m["category"])}</span></a></li>')
         secs.append(f'<section class="dg" data-group id="l-{"num" if L == "#" else L}"><h2 class="dg-h">{L}</h2><ul class="dense">{"".join(rows)}</ul></section>')
     crumb_html, crumb_ld = crumbs([("Home", "/"), ("FAA medications", None)])
-    title = f"Medication List for FAA Medicals: {len(MEDS)} Medications, A to Z"
-    desc = ("Look up a medication by brand or generic name and see the FAA reference text, the FAA source document, "
-            "and its date. Free, no account. Information, not advice.")
+    # DRAFT for Ryan (seo-copy-drafts, 11/29): aims at "faa medication list" and "faa medications". Never
+    # "approved", and never wording that makes this the FAA's own list (the 11/18 retitle's reason): the
+    # description asks the searcher's question. Not "What the FAA Says" on every entry: 12 are not named on
+    # an FAA list (their pages say "FAA AME Guide Reference"), so the title says "FAA References".
+    title = f"Pilot Medication List: FAA References for {len(MEDS)} Medications"
+    if len(title) > 60:
+        title = "Pilot Medication List: FAA References, A to Z"
+    desc = (f"Looking for an FAA medication list? Search {len(MEDS)} medications by brand or generic name and see "
+            "the FAA reference text and its source. Information, not advice.")
+    if len(desc) > 155:
+        desc = desc.replace(f"Search {len(MEDS)} medications", "Look up a medication")
     body = tool_band(filter_bar("dl", "dl-none", "Filter medications by brand or generic name", "Filter by brand or generic name", len(MEDS), "medications"))
     body += "\n" + head_block(crumb_html, "Medication list for FAA medicals",
                               "Every entry shows the FAA reference text the app uses, the FAA document it cites, and its date when the FAA gives one. "
