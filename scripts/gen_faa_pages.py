@@ -70,6 +70,7 @@ def iso_short(iso):
 def checked_stamp(items, what):
     # Index-page stamp, worded by Ryan 11/21 ("FAA sources checked [date range]. Dates on individual
     # entries when the FAA provides one."), shown as its own line under the H1 so it reads at a glance.
+    # The "How I check them" link to /about.html (11/30, SEO panel plan week 2) is a DRAFT link label for Ryan's read.
     ds = sorted(x["envelope"]["lastVerified"][:10] for x in items)
     lo, hi = ds[0], ds[-1]
     if lo == hi:
@@ -79,7 +80,8 @@ def checked_stamp(items, what):
     else:
         rng = f"{iso_nice(lo)} to {iso_nice(hi)}"
     return (f'<p class="stamp"><svg class="stamp-i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>'
-            f'<span><strong>FAA sources checked {rng}.</strong> Dates on individual entries when the FAA provides one.</span></p>')
+            f'<span><strong>FAA sources checked {rng}.</strong> Dates on individual entries when the FAA provides one. '
+            f'<a href="/about.html">How I check them</a></span></p>')
 def cap1(s): return s[:1].upper() + s[1:]
 def sort_key(s):
     s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
@@ -135,7 +137,8 @@ APP_LINKS = [("/autofill.html", "MedXPress autofill steps"),
              ("/windows.html", "Autofill on a Windows PC"),
              ("/faa-medxpress-app.html", "MedXPress autofill app")]
 SITE_LINKS = [("/features.html", "Features"), ("/pricing.html", "Pricing"),
-              ("/whats-new.html", "What's New"), ("/faq.html", "FAQ")]
+              ("/whats-new.html", "What's New"), ("/faq.html", "FAQ"),
+              ("/about.html", "About these pages and sources")]   # 11/30 SEO panel plan: footer link label (DRAFT)
 
 # Phone menu helper, written once into every header by nav(). Without it the checkbox still opens and
 # closes the menu; with it a tap on any menu link, a tap outside the menu, or Escape closes it.
@@ -1180,6 +1183,7 @@ STATIC_SHELL = {
     "faa-medxpress-app.html": ("seo-mxapp", "guides"), "medxpress-checklist.html": ("seo-checklist", "guides"),
     "medxpress-guide.html": ("seo-mxguide", "guides"), "special-issuance.html": ("seo-si", "guides"),
     "windows.html": ("windows-page", "guides"),
+    "about.html": ("web-about", None),   # 11/30 "About these pages and sources" (hand-written; no Google tag)
 }
 HUBS = {"features.html", "lookups.html", "guides.html", "pricing.html", "faq.html"}
 
