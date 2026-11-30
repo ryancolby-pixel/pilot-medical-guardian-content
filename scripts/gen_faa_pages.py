@@ -31,7 +31,7 @@ ap.add_argument("--check", action="store_true", help="verify built pages against
 args = ap.parse_args()
 SRC, OUT = args.src, args.out
 SITE = "https://pilotmedicalguardian.com"
-V = "20261129e"   # cache-buster for site-v2.css, faa-lookup.js, index JSON
+V = "20261130a"   # cache-buster for site-v2.css, faa-lookup.js, index JSON
 SITE_CSS_V = "20261129a"   # cache-buster for /site.css on every page (static pages via patch_shell)
 HOME_CSS_V = "20261127q"   # cache-buster for /site-home.css (home, features, lookups, guides, pricing)
 
@@ -193,12 +193,12 @@ def footer(extra=""):
     <div class="foot-bottom"><p>&copy; 2026 YellowArc LLC &middot; Pilot Medical Guardian</p><p>Not affiliated with or endorsed by the FAA.</p><p class="foot-legal"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></p>{extra}</div>
   </footer>"""
 
-def page(path, title, desc, body, ld, ct, current=None, lastmod=None):
+def page(path, title, desc, body, ld, ct, current=None, lastmod=None, gtag=True):
     canonical = SITE + path.replace("index.html", "")
     doc = f"""<!doctype html>
 <html lang="en">
 <head>
-{GTAG}
+{GTAG if gtag else "  <!-- No Google tag on the AME pages: the near-me finder reads location (Ryan 11/30, 'Yes, drop the tag'). -->"}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{e(title)}</title>
@@ -896,7 +896,7 @@ def ame_state(st):
         "@type": "CollectionPage", "name": title, "description": desc,
         "url": f"{SITE}/aviation-medical-examiners/{state_slug(st)}.html",
         "isBasedOn": {"@type": "WebPage", "name": "FAA Designee Locator", "url": LOCATOR}, "numberOfItems": n}]}
-    return page(f"/aviation-medical-examiners/{state_slug(st)}.html", title, desc, body, ld, "seo-ame", "ame", AMES[0]["envelope"]["lastVerified"][:10])
+    return page(f"/aviation-medical-examiners/{state_slug(st)}.html", title, desc, body, ld, "seo-ame", "ame", max(AMES[0]["envelope"]["lastVerified"][:10], AME_CHANGED), gtag=False)
 
 # ---------------------------------------------------------------- near-me finder (AME index + every state page)
 # Concept approved by Ryan 2026-11-18 (FEEDBACK.md:88 item 1); built as the SMALL version the 11/18 review set
@@ -1076,11 +1076,12 @@ def ame_index():
         f'<span class="d-m">{e(STATES[st])}</span><span class="d-r num">{len(ame_by_state[st])}</span></a></li>'
         for st in sorted(ame_by_state, key=lambda s: STATES[s]))
     crumb_html, crumb_ld = crumbs([("Home", "/"), ("Find an AME", None)])
-    title = f"Find an FAA Aviation Medical Examiner (AME): {total:,} Listings"
-    desc = (f"Search {total:,} FAA aviation medical examiner listings by town or state, with phone numbers, classes examined, "
-            "Senior AME and HIMS training. Free, no account.")
+    # Ryan 11/30 "Yes, drop the tag" approved the finder wording: title, description, H1, privacy line.
+    title = "Aviation Medical Examiner Near Me: Find an FAA AME"
+    desc = (f"Find an FAA aviation medical examiner near you: the nearest AMEs by distance, or search {total:,} listings "
+            "by town or state. Phone numbers, Class I and HIMS.")
     body = tool_band(lookup_bar("Town, medication, or condition")) + "\n" + head_block(
-        crumb_html, "Find an aviation medical examiner",
+        crumb_html, "Find an aviation medical examiner near you",
         f'{total:,} examiner listings, {hims} of them HIMS-trained, from the <a href="{e(LOCATOR)}" rel="noopener">FAA Designee Locator</a>, retrieved {RETRIEVED}. Type a town above, or pick a state.')
     body += f"""
   <div class="v2-main">
@@ -1097,7 +1098,7 @@ def ame_index():
     ld = {"@context": "https://schema.org", "@graph": [crumb_ld, {
         "@type": "CollectionPage", "name": title, "description": desc, "url": SITE + "/aviation-medical-examiners/",
         "isBasedOn": {"@type": "WebPage", "name": "FAA Designee Locator", "url": LOCATOR}, "numberOfItems": total}]}
-    return page("/aviation-medical-examiners/index.html", title, desc, body, ld, "seo-ame", "ame", AMES[0]["envelope"]["lastVerified"][:10]), total, hims
+    return page("/aviation-medical-examiners/index.html", title, desc, body, ld, "seo-ame", "ame", max(AMES[0]["envelope"]["lastVerified"][:10], AME_CHANGED), gtag=False), total, hims
 
 # ---------------------------------------------------------------- lookup index + JS
 def write_index():
@@ -1261,6 +1262,7 @@ def patch_lookups():
 # only while it is "consistently and verifiably accurate", and Bing uses it to choose what to recrawl (index audit
 # 2026-11-29: all 674 dates were older than the pages).
 PAGES_CHANGED = "2026-11-29"
+AME_CHANGED = "2026-11-30"   # the near-me finder on the AME index and 56 state pages (visible change)
 
 def sitemap(urls):
     urls = [((u, max(lm or PAGES_CHANGED, PAGES_CHANGED)), pr) for (u, lm), pr in urls]
