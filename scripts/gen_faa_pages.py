@@ -118,7 +118,7 @@ GTAG = """  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18
 # the near-me finder (it reads location); the medication and condition pages dropped it 11/30 too (Ryan, approvals
 # list item 6.4), because their addresses name a health topic. App Store link tagging (ct from a Google ad,
 # utm_source, Aero Crew News, AI assistants, search; the Mac listing) lives in /retag.js: no network calls, no
-# cookies. It loads on every generated page, and patch_shell() adds it to any static page that loads Google's part.
+# cookies. It loads on every generated page, and patch_shell() adds it to every static page with an App Store link.
 NO_GTAG = "  <!-- No Google tag on this page. App Store links are tagged by /retag.js, which makes no network calls and sets no cookies. -->"
 ADS_TAG = '  <script defer src="/ads-conversion.js"></script>'
 RETAG_TAG = '  <script defer src="/retag.js"></script>'
@@ -866,8 +866,14 @@ def cunits(nodes):
                 else:
                     yield _plain(it["text"]); yield from cunits(it.get("sub", []))
 
+# App Store token for a condition page. The SEO panel plan (Ryan 11/30 "Yes go") pools condition page installs
+# into the conditions hub's ct=seo-conditions, so small pages clear Apple's 5-download floor together and no new
+# token is added. ADHD keeps seo-adhd: it went live 11/29 under that token (SEO_METRICS marker). Pool it too only
+# when Ryan says so.
+COND_CT = {"adhd": "seo-adhd"}
+
 def cond_page(cp):
-    slug, ct, checked = cp["slug"], "seo-" + cp["slug"], cp["checked"][:10]
+    slug, ct, checked = cp["slug"], COND_CT.get(cp["slug"], "seo-conditions"), cp["checked"][:10]
     crumb_html, crumb_ld = crumbs([("Home", "/"), ("FAA conditions", "/faa-conditions/"), (cp["name"], None)])
     stale = (TODAY - datetime.date.fromisoformat(checked)).days > STALE_DAYS
     stamp = (f'<p class="stamp"><svg class="stamp-i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>'
@@ -1354,11 +1360,18 @@ def patch_shell():
         # (c) CSS cache keys
         s = re.sub(r'/site\.css\?v=[^"]*"', f'/site.css?v={SITE_CSS_V}"', s)
         s = re.sub(r'/site-home\.css\?v=[^"]*"', f'/site-home.css?v={HOME_CSS_V}"', s)
-        # (c2) a page that loads Google's part (the Google Ads click count) also loads /retag.js, the tag-free
-        #      App Store link tagging that moved out of it 11/30; without it a utm, AI or Aero Crew News visit
-        #      would file under the page token. Adds the line only when it is missing, so it is idempotent.
-        if ADS_TAG in s and RETAG_TAG not in s:
-            s = s.replace(ADS_TAG, ADS_TAG + "\n" + RETAG_TAG, 1)
+        # (c2) every static page with an App Store link loads /retag.js, the tag-free App Store link tagging
+        #      (moved out of Google's part 11/30), whether or not the page loads the Google tag; without it a
+        #      utm, AI, Aero Crew News, ad or search visit would file under the page token, and a Mac would get
+        #      the iPhone listing. The line goes right after Google's part where the page loads it, otherwise
+        #      right before the charset line. Added only when missing, so it is idempotent.
+        if "apps.apple.com" in s and 'src="/retag.js"' not in s:
+            if ADS_TAG in s:
+                s = s.replace(ADS_TAG, ADS_TAG + "\n" + RETAG_TAG, 1)
+            else:
+                m = re.search(r'^[ \t]*<meta charset=', s, re.M)
+                assert m, f"{name}: App Store links but no charset line to put /retag.js before"
+                s = s[:m.start()] + RETAG_TAG + "\n" + s[m.start():]
         # (d) skip link to <main id="main">
         if re.search(r"<main(?![^>]*\sid=)[^>]*>", s) and 'id="main"' not in s:
             s = re.sub(r"<main(?![^>]*\sid=)([^>]*)>", r'<main\1 id="main">', s, count=1)

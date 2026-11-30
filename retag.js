@@ -13,19 +13,21 @@
  * On a Mac it also points links that name no platform at the Mac App Store listing.
  *
  * PRIVACY
- * It reads only this page's address, document.referrer, the browser's user agent and touch support,
- * and its own sessionStorage token, all inside the browser. The script sends nothing: no request, no
- * beacon, no image, no cookie. To carry a visit's source from the landing page to the page where the
- * visitor taps Download, it keeps one short token (like 'web-post-site-1' or 'search') in
- * sessionStorage, which stays in this browser tab and is gone when the tab closes. The only thing that
- * leaves the page is the App Store link the visitor taps, carrying that token as its ct.
+ * It reads only this page's address, the App Store links on this page, document.referrer, the
+ * browser's user agent and touch support, and the values it keeps in sessionStorage, all inside the
+ * browser. The script sends nothing: no request, no beacon, no image, no cookie. To carry a visit's
+ * source from the landing page to the page where the visitor taps Download, it keeps one short token
+ * (like 'web-post-site-1' or 'search') in sessionStorage, plus a '1' flag after a visit from a Google
+ * ad. Both stay in this browser tab and are gone when the tab closes. This script never sends the
+ * token anywhere. The token reaches Apple only as the ct on the App Store link the visitor taps.
  * pt is never touched: without it ASC collects nothing.
  *
  * WHERE IT LOADS
- * Every generated page (scripts/gen_faa_pages.py, page()) and every hand-written page that loads the
- * Google tag. Moved here on 11/30 out of the Google Ads click file, with the same rules, the same tokens
- * and the same sessionStorage keys, so ASC rows read the same before and after. That file now holds only
- * Google's click count and loads only where the Google tag still loads. Add new token rules HERE only.
+ * Every page with an App Store link: every generated page (scripts/gen_faa_pages.py, page()) and every
+ * hand-written page in STATIC_SHELL that has one (patch_shell() adds the line, right after Google's part
+ * where a page still loads it). Moved here on 11/30 out of the Google Ads click file, with the same rules,
+ * the same tokens and the same sessionStorage keys. That file now holds only Google's click count and
+ * loads only where the Google tag still loads. Add new token rules HERE only.
  */
 (function () {
   'use strict';
