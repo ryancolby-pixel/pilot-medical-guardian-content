@@ -31,7 +31,7 @@ ap.add_argument("--check", action="store_true", help="verify built pages against
 args = ap.parse_args()
 SRC, OUT = args.src, args.out
 SITE = "https://pilotmedicalguardian.com"
-V = "20261130b"   # cache-buster for site-v2.css, faa-lookup.js, index JSON
+V = "20261130r"   # cache-buster for site-v2.css, faa-lookup.js, index JSON
 SITE_CSS_V = "20261129a"   # cache-buster for /site.css on every page (static pages via patch_shell)
 HOME_CSS_V = "20261127q"   # cache-buster for /site-home.css (home, features, lookups, guides, pricing)
 
@@ -270,15 +270,17 @@ def filter_bar(target, empty_id, label, placeholder, total, unit):
 def tool_band(inner, hidden=False):
     return f'  <div class="tool-band"{" hidden" if hidden else ""}><div class="wrap wide">{inner}</div></div>'
 
-def head_block(crumb_html, h1, sub=None, extra=""):
-    """Opens <main id="main"> so the skip link lands on the breadcrumb and H1; the page body closes it."""
+def head_block(crumb_html, h1, sub=None, extra="", tail=""):
+    """Opens <main id="main"> so the skip link lands on the breadcrumb and H1; the page body closes it.
+    tail: a second short paragraph after the sub (the medication hub's FAA MedGuide line)."""
     s = f'<p class="v2-sub">{sub}</p>' if sub else ""
+    t = f'<p class="v2-sub">{tail}</p>' if tail else ""
     return f"""  <main id="main">
   <header class="v2-head">
     <div class="wrap wide">
       {crumb_html}
       <h1>{h1}</h1>
-      {extra if 'class="stamp"' in extra else ""}{s}{"" if 'class="stamp"' in extra else extra}
+      {extra if 'class="stamp"' in extra else ""}{s}{"" if 'class="stamp"' in extra else extra}{t}
     </div>
   </header>"""
 
@@ -520,12 +522,103 @@ def az_neighbors(m, n=4):
 POPULAR_MEDS = ["cyclobenzaprine", "atogepant", "tadalafil", "oseltamivir", "rizatriptan", "amoxicillin",
                 "acetaminophen", "naproxen", "azithromycin", "prednisone", "omeprazole", "lamotrigine"]
 
+# Browse by type (Hub 11/30, Ryan: "DRIVE UP THE DOWNLOADS!": make /faa-medications/ the hub for "faa medication
+# list" searches). DRAFT wording for Ryan. The category field is our own wording (320 values); this folds them into
+# plain types to browse. Type names are ours, never an FAA grouping, and the hub shows no FAA status at all: the
+# medication page quotes the FAA. A medication sits in exactly one type, so every medication page gets one more
+# link from the hub. Exact categories first, then the first rule that matches (specific before general). A category
+# nothing places lands in "Other" and the build prints it, so a new medication gets its type on purpose.
+MED_TYPES = {
+    "adhd": "ADHD", "allergy": "Allergy, cold and cough", "antibiotics": "Antibiotics",
+    "mood": "Antidepressants and anxiety", "antiinfective": "Antivirals, antifungals and antiparasitics",
+    "asthma": "Asthma and COPD", "immune": "Immune system and biologics",
+    "bladder": "Bladder, prostate and erectile dysfunction", "heart": "Blood pressure and heart",
+    "thinners": "Blood thinners", "cholesterol": "Cholesterol", "diabetes": "Diabetes and weight loss", "eyes": "Eyes",
+    "gout": "Gout", "hormones": "Hormones and reproductive health", "migraine": "Migraine and headache",
+    "muscle": "Muscle relaxants", "nausea": "Nausea and motion sickness", "bone": "Osteoporosis and bone",
+    "pain": "Pain relievers", "parkinsons": "Parkinson’s and restless legs", "smoking": "Quitting smoking",
+    "seizure": "Seizure and nerve pain", "skin": "Skin", "sleep": "Sleep and wakefulness", "steroids": "Steroids",
+    "stomach": "Stomach and digestion", "thyroid": "Thyroid", "vaccines": "Vaccines",
+    "vitamins": "Vitamins and supplements", "other": "Other",
+}
+MED_TYPE_EXACT = {
+    "Anticholinergic": "other", "Opioid antidote": "other", "Saliva stimulant (dry mouth)": "other",
+    "Topical anti-inflammatory (canker sores)": "other", "Nasal antiseptic": "other",
+    "Hormone therapy (topical)": "hormones", "Topical analgesic": "pain", "Medical food (osteoarthritis)": "pain",
+    "NSAID + stomach protectant": "pain", "Topical anesthetic (mouth / throat)": "allergy",
+    "Antiviral (RSV, inhaled)": "antiinfective", "Antimalarial (arthritis)": "immune",
+    "Corticosteroid (nasal; oral or enema for colitis)": "steroids", "BTK inhibitor (hives)": "skin",
+    "Enzyme replacement (CSID)": "stomach", "Wakefulness agent": "sleep",
+}
+MED_TYPE_RULES = [(re.compile(rx), k) for rx, k in (
+    (r"eye|glaucoma", "eyes"), (r"vaccine", "vaccines"), (r"adhd", "adhd"),
+    (r"anticonvulsant|gabapentinoid", "seizure"), (r"migraine|headache", "migraine"), (r"muscle relaxant", "muscle"),
+    (r"antidepressant|depression|anxi", "mood"), (r"insomnia|sleep", "sleep"), (r"smoking|nicotine replacement", "smoking"),
+    (r"cholesterol|triglyceride", "cholesterol"), (r"diabet|weight loss|insulin", "diabetes"),
+    (r"anticoagulant|antiplatelet", "thinners"),
+    (r"hypertension|blood pressure|angina|arrhythm|cardiac|diuretic|beta blocker", "heart"),
+    (r"osteoporosis|bisphosphonate|hypophosphatasia", "bone"), (r"thyroid", "thyroid"), (r"gout", "gout"),
+    (r"parkinson|dopamine agonist", "parkinsons"), (r"asthma|copd|bronchodilator|inhaled", "asthma"),
+    (r"^topical|\(topical\)|^antiseptic$|psoralen", "skin"), (r"nausea|antiemetic|motion sickness", "nausea"),
+    (r"allerg|antihistamine|decongestant|cough|rhinitis|runny nose|throat|nasal", "allergy"),
+    (r"corticosteroid", "steroids"),
+    (r"interleukin|tnf|jak inhibitor|immunosuppressant|biologic|t-cell|cd20|pde4|adhesion-molecule", "immune"),
+    (r"gerd|antacid|ulcer|pylori|laxative|stool|diarrh|digestive|pancreatic|\bibs\b|\bibd\b|colitis|gallstone|gas\b|stomach|aminosalicylate", "stomach"),
+    (r"antibiotic|difficile", "antibiotics"), (r"antivir|antifungal|antimalarial|anthelmintic", "antiinfective"),
+    (r"bph|bladder|urinary|erectile|5-alpha", "bladder"),
+    (r"hormon|contracept|estrogen|androgen|fertility|menopause|serm|aromatase|oxytocin|iud", "hormones"),
+    (r"nsaid|analgesic|antipyretic|cox-2", "pain"), (r"supplement|vitamin|iron|magnesium|calcium|potassium", "vitamins"))]
+MED_INDEX_LEAD = '{n} medications, <a href="#types">by type</a> and <a href="#a-z">A to Z</a>. '   # DRAFT for Ryan
+TYPES_NOTE = "My own grouping, not the FAA’s. Open a type to see its medications."                  # DRAFT for Ryan
+# The FAA's own medication list, linked, never quoted (CONTENT_PIPELINE2.md 0.6: link to the FAA, don't host). People
+# searching "faa medication list" often want it, and the hub never pointed to it. Both halves are the app's shipped
+# Medications screen wording ("About medication status", MedicationsView.swift): the "FAA-approved" sentence and the
+# "Open the FAA MedGuide" link. DRAFT for Ryan.
+MEDGUIDE = "https://www.faa.gov/ame_guide/medguide"
+MED_INDEX_FAA = ('Nothing here means a medication is <span class="nw">“FAA-approved.”</span> '
+                 f'<a href="{MEDGUIDE}" rel="noopener">Open the FAA MedGuide{I_EXT}</a>')
+unplaced_types = set()
+
+def med_type(cat):
+    if cat in MED_TYPE_EXACT:
+        return MED_TYPE_EXACT[cat]
+    c = cat.lower()
+    k = next((k for rx, k in MED_TYPE_RULES if rx.search(c)), None)
+    if k is None:
+        unplaced_types.add(cat)
+    return k or "other"
+
+def types_block():
+    """Hub section: one entry per type (A to Z, Other last); an entry opens in place to its medications' links.
+    Names only, first brand muted, no status. Outside #dl, so the filter never counts these links twice.
+    No details[name]: one-open-at-a-time closed a long list ABOVE the tapped type, and on a phone that threw the
+    tapped header off the top of the screen (375x812 touch emulation: Allergy open, Diabetes tapped at 400 px, its
+    header landed at -698 px with scroll anchoring and -721 px without, which is iOS Safari before 27). Each type
+    opens and closes on its own; several can be open at once."""
+    groups = collections.defaultdict(list)
+    for m in sorted(MEDS, key=lambda x: sort_key(x["genericName"])):
+        groups[med_type(m["category"])].append(m)
+    order = sorted((k for k in groups if k != "other"), key=lambda k: sort_key(MED_TYPES[k])) + [k for k in ("other",) if k in groups]
+    def name(m):
+        g, b = m["genericName"], [x for x in (m.get("brandNames") or []) if not x.startswith("(")]
+        return e(cap1(g)) + (f" <span>({e(b[0])})</span>" if b and "(" not in g else "")
+    chips = "".join(
+        f'<details class="ty" id="t-{k}"><summary><h3>{e(MED_TYPES[k])}</h3><span class="ty-n">{len(groups[k])}</span></summary>'
+        f'<ul class="ty-l">' + "".join(f'<li><a href="/faa-medications/{slugs[m["genericName"]]}.html">{name(m)}</a></li>' for m in groups[k])
+        + "</ul></details>" for k in order)
+    return (f'<section class="types" aria-labelledby="types"><h2 class="dg-h dg-h-l" id="types">Browse by type</h2>'
+            f'<p class="dg-note">{TYPES_NOTE}</p><div class="ty-g">{chips}</div></section>')
+
 def az_nav(letters):
     return '<nav class="az" aria-label="Jump to letter">' + "".join(
         f'<a href="#l-{"num" if L == "#" else L}">{L}</a>' for L in letters) + "</nav>"
 
 def no_match(id_, tail):
     return f'<p id="{id_}" class="empty" hidden><b>No match for “<span data-q></span>”.</b> {tail}</p>'
+
+# The hub's own last visible change (sitemap lastmod; PAGES_CHANGED stays for changes to every generated page).
+# 2026-11-30: Browse by type and the FAA MedGuide line. Set it to the day a hub change goes live.
+MED_INDEX_CHANGED = "2026-11-30"
 
 def med_index():
     groups = collections.defaultdict(list)
@@ -554,13 +647,15 @@ def med_index():
     if len(desc) > 155:
         desc = desc.replace(f"Search {len(MEDS)} medications", "Look up a medication")
     body = tool_band(filter_bar("dl", "dl-none", "Filter medications by brand or generic name", "Filter by brand or generic name", len(MEDS), "medications"))
-    body += "\n" + head_block(crumb_html, "Medication list for FAA medicals",
+    body += "\n" + head_block(crumb_html, "Medication list for FAA medicals", MED_INDEX_LEAD.format(n=len(MEDS)) +
                               "Every entry shows the FAA reference text the app uses, the FAA document it cites, and its date when the FAA gives one. "
                               f'In <a href="{appstore("seo-med-index")}">Pilot Medical Guardian</a>, that same reference sits next to your own medication list, free. '
-                              "Information, not advice: your AME decides.", checked_stamp(MEDS, "entry"))
+                              "Information, not advice: your AME decides.", checked_stamp(MEDS, "entry"), tail=MED_INDEX_FAA)
     body += f"""
   <div class="v2-main">
     <div class="wrap wide">
+      {types_block()}
+      <h2 class="dg-h dg-h-l" id="a-z">A to Z</h2>
       {az_nav(letters)}
       <div id="dl">
       {no_match('dl-none', 'Try the generic name, or check the spelling. If a medication is not here, ask your AME.')}
@@ -573,7 +668,8 @@ def med_index():
   </main>"""
     ld = {"@context": "https://schema.org", "@graph": [crumb_ld, {
         "@type": "CollectionPage", "name": title, "description": desc, "url": SITE + "/faa-medications/", "numberOfItems": len(MEDS)}]}
-    return page("/faa-medications/index.html", title, desc, body, ld, "seo-med", "med", max(x["envelope"]["lastVerified"] for x in MEDS)[:10])
+    return page("/faa-medications/index.html", title, desc, body, ld, "seo-med", "med",
+                max(max(x["envelope"]["lastVerified"] for x in MEDS)[:10], MED_INDEX_CHANGED))
 
 # ---------------------------------------------------------------- conditions
 def dispo_meta(d):
@@ -1396,6 +1492,8 @@ def main():
     if ame_oddities:
         print("AME location oddities:", ame_oddities)
     print("Near-me positions:", near_positions()[1])
+    if unplaced_types:
+        print("Browse by type: no rule places these categories, so they are under Other:", sorted(unplaced_types))
 
 if __name__ == "__main__":
     main()
