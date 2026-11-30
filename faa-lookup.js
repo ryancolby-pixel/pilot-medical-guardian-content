@@ -121,10 +121,12 @@ cnt.textContent = q ? n + ' of ' + total.toLocaleString() + ' ' + unit : total.t
 if (none) { none.hidden = n > 0; var w = none.querySelector('[data-q]'); if (w) w.textContent = inp.value.trim(); }
 if (az) az.hidden = !!q;
 }
+var stay = root.getAttribute('data-enter') === 'stay';
 inp.addEventListener('input', run);
 inp.addEventListener('keydown', function (e) {
 var f = first();
-if (e.key === 'Enter' && f && inp.value) { e.preventDefault(); location.href = f.href; }
+if (e.key === 'Enter' && stay) { e.preventDefault(); inp.blur(); }
+else if (e.key === 'Enter' && f && inp.value) { e.preventDefault(); location.href = f.href; }
 else if (e.key === 'ArrowDown' && f) { e.preventDefault(); f.focus(); }
 else if (e.key === 'Escape') { inp.value = ''; run(); }
 });
