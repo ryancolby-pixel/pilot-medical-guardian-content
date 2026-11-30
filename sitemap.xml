@@ -119,7 +119,7 @@
   <!-- FAA lookups -->
   <url>
     <loc>https://pilotmedicalguardian.com/faa-medications/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -3707,6 +3707,12 @@
   </url>
   <url>
     <loc>https://pilotmedicalguardian.com/faa-conditions/adhd.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pilotmedicalguardian.com/faa-conditions/sleep-apnea.html</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
