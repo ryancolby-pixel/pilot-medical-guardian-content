@@ -202,6 +202,10 @@ def nav(ct, current=None, exact=False):
     {NAV_JS}
   </header>"""
 
+def no_footer(doc):
+    """A built page without its site footer (link counts that must ignore the shared footer)."""
+    return re.sub(r"<footer class=\"site-footer\">[\s\S]*?</footer>", "", doc)
+
 def footer(extra=""):
     def ul(links):
         return "<ul>" + "".join(f'<li><a href="{h}">{l}</a></li>' for h, l in links) + "</ul>"
@@ -209,7 +213,7 @@ def footer(extra=""):
     <div class="foot-grid">
       <div class="foot-brand"><a class="foot-logo" href="/"><img src="/logo-96.png" alt="" width="28" height="28" loading="lazy"><span>Pilot Medical Guardian</span></a>
         {ul(SITE_LINKS)}</div>
-      <div><h2 class="foot-h"><a href="/lookups.html">Free lookups</a></h2>{ul(LOOKUP_LINKS)}</div>
+      <div><h2 class="foot-h"><a href="/lookups.html">Free lookups</a></h2>{ul(LOOKUP_LINKS[:1] + [(MG_PATH, MG_LINK)] + LOOKUP_LINKS[1:])}</div>
       <div><h2 class="foot-h"><a href="/guides.html">Guides</a></h2>{ul(GUIDE_LINKS)}</div>
       <div><h2 class="foot-h">Using the app</h2>{ul(APP_LINKS)}</div>
     </div>
@@ -313,6 +317,9 @@ def head_block(crumb_html, h1, sub=None, extra="", tail=""):
 
 APP_LINES = {
     "med": "Pilot Medical Guardian keeps this same FAA medication reference in the app, next to your own medication list.",
+    # 4E (Ryan 11/30, approvals wave 2): the MedGuide table page only. "This same reference" could read as the whole
+    # table there, and one row (gatifloxacin, Litfulo) is in no app entry.
+    "medguide": "Pilot Medical Guardian keeps FAA medication references in the app, next to your own medication list.",
     "cond": "Pilot Medical Guardian keeps your records and your medical certificate dates organized, so you walk into every exam ready. Special Issuance tracking is part of Guardian Pro.",
     "ame": "Pilot Medical Guardian keeps your records, your medications, and your Item 18 answers organized before you sit down with your AME.",
 }
@@ -462,6 +469,30 @@ def note_part(m):
     parts = ([m["faaStatusDescription"]] if ours_only(m) else []) + ([own_note(m["informationalNote"])] if m.get("informationalNote") else [])
     return no_dash(_SENT_DASH.sub(lambda g: ". " + g.group(1).upper(), "\n\n".join(parts)))
 
+# 2C (Ryan 11/30, approvals wave 2): bupropion's note names the four products the FAA lists separately; each name
+# links to that product's own entry. Website only: v1/ is unchanged (the app reads it). No new words: a link wraps
+# the note's own text, found exactly once. If v1/ rewords the sentence or drops an entry, that link is left out with a
+# ::warning:: (a v1/ change never stops the build); --check proves the note's text, tags stripped, still equals the
+# JSON text, and that every link in My note opens a medication page that exists.
+NOTE_LINKS = {
+    "bupropion": (("Wellbutrin SR/ER for depression", "bupropion SR/ER (as an antidepressant)"),
+                  ("Wellbutrin IR", "bupropion IR (immediate release)"),
+                  ("Zyban for smoking cessation", "bupropion SR (for smoking cessation)"),
+                  ("Contrave for weight loss", "bupropion + naltrexone (for weight loss)")),
+}
+note_link_warnings = []
+
+def note_links(m, h):
+    """Wrap each NOTE_LINKS phrase of this entry's My note HTML in a link to its entry's page."""
+    for phrase, target in NOTE_LINKS.get(m["genericName"], ()):
+        ph = e(phrase)
+        if h.count(ph) != 1 or target not in slugs:
+            note_link_warnings.append(f"{m['genericName']}: no link for {phrase!r} "
+                                      f"({'the phrase is not in the note exactly once' if h.count(ph) != 1 else 'no entry ' + repr(target)})")
+            continue
+        h = h.replace(ph, f'<a href="/faa-medications/{slugs[target]}.html">{ph}</a>', 1)
+    return h
+
 def note_inner(m):
     """The inside of the "My note" section ("" when the entry has no note of ours); --check compares it too."""
     t = note_part(m)
@@ -469,7 +500,7 @@ def note_inner(m):
         return ""
     lv = m["envelope"]["lastVerified"]
     return ('          <h2 class="my-note-h" id="my-note-h">My note</h2>\n'
-            f'          <p class="my-note-d">Checked <time datetime="{lv[:10]}">{iso_nice(lv)}</time></p>\n{prose(t)}')
+            f'          <p class="my-note-d">Checked <time datetime="{lv[:10]}">{iso_nice(lv)}</time></p>\n{note_links(m, prose(t))}')
 
 def med_title_desc(m):
     g, own, brands, purpose = med_name_parts(m)
@@ -494,6 +525,11 @@ def med_title_desc(m):
     if desc is None and brands:
         desc = d_for(brands[0]) if len(d_for(brands[0])) <= 155 else None
     return title, desc or d_for(dnames[-1])
+
+def cites_mg(m):
+    """The entry cites the FAA MedGuide: one of its citation parts is the MedGuide (FAA MedGuide, Guide for Aviation
+    Medical Examiners ...). Its page links the MedGuide table (approvals wave 2)."""
+    return any(t.startswith("FAA MedGuide") for t, _ in citation_parts(m["envelope"]["sourceCitation"]))
 
 def med_page(m):
     g, slug, env = m["genericName"], slugs[m["genericName"]], m["envelope"]
@@ -553,6 +589,8 @@ def med_page(m):
     cps = [cp for cp in CPAGES if m in cp_meds(cp)]
     if cps:
         related += "".join(f'<p class="related"><span class="t-k">FAA documents</span> <a href="{cpage_url(cp)}">{e(cp["h1"])}</a></p>' for cp in cps)
+    if cites_mg(m):   # approvals wave 2: every entry that cites the MedGuide links the MedGuide table, same line format
+        related += f'<p class="related"><span class="t-k">FAA documents</span> <a href="{MG_PATH}">{e(MG_LINK)}</a></p>'
     body = tool_band(lookup_bar()) + "\n" + head_block(crumb_html, e(title), extra=f'<p class="meta-line">{e(meta)}</p>{trust}{mx}')
     body += f"""
   <div class="v2-main">
@@ -586,6 +624,8 @@ def med_page(m):
     }]}
     # sitemap lastmod: the pages whose FAA box became "My note" changed for a reader on NOTE_CHANGED; no other page did.
     lastmod = max(env["lastVerified"][:10], NOTE_CHANGED) if ours_only(m) else env["lastVerified"][:10]
+    if cites_mg(m):   # the MedGuide table link line (MG_LINKS_CHANGED) is a visible change on these pages only
+        lastmod = max(lastmod, MG_LINKS_CHANGED)
     return page(f"/faa-medications/{slug}.html", title, desc, body, ld, "seo-med", "med", lastmod)
 
 # Internal links so Google finds every medication page (Hub 11/29, Ryan: "Get the SEO numbers up ASAP").
@@ -816,7 +856,8 @@ def cond_index():
     ld = {"@context": "https://schema.org", "@graph": [crumb_ld, {
         "@type": "CollectionPage", "name": title, "description": desc, "url": SITE + "/faa-conditions/",
         "numberOfItems": len(DISPO) + len(SI)}]}
-    return page("/faa-conditions/index.html", title, desc, body, ld, "seo-conditions", "cond", max(x["envelope"]["lastVerified"] for x in DISPO + SI)[:10])
+    return page("/faa-conditions/index.html", title, desc, body, ld, "seo-conditions", "cond",
+                max(max(x["envelope"]["lastVerified"] for x in DISPO + SI)[:10], COND_INDEX_CHANGED))
 
 # ---------------------------------------------------------------- condition pages (whole FAA documents)
 # Ryan 2026-11-29 ("Do it now and publish now", ADHD first): one page per condition showing the FAA's own documents
@@ -1102,9 +1143,27 @@ MG_NONE = ('Try the generic or brand name, or check the spelling. The <a href="/
            "has more names. If a medication is in neither, ask your AME.")
 MG_OUR = "On this site"
 MG_HUB = "Copied word for word on this site:"   # the conditions hub's own phrase (cp_note)
+# Link label for the footer (Free lookups) and the medication pages that cite the MedGuide (approvals wave 2, the
+# plan's "linked from the medication list, the footer and every entry that cites the MedGuide"). No new wording: it is
+# the page's own title up to " for Pilots", in the footer's sentence case (one line in the footer on a 320 px phone;
+# "...list for pilots" wrapped). The hub keeps MG_NAME (the breadcrumb name).
+MG_LINK = "FAA MedGuide " + MG_TITLE.split(" for ")[0][len("FAA MedGuide "):].lower()
+assert MG_TITLE.lower().startswith(MG_LINK.lower()) and MG_LINK.startswith("FAA MedGuide "), MG_LINK
+# 4D (Ryan 11/30, approvals wave 2): the FAA MedGuide page's own NOTE, quoted under the lead, verbatim, dated and
+# linked. It IS the recorded MG_USE_NOTE, the string mg_use_findings guards at every re-read, minus the FAA's "NOTE: "
+# label, so the page and the check cannot drift. Checked word for word against the FAA page by curl on 2026-11-30.
+# Shown only while the Use evidence is unchanged: during Re-check pending the FAA's page may no longer say it.
+assert MG_USE_NOTE.startswith("NOTE: ")
+MG_NOTE_QUOTE = MG_USE_NOTE[len("NOTE: "):]
+
+def mg_note_quote():
+    """The FAA's NOTE as the page shows it: in double quotes, then (FAA, <the FAA page's date>) linked to the page."""
+    return (f'<blockquote class="mg-q" cite="{MG_URL}"><p>“{e(MG_NOTE_QUOTE)}”</p>'
+            f'<p class="mg-q-c">(<a href="{MG_URL}" rel="noopener">FAA, <time datetime="{MG_FAA_DATE}">'
+            f'{iso_nice(MG_FAA_DATE)}</time>{I_EXT}</a>)</p></blockquote>')
 MG_FILTER_LABEL = "Filter the FAA MedGuide rows by drug, brand or condition"   # screen readers
 MG_FILTER_HINT = "Filter by drug or condition"                                 # fits a 375 px phone
-# The plan's "one approved app line": app_line('med') (live on every medication page 11/15 to 11/29), not the block.
+# The plan's "one approved app line": app_line('medguide') (4E, 11/30: app_line('med') narrowed), not the block.
 
 def mg_desc(n, recheck=()):
     """The meta, og and JSON-LD description: the completeness claim, or its Re-check pending version."""
@@ -1500,7 +1559,7 @@ def mg_page(d, recheck=()):
     stale = (f'\n          <p class="src-meta"><strong>Re-check pending.</strong> It has been more than {STALE_DAYS} days since my last check. '
              f'Rely on the FAA source linked above.</p>') if (TODAY - datetime.date.fromisoformat(MG_ROWS_CHECKED)).days > STALE_DAYS else ""
     body = tool_band(filter_bar("mg", "mg-none", MG_FILTER_LABEL, MG_FILTER_HINT, n, "rows", stay=True))
-    body += "\n" + head_block(crumb_html, e(MG_H1), mg_lead(n, recheck), trust)
+    body += "\n" + head_block(crumb_html, e(MG_H1), mg_lead(n, recheck), ("" if recheck else mg_note_quote()) + trust)
     body += f"""
   <div class="v2-main">
     <div class="wrap wide">
@@ -1520,7 +1579,7 @@ def mg_page(d, recheck=()):
           <p class="src-meta"><a href="{MG_URL}" rel="noopener">Open the FAA MedGuide{I_EXT}</a><span class="src-url">{e(MG_URL.replace('https://', ''))}</span></p>
           <p class="src-meta">{e(MG_METHOD.format(cap=iso_nice(MG_CAPTURED), chk=iso_nice(MG_ROWS_CHECKED)))}</p>{stale}
         </div>
-        {app_line('med', MG_CT)}
+        {app_line('medguide', MG_CT)}
         {related_links(("/medxpress-guide.html", "/special-issuance.html"), ("/faa-medications/", "/faa-conditions/", "/aviation-medical-examiners/"))}
       </div>
     </div>
@@ -1613,6 +1672,20 @@ def mg_claim_problems(doc, n, recheck):
             ("the description's Re-check pending version", mg_desc(n, ["recheck"]), bool(recheck)))
     state = "the FAA's Use evidence shows a change" if recheck else "the FAA's Use evidence is unchanged"
     return [f"{what} is {'missing' if on else 'on the page'}, but {state}" for what, s, on in want if (s in t) != on]
+
+def mg_quote_problems(doc, recheck):
+    """4D: the FAA's NOTE is on the page exactly once, word for word from MG_USE_NOTE, in double quotes, with the FAA
+    page's date and a link to it, exactly when the Use evidence is unchanged (gone during Re-check pending)."""
+    text = html.unescape(re.sub(r"<[^>]+>", "", doc))
+    want = 0 if recheck else 1
+    bad = []
+    if text.count(f"“{MG_NOTE_QUOTE}”") != want:
+        bad.append(f"the FAA's NOTE quote is on the page {text.count(MG_NOTE_QUOTE)} time(s), not {want}")
+    if want and doc.count(mg_note_quote()) != 1:
+        bad.append("the FAA's NOTE quote is not rendered with its date and its link to the FAA MedGuide")
+    if recheck and 'class="mg-q"' in doc:
+        bad.append("the FAA's NOTE block is on the page during Re-check pending")
+    return bad
 
 def mg_controls():
     """Negative controls, run on every --check: each instrument must catch what it exists to catch."""
@@ -1732,6 +1805,17 @@ def mg_controls():
         for what, d0 in (("meta description", doc_of(other, desc)), ("JSON-LD description", doc_of(desc, other))):
             if not mg_claim_problems(d0, 7, rc):
                 bad.append(f"claim check missed a {what} that disagrees with the lead")
+    # 4D: the quote check catches a missing, reworded or undated quote, and one left on during Re-check pending.
+    good_doc = f"<p>lead</p>{mg_note_quote()}<p>trust</p>"
+    if mg_quote_problems(good_doc, []) or mg_quote_problems("<p>lead</p>", ["an FAA change"]):
+        bad.append("quote check refused a correct page")
+    for what, d0, rc in (("a page with no quote", "<p>lead</p>", []),
+                         ("a reworded quote", good_doc.replace("only shows", "shows"), []),
+                         ("a quote without its date", good_doc.replace(iso_nice(MG_FAA_DATE), ""), []),
+                         ("a quote shown twice", good_doc + mg_note_quote(), []),
+                         ("a quote left on during Re-check pending", good_doc, ["an FAA change"])):
+        if not mg_quote_problems(d0, rc):
+            bad.append(f"quote check missed {what}")
     return bad
 
 def mg_check():
@@ -1757,6 +1841,7 @@ def mg_check():
         xs = mg_rows(d)
         bad += mg_compare(mg_page_rows(doc), xs)
         bad += mg_claim_problems(doc, len(xs), recheck)
+        bad += mg_quote_problems(doc, recheck)
         for x in xs:
             for m in mg_links(x):
                 ok, why = mg_link_ok(x, m)
@@ -1775,6 +1860,8 @@ def mg_check():
             bad.append(f"App Store tags on the page are {sorted(cts)}, not only the pooled seo-med (the plan: no new tags)")
         if doc.count('class="app-line"') != 1 or 'class="app-block"' in doc:
             bad.append("the page does not carry exactly the one approved app line")
+        if APP_LINES["medguide"] not in doc or APP_LINES["med"] in doc:
+            bad.append("the app line is not the approved MedGuide line (4E)")
         if not re.search(r'<div class="lk lk-filter" data-filter="mg" data-empty="mg-none" data-enter="stay">[\s\S]{0,700}?enterkeyhint="done"', doc):
             bad.append("the filter bar does not keep Enter on the page (data-enter=stay, enterkeyhint=done)")
     # Our own wording: the condition pages' rules (scripts/check-condition-pages.py, OUR OWN WORDS), the plan's "never
@@ -1786,7 +1873,8 @@ def mg_check():
     for where, s in (("name", MG_NAME), ("title", MG_TITLE), ("description", mg_desc(n)), ("h1", MG_H1),
                      ("lead", MG_LEAD_ALL.format(n=n) + " " + MG_LEAD_RULES), ("column labels", " ".join(MG_COLS)),
                      ("fine print", MG_FINE), ("source box", MG_METHOD), ("no-match line", re.sub(r"<[^>]+>", "", MG_NONE)),
-                     ("link label", MG_OUR), ("hub line", MG_HUB),
+                     ("link label", MG_OUR), ("hub line", MG_HUB), ("footer and entry link", MG_LINK),
+                     ("app line", APP_LINES["medguide"]),
                      ("re-check line", "Re-check pending. " + MG_RECHECK.format(n=n)),
                      ("re-check description", mg_desc(n, ["recheck"]))):
         if re.search("—|–|--", s):
@@ -1799,11 +1887,24 @@ def mg_check():
             bad.append(f"title {len(MG_TITLE)} chars (max 60), description {len(desc)} chars (max 155): {desc!r}")
     hub = os.path.join(OUT, "faa-medications", "index.html")
     try:
-        n_hub = open(hub, encoding="utf-8").read().count(f'href="{MG_PATH}"')
+        n_hub = no_footer(open(hub, encoding="utf-8").read()).count(f'href="{MG_PATH}"')
     except FileNotFoundError:
         n_hub = 0
     if n_hub != 1:
-        bad.append(f"the medication list links the MedGuide table {n_hub} times, not once")
+        bad.append(f"the medication list links the MedGuide table {n_hub} times outside the footer, not once")
+    # Every entry that cites the MedGuide links the table once outside the footer, with the page's own title words;
+    # no other entry does (approvals wave 2).
+    want_line = f'<p class="related"><span class="t-k">FAA documents</span> <a href="{MG_PATH}">{e(MG_LINK)}</a></p>'
+    n_cite = 0
+    for m in MEDS:
+        try:
+            body = no_footer(open(os.path.join(OUT, "faa-medications", slugs[m["genericName"]] + ".html"), encoding="utf-8").read())
+        except FileNotFoundError:
+            continue   # check() reports a missing page
+        n_cite += cites_mg(m)
+        if body.count(f'href="{MG_PATH}"') != body.count(want_line) or body.count(want_line) != (1 if cites_mg(m) else 0):
+            bad.append(f"{m['genericName']}: the MedGuide table link is {'missing or wrong' if cites_mg(m) else 'on a page that does not cite the MedGuide'}")
+    print(f"check: {n_cite} medication pages cite the MedGuide and link the MedGuide table")
     for b in bad:
         print("MEDGUIDE", b)
     print(f"check: MedGuide table, {len(d.get('rows') or [])} pinned rows, {len(bad)} problem(s)"
@@ -2397,6 +2498,12 @@ AME_CHANGED = "2026-11-30"   # the near-me finder on the AME index and 56 state 
 # The 13 medication pages whose FAA box became "My note" (ours_only). Set it to the day that change goes live: a
 # PAGES_CHANGED bump would re-date all 596 medication pages.
 NOTE_CHANGED = "2026-11-30"
+# The medication pages that cite the MedGuide got the "FAA documents" link to the MedGuide table (cites_mg). Set it to
+# the day that link goes live; only those pages move.
+MG_LINKS_CHANGED = "2026-11-30"
+# The conditions hub's own last visible change: the "How I check them" link in its stamp (about-page, live 2026-11-30).
+# Set it to the day a conditions hub change goes live.
+COND_INDEX_CHANGED = "2026-11-30"
 
 def sitemap(urls):
     urls = [((u, max(lm or PAGES_CHANGED, PAGES_CHANGED)), pr) for (u, lm), pr in urls]
@@ -2436,9 +2543,21 @@ def check():
             why.append("our own wording inside the FAA box")
         if "\u2014" in "".join(notes):
             why.append("an em dash in My note")
+        # My note's text, tags stripped, is the JSON's own wording (note_part), and every link in it (2C, NOTE_LINKS)
+        # opens a medication page that exists.
+        for nh in notes:
+            body_html = nh.split('<p class="my-note-d">', 1)[-1].split("</p>", 1)[-1]
+            got = [html.unescape(re.sub(r"<[^>]+>", "", p.replace("<br>", "\n"))) for p in re.findall(r"<p>([\s\S]*?)</p>", body_html)]
+            if got != [p.strip() for p in re.split(r"\n\s*\n", note_part(m).strip()) if p.strip()]:
+                why.append("My note's text differs from the JSON's wording")
+            for href in re.findall(r'<a href="([^"]+)"', nh):
+                if not (href.startswith("/faa-medications/") and os.path.exists(os.path.join(OUT, href.lstrip("/")))):
+                    why.append(f"a link in My note opens a page that does not exist: {href}")
         if why:
             print("DIFFERS", m["genericName"] + ":", "; ".join(why)); bad += 1
         n_note += bool(inner); n_nobox += not faa
+    for w in dict.fromkeys(note_link_warnings):
+        print(f"::warning title=My note link::{w}")
     print(f"check: {len(MEDS) - bad} of {len(MEDS)} medication pages match the JSON exactly "
           f"(FAA box = the JSON's FAA part; {n_note} with My note, {n_nobox} with no FAA text and no FAA box)")
     def flat(h):
@@ -2499,7 +2618,30 @@ def check():
     print(f"check: {len(near)} near-me rows of {total} listings ({sum(1 for r in near if r[7] is None)} with no position: "
           f"{'; '.join(none) or 'none'}), {len(zf) // 3} ZIP points, {nbad} problem(s)")
     mbad = mg_check()
-    return 1 if bad or cbad or nbad or mbad else 0
+    fbad = footer_check()
+    return 1 if bad or cbad or nbad or mbad or fbad else 0
+
+def footer_check():
+    """Every built or hand-written page with the site footer carries the About link and the MedGuide table link in it,
+    once each (approvals wave 2: "About these pages and sources" on every footer; the MedGuide table in the footer)."""
+    skip = {".git", ".github", "scripts", "audit", "condition-pages", "v1", "node_modules", "_site"}
+    n = bad = 0
+    for root, dirs, files in os.walk(OUT):
+        dirs[:] = [d for d in dirs if d not in skip and not d.startswith(".")]
+        for f in files:
+            if not f.endswith(".html"):
+                continue
+            doc = open(os.path.join(root, f), encoding="utf-8").read()
+            feet = re.findall(r'<footer class="site-footer">[\s\S]*?</footer>', doc)
+            if not feet:
+                continue
+            n += 1
+            ft = feet[0]
+            if (len(feet) != 1 or ft.count('<a href="/about.html">About these pages and sources</a>') != 1
+                    or ft.count(f'<a href="{MG_PATH}">{e(MG_LINK)}</a>') != 1):
+                print("FOOTER", os.path.relpath(os.path.join(root, f), OUT), "lacks the About or MedGuide table link"); bad += 1
+    print(f"check: {n} pages with the site footer, {bad} without the About and MedGuide table links")
+    return bad
 
 def main():
     if args.check:
@@ -2512,6 +2654,8 @@ def main():
     urls = [(med_index(), "0.8")]
     urls.append((mg_page(medguide, recheck), "0.7"))
     urls += [(med_page(m), "0.6") for m in MEDS]
+    for w in dict.fromkeys(note_link_warnings):
+        print(f"::warning title=My note link::{w}")
     urls.append((cond_index(), "0.8"))
     urls += [(cond_page(cp), "0.7") for cp in CPAGES]
     url, total, hims = ame_index()
