@@ -729,6 +729,9 @@ def cnode(nd):
     if "table" in nd:
         # A small table inside a copied document (2026-11-29, sleep apnea "Two Machines" target goals): the FAA's rows
         # and cells, each cell the FAA's words, so no row is read as a phrase the FAA did not print (GOTCHAS_CONTENT §23).
+        # DRAFT EXCEPTION, waiting for Ryan's read: his 11/29 rule (docs repo CONTENT_PIPELINE2.md, "Public condition
+        # pages") says tables and charts are LINKED, not copied. If he says link, drop the two-machines block from
+        # condition-pages/sleep-apnea.json. Either way, his answer goes into that rule's text when the page ships.
         # Whole-document tables and charts (disposition tables, flow charts) stay linked, not copied.
         return ('<table class="faa-table"><tbody>' + "".join(
             "<tr>" + "".join(f"<td>{_br(c)}</td>" for c in row) + "</tr>" for row in nd["table"]) + "</tbody></table>")
