@@ -267,7 +267,8 @@ body.v2:not(.v2-home):not(.v2-hub) { background: var(--v-bg); color: var(--v-ink
   .ame-t .a-h { color: var(--v-accent); }
 }
 
-/* Near-me finder (AME index, above the state list) and its one-line link on each state page */
+/* Near-me finder (AME index above the state list, each state page above the table). The results area is
+   reserved by the script while a search runs (min-height), with nothing painted in it, so it never shifts. */
 .near { margin: 0 0 var(--v-4); padding: var(--v-3); border: 1px solid var(--v-line); border-radius: var(--v-r-l); background: var(--v-surface); scroll-margin-top: calc(var(--v-nav) + var(--v-band-h) + var(--v-2)); }
 .near .dg-h-l { margin-top: 0; }
 .nr-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px var(--v-2); margin-top: var(--v-2); }
@@ -275,10 +276,21 @@ body.v2:not(.v2-home):not(.v2-hub) { background: var(--v-bg); color: var(--v-ink
 .nr-go:hover { filter: brightness(1.05); }
 .nr-go[aria-disabled=true] { opacity: .75; cursor: progress; }
 .v2 svg.nr-i { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
-.nr-priv { flex: 1 1 260px; max-width: 56ch; margin: 0; font-size: .875rem; color: var(--v-muted); }
+.nr-or { color: var(--v-muted); font-size: .9375rem; }
+.nr-zip { display: flex; gap: 8px; flex: 0 1 260px; min-width: 0; }
+.nr-zip input { flex: 1 1 auto; min-width: 0; width: 8em; height: 44px; margin: 0; padding: 0 12px; font: inherit; font-size: 16px; font-variant-numeric: tabular-nums; color: var(--v-ink); background: var(--v-bg); border: 1px solid var(--v-line-strong); border-radius: 10px; -webkit-appearance: none; appearance: none; }
+.nr-zip input::placeholder { color: var(--v-muted); opacity: 1; }
+.nr-zip input:hover { border-color: var(--v-muted); }
+.nr-zip input:focus { outline: none; border-color: var(--v-accent); box-shadow: var(--v-ring); }
+.nr-zgo { min-height: 44px; padding: 0 16px; border: 1px solid var(--v-accent); border-radius: var(--radius-chip); background: transparent; color: var(--v-accent); font: inherit; font-weight: 600; cursor: pointer; }
+.nr-zgo:hover { background: color-mix(in srgb, var(--v-accent) 8%, transparent); }
+.nr-priv { max-width: 68ch; margin: var(--v-2) 0 0; font-size: .875rem; color: var(--v-muted); }
 .nr-status { margin: var(--v-2) 0 0; max-width: 68ch; font-size: .9375rem; color: var(--v-ink-2); }
 .nr-status:empty { margin: 0; }
 .nr-out { margin-top: var(--v-2); }
+.nr-miss { margin: var(--v-2) 0 0; max-width: 68ch; font-size: .875rem; color: var(--v-ink-2); }
+.nr-miss a { color: var(--v-accent); }
+.near .nr-app { margin-top: var(--v-3); }
 .nr-list { list-style: none; margin: var(--v-2) 0 0; padding: 0; border-top: 1px solid var(--v-line); }
 .nr-list li { display: grid; grid-template-columns: 5em minmax(0, 1fr) auto; gap: 2px var(--v-2); align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--v-line); }
 .nr-d { font-weight: 700; color: var(--v-ink); }
@@ -288,11 +300,10 @@ body.v2:not(.v2-home):not(.v2-hub) { background: var(--v-bg); color: var(--v-ink
 .nr-k { color: var(--v-muted); }
 .nr-p { display: inline-flex; align-items: center; min-height: 24px; color: var(--v-accent); font-weight: 600; text-decoration: none; white-space: nowrap; }
 .nr-p:hover { text-decoration: underline; text-underline-offset: 3px; }
-.v2-near { margin: var(--v-1) 0 0; font-size: .9375rem; }
-.v2-near a { color: var(--v-accent); font-weight: 600; }
 @media (max-width: 640px) {
   .near { padding: var(--v-2); }
   .nr-go { width: 100%; }
+  .nr-zip { flex: 1 1 0; }
   .nr-list li { grid-template-columns: 3.5em minmax(0, 1fr); gap: 2px 12px; }
   .nr-p { grid-column: 2; min-height: 44px; }
 }

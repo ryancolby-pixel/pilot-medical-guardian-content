@@ -865,11 +865,11 @@ def ame_state(st):
     # stays in the markup (its ids are kept) but is hidden here.
     body = tool_band(lookup_bar(), hidden=True) + "\n" + head_block(
         crumb_html, f"Aviation medical examiners in {e(name)}",
-        f'{n} {exam} in {towns} {town_w}, from the <a href="{e(LOCATOR)}" rel="noopener">FAA Designee Locator</a>, retrieved {RETRIEVED}. Call the office to confirm details before you book.',
-        NEAR_LINK)
+        f'{n} {exam} in {towns} {town_w}, from the <a href="{e(LOCATOR)}" rel="noopener">FAA Designee Locator</a>, retrieved {RETRIEVED}. Call the office to confirm details before you book.')
     body += f"""
   <div class="v2-main">
     <div class="wrap wide">
+      {near_finder()}
       <div class="ame-tools" role="search" aria-label="Filter examiners in {e(name)}">
         <div class="lk-field sm">{I_SEARCH}<label class="sr" for="aq">Filter examiners in {e(name)} by name, clinic, or town</label><input id="aq" type="search" autocomplete="off" spellcheck="false" placeholder="Name, clinic, or town"></div>
         <fieldset class="tg"><legend class="sr">Show only</legend>
@@ -898,51 +898,173 @@ def ame_state(st):
         "isBasedOn": {"@type": "WebPage", "name": "FAA Designee Locator", "url": LOCATOR}, "numberOfItems": n}]}
     return page(f"/aviation-medical-examiners/{state_slug(st)}.html", title, desc, body, ld, "seo-ame", "ame", AMES[0]["envelope"]["lastVerified"][:10])
 
-# ---------------------------------------------------------------- near-me finder (AME index)
-# Concept approved by Ryan 2026-11-18 (FEEDBACK.md:88 item 1). Visible wording below is a DRAFT for his read.
-# Privacy: the visitor's position is read by the browser only after a tap on the button, used only inside the
-# page (faa-lookup.src.js Near), never sent, stored or put in the URL. The data file carries only what the
-# state pages already show, with coordinates ROUNDED to 2 decimals (about 1 km), never the exact ones.
+# ---------------------------------------------------------------- near-me finder (AME index + every state page)
+# Concept approved by Ryan 2026-11-18 (FEEDBACK.md:88 item 1); built as the SMALL version the 11/18 review set
+# (FEEDBACK.md:93): nearest first, "Use my location" + ZIP, on the index AND the state pages, one filter for Class I
+# (Senior AME = Class I in our data), no airport codes, a slim data file, its own App Store ct tag.
+# Visible wording below is a DRAFT for Ryan's read.
+# Privacy: the browser reads the position only after a tap on the button; the ZIP only as typed. Both stay inside the
+# page (faa-lookup.src.js Near): never sent, stored or put in the URL. The two files are fetched whole, the same for
+# every visitor. The examiner file carries only what the state pages show, with positions ROUNDED to 2 decimals
+# (about 1 km). The ZIP file is the Census ZCTA internal points the directory build already uses, also rounded.
 NEAR_JSON = "aviation-medical-examiners/ame-near.json"
-NEAR_LINK = '<p class="v2-near"><a href="/aviation-medical-examiners/#near">Find the aviation medical examiners nearest you</a></p>'
+ZIP_JSON = "aviation-medical-examiners/zip-points.json"
+ZIP_CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "zip_centroids.csv")
+NEAR_CT = "seo-ame-near"
+NEAR_FAR_MI = 50   # a listing this far from its town's other listings sits on a bad ZIP point
 I_LOC = ('<svg class="nr-i" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="5.5"/>'
          '<circle cx="10" cy="10" r="1.75"/><path d="M10 2v2.5M10 15.5V18M2 10h2.5M15.5 10H18"/></svg>')
 
+# USPS ZIP prefix (first 3 digits) -> the state(s) it is assigned to. Used only to catch a ZIP typo in the FAA's
+# data ("Show Low, AZ 95901" is a California ZIP, so its point sits in Marysville CA). Military prefixes have no state.
+ZIP3 = [(5, 5, "NY"), (6, 7, "PR"), (8, 8, "VI"), (9, 9, "PR"), (10, 27, "MA"), (28, 29, "RI"), (30, 38, "NH"),
+        (39, 49, "ME"), (50, 54, "VT"), (55, 55, "MA"), (56, 59, "VT"), (60, 69, "CT"), (70, 89, "NJ"),
+        (100, 149, "NY"), (150, 196, "PA"), (197, 199, "DE"), (200, 200, "DC"), (201, 201, "VA"), (202, 205, "DC"),
+        (206, 219, "MD"), (220, 246, "VA"), (247, 268, "WV"), (270, 289, "NC"), (290, 299, "SC"), (300, 319, "GA"),
+        (320, 339, "FL"), (341, 349, "FL"), (350, 369, "AL"), (370, 385, "TN"), (386, 397, "MS"), (398, 399, "GA"),
+        (400, 427, "KY"), (430, 459, "OH"), (460, 479, "IN"), (480, 499, "MI"), (500, 528, "IA"), (530, 549, "WI"),
+        (550, 567, "MN"), (569, 569, "DC"), (570, 577, "SD"), (580, 588, "ND"), (590, 599, "MT"), (600, 629, "IL"),
+        (630, 658, "MO"), (660, 679, "KS"), (680, 693, "NE"), (700, 714, "LA"), (716, 729, "AR"), (730, 732, "OK"),
+        (733, 733, "TX"), (734, 749, "OK"), (750, 799, "TX"), (800, 816, "CO"), (820, 831, "WY"), (832, 838, "ID"),
+        (840, 847, "UT"), (850, 865, "AZ"), (870, 884, "NM"), (885, 885, "TX"), (889, 898, "NV"), (900, 961, "CA"),
+        (967, 967, "HI AS"), (968, 968, "HI"), (969, 969, "GU MP MH FM PW"), (970, 979, "OR"), (980, 994, "WA"),
+        (995, 999, "AK")]
+def zip3_states(z):
+    n = int(z[:3])
+    return next((set(sts.split()) for lo, hi, sts in ZIP3 if lo <= n <= hi), None)
+
+def miles(p, q):
+    import math
+    la1, lo1, la2, lo2 = map(math.radians, (p[0], p[1], q[0], q[1]))
+    x = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
+    return 7917.6 * math.asin(min(1, math.sqrt(x)))
+
+def median_pt(pts):
+    import statistics
+    return (statistics.median(p[0] for p in pts), statistics.median(p[1] for p in pts))
+
+_NEAR_POS = None
+def near_positions():
+    """id(listing) -> (lat, lon) rounded to 2 decimals, or None; plus notes for the build log.
+    Each listing starts from its ZIP's Census point. The point is dropped when the ZIP's 3-digit prefix belongs to
+    another state (a ZIP typo), or when it is over NEAR_FAR_MI miles from the same town's other listings (huge ZIP
+    areas: Fairbanks 99701 is placed about 170 mi north of town). A listing with no usable point takes the median of
+    its town's good points. No town match = no position: it stays in the file and on its state page, and the finder
+    names it under the list instead of sorting it."""
+    global _NEAR_POS
+    if _NEAR_POS is not None:
+        return _NEAR_POS
+    notes, good = [], {}
+    items = [(st, city, a) for st in sorted(ame_by_state) for city, a in ame_by_state[st]]
+    for st, city, a in items:
+        lat, lon = a.get("latitude"), a.get("longitude")
+        z = re.search(r"\b(\d{5})(?:-\d{4})?\s*$", a.get("location") or "")
+        if not isinstance(lat, (int, float)) or not isinstance(lon, (int, float)) or (not lat and not lon):
+            continue
+        ok = zip3_states(z.group(1)) if z else None
+        if ok and st not in ok:
+            notes.append(f"{a['location']}: ZIP prefix is {'/'.join(sorted(ok))}, point dropped"); continue
+        good[id(a)] = (lat, lon)
+    town = collections.defaultdict(list)
+    for st, city, a in items:
+        if id(a) in good:
+            town[(city.lower(), st)].append(a)
+    bad = set()
+    for (c, st), mem in town.items():
+        if len(mem) >= 3:
+            for a in mem:
+                if miles(good[id(a)], median_pt([good[id(b)] for b in mem if b is not a])) > NEAR_FAR_MI:
+                    bad.add(id(a))
+        elif len(mem) == 2 and miles(good[id(mem[0])], good[id(mem[1])]) > NEAR_FAR_MI:
+            # Two listings that disagree: drop the one farther from its nearest listing in another town of the
+            # same state (Fairbanks 99701 sits in the Brooks Range, 99709 next to North Pole).
+            near_other = [min((miles(good[id(a)], good[id(b)]) for s2, c2, b in items
+                               if s2 == st and id(b) in good and c2.lower() != c), default=None) for a in mem]
+            if None not in near_other and abs(near_other[0] - near_other[1]) > NEAR_FAR_MI:
+                bad.add(id(mem[0] if near_other[0] > near_other[1] else mem[1]))
+            else:
+                notes.append(f"{mem[0]['location']} and {mem[1]['location']} are {miles(good[id(mem[0])], good[id(mem[1])]):.0f} mi apart; kept both")
+    for st, city, a in items:
+        if id(a) in bad:
+            d = miles(good[id(a)], median_pt([good[id(b)] for b in town[(city.lower(), st)] if b is not a]))
+            notes.append(f"{a['location']}: point {d:.0f} mi from the town's other listings, dropped")
+            del good[id(a)]
+    town = collections.defaultdict(list)
+    for st, city, a in items:
+        if id(a) in good:
+            town[(city.lower(), st)].append(good[id(a)])
+    pos, n_town, none = {}, 0, []
+    for st, city, a in items:
+        if id(a) in good:
+            p = good[id(a)]
+        elif town.get((city.lower(), st)):
+            p = median_pt(town[(city.lower(), st)]); n_town += 1
+        else:
+            p = None; none.append(f"{city}, {st}")
+        pos[id(a)] = (round(p[0], 2), round(p[1], 2)) if p else None
+    notes.append(f"{len(items) - n_town - len(none)} from the ZIP point, {n_town} from the town's other listings, "
+                 f"{len(none)} with no position: {', '.join(none)}")
+    _NEAR_POS = (pos, notes)
+    return _NEAR_POS
+
 def near_rows():
-    """One row per listing with coordinates: name, clinic, town, state, phone, Class I, Senior AME, HIMS,
-    lat and lon rounded to 2 decimals, state page slug. Same values and order as the state tables."""
+    """Every listing, in the state tables' order: name, clinic, town, state, phone, Class I, HIMS, lat, lon
+    (rounded to 2 decimals, or null when there is no trustworthy position). Same values as the state tables."""
+    pos, _ = near_positions()
     out = []
     for st in sorted(ame_by_state):
         for city, a in sorted(ame_by_state[st], key=lambda r: (sort_key(r[0]), sort_key(r[1]["name"]))):
-            lat, lon = a.get("latitude"), a.get("longitude")
-            if not isinstance(lat, (int, float)) or not isinstance(lon, (int, float)) or (not lat and not lon):
-                continue
-            _, c1, sr, h = ame_flags(a)
-            out.append([a["name"], a.get("clinicName") or "", city, st, a.get("phone") or "",
-                        int(c1), int(sr), int(h), round(lat, 2), round(lon, 2), state_slug(st)])
+            _, c1, _, h = ame_flags(a)
+            p = pos[id(a)] or (None, None)
+            out.append([a["name"], a.get("clinicName") or "", city, st, a.get("phone") or "", int(c1), int(h), p[0], p[1]])
     return out
+
+def zip_points():
+    """Census ZCTA internal points as one flat list of deltas (ZIP, lat x100, lon x100), sorted by ZIP: about 100 KB
+    gzipped, fetched only when a visitor types a ZIP, the same file for everyone."""
+    rows = []
+    with open(ZIP_CSV, encoding="utf-8") as f:
+        for line in f:
+            if line.startswith("#") or line.startswith("zip"):
+                continue
+            z, la, lo = line.strip().split(",")
+            rows.append((int(z), round(float(la) * 100), round(float(lo) * 100)))
+    rows.sort()
+    flat, prev = [], (0, 0, 0)
+    for r in rows:
+        flat += [r[0] - prev[0], r[1] - prev[1], r[2] - prev[2]]; prev = r
+    return flat
 
 def write_near():
     rows = near_rows()
     with open(os.path.join(OUT, NEAR_JSON), "w", encoding="utf-8") as f:
-        json.dump({"v": V, "r": rows}, f, ensure_ascii=False, separators=(",", ":"))
-    return len(rows)
+        json.dump({"v": V, "s": {st: state_slug(st) for st in sorted(ame_by_state)}, "r": rows}, f,
+                  ensure_ascii=False, separators=(",", ":"))
+    with open(os.path.join(OUT, ZIP_JSON), "w", encoding="utf-8") as f:
+        json.dump({"v": V, "src": "US Census Bureau 2024 Gazetteer, ZCTA internal points (public domain), rounded to 2 decimals",
+                   "z": zip_points()}, f, separators=(",", ":"))
+    return len(rows), sum(1 for r in rows if r[7] is not None)
 
 def near_finder():
-    return f"""<section class="near" id="near" aria-labelledby="near-h" data-near="/{NEAR_JSON}?v={V}">
+    return f"""<section class="near" id="near" aria-labelledby="near-h" data-near="/{NEAR_JSON}?v={V}" data-zip="/{ZIP_JSON}?v={V}">
         <h2 class="dg-h dg-h-l" id="near-h">Find an AME near you</h2>
         <div class="nr-row">
           <button type="button" class="nr-go" aria-describedby="nr-priv">{I_LOC}<span>Use my location</span></button>
-          <p class="nr-priv" id="nr-priv">Your location stays on your device. The distance is worked out in this page and nothing is sent anywhere.</p>
+          <span class="nr-or" aria-hidden="true">or</span>
+          <div class="nr-zip"><label class="sr" for="nzip">ZIP code</label><input id="nzip" type="text" inputmode="numeric" maxlength="5" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="ZIP code" aria-describedby="nr-priv"><button type="button" class="nr-zgo">Find</button></div>
         </div>
+        <p class="nr-priv" id="nr-priv">Distances are worked out on your device. I never send or save your location or the ZIP you type.</p>
         <p class="nr-status" role="status" aria-live="polite"></p>
         <div class="nr-out" hidden>
-          <fieldset class="tg nr-tg"><legend class="sr">Show only</legend>
-            <label><input type="checkbox" value="c1"><span>Class I</span></label>
-            <label><input type="checkbox" value="sr"><span>Senior AME</span></label>
-            <label><input type="checkbox" value="h"><span>HIMS</span></label>
-          </fieldset>
-          <ol class="nr-list" aria-labelledby="near-h"></ol>
+          <div class="nr-res" hidden>
+            <fieldset class="tg nr-tg"><legend class="sr">Show only</legend>
+              <label><input type="checkbox" value="c1"><span>Class I</span></label>
+              <label><input type="checkbox" value="h"><span>HIMS</span></label>
+            </fieldset>
+            <ol class="nr-list" aria-labelledby="near-h"></ol>
+            <p class="nr-miss" hidden></p>
+            <p class="app-line nr-app"><img src="/logo-96.png" alt="" width="24" height="24" loading="lazy"><span>This same list is in Pilot Medical Guardian, where you can save your own AME. <a href="{appstore(NEAR_CT)}">Free to download on the App Store</a></span></p>
+          </div>
         </div>
       </section>"""
 
@@ -1183,21 +1305,45 @@ def check():
             if not blk or flat(blk.group(1)) != want:
                 print("DIFFERS", cp["slug"], b["id"]); cbad += 1
     print(f"check: {len(CPAGES)} condition page(s), {cbad} block(s) differ from condition-pages/")
-    # Near-me data: 11 fields, coordinates rounded to 2 decimals, nothing the state pages do not show.
+    # Near-me data: every listing once, 9 fields, positions rounded to 2 decimals or null, nothing the state pages
+    # do not show, each position plausible for its town; the ZIP file decodes to the Census CSV, rounded.
     nbad = 0
     try:
-        near = json.load(open(os.path.join(OUT, NEAR_JSON), encoding="utf-8"))["r"]
-    except (FileNotFoundError, KeyError, ValueError):
-        print("MISSING or unreadable", NEAR_JSON); near, nbad = [], 1
+        nf = json.load(open(os.path.join(OUT, NEAR_JSON), encoding="utf-8")); near, nslug = nf["r"], nf["s"]
+    except (FileNotFoundError, KeyError, ValueError, TypeError):
+        print("MISSING or unreadable", NEAR_JSON); near, nslug, nbad = [], {}, 1
+    total = sum(len(v) for v in ame_by_state.values())
+    if near and len(near) != total:
+        print(f"NEAR has {len(near)} rows, the directory has {total} listings"); nbad += 1
+    if nslug and nslug != {st: state_slug(st) for st in ame_by_state}:
+        print("NEAR state slugs differ"); nbad += 1
     streets = {(a.get("streetAddress") or "").strip().lower() for a in AMES} - {""}
+    def two(x): return isinstance(x, (int, float)) and not isinstance(x, bool) and round(x, 2) == x
     for r in near:
-        ok = (len(r) == 11 and all(isinstance(r[i], (int, float)) and round(r[i], 2) == r[i] for i in (8, 9))
+        ok = (len(r) == 9 and r[3] in nslug and ((r[7] is None and r[8] is None) or (two(r[7]) and two(r[8])))
               and not any(isinstance(x, str) and ("@" in x or x.strip().lower() in streets) for x in r))
         if not ok:
             print("NEAR ROW", r[:4]); nbad += 1
     if near and near != near_rows():
         print("NEAR DIFFERS from the directory data"); nbad += 1
-    print(f"check: {len(near)} near-me rows, {nbad} problem(s)")
+    town = collections.defaultdict(list)
+    for r in near:
+        if r[7] is not None:
+            town[(r[2].lower(), r[3])].append((r[7], r[8]))
+    for (c, st), pts in town.items():
+        for i, p in enumerate(pts):
+            rest = pts[:i] + pts[i + 1:]
+            if len(rest) >= 2 and miles(p, median_pt(rest)) > NEAR_FAR_MI:
+                print("NEAR POSITION far from its town:", c, st, p); nbad += 1
+    none = sorted({f"{r[2]}, {r[3]}" for r in near if r[7] is None})
+    try:
+        zf = json.load(open(os.path.join(OUT, ZIP_JSON), encoding="utf-8"))["z"]
+        if zf != zip_points():
+            print("ZIP file differs from", ZIP_CSV); nbad += 1
+    except (FileNotFoundError, KeyError, ValueError, TypeError):
+        print("MISSING or unreadable", ZIP_JSON); zf, nbad = [], nbad + 1
+    print(f"check: {len(near)} near-me rows of {total} listings ({sum(1 for r in near if r[7] is None)} with no position: "
+          f"{'; '.join(none) or 'none'}), {len(zf) // 3} ZIP points, {nbad} problem(s)")
     return 1 if bad or cbad or nbad else 0
 
 def main():
@@ -1212,7 +1358,7 @@ def main():
     url, total, hims = ame_index()
     urls.append((url, "0.8"))
     urls += [(ame_state(st), "0.6") for st in sorted(ame_by_state)]
-    n_near = write_near()
+    n_near, n_placed = write_near()
     write_index()
     write_assets()
     patch_shell()
@@ -1220,9 +1366,10 @@ def main():
     patch_lookups()
     sitemap(urls)
     print(f"meds {len(MEDS)}, conditions 1 ({len(DISPO)} tables, {len(SI)} SI) + {len(CPAGES)} condition page(s), AME index + {len(ame_by_state)} states "
-          f"({total} listings, {n_near} in the near-me file), sitemap +{len(urls)} urls")
+          f"({total} listings, {n_near} in the near-me file, {n_placed} with a position), sitemap +{len(urls)} urls")
     if ame_oddities:
         print("AME location oddities:", ame_oddities)
+    print("Near-me positions:", near_positions()[1])
 
 if __name__ == "__main__":
     main()

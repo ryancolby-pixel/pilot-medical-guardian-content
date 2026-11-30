@@ -4,9 +4,10 @@
    - [data-filter]  the same bar in list mode: filters the list below it.
    - table.ame-t    examiner table: text filter, toggles, sortable columns.
    - [data-copy]    copy-to-clipboard buttons.
-   - [data-near]    near-me examiner finder (AME index): loads the examiner file on a tap of
-                    "Use my location" only. The position never leaves this script.
-   No framework, no storage, no network except those two files. */
+   - [data-near]    near-me examiner finder (AME index and state pages): loads the examiner file on a tap of
+                    "Use my location" or a typed ZIP, and the ZIP file only for a ZIP. The position never
+                    leaves this script.
+   No framework, no storage, no network except the index file and those two data files. */
 (function () {
   'use strict';
   function norm(s) { return (s || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
@@ -183,74 +184,141 @@
     if (hashQ) { q.value = hashQ; run(); }
   }
 
-  /* ---------- near me (AME index) ----------
-     The browser asks for the position only after a tap on the button. It is kept in this closure and used
-     only to work out straight-line miles here: never sent, never stored, never put in the URL.
-     The one request is the examiner file itself (rows: name, clinic, town, state, phone, Class I, Senior AME,
-     HIMS, lat, lon rounded to 2 decimals, state page slug). */
+  /* ---------- near me (AME index and every state page) ----------
+     The browser asks for the position only after a tap on the button; a ZIP is used only as typed. Either one is
+     kept in this closure and used only to work out straight-line miles here: never sent, never stored, never put
+     in the URL. The requests are the two data files themselves, whole and the same for every visitor:
+     the examiner file (name, clinic, town, state, phone, Class I, HIMS, lat, lon rounded to 2 decimals or null)
+     and, only when a ZIP is typed, the Census ZIP points (deltas of ZIP, lat x100, lon x100).
+     Layout shift: the results area is reserved in the tap or keystroke that starts a search (inside the input
+     window), and a reservation the results do not fill is let go only at the visitor's next tap or key. */
   function Near(root) {
-    var btn = root.querySelector('.nr-go'), st = root.querySelector('.nr-status'), out = root.querySelector('.nr-out'),
-      list = root.querySelector('.nr-list'), boxes = [].slice.call(root.querySelectorAll('.nr-tg input')),
-      src = root.getAttribute('data-near'), F = { c1: 5, sr: 6, h: 7 }, MAX = 25, RANGE = 500,
-      rows = null, R = null, pos = null, busy = false, DOT = ' \u00b7 ';
+    var btn = root.querySelector('.nr-go'), zin = root.querySelector('.nr-zip input'), zgo = root.querySelector('.nr-zgo'),
+      st = root.querySelector('.nr-status'), out = root.querySelector('.nr-out'), res = root.querySelector('.nr-res'),
+      list = root.querySelector('.nr-list'), miss = root.querySelector('.nr-miss'), app = root.querySelector('.nr-app'),
+      boxes = [].slice.call(root.querySelectorAll('.nr-tg input')), F = { c1: 5, h: 6 }, MAX = 25, RANGE = 500,
+      rows = null, slug = null, zips = null, D = null, Z = null, pos = null, from = '', seq = 0, locating = false,
+      held = false, t0 = 0, DOT = ' · ', EV = ['click', 'keydown', 'input'];
     function say(t) { st.textContent = t; }
-    function data() {
-      if (!R) {
-        R = fetch(src, { credentials: 'omit' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-          .then(function (d) { rows = d.r; });
-        R.catch(function () { R = null; });
-      }
-      return R;
+    function get(u) { return fetch(u, { credentials: 'omit' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+    function examiners() {
+      if (!D) { D = get(root.getAttribute('data-near')).then(function (d) { rows = d.r; slug = d.s; }); D.catch(function () { D = null; }); }
+      return D;
     }
+    function zipTable() {
+      if (!Z) {
+        Z = get(root.getAttribute('data-zip')).then(function (d) {
+          var z = d.z, m = {}, a = 0, b = 0, c = 0;
+          for (var i = 0; i + 2 < z.length; i += 3) { a += z[i]; b += z[i + 1]; c += z[i + 2]; m[('0000' + a).slice(-5)] = [b / 100, c / 100]; }
+          zips = m;
+        });
+        Z.catch(function () { Z = null; });
+      }
+      return Z;
+    }
+    function hold() {
+      release();
+      out.hidden = false; t0 = Date.now();
+      out.style.minHeight = Math.max(0, Math.round(innerHeight - out.getBoundingClientRect().top)) + 'px';
+      out.classList.add('nr-wait'); held = true;
+    }
+    function release() {
+      EV.forEach(function (ev) { document.removeEventListener(ev, release, true); });
+      if (!held) return;
+      held = false; out.style.minHeight = '';
+      if (res.hidden) out.hidden = true;
+    }
+    function settle() {
+      out.classList.remove('nr-wait');
+      if (!held) return;
+      var top = out.getBoundingClientRect().top, need = parseFloat(out.style.minHeight) || 0, h = 0;
+      if (!res.hidden) h = res.getBoundingClientRect().bottom - top;
+      if (h >= need || Date.now() - t0 < 400) release();
+      else EV.forEach(function (ev) { document.addEventListener(ev, release, true); });
+    }
+    function clear() { pos = null; res.hidden = true; list.innerHTML = ''; }
     function rad(d) { return d * Math.PI / 180; }
     function miles(p, r) {
-      var x = Math.sin(rad(r[8] - p[0]) / 2), y = Math.sin(rad(r[9] - p[1]) / 2);
-      return 7917.6 * Math.asin(Math.min(1, Math.sqrt(x * x + Math.cos(rad(p[0])) * Math.cos(rad(r[8])) * y * y)));
+      var x = Math.sin(rad(r[7] - p[0]) / 2), y = Math.sin(rad(r[8] - p[1]) / 2);
+      return 7917.6 * Math.asin(Math.min(1, Math.sqrt(x * x + Math.cos(rad(p[0])) * Math.cos(rad(r[7])) * y * y)));
     }
     function tel(p) { var d = p.replace(/[^0-9]/g, ''); return d.length === 10 ? '+1' + d : (d ? '+' + d : ''); }
+    function town(r) { return '<a href="/aviation-medical-examiners/' + esc(slug[r[3]]) + '.html#q=' + encodeURIComponent(r[2]) + '">' + esc(r[2]) + ', ' + esc(r[3]) + '</a>'; }
     function item(h) {
-      var r = h[1], m = Math.round(h[0]), k = [r[5] ? 'Class I' : '', r[6] ? 'Senior AME' : '', r[7] ? 'HIMS' : ''].filter(Boolean);
+      var r = h[1], m = Math.round(h[0]), k = [r[5] ? 'Class I' : '', r[6] ? 'HIMS' : ''].filter(Boolean);
       var d = m < 1 ? 'Under 1&nbsp;mi' : m + '&nbsp;mi', ds = m < 1 ? 'Under 1 mile' : m + (m === 1 ? ' mile' : ' miles');
       return '<li><span class="nr-d num"><span aria-hidden="true">' + d + '</span><span class="sr">' + ds + '</span></span>' +
         '<div class="nr-b"><span class="a-nm">' + esc(r[0]) + '</span>' + (r[1] ? '<span class="a-c">' + esc(r[1]) + '</span>' : '') +
-        '<span class="nr-t"><a href="/aviation-medical-examiners/' + esc(r[10]) + '.html#q=' + encodeURIComponent(r[2]) + '">' +
-        esc(r[2]) + ', ' + esc(r[3]) + '</a>' + (k.length ? '<span class="nr-k">' + DOT + k.join(DOT) + '</span>' : '') + '</span></div>' +
+        '<span class="nr-t">' + town(r) + (k.length ? '<span class="nr-k">' + DOT + k.join(DOT) + '</span>' : '') + '</span></div>' +
         (r[4] ? '<a class="nr-p num" href="tel:' + tel(r[4]) + '">' + esc(r[4]) + '</a>' : '') + '</li>';
     }
     function render() {
-      var on = boxes.filter(function (b) { return b.checked; }), hits = [],
+      var on = boxes.filter(function (b) { return b.checked; }), hits = [], seen = {}, gone = [],
         need = on.map(function (b) { return F[b.value]; }), only = on.map(function (b) { return b.parentNode.textContent.trim(); });
+      function fits(r) { return need.every(function (i) { return r[i]; }); }
       rows.forEach(function (r) {
-        if (!need.every(function (i) { return r[i]; })) return;
+        if (r[7] === null || !fits(r)) return;
         var m = miles(pos, r); if (m <= RANGE) hits.push([m, r]);
       });
       hits.sort(function (a, b) { return a[0] - b[0] || (a[1][0] < b[1][0] ? -1 : 1); });
       hits = hits.slice(0, MAX);
+      hits.forEach(function (h) { seen[h[1][3]] = 1; });
+      rows.forEach(function (r) {
+        var k = r[2] + '|' + r[3];
+        if (r[7] === null && seen[r[3]] && fits(r) && !seen[k]) { seen[k] = 1; gone.push(town(r)); }
+      });
       var n = hits.length, w = n === 1 ? ' examiner listing' : ' examiner listings';
       list.innerHTML = hits.map(item).join('');
-      list.hidden = !n; out.hidden = !n && !need.length;
-      if (!n) say(need.length ? 'No examiner with these filters is listed within ' + RANGE + ' miles of you. Clear a filter, or pick a state below.'
-        : 'No examiner is listed within ' + RANGE + ' miles of you. Pick a state below.');
-      else say((n === MAX ? 'The ' + n + w + ' nearest to you' : 'The ' + n + w + ' within ' + RANGE + ' miles of you') +
-        ', closest first. Miles are straight-line distance.' + (only.length ? ' Showing only ' + only.join(', ') + '.' : ''));
+      list.hidden = !n; app.hidden = !n; res.hidden = false;
+      miss.innerHTML = gone.length ? 'I could not place these listings on a map, so they are not in this list: ' + gone.join(', ') + '.' : '';
+      miss.hidden = !gone.length;
+      if (!n) say(need.length ? 'No examiner with these filters is listed within ' + RANGE + ' miles of ' + from + '. Clear a filter to see more.'
+        : 'No examiner is listed within ' + RANGE + ' miles of ' + from + '.');
+      else say((n === MAX ? 'The ' + n + w + ' nearest to ' + from : 'The ' + n + w + ' within ' + RANGE + ' miles of ' + from) +
+        ', closest first. Miles are straight-line distance' + (from === 'you' ? '.' : ' from the middle of the ZIP code.') +
+        (only.length ? ' Showing only ' + only.join(', ') + '.' : ''));
     }
-    function done() { busy = false; btn.removeAttribute('aria-disabled'); }
+    function located() { locating = false; btn.removeAttribute('aria-disabled'); }
     btn.addEventListener('click', function () {
-      if (busy) return;
-      if (!navigator.geolocation) { say('This browser cannot share your location. Pick a state below.'); return; }
-      busy = true; btn.setAttribute('aria-disabled', 'true'); say('Finding your location\u2026');
-      var D = data();
+      if (locating) return;
+      if (!navigator.geolocation) { say('This browser cannot share your location. Type a ZIP code instead.'); return; }
+      var n = ++seq; locating = true; btn.setAttribute('aria-disabled', 'true');
+      hold(); say('Finding your location…');
+      var L = examiners();
       navigator.geolocation.getCurrentPosition(function (p) {
         var here = [p.coords.latitude, p.coords.longitude];
-        D.then(function () { pos = here; render(); },
-          function () { say('The examiner list did not load. Check your connection and try again.'); }).then(done, done);
+        L.then(function () { if (n === seq) { pos = here; from = 'you'; render(); } },
+          function () { if (n === seq) { clear(); say('The examiner list did not load. Check your connection and try again.'); } })
+          .then(function () { located(); if (n === seq) settle(); });
       }, function (e) {
-        done();
-        say(e && e.code === 1 ? 'Your browser did not share your location. To use this, allow location for this site in your browser settings, or pick a state below.'
-          : e && e.code === 3 ? 'Finding your location took too long. Try again, or pick a state below.'
-          : 'Your device could not find your location right now. Try again, or pick a state below.');
+        located();
+        if (n !== seq) return;
+        clear();
+        say(e && e.code === 1 ? 'Your browser did not share your location. Type a ZIP code instead, or allow location for this site in your browser settings.'
+          : e && e.code === 3 ? 'Finding your location took too long. Try again, or type a ZIP code.'
+          : 'Your device could not find your location right now. Try again, or type a ZIP code.');
+        settle();
       }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 });
     });
+    function zipGo() {
+      var z = zin.value.replace(/[^0-9]/g, '');
+      if (z.length !== 5) { say('Type a 5-digit ZIP code.'); return; }
+      var n = ++seq;
+      hold(); say('Finding ZIP code ' + z + '…');
+      Promise.all([zipTable(), examiners()]).then(function () {
+        if (n !== seq) return;
+        if (!zips[z]) { clear(); say('I could not find ZIP code ' + z + '. Try the ZIP code of a nearby town.'); return; }
+        pos = zips[z]; from = 'ZIP code ' + z; render();
+      }, function () { if (n === seq) { clear(); say('The examiner list did not load. Check your connection and try again.'); } })
+        .then(function () { if (n === seq) settle(); });
+    }
+    zin.addEventListener('input', function () {
+      var z = zin.value.replace(/[^0-9]/g, '');
+      if (z !== zin.value) zin.value = z;
+      if (z.length === 5) zipGo();
+    });
+    zin.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); zipGo(); } });
+    zgo.addEventListener('click', zipGo);
     boxes.forEach(function (b) { b.addEventListener('change', function () { if (pos && rows) render(); }); });
   }
 

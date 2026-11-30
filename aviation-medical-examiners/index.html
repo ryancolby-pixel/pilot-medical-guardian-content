@@ -68,20 +68,25 @@
   </header>
   <div class="v2-main">
     <div class="wrap wide">
-      <section class="near" id="near" aria-labelledby="near-h" data-near="/aviation-medical-examiners/ame-near.json?v=20261129e">
+      <section class="near" id="near" aria-labelledby="near-h" data-near="/aviation-medical-examiners/ame-near.json?v=20261129e" data-zip="/aviation-medical-examiners/zip-points.json?v=20261129e">
         <h2 class="dg-h dg-h-l" id="near-h">Find an AME near you</h2>
         <div class="nr-row">
           <button type="button" class="nr-go" aria-describedby="nr-priv"><svg class="nr-i" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="5.5"/><circle cx="10" cy="10" r="1.75"/><path d="M10 2v2.5M10 15.5V18M2 10h2.5M15.5 10H18"/></svg><span>Use my location</span></button>
-          <p class="nr-priv" id="nr-priv">Your location stays on your device. The distance is worked out in this page and nothing is sent anywhere.</p>
+          <span class="nr-or" aria-hidden="true">or</span>
+          <div class="nr-zip"><label class="sr" for="nzip">ZIP code</label><input id="nzip" type="text" inputmode="numeric" maxlength="5" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="ZIP code" aria-describedby="nr-priv"><button type="button" class="nr-zgo">Find</button></div>
         </div>
+        <p class="nr-priv" id="nr-priv">Distances are worked out on your device. I never send or save your location or the ZIP you type.</p>
         <p class="nr-status" role="status" aria-live="polite"></p>
         <div class="nr-out" hidden>
-          <fieldset class="tg nr-tg"><legend class="sr">Show only</legend>
-            <label><input type="checkbox" value="c1"><span>Class I</span></label>
-            <label><input type="checkbox" value="sr"><span>Senior AME</span></label>
-            <label><input type="checkbox" value="h"><span>HIMS</span></label>
-          </fieldset>
-          <ol class="nr-list" aria-labelledby="near-h"></ol>
+          <div class="nr-res" hidden>
+            <fieldset class="tg nr-tg"><legend class="sr">Show only</legend>
+              <label><input type="checkbox" value="c1"><span>Class I</span></label>
+              <label><input type="checkbox" value="h"><span>HIMS</span></label>
+            </fieldset>
+            <ol class="nr-list" aria-labelledby="near-h"></ol>
+            <p class="nr-miss" hidden></p>
+            <p class="app-line nr-app"><img src="/logo-96.png" alt="" width="24" height="24" loading="lazy"><span>This same list is in Pilot Medical Guardian, where you can save your own AME. <a href="https://apps.apple.com/app/apple-store/id6772534988?pt=128922811&amp;ct=seo-ame-near&amp;mt=8">Free to download on the App Store</a></span></p>
+          </div>
         </div>
       </section>
       <h2 class="dg-h dg-h-l">States and territories <span class="num">56</span></h2>
