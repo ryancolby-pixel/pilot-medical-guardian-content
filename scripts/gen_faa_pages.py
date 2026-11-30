@@ -322,6 +322,17 @@ APP_BLOCKS = {
         f"With {PRO}, you track your ADHD Special Issuance: mark each item done, keep your specialist's report and test "
         "results with the item they belong to, and add your Authorization dates from your FAA letter.",
         _DEFER, _NOT_ADVICE]),
+    # DRAFT 2026-11-29, NOT yet approved by Ryan (osa-page branch): the ADHD block's claims with the app's own OSA
+    # condition. Checked against the live app's SI preview (iOS main a2f10765, SILockedPreviewView: "What the FAA
+    # asks for", each requirement's sourceCitation, the condition's FAA page) and content v1 si-osa
+    # ("Obstructive Sleep Apnea on CPAP": si-osa-compliance-report testResult, si-osa-physician-letter physicianLetter).
+    "sleep-apnea": ("Gathering your sleep apnea paperwork?", [
+        "Obstructive Sleep Apnea on CPAP is one of the Special Issuance conditions in Pilot Medical Guardian. Open it "
+        "to read what the FAA asks for, with each item cited to its FAA source and a link to the FAA's own sleep apnea "
+        "page. Free.",
+        f"With {PRO}, you track your sleep apnea Special Issuance: mark each item done, keep your PAP device report and "
+        "your physician's report with the item they belong to, and add your Authorization dates from your FAA letter.",
+        _DEFER, _NOT_ADVICE]),
     "ame": ("Booking your exam?", [
         "You submit Form 8500-8 through FAA MedXPress before your AME exam. Pilot Medical Guardian keeps your records, "
         "your medications, and your Item 18 answers organized before you sit down with your AME. Free.",
@@ -749,6 +760,20 @@ def cpage_url(cp): return f"/faa-conditions/{cp['slug']}.html"
 COND_NEUTRAL = "This is what the FAA publishes, not a determination about you. Only your AME and the FAA can decide."
 COND_FINE = ("Each document below is the FAA's text, word for word, with the FAA's bold type and links. Colors, underlines "
              "and check boxes are simplified. The \u201cRead it on this page\u201d and \u201cBack\u201d links are mine. Links with an arrow open the FAA's site.")
+_FAA_HOST = re.compile(r"https?://([a-z0-9-]+\.)*faa\.gov/", re.I)
+
+def cond_fine(cp):
+    """COND_FINE, unchanged unless the FAA's own text links another site (sleep apnea page: aasm.org, YouTube), so the
+    arrow sentence stays true. DRAFT wording for that case (2026-11-29), pending Ryan's read."""
+    s = json.dumps([b["content"] for b in cp["blocks"]], ensure_ascii=False)
+    urls = re.findall(r"\{a:([^}]*)\}", s) + re.findall(r'"u": "([^"]+)"', s)
+    hosts = sorted({re.sub(r"^https?://(www\.)?([^/]+).*$", r"\2", u) for u in urls
+                    if u.startswith("http") and not _FAA_HOST.match(u)})
+    if not hosts:
+        return COND_FINE
+    return COND_FINE.replace("Links with an arrow open the FAA's site.",
+                             f"Links with an arrow open the FAA's site, except the FAA's own links to {' and '.join(hosts)}, "
+                             "which open those sites.")
 
 def cp_note():
     if not CPAGES:
@@ -808,6 +833,15 @@ def cnode(nd):
             else:
                 lis.append(f"<li>{_br(it['text'])}" + "".join(cnode(x) for x in it.get("sub", [])) + "</li>")
         return f'<ul class="faa-list faa-{e(nd["list"])}">' + "".join(lis) + "</ul>"
+    if "table" in nd:
+        # A small table inside a copied document (2026-11-29, sleep apnea "Two Machines" target goals): the FAA's rows
+        # and cells, each cell the FAA's words, so no row is read as a phrase the FAA did not print (GOTCHAS_CONTENT §23).
+        # DRAFT EXCEPTION, waiting for Ryan's read: his 11/29 rule (docs repo CONTENT_PIPELINE2.md, "Public condition
+        # pages") says tables and charts are LINKED, not copied. If he says link, drop the two-machines block from
+        # condition-pages/sleep-apnea.json. Either way, his answer goes into that rule's text when the page ships.
+        # Whole-document tables and charts (disposition tables, flow charts) stay linked, not copied.
+        return ('<table class="faa-table"><tbody>' + "".join(
+            "<tr>" + "".join(f"<td>{_br(c)}</td>" for c in row) + "</tr>" for row in nd["table"]) + "</tbody></table>")
     raise ValueError(f"unknown condition-page node {sorted(nd)}")
 
 def cunits(nodes):
@@ -816,6 +850,7 @@ def cunits(nodes):
         if "h" in nd: yield _plain(nd["h"])
         elif "p" in nd: yield _plain(nd["p"])
         elif "links" in nd: yield from (ln["t"] for ln in nd["links"])
+        elif "table" in nd: yield from (_plain(c) for row in nd["table"] for c in row)
         else:
             for it in nd["items"]:
                 if isinstance(it, str): yield _plain(it)
@@ -871,7 +906,7 @@ def cond_page(cp):
     <div class="wrap wide">
       <div class="answer">
         <p class="neutral">{COND_NEUTRAL}</p>
-        <p class="fine">{COND_FINE}</p>
+        <p class="fine">{cond_fine(cp)}</p>
         {toc}
       </div>{"".join(blocks)}
       <div class="answer cdoc-end">

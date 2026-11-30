@@ -1,0 +1,604 @@
+{
+  "_comment": "Public condition page /faa-conditions/sleep-apnea.html. DRAFT (osa-page branch, 2026-11-29): a new condition page is a new decision for Ryan, and the title, description, h1, lead, labels and the app block are claim wording for his read; not published. FAA text VERBATIM, whole documents, each block from the one FAA document it links to. NOT app content: outside v1/, never in the manifest. Built by scripts/gen_faa_pages.py; every block re-checked on a fresh fetch by scripts/check-condition-pages.py (each line on its source, and nothing on the FAA document left off the page). Linked, not copied: the OSA Treated Status Report and the FAA Compliance with Treatment Sheet (forms to fill in and sign; the Status Report's YES/NO columns run into its sentences when read as text), the flow chart, the AASM, BMI and decision tables, the brochure (three-column layout), the questionnaires and the AME-only documents. Copied although it is a table: the Two Machines sheet's three-row 'Target goals' table, cell by cell (one line per cell). That is an EXCEPTION to Ryan's 11/29 rule that tables are linked, not copied, and it waits for his read; if he says link, drop the two-machines block, say five instead of six in the lead, and drop 'two PAP machines' from the description. Our own wording is only title, description, h1, lead and the block labels. Editing rules: CONTENT_PIPELINE2.md (docs repo), 'Public condition pages'.",
+  "slug": "sleep-apnea",
+  "name": "Sleep apnea (OSA)",
+  "about": {
+    "name": "Obstructive Sleep Apnea",
+    "alternateName": [
+      "OSA",
+      "Sleep apnea"
+    ]
+  },
+  "checked": "2026-11-29",
+  "title": "FAA Sleep Apnea Medical for Pilots: OSA Special Issuance",
+  "description": "FAA sleep apnea (OSA) documents for pilot medicals, word for word: AME Guide, AASI, Specification Sheets A and B, two PAP machines. Information, not advice.",
+  "h1": "Sleep apnea and the FAA medical, in the FAA's words",
+  "lead": "Below are six of the FAA's sleep apnea (OSA) documents, copied word for word, each with the FAA's date, a link to the FAA's copy, and the date I last checked it. The FAA's other OSA documents, including the OSA Treated Status Report and the OSA flow chart, are linked in the first and last ones.",
+  "blocks": [
+    {
+      "id": "ame-guide",
+      "label": "The AME Guide's sleep apnea page",
+      "cite": "FAA Guide for Aviation Medical Examiners, Decision Considerations, Disease Protocols: Obstructive Sleep Apnea (OSA)",
+      "url": "https://www.faa.gov/ame_guide/dec_cons/disease_prot/osa",
+      "kind": "page",
+      "dateText": "Last updated: Thursday, May 28, 2026",
+      "date": "2026-05-28",
+      "coverFrom": "Decision Considerations Disease Protocols - Obstructive Sleep Apnea (OSA)",
+      "coverTo": "Last updated: Thursday, May 28, 2026",
+      "content": [
+        {
+          "h": "Decision Considerations\nDisease Protocols - Obstructive Sleep Apnea (OSA)"
+        },
+        {
+          "links": [
+            {
+              "t": "OSA Treated Status Report",
+              "u": "https://www.faa.gov/ame_guide/media/OSA_Treated_Status_Report.pdf"
+            },
+            {
+              "t": "OSA Treated with PAP and Use of Two Machines",
+              "u": "https://www.faa.gov/ame_guide/media/OSAwithPAPTwoMachines.pdf",
+              "on": "two-machines"
+            },
+            {
+              "t": "Quick-Start for the AME",
+              "u": "https://www.faa.gov/ame_guide/media/QuickStartforAME.pdf"
+            },
+            {
+              "t": "Obstructive Sleep Apnea (OSA) Reference Materials",
+              "u": "https://www.faa.gov/ame_guide/dec_cons/disease_prot/osa/ref_materials",
+              "on": "ref-materials"
+            }
+          ]
+        },
+        {
+          "p": "Sleep apnea has significant safety implications due to cognitive impairment secondary to the lack of restorative sleep and is disqualifying for airman medical certification. The condition is part of a group of sleep disorders with varied etiologies. Specifically, sleep apneas are characterized by abnormal respiration during sleep. The etiology may be obstructive, central or complex in nature. However, no matter the cause, the manifestations of this disordered breathing present safety risks that include, but are not limited to, excessive daytime sleepiness (daytime hypersomnolence), cardiac dysrhythmia, sudden cardiac death, personality disturbances, refractory hypertension and, as mentioned above, cognitive impairment. Certification may be considered once effective treatment is shown."
+        },
+        {
+          "p": "This protocol is designed to evaluate airmen who may be presently at risk for Obstructive Sleep Apnea (OSA) and to outline the certification requirements for airmen diagnosed with OSA. While this protocol focuses on OSA, the AME must also be mindful of other sleep-related disorders such as insomnia, parasomnias, sleep-related movement disorders (e.g. restless leg syndrome and periodic leg movement), central sleep apnea and other hypersomnias, circadian rhythm sleep disorders, etc., that may also interfere with restorative sleep. All sleep disorders are also potentially medically disqualifying if left untreated. If one of these other sleep-related disorders is initially identified during the examination, the AME must contact their RFS or AMCD for guidance."
+        },
+        {
+          "h": "Risk Information"
+        },
+        {
+          "p": "The American Academy of Sleep Medicine has established the {a:https://aasm.org/resources/clinicalguidelines/osa_adults.pdf}risk criteria{/a} (PDF) (utilizing Tables 2 and 3) for OSA. When applying Table 2 and 3, the AME is expected to employ their clinical judgment. Educational information for airmen can be found in the {a:https://www.faa.gov/ame_guide/media/Sleep_Apnea.pdf}FAA Pilot Safety Brochure on Obstructive Sleep Apnea{/a} (PDF)."
+        },
+        {
+          "p": "Persons with physical findings such as a retrograde mandible, large tongue or tonsils, neuromuscular disorders, or connective tissue anomalies are at risk of OSA requiring treatment despite a normal or low BMI. OSA is also associated with conditions such as refractory hypertension requiring more than two medications for control, diabetes mellitus, and atrial fibrillation. Over 90% of individuals with a BMI of 40 or greater have OSA requiring treatment. Up to 30% of individuals with OSA have a BMI less than 30."
+        },
+        {
+          "p": "{b}AME Actions{/b} – On every exam, the Examiner must triage the applicant into one of 6 groups:"
+        },
+        {
+          "list": "bullet",
+          "items": [
+            {
+              "text": "If the applicant is on a Special Issuance Authorization for OSA ({a:https://www.faa.gov/ame_guide/media/FAA_OSA_Flow_Chart.pdf}Group/Box 1 of OSA flow chart{/a} (PDF)), select Group 1 on the AME Action Tab:",
+              "sub": [
+                {
+                  "list": "circle",
+                  "items": [
+                    "{a:https://www.faa.gov/ame_guide/media/AASI_Sleep_Apnea_OSA.pdf}Follow AASI/SI for OSA{/a} (PDF)",
+                    "Notate in Block 60; and",
+                    "Issue, if otherwise qualified"
+                  ]
+                }
+              ]
+            },
+            {
+              "text": "If the applicant has had a prior sleep assessment ({a:https://www.faa.gov/ame_guide/media/FAA_OSA_Flow_Chart.pdf}Group/Box 2 of OSA flow chart{/a} (PDF)), select Group 2 on the AME Action Tab:",
+              "sub": [
+                {
+                  "list": "circle",
+                  "items": [
+                    "If the airman is under treatment, provide the requirements of the AASI and advise the airman they must get the Authorization of Special Issuance;",
+                    "Give the applicant {a:https://www.faa.gov/ame_guide/media/OSA_Spec_Sheet_A.pdf}Specification Sheet A{/a} (PDF) and advise that a letter will be sent from the Federal Air Surgeon requesting more information. The letter will state that the applicant has 90 days to provide the information to the FAA/AME;",
+                    "Notate in Box 60;",
+                    "Issue, if otherwise qualified"
+                  ]
+                }
+              ]
+            },
+            {
+              "text": "If the applicant does not have an AASI/SI or has not had a previous assessment, the AME must:",
+              "sub": [
+                {
+                  "list": "circle",
+                  "items": [
+                    "{a:https://www.faa.gov/ame_guide/media/BMI%20chart%20and%20formula%20table.pdf}Calculate BMI{/a} (PDF); and",
+                    "Consider {a:https://www.faa.gov/ame_guide/media/AASM%20Tables%202%20and%203.pdf}AASM risk criteria Table 2 & 3{/a} (PDF)",
+                    {
+                      "text": "If the AME determines the applicant is not currently at risk for OSA ({a:https://www.faa.gov/ame_guide/media/FAA%20OSA%20Flow%20Chart.pdf}Group/Box 3 of OSA flow chart{/a} (PDF)), select Group 3 on the AME Action Tab:",
+                      "sub": [
+                        {
+                          "list": "box",
+                          "items": [
+                            "Notate in Block 60; and",
+                            "Issue, if otherwise qualified"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "If the applicant is at risk for OSA but in the opinion of the AME the applicant is at low risk for OSA, the AME must ({a:https://www.faa.gov/ame_guide/media/FAA_OSA_Flow_Chart.pdf}Group/Box 4 of OSA flow chart{/a} (PDF)), select Group 4 on the AME Action Tab:",
+                      "sub": [
+                        {
+                          "list": "box",
+                          "items": [
+                            "Discuss OSA risks with applicant;",
+                            "Provide {a:https://www.faa.gov/ame_guide/dec_cons/disease_prot/osa/ref_materials}resource and educational information{/a}, as appropriate;",
+                            "Issue, if otherwise qualified; and",
+                            "Notate in Block 60"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "text": "If the applicant is at high risk for OSA, the AME must ({a:https://www.faa.gov/ame_guide/media/FAA_OSA_Flow_Chart.pdf}Group/Box 5 of OSA flow chart{/a} (PDF)), select Group 5 on the AME Action Tab:",
+              "sub": [
+                {
+                  "list": "circle",
+                  "items": [
+                    "Give the applicant {a:https://www.faa.gov/ame_guide/media/OSA_Spec_Sheet_B.pdf}Specification Sheet B{/a} (PDF) and advise that a letter will be sent from the Federal Air Surgeon requesting more information. The letter will state that the applicant has 90 days to provide the information to the FAA/AME;",
+                    "Notate in Block 60; and",
+                    "Issue, if otherwise qualified"
+                  ]
+                }
+              ]
+            },
+            {
+              "text": "If the AME observes or the applicant reports symptoms which are severe enough to represent an immediate risk to aviation safety of the national airspace ({a:https://www.faa.gov/ame_guide/media/FAA_OSA_Flow_Chart.pdf}Group/Box 6 of OSA flow chart{/a} (PDF)), select Group 6 on the AME Action Tab.",
+              "sub": [
+                {
+                  "list": "circle",
+                  "items": [
+                    "Notate in Block 60",
+                    "{b}THE AME MUST DEFER{/b}"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "links": [
+            {
+              "t": "AASM Tables 2 and 3",
+              "u": "https://www.faa.gov/ame_guide/media/AASM%20Tables%202%20and%203.pdf"
+            },
+            {
+              "t": "Obstructive Sleep Apnea (OSA) Flow Chart",
+              "u": "https://www.faa.gov/ame_guide/media/FAA_OSA_Flow_Chart.pdf"
+            },
+            {
+              "t": "Specification Sheet A – Information Request",
+              "u": "https://www.faa.gov/ame_guide/media/OSA_Spec_Sheet_A.pdf",
+              "on": "spec-a"
+            },
+            {
+              "t": "Specification Sheet B – Assessment Request",
+              "u": "https://www.faa.gov/ame_guide/media/OSA_Spec_Sheet_B.pdf",
+              "on": "spec-b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-machines",
+      "label": "OSA Treated with PAP and Use of Two Machines",
+      "cite": "FAA Guide for Aviation Medical Examiners, OSA Treated with PAP and Use of Two Machines (or more) (PDF)",
+      "url": "https://www.faa.gov/ame_guide/media/OSAwithPAPTwoMachines.pdf",
+      "kind": "pdf",
+      "dateText": "(Updated 09/29/2021)",
+      "date": "2021-09-29",
+      "content": [
+        {
+          "h": "OSA Treated with PAP and Use of Two Machines (or more)"
+        },
+        {
+          "p": "(Updated 09/29/2021)"
+        },
+        {
+          "p": "Airmen with obstructive sleep apnea (OSA) treated with PAP (CPAP, BiPAP, or APAP) may use one machine at home and a separate, portable machine while traveling."
+        },
+        {
+          "p": "Continuation of the Special Issuance is based on the CUMULATIVE time used."
+        },
+        {
+          "p": "To submit download data from two (or more) machines:"
+        },
+        {
+          "list": "plain",
+          "items": [
+            {
+              "text": "A. If all machines are used during a normal month (a continuous 30-day period):",
+              "sub": [
+                {
+                  "list": "plain",
+                  "items": [
+                    "1. Use the same one-year date range for each machine (if possible).",
+                    "2. Submit device downloads from all machines used.",
+                    "3. Clearly annotate on your 8500-8, a letter from you or on the status report from your treating physician, the number of machines used."
+                  ]
+                }
+              ]
+            },
+            {
+              "text": "B. If a single machine is used for more than a month (a continuous 30-day period) and then additional machines are used:",
+              "sub": [
+                {
+                  "list": "plain",
+                  "items": [
+                    "1. Verify the compliance reports identify the date range used.",
+                    "2. Submit all device downloads for the past year.",
+                    "3. Clearly annotate on your 8500-8, a letter from you or on the status report from your treating physician, the number of machines used."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "p": "Successful continuation of Special Issuance will rely on combined usage time and the percentage of time used. Target goals:"
+        },
+        {
+          "table": [
+            [
+              "Minimum percent days with device usage",
+              "75%"
+            ],
+            [
+              "Average usage (days used)",
+              "6 hours"
+            ],
+            [
+              "Residual Apnea-Hypopnea Index (AHI)",
+              "5 or less"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aasi",
+      "label": "AASI for OSA",
+      "cite": "FAA Guide for Aviation Medical Examiners, AASI for Sleep Apnea/Obstructive Sleep Apnea (OSA) (PDF)",
+      "url": "https://www.faa.gov/ame_guide/media/AASI_Sleep_Apnea_OSA.pdf",
+      "kind": "pdf",
+      "dateText": "(Updated 05/27/2026)",
+      "date": "2026-05-27",
+      "content": [
+        {
+          "h": "AASI for Sleep Apnea/Obstructive Sleep Apnea (OSA)"
+        },
+        {
+          "p": "(Updated 05/27/2026)"
+        },
+        {
+          "p": "AMEs may re-issue an airman medical certificate to airmen currently on an AASI for OSA if the individual provides the following:"
+        },
+        {
+          "list": "bullet",
+          "items": [
+            "An Authorization granted by the FAA; AND",
+            "A completed and signed {a:https://www.faa.gov/ame_guide/media/OSA_Treated_Status_Report.pdf}{b}OSA TREATED STATUS REPORT{/b}{/a}"
+          ]
+        },
+        {
+          "p": "{b}OR{/b}"
+        },
+        {
+          "list": "bullet",
+          "items": [
+            "A {a:https://www.faa.gov/ame_guide/media/PilotInformation_DetailedClinicalProgressNote.pdf}current Detailed Clinical Progress Note{/a} from your treating physician indicating that OSA treatment is still effective AND"
+          ]
+        },
+        {
+          "list": "circle",
+          "items": [
+            {
+              "text": "{b}For CPAP/ BIPAP/ APAP:{/b}",
+              "sub": [
+                {
+                  "list": "box",
+                  "items": [
+                    "A copy of the cumulative annual PAP device report which shows {b}actual time used{/b} (rather than a report typically generated for insurance providers which only shows if use is greater or less than 4 hours). Target goal should show use for at least 75% of sleep periods and an average minimum of 6 hours use per sleep period.",
+                    "For persons with an established diagnosis of OSA who do not have a recording CPAP, a one-year exception will be allowed to provide a personal statement that they regularly use CPAP and use it before each shift when performing flight or safety duties."
+                  ]
+                }
+              ]
+            },
+            {
+              "text": "{b}For Dental Devices and/or for Positional Devices:{/b}",
+              "sub": [
+                {
+                  "p": "No conditions known to be co-morbid with OSA (e.g., diabetes mellitus, hypertension treated with more than two medications, atrial fibrillation, etc). Once Dental Devices with recording / monitoring capability are available, reports must be submitted."
+                }
+              ]
+            },
+            {
+              "text": "{b}For Surgery:{/b}",
+              "sub": [
+                {
+                  "p": "For successfully treated surgical patients, a statement attesting to the continued absence of OSA symptoms is required."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "p": "Defer to the AMCD or the Region for further review if:"
+        },
+        {
+          "list": "bullet",
+          "items": [
+            "Concerns about adequacy of therapy or non-compliance;",
+            "Significant weight gain or development of conditions known to be co-morbid with OSA (e.g., diabetes mellitus, hypertension treated with more than two medications, atrial fibrillation, etc)."
+          ]
+        },
+        {
+          "p": "{b}Note:{/b} The AME may request AMCD review to discontinue the AASI if there are indications that the airman no longer has OSA (e.g., significant weight loss and a negative study or surgical intervention followed by 3 years of symptom abatement and absence of significant weight gain or co-morbid conditions). {b}In most cases, a follow-up sleep study will be required to remove the AASI.{/b}"
+        }
+      ]
+    },
+    {
+      "id": "spec-a",
+      "label": "Specification Sheet A: Information Request",
+      "cite": "FAA Guide for Aviation Medical Examiners, Obstructive Sleep Apnea (OSA) Specification Sheet A: Information Request (PDF)",
+      "url": "https://www.faa.gov/ame_guide/media/OSA_Spec_Sheet_A.pdf",
+      "kind": "pdf",
+      "dateText": "(Updated 05/27/2026)",
+      "date": "2026-05-27",
+      "content": [
+        {
+          "h": "OBSTRUCTIVE SLEEP APNEA (OSA) SPECIFICATION SHEET A:\nINFORMATION REQUEST"
+        },
+        {
+          "p": "(Updated 05/27/2026)"
+        },
+        {
+          "p": "Your application for airman medical certification indicates that you have been treated or previously assessed for Obstructive Sleep Apnea (OSA)."
+        },
+        {
+          "p": "You must provide the following information to the Aerospace Medical Certification Division (AMCD) or your Regional Flight Surgeon within 90 days:"
+        },
+        {
+          "p": "A completed and signed {a:https://www.faa.gov/ame_guide/media/OSA_Treated_Status_Report.pdf}{b}OSA TREATED STATUS REPORT{/b}{/a}"
+        },
+        {
+          "p": "{b}OR{/b}"
+        },
+        {
+          "list": "bullet",
+          "items": [
+            "All reports and records regarding your assessment for OSA by your primary care physician and/or a sleep specialist.",
+            {
+              "text": "If you are currently being treated, also include:",
+              "sub": [
+                {
+                  "list": "circle",
+                  "items": [
+                    "A signed FAA Compliance with Treatment sheet or equivalent;",
+                    "The results and interpretive report of your most recent sleep study; and",
+                    "A {a:https://www.faa.gov/ame_guide/media/PilotInformation_DetailedClinicalProgressNote.pdf}current Detailed Clinical Progress Note{/a} from your treating physician indicating that OSA treatment is still effective."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "p": "{b}For CPAP/ BIPAP/ APAP:{/b}"
+        },
+        {
+          "p": "A copy of the cumulative annual PAP device report. Target goal should show use for at least 75% of sleep periods and an average minimum of 6 hours use per sleep period."
+        },
+        {
+          "p": "{b}For Dental Devices or for Positional Devices:{/b}"
+        },
+        {
+          "p": "Once Dental Devices with recording / monitoring capability are available, reports must be submitted."
+        },
+        {
+          "p": "Please submit the aforementioned information {b}to your AME for upload into your FAA file{/b} using your reference number (PI, MID, or APP ID)."
+        }
+      ]
+    },
+    {
+      "id": "spec-b",
+      "label": "Specification Sheet B: Assessment Request",
+      "cite": "FAA Guide for Aviation Medical Examiners, Obstructive Sleep Apnea (OSA) Specification Sheet B: Assessment Request (PDF)",
+      "url": "https://www.faa.gov/ame_guide/media/OSA_Spec_Sheet_B.pdf",
+      "kind": "pdf",
+      "dateText": "(Updated 05/27/2026)",
+      "date": "2026-05-27",
+      "content": [
+        {
+          "h": "OBSTRUCTIVE SLEEP APNEA (OSA) SPECIFICATION SHEET B:\nASSESSMENT REQUEST"
+        },
+        {
+          "p": "(Updated 05/27/2026)"
+        },
+        {
+          "p": "Due to your risk for Obstructive Sleep Apnea (OSA), and in order to review your eligibility for medical certification, you must provide the following information to the Aerospace Medical Certification Division (AMCD) or your Regional Flight Surgeon’s Office within 90 days for review:"
+        },
+        {
+          "list": "bullet",
+          "items": [
+            "A current OSA assessment in accordance with the American Academy of Sleep Medicine (AASM) by your AME, personal physician, or a sleep medicine specialist.",
+            "If it is determined that a sleep study is necessary, it must be either a Type I laboratory polysomnography or a Type II (7 channel) unattended home sleep test (HST) that provides comparable data and standards to laboratory diagnostic testing. {b}It must be interpreted by a sleep medicine specialist and must include diagnosis and recommendation(s) for treatment, if any.{/b}",
+            "In communities where a Level II HST is unavailable, the FAA will accept a level III HST. If the HST is positive for OSA, no further testing is necessary and treatment in accordance with the AASI must be followed. However, if the HST is equivocal, a higher-level test such as an in-lab sleep study will be needed unless a sleep medicine specialist determines no further study is necessary and documents the rationale."
+          ]
+        },
+        {
+          "p": "If your sleep study is {b}positive for a sleep-related disorder, you may not exercise the privileges of your medical certificate until you provide:{/b}"
+        },
+        {
+          "p": "A completed and signed {a:https://www.faa.gov/ame_guide/media/OSA_Treated_Status_Report.pdf}{b}OSA TREATED STATUS REPORT{/b}{/a}"
+        },
+        {
+          "p": "{b}OR{/b}"
+        },
+        {
+          "list": "bullet",
+          "items": [
+            "FAA Compliance with Treatment sheet or equivalent;",
+            "A current Detailed Clinical Progress Note from your treating physician addressing compliance, tolerance of treatment, and resolution of OSA symptoms; and",
+            "The results and interpretive report of your most recent sleep study."
+          ]
+        },
+        {
+          "p": "If you are {b}not diagnosed with a sleep-related disorder or the study was negative for a sleep-related disorder,{/b} you may continue to exercise the privileges of your medical certificate, but the evaluation report along with the results of any study, if conducted, must be sent to the FAA. All information provided will be reviewed and is subject to further FAA action."
+        },
+        {
+          "p": "Please submit the aforementioned information {b}to your AME for upload into your FAA file{/b} using your reference number (PI, MID, or APP ID)."
+        }
+      ]
+    },
+    {
+      "id": "ref-materials",
+      "label": "Obstructive Sleep Apnea (OSA) Reference Materials",
+      "cite": "FAA Guide for Aviation Medical Examiners, Decision Considerations, Disease Protocols: Obstructive Sleep Apnea (OSA) Reference Materials",
+      "url": "https://www.faa.gov/ame_guide/dec_cons/disease_prot/osa/ref_materials",
+      "kind": "page",
+      "dateText": "Last updated: Thursday, May 28, 2026",
+      "date": "2026-05-28",
+      "coverFrom": "Decision Considerations Disease Protocols - Obstructive Sleep Apnea (OSA)",
+      "coverTo": "Last updated: Thursday, May 28, 2026",
+      "content": [
+        {
+          "h": "Decision Considerations Disease Protocols - Obstructive Sleep Apnea (OSA)"
+        },
+        {
+          "links": [
+            {
+              "t": "OSA Treated Status Report",
+              "u": "https://www.faa.gov/ame_guide/media/OSA_Treated_Status_Report.pdf"
+            },
+            {
+              "t": "OSA Treated with PAP and Use of Two Machines",
+              "u": "https://www.faa.gov/ame_guide/media/OSAwithPAPTwoMachines.pdf",
+              "on": "two-machines"
+            }
+          ]
+        },
+        {
+          "h": "Guidance"
+        },
+        {
+          "list": "bullet",
+          "items": [
+            "{a:https://www.faa.gov/ame_guide/media/OSA%20protocol%20intro%20sheet.pdf}OSA Protocol{/a} (PDF) and {a:https://www.faa.gov/ame_guide/media/Decision%2520consideration%2520table.pdf}Decisions Consideration Table{/a} (PDF)"
+          ]
+        },
+        {
+          "links": [
+            {
+              "t": "Quick-Start for AMEs",
+              "u": "https://www.faa.gov/ame_guide/media/QuickStartforAME.pdf"
+            },
+            {
+              "t": "OSA Flow Chart",
+              "u": "https://www.faa.gov/ame_guide/media/FAA_OSA_Flow_Chart.pdf"
+            },
+            {
+              "t": "AASM Tables 2 and 3",
+              "u": "https://www.faa.gov/ame_guide/media/AASM%20Tables%202%20and%203.pdf"
+            },
+            {
+              "t": "AME Actions",
+              "u": "https://www.faa.gov/ame_guide/media/AME%20Actions.pdf"
+            },
+            {
+              "t": "Specification Sheet A - Information Request",
+              "u": "https://www.faa.gov/ame_guide/media/OSA_Spec_Sheet_A.pdf",
+              "on": "spec-a"
+            },
+            {
+              "t": "Specification Sheet B - Assessment Request",
+              "u": "https://www.faa.gov/ame_guide/media/OSA_Spec_Sheet_B.pdf",
+              "on": "spec-b"
+            }
+          ]
+        },
+        {
+          "h": "AME Assisted Special Issuance"
+        },
+        {
+          "links": [
+            {
+              "t": "AASI for OSA",
+              "u": "https://www.faa.gov/ame_guide/media/AASI_Sleep_Apnea_OSA.pdf",
+              "on": "aasi"
+            },
+            {
+              "t": "FAA Compliance with Treatment Sheet",
+              "u": "https://www.faa.gov/ame_guide/media/FAA_OSA_Compliance_sheet.pdf"
+            }
+          ]
+        },
+        {
+          "h": "Supplemental and Educational Information"
+        },
+        {
+          "links": [
+            {
+              "t": "Frequently Asked Questions (FAQs)",
+              "u": "https://www.faa.gov/ame_guide/media/OSA_FAQs.pdf"
+            }
+          ]
+        },
+        {
+          "list": "bullet",
+          "items": [
+            "Instructional Video - OSA Screening: {a:https://www.youtube.com/watch?v=Yd5gDT5q5-g}YouTube{/a}"
+          ]
+        },
+        {
+          "links": [
+            {
+              "t": "BMI Calculator and Chart",
+              "u": "https://www.faa.gov/ame_guide/media/BMI%20chart%20and%20formula%20table.pdf"
+            },
+            {
+              "t": "Berlin Questionnaire",
+              "u": "https://www.faa.gov/ame_guide/media/Berlin%20Questionnaire.pdf"
+            },
+            {
+              "t": "Epworth Sleepiness Scale",
+              "u": "https://www.faa.gov/ame_guide/media/Epworth_Sleepiness_Scale.pdf"
+            },
+            {
+              "t": "STOP BANG Questionnaire",
+              "u": "https://www.faa.gov/ame_guide/media/STOP_BANG_Questionnaire.pdf"
+            },
+            {
+              "t": "FAA OSA Brochure",
+              "u": "https://www.faa.gov/ame_guide/media/Sleep_Apnea.pdf"
+            }
+          ]
+        },
+        {
+          "h": "For AMEs Who Elect to Perform OSA Assessment"
+        },
+        {
+          "links": [
+            {
+              "t": "AASM Guidelines",
+              "u": "https://www.faa.gov/ame_guide/media/AASM_Guidelines_for_AMES_who_elect_to_perform_OSA_Assessment.pdf"
+            },
+            {
+              "t": "AME Statement (signature document)",
+              "u": "https://www.faa.gov/ame_guide/media/AME_Assessment_statement_OSA.pdf"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

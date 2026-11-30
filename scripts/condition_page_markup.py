@@ -9,7 +9,9 @@ Markup in condition-pages/<slug>.json text (FAA text never contains braces):
   {b}...{/b}          the FAA set these words in bold
   {a:URL}...{/a}      the FAA linked these words to URL (the PDF's own link target; the generator points it at the
                       copy on our page when that document is one of the page's blocks)
-Headings ("h" nodes) are bold anyway and get no markup. Web-page blocks are left alone.
+Headings ("h" nodes) are bold anyway and get no markup. Web-page blocks are left alone: their {b} and {a:URL} markup
+is written by hand from the page's <strong> and <a>, and check-condition-pages.py rule 5 proves it against the page.
+Table cells ("table" nodes) are aligned like paragraphs.
 
 How: pdfplumber words (with font names) in reading order are aligned, token by token, with the JSON's text; a token
 is bold when its letters are set in a Bold font; it is linked when it sits inside a link annotation's rectangle.
@@ -70,6 +72,10 @@ def units(nodes):
                 else:
                     yield it, "text"
                     yield from units(it.get("sub", []))
+        elif "table" in nd:
+            for row in nd["table"]:
+                for i in range(len(row)):
+                    yield row, i
 
 
 def align(text: str, toks, pos: int, ahead: int = 120):

@@ -404,6 +404,8 @@ body:has(#lk-f:not(:placeholder-shown)) .types { display: none; }
 .faa-box { list-style: square; }
 .faa-bullet { list-style: disc; }
 .faa-circle { list-style: circle; }
+.faa-table { margin: 0 0 var(--v-2); border-collapse: collapse; }
+.faa-table td { padding: 8px 12px; border: 1px solid var(--v-line); font-size: 1.0625rem; line-height: 1.5; color: var(--v-ink); vertical-align: top; overflow-wrap: anywhere; }
 .faa-doc .doc-links { margin: 4px 0 var(--v-2); }
 .faa-doc .doc-links li { border-bottom: 1px solid var(--v-line); }
 .faa-doc .doc-links li > a:first-child { border-bottom: 0; }

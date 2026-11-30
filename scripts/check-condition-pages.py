@@ -15,7 +15,8 @@ For every block of every page, with every FAA document downloaded fresh (a new, 
   2. IN THE FAA'S ORDER. The lines appear in the order the FAA document has them.
   3. NOTHING LEFT OFF. Remove every line the page shows from the FAA document's text; only bullet marks, punctuation
      and the FAA's "(PDF)" labels may remain. PDFs are read with pdfplumber extract_text() ONLY: the fidelity check's
-     fetch() also appends extract_tables() text, which repeats any boxed passage (GOTCHAS_CONTENT §26). A web page is
+     fetch() also appends extract_tables() text, which repeats any boxed passage (GOTCHAS_CONTENT §26). A line that is
+     only a bullet mark is dropped first (drop_bullet_lines: a hollow bullet prints between a two-line item's lines). A web page is
      read from the end of its <h1> to its "Last updated" line, and coverFrom/coverTo must be the first and last text
      of that stretch.
   4. LIST STRUCTURE. Numbered and lettered siblings run 1, 2, 3 / a, b, c / A, B, C from the start, so an item moved
@@ -23,7 +24,14 @@ For every block of every page, with every FAA document downloaded fresh (a new, 
   5. THE FAA'S BOLD AND LINKS. A {b}...{/b} span must be bold in the PDF; a {a:URL}...{/a} span must be one of the
      PDF's own link targets. On a web page block, every link title equals the FAA's link text for that URL, every
      FAA PDF link is listed, and a link's "on" block copies that same URL.
+     Web page blocks with links inside the FAA's sentences (2026-11-29, the sleep apnea page): a {a:URL} span must
+     be one of the page's own links and its words the FAA's link text for that URL; a {b} span must be inside the
+     page's <strong>; every link on the page (PDF or not) is shown, as a link title or an inline span; and every
+     <strong> run on the page is shown bold (a {b} span or a heading). Web page markup is written by hand
+     (condition_page_markup.py reads PDFs only), so this is what proves it.
   6. LINKS ANSWER. Every FAA URL the page shows answers 200 (a PDF link answers a PDF). mailto links are skipped.
+     Links to other sites that the FAA's own text carries (aasm.org answers automated requests with 403; YouTube)
+     are not fetched; they are named in the details.
   7. OUR OWN WORDS. No em dash anywhere in the file; no en dash or "--" in the title, description, h1, lead or
      citations (a block label may carry the FAA's en dash only when it is the FAA's own link title); none of the
      comparison or advice words in OWN_BANNED in any of our wording.
@@ -106,6 +114,9 @@ def units_of(nodes):
                 else:
                     yield it["text"]
                     yield from units_of(it.get("sub", []))
+        elif "table" in nd:   # a small table inside a copied document: every cell, row by row
+            for row in nd["table"]:
+                yield from row
         else:
             raise Malformed(f"unknown node {sorted(nd)}")
 
@@ -227,12 +238,22 @@ def download(url: str, work: Path, name: str):
     return code, ctype, out
 
 
+BULLET_ONLY = re.compile(r"^\s*[o\u2022\u25aa\u25e6\uf0a7\uf0b7]\s*$")   # o, bullet, squares, Wingdings bullets
+
+
+def drop_bullet_lines(text: str) -> str:
+    """Drop lines that are only a bullet mark. pdfplumber prints a hollow "o" bullet a few points below its text, so
+    in a two-line item it lands BETWEEN the item's lines (sleep apnea Spec Sheet A, 2026-11-29: "...treating
+    physician o indicating that..."). A bullet-only line carries no FAA word, so nothing the FAA says is hidden."""
+    return "\n".join(ln for ln in text.split("\n") if not BULLET_ONLY.match(ln))
+
+
 def read_pdf(path: Path):
     import pdfplumber
     text, bold, uris = [], [], set()
     with pdfplumber.open(path) as pdf:
         for page in pdf.pages:
-            text.append(page.extract_text() or "")
+            text.append(drop_bullet_lines(page.extract_text() or ""))
             for w in page.extract_words(extra_attrs=["fontname"], use_text_flow=True):
                 if "bold" in w["fontname"].lower():
                     bold.append(w["text"])
@@ -243,7 +264,9 @@ def read_pdf(path: Path):
 
 
 def read_page(path: Path):
-    """(folded text from after the <h1> to the end of the "Last updated" line, {pdf href: folded link text})."""
+    """(folded text from after the <h1> to the end of the "Last updated" line, the page's links and bold):
+    {"texts": {href: {folded link texts, "(pdf)" dropped}}, "uris": every href, "bold": folded <strong> text,
+     "bold_runs": each <strong> run, folded}."""
     t = path.read_text(encoding="utf-8", errors="replace")
     art = re.search(r"<article\b", t)          # the site banner has an <h1> of its own; start at the article's
     h1 = re.search(r"</h1>", t[art.end():]) if art else None
@@ -252,11 +275,48 @@ def read_page(path: Path):
     if not h1 or not lu:
         raise Malformed("FAA page has no <article> <h1> or no \"Last updated\" line")
     region = t[start:start + lu.end()]
-    links = {}
-    for href, inner in re.findall(r'<a\b[^>]*href="([^"]+\.pdf)"[^>]*>(.*?)</a>', region, re.S | re.I):
+    return fold(region), page_markup(region)
+
+
+def page_markup(region: str):
+    """The links and bold of an FAA web page's content (see read_page)."""
+    texts = {}
+    for href, inner in re.findall(r'<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', region, re.S | re.I):
+        href = html.unescape(href)
+        if href.startswith(("mailto:", "#")):
+            continue
         u = href if href.startswith("http") else "https://www.faa.gov" + href
-        links[u] = fold(html.unescape(re.sub(r"<[^>]+>", "", inner)))
-    return fold(region), links
+        texts.setdefault(u, set()).add(fold(html.unescape(re.sub(r"<[^>]+>", "", inner))).replace("(pdf)", "").strip())
+    runs = [fold(html.unescape(re.sub(r"<[^>]+>", "", x)))
+            for _, x in re.findall(r"<(strong|b)\b[^>]*>(.*?)</\1>", region, re.S | re.I)]
+    runs = [r for r in runs if re.search(r"[a-z0-9]", r)]
+    return {"texts": texts, "uris": set(texts), "bold": " ".join(runs), "bold_runs": runs}
+
+
+def page_links_and_bold(block: dict, pg: dict):
+    """Findings for a web page block's links and bold against the FAA page's own (rule 5)."""
+    f = []
+    units = list(units_of(block["content"]))
+    inline = [(val, txt) for u in units for kind, val, txt in spans(u) if kind == "a"]
+    for ln in links_of(block["content"]):
+        want = pg["texts"].get(ln["u"])
+        if want is None:
+            f.append(f"the FAA page does not link {ln['u']} (\"{ln['t']}\")")
+        elif fold(ln["t"]) not in want:
+            f.append(f"link title \"{ln['t']}\" is not the FAA's text for {ln['u']} (\"{' / '.join(sorted(want))}\")")
+    for val, txt in inline:   # a URL the page does not link at all is already a finding in check_block
+        want = pg["texts"].get(val)
+        if want and fold(txt) not in want:
+            f.append(f"the linked words \"{txt}\" are not the FAA's link text for {val} (\"{' / '.join(sorted(want))}\")")
+    listed = {ln["u"] for ln in links_of(block["content"])} | {val for val, _ in inline}
+    for u in sorted(set(pg["texts"]) - listed):
+        f.append(f"the FAA page links {u}, which our page does not list")
+    shown_bold = " | ".join([fold(t) for u in units for kind, _, t in spans(u) if kind == "b"]
+                            + [fold(plain(nd["h"])) for nd in block["content"] if "h" in nd])
+    for r in pg["bold_runs"]:
+        if r.strip(" .,;:") not in shown_bold:
+            f.append(f"the FAA sets \"{r}\" in bold and the page does not")
+    return f
 
 
 DATE_FORMS = [(re.compile(r"(\d{2})/(\d{2})/(\d{4})"), lambda m: f"{m[3]}-{m[1]}-{m[2]}"),
@@ -364,17 +424,9 @@ def run(files, cache: Path) -> int:
                     hay, pdf = read_pdf(f)
                     fl, d = check_block(b, hay, pdf)
                 else:
-                    hay, faa_links = read_page(f)
-                    fl, d = check_block(b, hay)
-                    for ln in links_of(b["content"]):
-                        want = faa_links.get(ln["u"])
-                        if want is None:
-                            fl.append(f"the FAA page does not link {ln['u']} (\"{ln['t']}\")")
-                        elif fold(ln["t"]) != want.replace("(pdf)", "").strip():
-                            fl.append(f"link title \"{ln['t']}\" is not the FAA's text for {ln['u']} (\"{want}\")")
-                    listed = {ln["u"] for ln in links_of(b["content"])}
-                    for u in sorted(set(faa_links) - listed):
-                        fl.append(f"the FAA page links {u}, which our page does not list")
+                    hay, pg = read_page(f)
+                    fl, d = check_block(b, hay, pg)
+                    fl += page_links_and_bold(b, pg)
             except Malformed as ex:
                 broken.append(f"{slug}/{b['id']}: could not fetch a readable copy ({ex})")
                 continue
@@ -384,9 +436,12 @@ def run(files, cache: Path) -> int:
             findings += [f"{slug}/{b['id']}: {x}" for x in fl]
             details += [f"{slug}/{b['id']} ({b['url']}): {x}" for x in d]
         findings += [f"{slug}: {x}" for x in own_words(page, faa_titles)]
-        n = 0
+        n, others = 0, []
         for u in sorted(shown):
             if u.startswith("mailto:"):
+                continue
+            if not re.match(r"https?://([a-z0-9-]+\.)*faa\.gov/", u, re.I):   # any FAA host (avssp.faa.gov too)
+                others.append(u)
                 continue
             n += 1
             code, ctype, _ = download(u, work, f"link{n}")
@@ -396,7 +451,8 @@ def run(files, cache: Path) -> int:
                 findings.append(f"{slug}: FAA link answers {code}: {u}")
             elif u.lower().endswith(".pdf") and "pdf" not in (ctype or "").lower():
                 findings.append(f"{slug}: FAA link no longer serves a PDF ({ctype}): {u}")
-        details.append(f"{slug}: {n} FAA links answered")
+        details.append(f"{slug}: {n} FAA links answered"
+                       + (f"; links to other sites, not fetched: {', '.join(others)}" if others else ""))
     # file-finding.sh fingerprints everything before the first "## " heading, minus lines that say "could not
     # fetch": instrument trouble goes after the heading so a network flake never reads as a new finding.
     body = [f"- {x}" for x in findings] + ["", "## Details", ""] + [f"- {x}" for x in details]
@@ -476,6 +532,38 @@ def selftest() -> int:
            and any("block label" in x for x in f) and any("(cite t) uses \"easier\"" in x for x in f))
     expect("date forms read", date_of("(Updated 08/30/2023)") == "2023-08-30"
            and date_of("Last updated: Wednesday, October 30, 2024") == "2024-10-30")
+    two_line = drop_bullet_lines("include:\no\nA signed sheet;\no\nA current Note from your physician\no\nindicating "
+                                 "that it is effective.\n\uf0a7 For persons with an o-ring")
+    expect("bullet-only lines are dropped, words and inline bullets kept",
+           two_line == "include:\nA signed sheet;\nA current Note from your physician\nindicating that it is effective."
+                       "\n\uf0a7 For persons with an o-ring")
+    tbl = dict(blk, content=blk["content"] + [{"table": [["Average usage (days used)", "6 hours"]]}])
+    f, _ = check_block(tbl, fold(src + " Average usage (days used) 6 hours"), pdf)
+    expect("a table's cells, row by row, pass", f == [])
+    f, _ = check_block(tbl, fold(src + " Average usage (days used) 4 hours"), pdf)
+    expect("a changed table cell is caught", any("NOT ON ITS SOURCE" in x for x in f))
+    region = ('<p><strong>AME</strong><strong> Actions</strong> - see the <a href="/x/chart.pdf">flow chart</a> '
+              '<small>(PDF)</small> and <a href="/x/ref">Reference Materials</a>.</p>'
+              '<p><a href="/x/chart.pdf">OSA Flow Chart</a> (PDF)</p><p><strong>THE AME MUST DEFER</strong></p>')
+    pg = page_markup(region)
+    good = {"content": [
+        {"p": "{b}AME Actions{/b} - see the {a:https://www.faa.gov/x/chart.pdf}flow chart{/a} (PDF) and "
+              "{a:https://www.faa.gov/x/ref}Reference Materials{/a}."},
+        {"links": [{"t": "OSA Flow Chart", "u": "https://www.faa.gov/x/chart.pdf"}]},
+        {"p": "{b}THE AME MUST DEFER{/b}"}]}
+    expect("a web page's own inline links, link titles and bold pass", page_links_and_bold(good, pg) == [])
+    f, _ = check_block(dict(good, kind="page", dateText="x"), fold(region), pg)
+    expect("bold and links inside a web page's <strong> and <a> pass check_block",
+           not any("bold" in x or "own links" in x for x in f))
+    nob = {"content": [dict(good["content"][0], p=good["content"][0]["p"].replace("{b}", "").replace("{/b}", ""))]
+           + good["content"][1:]}
+    expect("FAA bold the page drops is caught", any("in bold and the page does not" in x for x in page_links_and_bold(nob, pg)))
+    nolink = {"content": [{"p": "AME Actions - see the flow chart (PDF) and Reference Materials."}] + good["content"][1:]}
+    expect("an FAA link the page drops is caught (PDF or not)",
+           any("/x/ref, which our page does not list" in x for x in page_links_and_bold(nolink, pg)))
+    wrong = {"content": [{"p": good["content"][0]["p"].replace("}flow chart{", "}the flow chart{")}] + good["content"][1:]}
+    expect("linked words that are not the FAA's link text are caught",
+           any("not the FAA's link text" in x for x in page_links_and_bold(wrong, pg)))
     return 0 if ok else 1
 
 
