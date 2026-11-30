@@ -1,6 +1,6 @@
 {
  "_about": [
-  "The 'Medications pilots look up' row (SEO panel plan week 1, Ryan 11/30 'Yes go'; docs repo growth/2026-11-30-seo-panel-plan.md).",
+  "The medication row, MED SEEDS (SEO panel plan week 1, Ryan 11/30 'Yes go'; docs repo growth/2026-11-30-seo-panel-plan.md).",
   "scripts/gen_faa_pages.py patch_med_seeds() writes it into the MED SEEDS marker block on 6 pages Google rereads every few days:",
   "the homepage lookup section (it replaced the 'Popular' row), faa-medical-duration.html, medxpress-guide.html (Items 17/18/19),",
   "faq.html (after the medication look-up answer, outside its FAQ markup), lookups.html and the top of /faa-medications/.",
@@ -11,12 +11,15 @@
   "8-week keyword impressions (seo-data/2026-11-29-bing-keywords) are 0 for every medication phrase, so neither changes the row.",
   "Order: most registering phrases first (each is 10 or more searches a month), then A to Z by label. 'kp' lists the phrases.",
   "Label: the brands shown are those whose phrase registered, else the first brand in v1/medications.json; then the genericName in",
-  "parentheses, both exactly as v1/medications.json spells them (the build fails otherwise). Names only: no FAA status, no verdict.",
+  "parentheses, both exactly as v1/medications.json spells them. Names only: no FAA status, no verdict. If v1/ later drops a page or",
+  "respells a brand, the build leaves that page or brand out with a warning (so a content push still deploys); then fix this file.",
+  "'heading' and 'listLink' are DRAFTS for Ryan. The heading says 'search the web' because the demand is Google web searches and",
+  "the row sits under the site's own lookup boxes, where 'look up' could read as a count of what people type into them.",
   "'google' is the page's Search Console coverage state on 11/29. 'control' is the 60-page CONTROL list of the index-request",
   "test (docs repo seo-data/2026-11-29-index-push/google-requests.md is its home); the build fails if the row links one of them.",
   "'changed' is the day this row last changed on the live site: it is the hub's sitemap date floor. Set it to the go-live day."
  ],
- "heading": "Medications pilots look up",
+ "heading": "Medications pilots often search the web for",
  "listLink": "Medication list for FAA medicals",
  "changed": "2026-11-30",
  "drugs": [

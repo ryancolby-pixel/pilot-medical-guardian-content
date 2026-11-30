@@ -3,7 +3,7 @@
 
 Reads this repo's validated v1/ JSON and writes static pages into the repo root
 (faa-medications/, faa-conditions/, aviation-medical-examiners/, sitemap block, homepage section), plus /faa-lookup-index.json and /faa-lookup.js,
-and the "Medications pilots look up" row (scripts/data/crawl_seeds.json) into six pages' MED SEEDS blocks.
+and the medication row (scripts/data/crawl_seeds.json) into six pages' MED SEEDS blocks.
 FAA text is rendered VERBATIM from the JSON (html-escaped only). No verdict
 chips: any status stays inside the cited prose, in body color.
 
@@ -530,8 +530,8 @@ def med_page(m):
 # Internal links so Google finds every medication page (Hub 11/29, Ryan: "Get the SEO numbers up ASAP").
 # URL Inspection 11/29: only 204 of 597 medication pages indexed; 282 "Discovered, not indexed", 111 unknown.
 # Each page linked to ~4 others; now each also links its 4 A-to-Z neighbors on each side, so every page has
-# inbound links from 8 others. The most-searched pages Google had not read get the "Medications pilots look up"
-# row on six pages it rereads (patch_med_seeds, near the end of this file).
+# inbound links from 8 others. The most-searched pages Google had not read get the medication row (MED SEEDS)
+# on six pages it rereads (patch_med_seeds, near the end of this file).
 _AZ = []
 def az_neighbors(m, n=4):
     if not _AZ:
@@ -635,7 +635,7 @@ def no_match(id_, tail):
 
 # The hub's own last visible change (sitemap lastmod; PAGES_CHANGED stays for changes to every generated page).
 # 2026-11-30: Browse by type and the FAA MedGuide line. Set it to the day a hub change goes live. The
-# "Medications pilots look up" row at the top carries its own date ("changed" in crawl_seeds.json); the later wins.
+# medication row (MED SEEDS) at the top carries its own date ("changed" in crawl_seeds.json); the later wins.
 MED_INDEX_CHANGED = "2026-11-30"
 
 def med_index():
@@ -1302,7 +1302,7 @@ def write_assets():
 
 # ---------------------------------------------------------------- homepage
 def home_section(ame_total):
-    # The "Medications pilots look up" block (patch_med_seeds fills it) took the place of the 12-drug "Popular:" row,
+    # The medication row's MED SEEDS block (patch_med_seeds fills it) took the place of the 12-drug "Popular:" row,
     # whose pages Google had all indexed (SEO panel plan week 1).
     # 11/30: one condition page on the homepage, the ADHD page, by its own name, right after Conditions.
     CP = "".join(f'<span aria-hidden="true">|</span><a href="{cpage_url(cp)}">{e(cp["name"])}</a>'
@@ -1438,7 +1438,7 @@ def patch_lookups():
     s = s.replace("</head>", f'<link rel="stylesheet" href="/site-v2.css?v={V}">\n<script defer src="/faa-lookup.js?v={V}"></script>\n</head>', 1)
     open(p, "w", encoding="utf-8").write(s)
 
-# ---------------------------------------------------------------- "Medications pilots look up" (6 pages)
+# ---------------------------------------------------------------- the medication row, MED SEEDS (6 pages)
 # SEO panel plan week 1 (Ryan 11/30 "Yes go"; docs repo growth/2026-11-30-seo-panel-plan.md): ONE fixed row, no
 # rotation, of the medication pages Google had not indexed on 11/29 that have measured pilot search demand, linked
 # from six pages Google rereads every few days so its crawler reaches them sooner. Who is in it, in what order and
@@ -1459,42 +1459,63 @@ SEED_PAGES = {"index.html": False, "faa-medical-duration.html": True, "medxpress
               "faq.html": False, "lookups.html": False, "faa-medications/index.html": False}
 SEED_NEVER = re.compile(r"\b(?:approved|allowed|acceptable|safe)\b|[\u2013\u2014]", re.I)   # never in our own words here
 
+def seed_warn(msg):
+    """A warning, not a stop: GitHub Actions shows it on the deploy run; locally it is one printed line."""
+    print(f"::warning title=crawl_seeds.json::{msg}")
+
 def seed_links():
-    """(href, label) per entry, in the data file's order, checked against v1/ and the index-request CONTROL list."""
+    """(href, label) per entry, in the data file's order. The row's own rules stop the build: a CONTROL page of the
+    index-request test, a page listed twice, a word or dash our own wording never uses. A change that comes from v1/
+    does not stop it, because pages.yml builds the site before it stages v1/ and a stop there would hold back the
+    app's content in the same push: a page v1/ no longer has is left out, a brand v1/ no longer spells that way is
+    dropped (the generic name then stands alone; the same for a typo in crawl_seeds.json), and a v1/ name with a word or dash the row never shows is left
+    out, each with a warning. Then update crawl_seeds.json to match."""
     by_slug = {slugs[m["genericName"]]: m for m in MEDS}
     control, out = set(SEEDS["control"]["slugs"]), []
+    listed = [d["slug"] for d in SEEDS["drugs"]]
+    assert len(set(listed)) == len(listed), "crawl_seeds.json: a page is in the row twice"
+    for t in (SEEDS["heading"], SEEDS["listLink"]):
+        assert not SEED_NEVER.search(t), f"crawl_seeds.json: {t!r} says what our own wording never says"
     for d in SEEDS["drugs"]:
         s, b = d["slug"], d.get("brands") or []
-        m = by_slug.get(s)
-        assert m, f"crawl_seeds.json: no medication page {s}.html"
         assert s not in control, f"crawl_seeds.json: {s} is a CONTROL page of the index-request test; never link it"
-        assert all(x in (m.get("brandNames") or []) for x in b), f"crawl_seeds.json: {s}: {b} not as v1/ spells its brands"
+        m = by_slug.get(s)
+        if not m:
+            seed_warn(f"v1/ has no medication page {s}.html, so the row leaves it out"); continue
+        gone = [x for x in b if x not in (m.get("brandNames") or [])]
+        if gone:
+            seed_warn(f"{s}: v1/ lists no brand spelled {', '.join(gone)}, so the row shows {s} without it")
+            b = [x for x in b if x not in gone]
         names = (", ".join(b[:-1]) + " and " + b[-1]) if len(b) > 1 else "".join(b)
-        out.append((f"/faa-medications/{s}.html", f'{names} ({m["genericName"]})' if names else cap1(m["genericName"])))
-    hrefs = [h for h, _ in out]
-    assert len(set(hrefs)) == len(hrefs), "crawl_seeds.json: a page is in the row twice"
-    for t in [SEEDS["heading"], SEEDS["listLink"]] + [n for _, n in out]:
-        assert not SEED_NEVER.search(t), f"crawl_seeds.json: {t!r} says what our own wording never says"
+        label = f'{names} ({m["genericName"]})' if names else cap1(m["genericName"])
+        if SEED_NEVER.search(label):
+            seed_warn(f"{s}: the v1/ name {label!r} has a word or dash the row never shows, so the row leaves it out"); continue
+        out.append((f"/faa-medications/{s}.html", label))
+    if not out:
+        seed_warn("no entry is left, so the MED SEEDS blocks stay empty")
     return out
 
-def seed_row(indent, list_link):
+def seed_row(indent, list_link, links):
     """One <span> per name, its separator dot inside it and held to the name by a no-break space, so a line never
-    starts with a dot and a dot never sits alone on a line (site.css .med-seeds)."""
-    links, dot = seed_links(), '&nbsp;<span aria-hidden="true">·</span>'
+    starts with a dot and a dot never sits alone on a line (site.css .med-seeds). No links: an empty block."""
+    if not links:
+        return ""
+    dot = '&nbsp;<span aria-hidden="true">·</span>'
     units = " ".join(f'<span><a href="{h}">{e(n)}</a>{dot if i < len(links) - 1 else ""}</span>' for i, (h, n) in enumerate(links))
     row = f'{indent}<p class="med-seeds"><strong>{e(SEEDS["heading"])}:</strong> {units}</p>'
     if list_link:
         row += f'\n{indent}<p class="med-seeds-all"><a href="/faa-medications/">{e(SEEDS["listLink"])}</a></p>'
-    return row
+    return row + "\n"
 
 def patch_med_seeds():
     """Write the row into the one MED SEEDS block on each page in SEED_PAGES. Idempotent."""
+    links = seed_links()   # once, so a warning prints once
     for name, list_link in SEED_PAGES.items():
         p = os.path.join(OUT, name)
         s = open(p, encoding="utf-8").read()
         n = len(SEED_RE.findall(s))
         assert n == 1, f"{name}: needs exactly one MED SEEDS block, found {n}"
-        s = SEED_RE.sub(lambda m: f"{m.group(1)}{SEED_OPEN}\n{seed_row(m.group(1), list_link)}\n{m.group(1)}{SEED_CLOSE}", s)
+        s = SEED_RE.sub(lambda m: f"{m.group(1)}{SEED_OPEN}\n{seed_row(m.group(1), list_link, links)}{m.group(1)}{SEED_CLOSE}", s)
         open(p, "w", encoding="utf-8").write(s)
 
 # Last time the generated pages changed in a way a reader sees (main content, links, the app block): 2026-11-29 new
