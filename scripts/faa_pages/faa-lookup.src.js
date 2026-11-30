@@ -7,7 +7,8 @@
    - [data-near]    near-me examiner finder (AME index and state pages): loads the examiner file on a tap of
                     "Use my location" or a typed ZIP, and the ZIP file only for a ZIP. The position never
                     leaves this script.
-   No framework, no storage, no network except the index file and those two data files. */
+   No framework, no storage, no network except the index file and those two data files.
+   Nothing typed goes into a URL. */
 (function () {
   'use strict';
   function norm(s) { return (s || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
@@ -96,13 +97,20 @@
         var d = e.key === 'ArrowDown' ? 1 : -1;
         setAct(act < 0 ? (d > 0 ? 0 : opts.length - 1) : (act + d + opts.length) % opts.length);
       } else if (e.key === 'Enter') {
-        var t = opts[act > -1 ? act : 0];
-        if (t && !pop.hidden) { e.preventDefault(); location.href = t.href; }
-        else if (!IDX) e.preventDefault();   /* index still loading: wait, don't submit */
+        e.preventDefault(); go();
       } else if (e.key === 'Escape') {
         if (!pop.hidden) { open(false); setAct(-1); } else { inp.value = ''; render(); }
       }
     });
+    /* Enter, or any submit of the form: open the highlighted (or first) result. Otherwise stay on this page
+       and show the popup again (loading, results, or the no-match line). The form never submits and the
+       input has no name, so what a pilot types never goes into a URL, even with JavaScript off. */
+    function go() {
+      var t = IDX && !pop.hidden && opts[act > -1 ? act : 0];
+      if (t) location.href = t.href;
+      else { last = null; render(); }
+    }
+    root.addEventListener('submit', function (e) { e.preventDefault(); go(); });
     pop.addEventListener('mousedown', function (e) { e.preventDefault(); });
     inp.addEventListener('blur', function () { setTimeout(function () { open(false); setAct(-1); }, 120); });
   }
