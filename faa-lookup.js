@@ -58,7 +58,7 @@ return;
 last = q;
 var G = [
 ['Medications', find(IDX.m, q, 6), function (x, n) { return opt(n, '/faa-medications/' + x[2] + '.html', cap(x[0]), x[1], false); }],
-['FAA conditions', find(IDX.c, q, 5), function (x, n) { return opt(n, x[2].indexOf('http') === 0 ? x[2] : 'https://www.faa.gov/' + x[2], x[0], x[1], true); }],
+['FAA conditions', find(IDX.c, q, 5), function (x, n) { return x[3] ? opt(n, x[3], x[0], x[1], false) : opt(n, x[2].indexOf('http') === 0 ? x[2] : 'https://www.faa.gov/' + x[2], x[0], x[1], true); }],
 ['Examiners by town', find(IDX.t, q, 5), function (x, n) { return opt(n, '/aviation-medical-examiners/' + x[2] + '.html#q=' + encodeURIComponent(x[0]), x[0] + ', ' + x[1], x[3] + (x[3] === 1 ? ' examiner' : ' examiners'), false); }]
 ];
 var h = '', n = 0;
@@ -84,13 +84,17 @@ e.preventDefault();
 var d = e.key === 'ArrowDown' ? 1 : -1;
 setAct(act < 0 ? (d > 0 ? 0 : opts.length - 1) : (act + d + opts.length) % opts.length);
 } else if (e.key === 'Enter') {
-var t = opts[act > -1 ? act : 0];
-if (t && !pop.hidden) { e.preventDefault(); location.href = t.href; }
-else if (!IDX) e.preventDefault();
+e.preventDefault(); go();
 } else if (e.key === 'Escape') {
 if (!pop.hidden) { open(false); setAct(-1); } else { inp.value = ''; render(); }
 }
 });
+function go() {
+var t = IDX && !pop.hidden && opts[act > -1 ? act : 0];
+if (t) location.href = t.href;
+else { last = null; render(); }
+}
+root.addEventListener('submit', function (e) { e.preventDefault(); go(); });
 pop.addEventListener('mousedown', function (e) { e.preventDefault(); });
 inp.addEventListener('blur', function () { setTimeout(function () { open(false); setAct(-1); }, 120); });
 }
