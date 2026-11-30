@@ -62,9 +62,12 @@ name: Guard the AME request sheet's FAA quotes
 # No push trigger: it checks FAA pages and another repo's files, not this repo's content.
 
 on:
-  schedule:
-    - cron: "10 13 * * *"
-    - cron: "10 1 * * *"
+  # PAUSED 2026-11-30: PMG 3.0 and its AME request sheet are shelved (Ryan 11/30: "Shelve the link.
+  # Retire 3.0 work."). Until 3.0 resumes nothing republishes the sheet, so this guard only filed issues
+  # for a sheet nobody maintains. Without a fresh attestation the server keeps answering 409 "rechecking"
+  # for the quotes and serves the FAA links only, which is the safe state. The schedule was twice daily
+  # at 13:10 and 01:10 UTC; to resume, put the two cron lines back (docs repo SECURE_SEND_SPEC.md).
+  # Do not write a cron line in a comment here: check-watchdog.py matches the cron pattern anywhere.
   workflow_dispatch: {}
 
 permissions:
