@@ -16,7 +16,7 @@
   <script defer src="/ads-conversion.js"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FAA MedXPress: Login Link + How to Complete Form 8500-8</title>
+  <title>FAA MedXPress Guide 2026 | How to Complete Form 8500-8</title>
   <meta name="description" content="The FAA MedXPress login link, the FAA's answers on login problems, and a guide to Form 8500-8 Items 17, 18, and 19. First app autofill is free for 7 days.">
   <meta name="theme-color" content="#1c66d9">
   <link rel="canonical" href="https://pilotmedicalguardian.com/medxpress-guide.html">
@@ -152,7 +152,7 @@
   <!-- Social share (Open Graph + Twitter Card) -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Pilot Medical Guardian">
-  <meta property="og:title" content="FAA MedXPress: Login Link + How to Complete Form 8500-8">
+  <meta property="og:title" content="FAA MedXPress Guide 2026 | How to Complete Form 8500-8">
   <meta property="og:description" content="The FAA MedXPress login link, the FAA's answers on login problems, and a guide to Form 8500-8 Items 17, 18, and 19. First app autofill is free for 7 days.">
   <meta property="og:url" content="https://pilotmedicalguardian.com/medxpress-guide.html">
   <meta property="og:image" content="https://pilotmedicalguardian.com/og-card.png">
@@ -160,7 +160,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Pilot Medical Guardian: your FAA medical paperwork, handled.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="FAA MedXPress: Login Link + How to Complete Form 8500-8">
+  <meta name="twitter:title" content="FAA MedXPress Guide 2026 | How to Complete Form 8500-8">
   <meta name="twitter:description" content="The FAA MedXPress login link, the FAA's answers on login problems, and a guide to Form 8500-8 Items 17, 18, and 19. First app autofill is free for 7 days.">
   <meta name="twitter:image" content="https://pilotmedicalguardian.com/og-card.png">
 
@@ -243,16 +243,19 @@
     .source-note a { color: var(--accent); }
       /* 2026-09-30 MedXPress SEO pass: first screen = what it is, the official FAA link, the two timing rules,
        the confirmation number, then ONE Store pair. Page-local so other guides are untouched. */
-    .mx-official { margin: 12px 0 0; font-size: 1rem; }
-    /* "Go to FAA MedXPress" (draft 11/29): the FAA's login link is the first thing under the H1, in the
-       site's shared .links button. Searchers who want the login get it in one tap. */
-    .page-hero .links.mx-go { margin: 16px 0 0; }
+    /* "Go to FAA MedXPress" (draft 11/29, round 2): the FAA's login is the first thing under the H1, in the
+       site's outlined .links button so the App Store badges stay the loudest call. Button and "Can't log in?"
+       share one row (not full width on phones) and replace the old "Official FAA site" line, so the badges
+       sit where Ryan's 10/22 placement put them. */
+    .page-hero .links.mx-go { margin: 14px 0 0; align-items: center; gap: 10px; }
+    .page-hero .links.mx-go a { flex: 0 0 auto; }
+    .page-hero .links.mx-go a.secondary { padding-left: 14px; padding-right: 14px; }
+    .page-hero .links.mx-go a.mx-help { padding: 0 2px; border: 0; font-size: .9375rem; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
     /* MedXPress login problems: the FAA's FAQ answers, each one complete, as block quotes. */
     blockquote.quote > p { margin: 0 0 8px; color: var(--text); }
     blockquote.quote > :last-child { margin-bottom: 0; }
     blockquote.quote ul { margin: 0 0 8px; padding-left: 1.25em; }
     .prose .source-note + h3 { margin-top: 22px; }
-    .mx-official a { font-weight: 600; }
     .mx-quick { background: var(--accent-tint); border-top: 1px solid var(--accent-edge); border-bottom: 1px solid var(--accent-edge); }
     .mx-quick .wrap { padding-top: var(--s3); padding-bottom: var(--s3); }
     .mx-facts { list-style: none; padding: 0; margin: 0; }
@@ -315,8 +318,7 @@
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides.html">Guides</a></li><li aria-current="page">MedXPress Guide</li></ol></nav>
       <span class="badge">Pilot's guide</span>
       <h1>FAA MedXPress Guide: How to Complete Form 8500-8</h1>
-      <div class="links mx-go"><a class="primary" href="https://medxpress.faa.gov/" target="_blank" rel="noopener">Go to FAA MedXPress</a></div>
-      <p class="mx-official">Official FAA site: <a href="https://medxpress.faa.gov/" target="_blank" rel="noopener">medxpress.faa.gov</a>. Log in or create your account there. Locked out or forgot your password? <a href="#login-problems">What the FAA says</a>.</p>
+      <div class="links mx-go"><a class="secondary" href="https://medxpress.faa.gov/" target="_blank" rel="noopener">Go to FAA MedXPress</a><a class="mx-help" href="#login-problems">Can't log in?</a></div>
       <p class="page-sub"><strong>FAA MedXPress is the online system for Form 8500-8</strong>, the Application for Airman Medical Certificate. You fill it out before your medical exam, and your AME reviews it at the exam.</p>
     </div>
   </section>
