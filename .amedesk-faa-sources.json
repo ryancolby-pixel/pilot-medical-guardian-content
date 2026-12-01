@@ -1,0 +1,33 @@
+{
+  "_about": "FAA documents AME Desk (myamedesk.com, a separate YellowArc web app for AME offices) copies or relies on. Checked weekly by scripts/check-amedesk-sources.py. A PDF is tracked by its SHA-256; a web page by a sentence that must still be on it. When the FAA changes one: read it, update the AME Desk code named in 'feeds', deploy, then update the sha (or quote) here. Added 2026-12-01.",
+  "sources": [
+    {
+      "name": "AMCS Document Types (Revised 11/01/2026)",
+      "url": "https://www.faa.gov/other_visit/aviation_industry/designees_delegations/designee_types/ame/amcs/media/AMCS_DocumentTypes.pdf",
+      "kind": "pdf",
+      "sha256": "f97877688032eed4d684a1e7d438056d729b754935c57149c122ac9ccab903d3",
+      "feeds": "AMEDesk server/src/handoff.mjs DOC_TYPES and DOC_TYPES_REVISED (the 122 pilot-exam Document Types, word for word)"
+    },
+    {
+      "name": "HIMS AME Checklist, Drug and Alcohol Monitoring (Updated 11/18/2026)",
+      "url": "https://www.faa.gov/ame_guide/media/HIMS_Drug_Alcohol_Monitoring_Checklist.pdf",
+      "kind": "pdf",
+      "sha256": "525dbf88e27dbe468652b0e1fa5660345e95172836055e06ddac3019e933758c",
+      "feeds": "AMEDesk server/src/hims.mjs TEMPLATES.hims item names, handoff.mjs folder order, and the due-date rules in AME_DESK_REDESIGN.md (intervals, 'CURRENT (within the last 90 days)')"
+    },
+    {
+      "name": "HIMS AME Huddle electronic case submission and FAQs (01/27/2021)",
+      "url": "https://www.faa.gov/ame_guide/media/HIMS-AME-HuddleElectronicCaseSubmissionandFAQs.pdf",
+      "kind": "pdf",
+      "sha256": "f0964de0f40339c4706343e28005faf5ed4f4477cc7bddca483f01afff608639",
+      "feeds": "AMEDesk server/src/handoff.mjs DESTINATIONS and defaultDestination (HIMS class 1 and 2 to the Huddle folder)"
+    },
+    {
+      "name": "Guide for AMEs, Disposition of Applications (the 14 days to transmit)",
+      "url": "https://www.faa.gov/ame_guide/app_process/general/disposition",
+      "kind": "quote",
+      "quote": "must be transmitted electronically via AMCS within 14 days after completion",
+      "feeds": "AMEDesk server/src/hims.mjs summarize uploadBy (visit + 14 days) and every '14 days' line in the office app"
+    }
+  ]
+}

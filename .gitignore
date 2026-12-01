@@ -29,3 +29,6 @@ med-claims-output.txt
 .fidelity-cache/
 content-fidelity-report.md
 condition-pages-report.md
+amedesk-sources-report.md
+amedesk-sources-output.txt
+amedesk-sources-comment.md
