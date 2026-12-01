@@ -203,7 +203,7 @@
       padding: 8px 12px; font: inherit; color: var(--text); background: var(--card); color-scheme: light dark;
       border: 1px solid var(--rule); border-radius: var(--radius-chip); }
     .calc-btn { margin-top: 16px; padding: 13px 22px; border: 0; border-radius: var(--radius-chip); background: var(--brand-grad);
-      color: #fff; font: inherit; font-weight: 600; line-height: 1; cursor: pointer; box-shadow: var(--shadow-cta); }
+      color: #fff; font: inherit; font-weight: 600; line-height: 1; cursor: pointer; box-shadow: var(--shadow-cta); min-height: 44px; }
     .calc-need { margin: 10px 0 0; color: var(--warntext); font-size: 0.92rem; }
     .calc-lines { list-style: none; padding: 0; margin: 18px 0 0; }
     .calc-lines li { padding: 10px 0; border-top: 1px solid var(--rule); }
@@ -337,8 +337,8 @@
         <input type="date" id="calc-date" min="1950-01-01" max="2100-12-31">
       </label>
       <button type="button" class="calc-btn" id="calc-go">Calculate</button>
-      <p class="calc-need" id="calc-need" hidden>Pick a class, your age at the exam, and the exam date.</p>
       <div aria-live="polite">
+        <p class="calc-need" id="calc-need" hidden>Pick a class, your age at the exam, and the exam date.</p>
         <div id="calc-result" hidden>
           <ul class="calc-lines" id="calc-lines"></ul>
           <p class="calc-app"><strong>These dates are 14 CFR 61.23. The app applies this table from your exam date and counts the days on Home.</strong></p>

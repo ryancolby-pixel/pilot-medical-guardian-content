@@ -1,21 +1,16 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <!-- Google tag (gtag.js) - Google Ads conversion measurement for the paid-search test.
-       NOTE: unlike the Cloudflare beacon further down, this one DOES set cookies and DOES let
-       Google connect a visit here to an ad click. privacy.html says so in as many words. If this
-       tag is ever removed, put that paragraph back the way it was. -->
   <!-- No Google tag on this page. App Store links are tagged by /retag.js, which makes no network calls and sets no cookies. -->
   <script defer src="/retag.js"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FAA Medical Expiration Calculator, with BasicMed Dates | Pilot Medical Guardian</title>
-  <meta name="description" content="When does my FAA medical expire? Enter your class, your age at the exam and the exam date. BasicMed course and exam dates too. 14 CFR 61.23, in your browser.">
+  <title>FAA Medical Expiration and BasicMed Calculator | Pilot Medical Guardian</title>
+  <meta name="description" content="Free FAA medical calculator: your class, age at the exam and exam date give the last day of each class of privileges. BasicMed course and CMEC dates too.">
   <meta name="theme-color" content="#1c66d9">
   <link rel="canonical" href="https://pilotmedicalguardian.com/faa-medical-calculator.html">
 
-  <!-- Structured data: an explainer article + a FAQ that mirrors the visible FAQ below.
-       No pricing, ratings, medical claims, or FAA endorsement asserted. -->
+  <!-- Structured data: breadcrumb + WebPage. No pricing, ratings, medical claims, or FAA endorsement asserted. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -31,7 +26,7 @@
       {
         "@type": "WebPage",
         "name": "FAA medical expiration calculator",
-        "description": "When does my FAA medical expire? Enter your class, your age at the exam and the exam date. BasicMed course and exam dates too. 14 CFR 61.23, in your browser.",
+        "description": "Free FAA medical calculator: your class, age at the exam and exam date give the last day of each class of privileges. BasicMed course and CMEC dates too.",
         "url": "https://pilotmedicalguardian.com/faa-medical-calculator.html",
         "publisher": {
           "@type": "Organization",
@@ -46,16 +41,16 @@
   <!-- Social share (Open Graph + Twitter Card) -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Pilot Medical Guardian">
-  <meta property="og:title" content="FAA Medical Expiration Calculator, with BasicMed Dates | Pilot Medical Guardian">
-  <meta property="og:description" content="When does my FAA medical expire? Enter your class, your age at the exam and the exam date. BasicMed course and exam dates too. 14 CFR 61.23, in your browser.">
+  <meta property="og:title" content="FAA Medical Expiration and BasicMed Calculator | Pilot Medical Guardian">
+  <meta property="og:description" content="Free FAA medical calculator: your class, age at the exam and exam date give the last day of each class of privileges. BasicMed course and CMEC dates too.">
   <meta property="og:url" content="https://pilotmedicalguardian.com/faa-medical-calculator.html">
   <meta property="og:image" content="https://pilotmedicalguardian.com/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Pilot Medical Guardian. Your FAA medical paperwork, handled.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="FAA Medical Expiration Calculator, with BasicMed Dates | Pilot Medical Guardian">
-  <meta name="twitter:description" content="When does my FAA medical expire? Enter your class, your age at the exam and the exam date. BasicMed course and exam dates too. 14 CFR 61.23, in your browser.">
+  <meta name="twitter:title" content="FAA Medical Expiration and BasicMed Calculator | Pilot Medical Guardian">
+  <meta name="twitter:description" content="Free FAA medical calculator: your class, age at the exam and exam date give the last day of each class of privileges. BasicMed course and CMEC dates too.">
   <meta name="twitter:image" content="https://pilotmedicalguardian.com/og-card.png">
 
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -123,8 +118,7 @@
     .source-note { color: var(--muted); font-size: .875rem; margin-top: 6px; }
     .source-note a { color: var(--accent); }
     /* 61.23 calculator (2026-09-25). Runs in the browser only: no form
-       submission, no network, no storage. Hidden until JS unhides it, so a
-       no-JS reader sees the table and disclaimer with no dead control. */
+       submission, no network, no storage. Without JS the noscript rule hides both cards and a note under the hero points to the duration chart. */
     /* /expire lands on #calc; clear the 61px sticky nav so the heading is not hidden under it. */
     .calc { scroll-margin-top: 76px; }
     .calc h3 { margin: 0 0 14px; font-size: 1.2rem; }
@@ -139,7 +133,7 @@
       padding: 8px 12px; font: inherit; color: var(--text); background: var(--card); color-scheme: light dark;
       border: 1px solid var(--rule); border-radius: var(--radius-chip); }
     .calc-btn { margin-top: 16px; padding: 13px 22px; border: 0; border-radius: var(--radius-chip); background: var(--brand-grad);
-      color: #fff; font: inherit; font-weight: 600; line-height: 1; cursor: pointer; box-shadow: var(--shadow-cta); }
+      color: #fff; font: inherit; font-weight: 600; line-height: 1; cursor: pointer; box-shadow: var(--shadow-cta); min-height: 44px; }
     .calc-need { margin: 10px 0 0; color: var(--warntext); font-size: 0.92rem; }
     .calc-lines { list-style: none; padding: 0; margin: 18px 0 0; }
     .calc-lines li { padding: 10px 0; border-top: 1px solid var(--rule); }
@@ -153,10 +147,10 @@
     .calc + .source-note { margin-bottom: 26px; }
     .calc .calc-date + .calc-date { margin-top: 14px; }
     .calc-links { margin-top: 12px; }
+    .calc h2.calc-h { margin: 0 0 14px; font-size: 1.2rem; }
+    @media (max-width: 699.98px) { .calc-links a.calc-mac { display: none; } }
   </style>
-  <!-- The calculator needs JS. Without it, hide the box so a no-JS reader sees the table and the
-       disclaimer and no dead control. It is NOT hidden by default with JS on, so the browser can
-       find #calc when /expire forwards here (a box hidden at first paint made that jump unreliable). -->
+  <!-- The calculators need JS. Without it both cards are hidden and the note under the hero points to the duration chart. -->
   <noscript><style>.calc { display: none; }</style></noscript>
   <!-- Cloudflare Web Analytics (cookieless, no personal data) -->
   <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "35d3d8be8292443fa9f3a2235ccc7aea"}'></script>
@@ -211,6 +205,7 @@
       <span class="badge">Free calculator</span>
       <h1>FAA Medical Expiration Calculator</h1>
       <p class="page-sub"><strong>When does my medical expire? When is my BasicMed due?</strong> Enter your dates to see the last day each one counts, under 14 CFR 61.23. It runs in your browser. Nothing you type is sent anywhere.</p>
+      <noscript><p class="page-sub">The calculators need JavaScript. The full chart is on <a href="/faa-medical-duration.html">FAA medical certificate duration</a>.</p></noscript>
     </div>
   </section>
 
@@ -218,7 +213,7 @@
     <div class="wrap prose">
 
     <div class="card calc" id="calc">
-      <h3>Medical certificate: when does mine expire?</h3>
+      <h2 class="calc-h">Medical certificate: when does mine expire?</h2>
       <fieldset>
         <legend>Class of your medical certificate</legend>
         <div class="calc-seg">
@@ -237,13 +232,13 @@
       <label class="calc-date">Exam date (as shown on your certificate)
         <input type="date" id="calc-date" min="1950-01-01" max="2100-12-31">
       </label>
-      <button type="button" class="calc-btn" id="calc-go">Calculate</button>
-      <p class="calc-need" id="calc-need" hidden>Pick a class, your age at the exam, and the exam date.</p>
+      <button type="button" class="calc-btn" id="calc-go" aria-label="Calculate medical certificate dates">Calculate</button>
       <div aria-live="polite">
+        <p class="calc-need" id="calc-need" hidden>Pick a class, your age at the exam, and the exam date.</p>
         <div id="calc-result" hidden>
           <ul class="calc-lines" id="calc-lines"></ul>
-          <p class="calc-app"><strong>These dates are 14 CFR 61.23. The app applies this table from your exam date and counts the days on Home.</strong></p>
-          <p class="fineprint" style="margin-bottom:0;">Not medical or legal advice. Confirm against your physical certificate and the FAA sources above.</p>
+          <p class="calc-app"><strong>The app applies these 14 CFR 61.23(d) durations from your exam date and counts the days on Home.</strong></p>
+          <p class="fineprint" style="margin-bottom:0;">Not medical or legal advice. Confirm against your physical certificate and the FAA source below.</p>
         </div>
       </div>
       <!-- 2026-09-28 (Ryan's duration conversion pass): ONE Store block, placed AFTER the result. Before a
@@ -265,7 +260,7 @@
     </div>
     <script>
     (function () {
-      // 14 CFR 61.23(d), the table above. [class, months under 40, months 40+],
+      // 14 CFR 61.23(d), the duration table. [class, months under 40, months 40+],
       // highest privilege first; a certificate steps down through the rest.
       var STEPS = {
         '1': [['First', 12, 6], ['Second', 12, 12], ['Third', 60, 24]],
@@ -337,16 +332,16 @@
     <p class="source-note">Source: <a href="https://www.ecfr.gov/current/title-14/section-61.23" target="_blank" rel="noopener">14 CFR 61.23(d)</a>. The full chart, with worked examples: <a href="/faa-medical-duration.html">FAA medical certificate duration</a>.</p>
 
     <div class="card calc" id="basicmed">
-      <h3>BasicMed: when are my course and exam due?</h3>
+      <h2 class="calc-h">BasicMed: when are my course and exam due?</h2>
       <label class="calc-date">Date of your last BasicMed exam (the CMEC, FAA Form 8700-2)
         <input type="date" id="bm-cmec" min="2017-05-01" max="2100-12-31">
       </label>
       <label class="calc-date">Date you finished the BasicMed medical education course
         <input type="date" id="bm-course" min="2017-05-01" max="2100-12-31">
       </label>
-      <button type="button" class="calc-btn" id="bm-go">Calculate</button>
-      <p class="calc-need" id="bm-need" hidden>Enter one date or both.</p>
+      <button type="button" class="calc-btn" id="bm-go" aria-label="Calculate BasicMed dates">Calculate</button>
       <div aria-live="polite">
+        <p class="calc-need" id="bm-need" hidden>Enter one date or both.</p>
         <div id="bm-result" hidden>
           <ul class="calc-lines" id="bm-lines"></ul>
           <p class="calc-app"><strong>The app tracks the 24-month course and the 48-month CMEC from your dates.</strong></p>
@@ -364,7 +359,6 @@
       // acting as PIC. Same integer month math as the medical calculator above: through the LAST DAY of the
       // Nth month after the month of the date typed. No Date parsing, no network, no storage.
       var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-      var now = new Date(), thisMonth = now.getFullYear() * 12 + now.getMonth();   // this device's month; read here, never sent
       var box = document.getElementById('basicmed');
       var res = document.getElementById('bm-result'), need = document.getElementById('bm-need');
       var lines = document.getElementById('bm-lines');
@@ -380,17 +374,21 @@
         return { key: y2 * 12 + m2, text: MON[m2] + ' ' + new Date(Date.UTC(y2, m2 + 1, 0)).getUTCDate() + ', ' + y2 };
       }
       box.addEventListener('change', function () { res.hidden = true; need.hidden = true; });
+      function prompt(t) { res.hidden = true; need.textContent = t; need.hidden = false; }
+      // A field with something in it that is not a usable date (half typed, or before BasicMed began) is named,
+      // never silently dropped.
+      function bad(el) { return (el.validity && el.validity.badInput) || (el.value !== '' && !ym(el)); }
       document.getElementById('bm-go').addEventListener('click', function () {
-        var c = ym(document.getElementById('bm-cmec')), k = ym(document.getElementById('bm-course'));
-        if (!c && !k) { res.hidden = true; need.hidden = false; return; }
+        var ce0 = document.getElementById('bm-cmec'), ke0 = document.getElementById('bm-course');
+        if (bad(ce0)) return prompt('Check the CMEC date. Use a full date from May 1, 2017 on.');
+        if (bad(ke0)) return prompt('Check the course date. Use a full date from May 1, 2017 on.');
+        var c = ym(ce0), k = ym(ke0);
+        if (!c && !k) return prompt('Enter one date or both.');
         need.hidden = true;
         lines.textContent = '';
         var ce = c ? end(c, 48) : null, ke = k ? end(k, 24) : null;
         function add(t) { var li = document.createElement('li'); li.textContent = t; lines.appendChild(li); }
-        function say(label, e, n) {
-          return e.key < thisMonth ? label + ': counted through ' + e.text + ' (' + n + ' calendar months). That date has passed.'
-                                   : label + ': counts through ' + e.text + ' (' + n + ' calendar months).';
-        }
+        function say(label, e, n) { return label + ': counts through ' + e.text + ' (' + n + ' calendar months).'; }
         if (ce && ke) {
           add(ke.key === ce.key ? 'Both end on ' + ke.text + '.'
               : ke.key < ce.key ? 'The earlier of the two: the course, ' + ke.text + '.' : 'The earlier of the two: the CMEC, ' + ce.text + '.');
@@ -406,14 +404,14 @@
 
     <span class="eyebrow">How the dates are counted</span>
     <h2>Calendar months, through the last day of the month</h2>
-    <p>Both calculators count calendar months, so the day of the month never makes a date shorter. In the FAA's duration table (14 CFR 61.23(d)), a first-class certificate held by a pilot under 40 runs to the end of the last day of the "12th month after the month of the date of examination shown on the medical certificate." The other rows work the same way with their own number of months. Enter the exam date printed on your certificate.</p>
+    <p>Both calculators count calendar months, so the day of the month never makes a date shorter. In the FAA's duration table (14 CFR 61.23(d)), a first-class certificate held by a pilot under 40 is good for first-class privileges to the end of the last day of the "12th month after the month of the date of examination shown on the medical certificate." The other rows work the same way with their own number of months. Enter the exam date printed on your certificate.</p>
     <p>Your age band is your age on the exam date. An exam on your 40th birthday counts as 40 or older. Turning 40 after the exam changes nothing on that certificate.</p>
     <p>For BasicMed, 14 CFR 61.23(c)(3) says to complete the course "during the 24 calendar months before acting as pilot in command" and to receive the exam "during the 48 calendar months before acting as pilot in command". The calculator shows the last day of each one. A November 2024 rule change made the exam count in calendar months too.</p>
 
     <h2>What the calculator can't know</h2>
     <ul>
       <li>A Special Issuance or other time-limited certificate shows its own end date, which can come before these. Check the date printed on your certificate.</li>
-      <li>An exam before July 24, 2008 fell under shorter FAA durations, so for an older certificate this calculator can show a later date than the real one. That matters for BasicMed, which needs a medical certificate held after July 14, 2006.</li>
+      <li>Some FAA durations were shorter before July 24, 2008. A certificate still current on that date moved to today's table, but one that had already run out did not, so for an older exam this calculator can show a later date than the real one. That matters for BasicMed, which needs a medical certificate held after July 14, 2006.</li>
       <li>Whether you can use BasicMed at all, and for which aircraft and flights: <a href="/basicmed-guide.html">FAA BasicMed guide</a>.</li>
       <li>Which class of medical your flying needs: <a href="/faa-medical-duration.html">FAA medical certificate duration</a>.</li>
     </ul>
