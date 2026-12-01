@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) - Google Ads conversion measurement for the paid-search test.
+       NOTE: unlike the Cloudflare beacon further down, this one DOES set cookies and DOES let
+       Google connect a visit here to an ad click. privacy.html says so in as many words. If this
+       tag is ever removed, put that paragraph back the way it was. -->
+  <!-- No Google tag on this page. App Store links are tagged by /retag.js, which makes no network calls and sets no cookies. -->
+  <script defer src="/retag.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FAA Medical Expiration Calculator, with BasicMed Dates | Pilot Medical Guardian</title>
+  <meta name="description" content="When does my FAA medical expire? Enter your class, your age at the exam and the exam date. BasicMed course and exam dates too. 14 CFR 61.23, in your browser.">
+  <meta name="theme-color" content="#1c66d9">
+  <link rel="canonical" href="https://pilotmedicalguardian.com/faa-medical-calculator.html">
+
+  <!-- Structured data: an explainer article + a FAQ that mirrors the visible FAQ below.
+       No pricing, ratings, medical claims, or FAA endorsement asserted. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://pilotmedicalguardian.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://pilotmedicalguardian.com/guides.html" },
+          { "@type": "ListItem", "position": 3, "name": "FAA medical expiration calculator", "item": "https://pilotmedicalguardian.com/faa-medical-calculator.html" }
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "name": "FAA medical expiration calculator",
+        "description": "When does my FAA medical expire? Enter your class, your age at the exam and the exam date. BasicMed course and exam dates too. 14 CFR 61.23, in your browser.",
+        "url": "https://pilotmedicalguardian.com/faa-medical-calculator.html",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Pilot Medical Guardian",
+          "logo": { "@type": "ImageObject", "url": "https://pilotmedicalguardian.com/logo.png" }
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- Social share (Open Graph + Twitter Card) -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Pilot Medical Guardian">
+  <meta property="og:title" content="FAA Medical Expiration Calculator, with BasicMed Dates | Pilot Medical Guardian">
+  <meta property="og:description" content="When does my FAA medical expire? Enter your class, your age at the exam and the exam date. BasicMed course and exam dates too. 14 CFR 61.23, in your browser.">
+  <meta property="og:url" content="https://pilotmedicalguardian.com/faa-medical-calculator.html">
+  <meta property="og:image" content="https://pilotmedicalguardian.com/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pilot Medical Guardian. Your FAA medical paperwork, handled.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FAA Medical Expiration Calculator, with BasicMed Dates | Pilot Medical Guardian">
+  <meta name="twitter:description" content="When does my FAA medical expire? Enter your class, your age at the exam and the exam date. BasicMed course and exam dates too. 14 CFR 61.23, in your browser.">
+  <meta name="twitter:image" content="https://pilotmedicalguardian.com/og-card.png">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/site.css?v=20261130s">
+  <style>
+    /* Page-specific bits for the calculator page (copied from the duration guide, 12/1). */
+    .callout {
+      background: var(--accent-tint); border: 1px solid var(--accent-edge);
+      border-radius: var(--radius-chip); padding: 14px 16px; margin: 18px 0;
+      font-size: 0.95rem; color: var(--muted);
+    }
+    .callout strong { color: var(--text); font-weight: 600; }
+    .callout a { color: var(--accent); }
+
+    /* App screenshot inside a card. */
+    .shot { margin: 18px 0 6px; }
+    .shot img {
+      width: 100%; height: auto; display: block;
+      border-radius: var(--radius-chip); border: 1px solid var(--accent-edge);
+    }
+    .shot figcaption { font-size: .875rem; color: var(--muted); margin-top: 8px; }
+
+    /* Duration cards. */
+    .dur { margin: 0 0 4px; }
+    .dur h3 { margin: 0 0 2px; }
+    .dur .tag {
+      display: inline-block; font-size: .875rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--accent); margin-bottom: 8px;
+    }
+    .ages { list-style: none; padding: 0; margin: 8px 0 0; }
+    .ages li {
+      display: flex; gap: 12px; align-items: baseline;
+      padding: 9px 0; border-top: 1px solid var(--rule); color: var(--muted);
+    }
+    .ages li:first-child { border-top: 0; }
+    .ages li b { color: var(--text); min-width: 8.5em; }
+    .ages .big { color: var(--accent); font-weight: 700; }
+
+    /* Duration summary table — the at-a-glance chart (snippet-friendly). */
+    .table-wrap { overflow-x: auto; margin: 8px 0 4px; }
+    .dur-table { width: 100%; border-collapse: collapse; font-size: 0.98rem; min-width: 30rem; }
+    .dur-table th, .dur-table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--rule); vertical-align: top; }
+    .dur-table thead th { font-size: .875rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); font-weight: 700; }
+    .dur-table tbody th { font-weight: 700; color: var(--text); }
+    .dur-table tbody th .sub { display: block; font-weight: 400; font-size: .875rem; color: var(--muted); margin-top: 2px; }
+    .dur-table tbody td { color: var(--text); }
+    .dur-table tbody td .big { color: var(--accent); font-weight: 700; }
+    .dur-table .yr { color: var(--muted); font-size: max(.875rem, 0.85em); }
+    .dur-table tbody tr:last-child th, .dur-table tbody tr:last-child td { border-bottom: 0; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+    details {
+      background: var(--card); border: 1px solid var(--rule);
+      border-radius: var(--radius-chip); padding: 2px 16px; margin: 10px 0;
+      box-shadow: var(--shadow-sm);
+    }
+    summary { cursor: pointer; font-weight: 600; padding: 13px 0; color: var(--text); }
+    summary::marker { color: var(--accent); }
+    details p { color: var(--muted); margin: 0 0 13px; }
+    details a { color: var(--accent); }
+
+    .prose p { color: var(--text); }
+    .prose p a, .card p a { color: var(--accent); }
+    .source-note { color: var(--muted); font-size: .875rem; margin-top: 6px; }
+    .source-note a { color: var(--accent); }
+    /* 61.23 calculator (2026-09-25). Runs in the browser only: no form
+       submission, no network, no storage. Hidden until JS unhides it, so a
+       no-JS reader sees the table and disclaimer with no dead control. */
+    /* /expire lands on #calc; clear the 61px sticky nav so the heading is not hidden under it. */
+    .calc { scroll-margin-top: 76px; }
+    .calc h3 { margin: 0 0 14px; font-size: 1.2rem; }
+    .calc fieldset { border: 0; padding: 0; margin: 0 0 14px; min-width: 0; }
+    .calc legend, .calc .calc-date { display: block; padding: 0; margin: 0 0 6px; font-weight: 600; font-size: 0.95rem; }
+    .calc-seg { display: flex; flex-wrap: wrap; gap: 8px; }
+    .calc-seg label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; box-sizing: border-box;
+      padding: 0 14px; border: 1px solid var(--rule); border-radius: var(--radius-chip); background: var(--card); cursor: pointer; }
+    .calc-seg label:has(input:checked) { border-color: var(--accent); background: var(--accent-tint); }
+    .calc-seg input { margin: 0; accent-color: var(--accent); }
+    .calc-date input { display: block; width: 100%; max-width: 260px; min-height: 44px; box-sizing: border-box; margin-top: 6px;
+      padding: 8px 12px; font: inherit; color: var(--text); background: var(--card); color-scheme: light dark;
+      border: 1px solid var(--rule); border-radius: var(--radius-chip); }
+    .calc-btn { margin-top: 16px; padding: 13px 22px; border: 0; border-radius: var(--radius-chip); background: var(--brand-grad);
+      color: #fff; font: inherit; font-weight: 600; line-height: 1; cursor: pointer; box-shadow: var(--shadow-cta); }
+    .calc-need { margin: 10px 0 0; color: var(--warntext); font-size: 0.92rem; }
+    .calc-lines { list-style: none; padding: 0; margin: 18px 0 0; }
+    .calc-lines li { padding: 10px 0; border-top: 1px solid var(--rule); }
+    .calc-lines li:first-child { border-top: 0; padding-top: 0; font-weight: 700; font-size: 1.08rem; }
+    .calc-app { margin: 14px 0 0; }
+    .calc-cta-lead { margin: 16px 0 0; }
+    .calc-cta .links { margin-top: 10px; }
+    @media (max-width: 699.98px) { .calc-cta .links a.calc-mac { display: none; } }
+    /* Press line (Ryan 11/11), now the shared .press-chip (11/27). */
+    .page-hero .press-line { margin: 14px 0 0; }
+    .calc + .source-note { margin-bottom: 26px; }
+    .calc .calc-date + .calc-date { margin-top: 14px; }
+    .calc-links { margin-top: 12px; }
+  </style>
+  <!-- The calculator needs JS. Without it, hide the box so a no-JS reader sees the table and the
+       disclaimer and no dead control. It is NOT hidden by default with JS on, so the browser can
+       find #calc when /expire forwards here (a box hidden at first paint made that jump unreliable). -->
+  <noscript><style>.calc { display: none; }</style></noscript>
+  <!-- Cloudflare Web Analytics (cookieless, no personal data) -->
+  <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "35d3d8be8292443fa9f3a2235ccc7aea"}'></script>
+  <meta name="apple-itunes-app" content="app-id=6772534988, affiliate-data=pt=128922811&amp;ct=web-banner&amp;mt=8">
+  <!-- Windows-only next step (Ryan 11/29 "Yes, add it"): the browser's own platform hint, read here and
+       never stored or sent. Sets html[data-os=win] before first paint so nothing jumps. -->
+  <script>(function(){try{var d=navigator.userAgentData,p=(d&&d.platform)||"",u=navigator.userAgent||"",e=document.documentElement;if(p==="Windows"||/Windows NT/.test(u))e.setAttribute("data-os","win");else if(/Macintosh/.test(u)&&(navigator.maxTouchPoints||0)<2)e.setAttribute("data-os","mac")}catch(x){}})();</script>
+  <style>
+    .win-only { display: none; }
+    @media (min-width: 900px) and (hover: hover) {
+      html[data-os="win"] .win-only { display: block; margin: 10px 0 0; font-size: .9375rem; line-height: 1.45; color: var(--muted); max-width: 52ch; }
+    }
+    html[data-os="win"] .hero2 .win-only { color: rgba(255,255,255,.85); margin-left: auto; margin-right: auto; }
+    html[data-os="win"] .hero2 .win-only a { color: #fff; }
+    /* Mac visitors (Ryan 11/29 "Yes to both"): Mac App Store badge first, plus one Mac line. iPads report
+       "Macintosh" too but have touch points, so they are left out. */
+    .mac-only { display: none; }
+    @media (min-width: 900px) and (hover: hover) {
+      html[data-os="mac"] .mac-only { display: block; margin: 10px 0 0; font-size: .9375rem; line-height: 1.45; color: var(--muted); max-width: 52ch; }
+    }
+    html[data-os="mac"] .hero2 .mac-only { color: rgba(255,255,255,.85); margin-left: auto; margin-right: auto; }
+    html[data-os="mac"] a.store-badge[href*="platform=mac"] { order: -1; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-nav">
+    <div class="container">
+      <a class="nav-brand" href="/"><img src="/logo-96.png" alt="Pilot Medical Guardian logo" width="30" height="30"><span>Pilot Medical Guardian</span></a>
+      <a class="nav-cta-sm" href="https://apps.apple.com/app/apple-store/id6772534988?pt=128922811&amp;ct=seo-calc&amp;mt=8" aria-label="Download on the App Store">Download</a>
+      <input type="checkbox" id="navtoggle" class="nav-toggle-cb">
+      <label for="navtoggle" class="nav-toggle"><svg class="nav-toggle-i" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg><span>Menu</span></label>
+      <nav class="nav-links" aria-label="Main">
+        <a class="nav-hide-sm" href="/features.html">Features</a>
+        <div class="nav-item"><a class="nav-hide-sm" href="/lookups.html">Free Lookups</a>
+          <div class="nav-sub"><a href="/faa-medications/">FAA medication lookup</a><a href="/faa-conditions/">FAA conditions and disposition tables</a><a href="/aviation-medical-examiners/">Find an aviation medical examiner</a></div></div>
+        <div class="nav-item"><a class="nav-hide-sm" href="/guides.html" aria-current="true">Guides</a>
+          <div class="nav-sub nav-sub-wide"><div><p class="nav-sub-h">The FAA's medical paperwork</p><a href="/medxpress-guide.html">FAA MedXPress guide</a><a href="/medxpress-checklist.html">MedXPress prep checklist</a><a href="/basicmed-guide.html">FAA BasicMed guide</a><a href="/faa-form-8700-2.html">FAA Form 8700-2 (CMEC)</a><a href="/faa-medical-duration.html">FAA medical certificate duration</a><a href="/faa-medical-calculator.html">FAA medical expiration calculator</a><a href="/special-issuance.html">FAA Special Issuance</a></div><div><p class="nav-sub-h">Using the app</p><a href="/autofill.html">MedXPress autofill steps</a><a href="/windows.html">Autofill on a Windows PC</a><a href="/faa-medxpress-app.html">MedXPress autofill app</a></div></div></div>
+        <a class="nav-hide-sm" href="/pricing.html">Pricing</a>
+        <a class="nav-hide-sm" href="/faq.html">FAQ</a>
+        <a class="nav-cta" href="https://apps.apple.com/app/apple-store/id6772534988?pt=128922811&amp;ct=seo-calc&amp;mt=8" aria-label="Download on the App Store">Download</a>
+      </nav>
+    </div>
+    <script>(function(){var t=document.getElementById("navtoggle"),m=t&&t.parentNode.querySelector(".nav-links");if(!m)return;function x(){t.checked=false}m.addEventListener("click",function(e){if(e.target.closest("a"))x()});document.addEventListener("pointerdown",function(e){if(t.checked&&!e.target.closest(".nav-links,.nav-toggle,#navtoggle"))x()});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&t.checked){x();t.focus()}});addEventListener("pageshow",x)})();</script>
+  </header>
+
+  <main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides.html">Guides</a></li><li aria-current="page">FAA Medical Calculator</li></ol></nav>
+      <span class="badge">Free calculator</span>
+      <h1>FAA Medical Expiration Calculator</h1>
+      <p class="page-sub"><strong>When does my medical expire? When is my BasicMed due?</strong> Enter your dates to see the last day each one counts, under 14 CFR 61.23. It runs in your browser. Nothing you type is sent anywhere.</p>
+    </div>
+  </section>
+
+  <div class="section page-main">
+    <div class="wrap prose">
+
+    <div class="card calc" id="calc">
+      <h3>Medical certificate: when does mine expire?</h3>
+      <fieldset>
+        <legend>Class of privileges</legend>
+        <div class="calc-seg">
+          <label><input type="radio" name="calc-class" value="1"> First</label>
+          <label><input type="radio" name="calc-class" value="2"> Second</label>
+          <label><input type="radio" name="calc-class" value="3"> Third</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Age at the exam</legend>
+        <div class="calc-seg">
+          <label><input type="radio" name="calc-age" value="under40"> Under 40</label>
+          <label><input type="radio" name="calc-age" value="40plus"> 40 or older</label>
+        </div>
+      </fieldset>
+      <label class="calc-date">Exam date (as shown on your certificate)
+        <input type="date" id="calc-date" min="1950-01-01" max="2100-12-31">
+      </label>
+      <button type="button" class="calc-btn" id="calc-go">Calculate</button>
+      <p class="calc-need" id="calc-need" hidden>Pick a class, your age at the exam, and the exam date.</p>
+      <div aria-live="polite">
+        <div id="calc-result" hidden>
+          <ul class="calc-lines" id="calc-lines"></ul>
+          <p class="calc-app"><strong>These dates are 14 CFR 61.23. The app applies this table from your exam date and counts the days on Home.</strong></p>
+          <p class="fineprint" style="margin-bottom:0;">Not medical or legal advice. Confirm against your physical certificate and the FAA sources above.</p>
+        </div>
+      </div>
+      <!-- 2026-09-28 (Ryan's duration conversion pass): ONE Store block, placed AFTER the result. Before a
+           calculation it sits directly under Calculate; once the result shows, the result opens above it, so
+           the same block is directly under the result. That is the old in-result pair moved, same two hrefs,
+           so no link was added or lost. Mac is hidden under 700px (phones); the mid-page and footer pairs
+           still carry Mac. -->
+      <div class="calc-cta" id="calc-cta">
+        <p class="calc-cta-lead"><strong>Put your exam date in the app. It counts down the days on Home, with reminders on iPhone and iPad.</strong></p>
+        <div class="links">
+          <a class="store-badge" href="https://apps.apple.com/us/app/pilot-medical-guardian/id6772534988?platform=iphone&amp;pt=128922811&amp;ct=seo-calc&amp;mt=8"><img src="/assets/badges/app-store.svg" alt="Download on the App Store" width="120" height="40"></a>
+          <a class="store-badge calc-mac" href="https://apps.apple.com/us/app/pilot-medical-guardian/id6772534988?platform=mac&amp;pt=128922811&amp;ct=seo-calc&amp;mt=12"><img src="/assets/badges/mac-app-store.svg" alt="Download on the Mac App Store" width="156" height="40"></a>
+        </div>
+        <p class="desk-qr"><img src="/assets/qr-app-store.svg" width="92" height="92" alt="QR code that opens Pilot Medical Guardian on the App Store" loading="lazy"><span>On a computer? Point your iPhone or iPad camera here to get the app.</span></p>
+        <p class="win-only">Doing MedXPress on this PC? Keep your records in the app on your iPhone, iPad, or Mac. A Chrome or Edge extension then fills in MedXPress here for you to review and submit. <strong>Needs Guardian Pro.</strong> <a href="/windows.html">How it works on a PC</a></p>
+        <p class="mac-only">On a Mac? The Mac app installs right here. What you enter on your iPhone is already there, through your own iCloud.</p>
+        <p class="fineprint" style="margin-bottom:0;">Free to download. Records stay on your device and your own iCloud.</p>
+      </div>
+    </div>
+    <script>
+    (function () {
+      // 14 CFR 61.23(d), the table above. [class, months under 40, months 40+],
+      // highest privilege first; a certificate steps down through the rest.
+      var STEPS = {
+        '1': [['First', 12, 6], ['Second', 12, 12], ['Third', 60, 24]],
+        '2': [['Second', 12, 12], ['Third', 60, 24]],
+        '3': [['Third', 60, 24]]
+      };
+      var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      var box = document.getElementById('calc');
+      var result = document.getElementById('calc-result');
+      var need = document.getElementById('calc-need');
+      var lines = document.getElementById('calc-lines');
+      var dateEl = document.getElementById('calc-date');
+      // The card under the disclaimer carries the same Store pair. Hide it while
+      // a result is on screen (the calc-cta block sits right under it), so one
+      // viewport never shows two identical rows. Without JS the calculator stays hidden and this
+      // card is the only pair, as before. Looked up on use: this script runs
+      // before that card is parsed.
+      box.hidden = false;
+      // /expire forwards here as #calc. Land on the box explicitly too, in case the browser's own
+      // anchor jump ran before layout settled (seen in a background tab). scroll-margin clears the nav.
+      if (location.hash === '#calc') box.scrollIntoView({ block: 'start' });
+
+      function picked(name) {
+        var el = box.querySelector('input[name="' + name + '"]:checked');
+        return el ? el.value : null;
+      }
+      // Exam month + N calendar months, valid through the LAST DAY of that month.
+      // Integer month math on the typed Y-M-D: no Date parsing, so no timezone
+      // can move the result by a day.
+      function through(y, m, months) {
+        var idx = (m - 1) + months;
+        var y2 = y + Math.floor(idx / 12), m2 = idx % 12;
+        var last = new Date(Date.UTC(y2, m2 + 1, 0)).getUTCDate();
+        return MON[m2] + ' ' + last + ', ' + y2;
+      }
+      function showResult(on) {
+        result.hidden = !on;
+        var ctaCard = document.getElementById('dur-cta');
+        if (ctaCard) ctaCard.hidden = on;
+      }
+      function clear() { showResult(false); need.hidden = true; }
+      box.addEventListener('change', clear);
+
+      document.getElementById('calc-go').addEventListener('click', function () {
+        var cls = picked('calc-class'), age = picked('calc-age');
+        var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateEl.value || '');
+        var y = m ? +m[1] : 0, mo = m ? +m[2] : 0;
+        if (!cls || !age || !m || y < 1950 || y > 2100 || mo < 1 || mo > 12) {
+          showResult(false); need.hidden = false; return;
+        }
+        need.hidden = true;
+        lines.textContent = '';
+        var prev = null;
+        STEPS[cls].forEach(function (step) {
+          var date = through(y, mo, age === 'under40' ? step[1] : step[2]);
+          if (date === prev) return;   // e.g. under 40, first and second end the same day
+          var li = document.createElement('li');
+          li.textContent = step[0] + '-class ' + (prev === null ? 'privileges ' : '') + 'through ' + date + '.';
+          lines.appendChild(li);
+          prev = date;
+        });
+        showResult(true);
+        // Bring the Store button into view with the result if Calculate was tapped near the bottom of
+        // the screen. 'nearest' does nothing when it is already visible.
+        document.getElementById('calc-cta').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      });
+    })();
+    </script>
+    <p class="source-note">Source: <a href="https://www.ecfr.gov/current/title-14/section-61.23" target="_blank" rel="noopener">14 CFR 61.23(d)</a>. The full chart, with worked examples: <a href="/faa-medical-duration.html">FAA medical certificate duration</a>.</p>
+
+    <div class="card calc" id="basicmed">
+      <h3>BasicMed: when are my course and exam due?</h3>
+      <label class="calc-date">Date of your last BasicMed exam (the CMEC, FAA Form 8700-2)
+        <input type="date" id="bm-cmec" min="2017-05-01" max="2100-12-31">
+      </label>
+      <label class="calc-date">Date you finished the BasicMed medical education course
+        <input type="date" id="bm-course" min="2017-05-01" max="2100-12-31">
+      </label>
+      <button type="button" class="calc-btn" id="bm-go">Calculate</button>
+      <p class="calc-need" id="bm-need" hidden>Enter one date or both.</p>
+      <div aria-live="polite">
+        <div id="bm-result" hidden>
+          <ul class="calc-lines" id="bm-lines"></ul>
+          <p class="calc-app"><strong>The app tracks the 24-month course and the 48-month CMEC from your dates.</strong></p>
+          <div class="links calc-links">
+            <a class="store-badge" href="https://apps.apple.com/us/app/pilot-medical-guardian/id6772534988?platform=iphone&amp;pt=128922811&amp;ct=seo-calc&amp;mt=8"><img src="/assets/badges/app-store.svg" alt="Download on the App Store" width="120" height="40"></a>
+            <a class="store-badge calc-mac" href="https://apps.apple.com/us/app/pilot-medical-guardian/id6772534988?platform=mac&amp;pt=128922811&amp;ct=seo-calc&amp;mt=12"><img src="/assets/badges/mac-app-store.svg" alt="Download on the Mac App Store" width="156" height="40"></a>
+          </div>
+          <p class="fineprint" style="margin-bottom:0;">Not medical or legal advice. This works out dates only. It does not check whether you qualify for BasicMed.</p>
+        </div>
+      </div>
+    </div>
+    <script>
+    (function () {
+      // 14 CFR 61.23(c)(3): course during the 24 calendar months, CMEC during the 48 calendar months, before
+      // acting as PIC. Same integer month math as the medical calculator above: through the LAST DAY of the
+      // Nth month after the month of the date typed. No Date parsing, no network, no storage.
+      var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      var box = document.getElementById('basicmed');
+      var res = document.getElementById('bm-result'), need = document.getElementById('bm-need');
+      var lines = document.getElementById('bm-lines');
+      function ym(el) {
+        var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(el.value || '');
+        if (!m) return null;
+        var y = +m[1], mo = +m[2];
+        return (y < 2017 || y > 2100 || mo < 1 || mo > 12) ? null : [y, mo];
+      }
+      function end(d, months) {
+        var idx = (d[1] - 1) + months;
+        var y2 = d[0] + Math.floor(idx / 12), m2 = idx % 12;
+        return { key: y2 * 12 + m2, text: MON[m2] + ' ' + new Date(Date.UTC(y2, m2 + 1, 0)).getUTCDate() + ', ' + y2 };
+      }
+      box.addEventListener('change', function () { res.hidden = true; need.hidden = true; });
+      document.getElementById('bm-go').addEventListener('click', function () {
+        var c = ym(document.getElementById('bm-cmec')), k = ym(document.getElementById('bm-course'));
+        if (!c && !k) { res.hidden = true; need.hidden = false; return; }
+        need.hidden = true;
+        lines.textContent = '';
+        var ce = c ? end(c, 48) : null, ke = k ? end(k, 24) : null;
+        function add(t) { var li = document.createElement('li'); li.textContent = t; lines.appendChild(li); }
+        if (ce && ke) {
+          add(ke.key === ce.key ? 'Next due: the course and the CMEC, both on ' + ke.text + '.'
+              : ke.key < ce.key ? 'Next due: the course, by ' + ke.text + '.' : 'Next due: the CMEC, by ' + ce.text + '.');
+        }
+        if (ke) add('Course: counts through ' + ke.text + ' (24 calendar months).');
+        if (ce) add('CMEC: counts through ' + ce.text + ' (48 calendar months).');
+        res.hidden = false;
+        res.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      });
+    })();
+    </script>
+    <p class="source-note">Source: <a href="https://www.ecfr.gov/current/title-14/section-61.23" target="_blank" rel="noopener">14 CFR 61.23(c)(3)(i)(C) and (D)</a>. What the course and the exam cover: <a href="https://www.ecfr.gov/current/title-14/part-68" target="_blank" rel="noopener">14 CFR Part 68</a>. Who can use BasicMed, and for which flights: <a href="/basicmed-guide.html">FAA BasicMed guide</a>.</p>
+
+    <span class="eyebrow">How the dates are counted</span>
+    <h2>Calendar months, through the last day of the month</h2>
+    <p>Both calculators count calendar months, so the day of the month never makes a date shorter. In the FAA's duration table (14 CFR 61.23(d)), a first-class certificate held by a pilot under 40 runs to the end of the last day of the "12th month after the month of the date of examination shown on the medical certificate." The other rows work the same way with their own number of months. Enter the exam date printed on your certificate.</p>
+    <p>Your age band is your age on the exam date. An exam on your 40th birthday counts as 40 or older. Turning 40 after the exam changes nothing on that certificate.</p>
+    <p>For BasicMed, 14 CFR 61.23(c)(3) says to complete the course "during the 24 calendar months before acting as pilot in command" and to receive the exam "during the 48 calendar months before acting as pilot in command". The calculator shows the last day of each one. The exam has counted in calendar months since a rule change on November 18, 2024.</p>
+
+    <h2>What the calculator can't know</h2>
+    <ul>
+      <li>A Special Issuance or other time-limited certificate shows its own end date, which can come before these. Check the date printed on your certificate.</li>
+      <li>Whether you can use BasicMed at all, and for which aircraft and flights: <a href="/basicmed-guide.html">FAA BasicMed guide</a>.</li>
+      <li>Which class of medical your flying needs: <a href="/faa-medical-duration.html">FAA medical certificate duration</a>.</li>
+    </ul>
+
+    <nav class="related-links" aria-label="Related pages"><div><p class="eyebrow">Guides</p><ul><li><a href="/faa-medical-duration.html">FAA medical certificate duration</a></li><li><a href="/basicmed-guide.html">FAA BasicMed guide</a></li><li><a href="/faa-form-8700-2.html">FAA Form 8700-2 (CMEC)</a></li></ul></div><div><p class="eyebrow">Free lookups</p><ul><li><a href="/aviation-medical-examiners/">Find an aviation medical examiner</a></li></ul></div></nav>
+
+    <div class="callout">
+      <strong>This calculator applies 14 CFR 61.23. It is not FAA advice or an FAA site.</strong> Use the official links above.
+    </div>
+    </div>
+  </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="foot-grid">
+      <div class="foot-brand"><a class="foot-logo" href="/"><img src="/logo-96.png" alt="" width="28" height="28" loading="lazy"><span>Pilot Medical Guardian</span></a>
+        <ul><li><a href="/features.html">Features</a></li><li><a href="/pricing.html">Pricing</a></li><li><a href="/whats-new.html">What's New</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/about.html">About these pages and sources</a></li></ul></div>
+      <div><h2 class="foot-h"><a href="/lookups.html">Free lookups</a></h2><ul><li><a href="/faa-medications/">FAA medication lookup</a></li><li><a href="/faa-medications/medguide.html">FAA MedGuide medication list</a></li><li><a href="/faa-conditions/">FAA conditions and disposition tables</a></li><li><a href="/aviation-medical-examiners/">Find an aviation medical examiner</a></li></ul></div>
+      <div><h2 class="foot-h"><a href="/guides.html">Guides</a></h2><ul><li><a href="/medxpress-guide.html">FAA MedXPress guide</a></li><li><a href="/medxpress-checklist.html">MedXPress prep checklist</a></li><li><a href="/basicmed-guide.html">FAA BasicMed guide</a></li><li><a href="/faa-form-8700-2.html">FAA Form 8700-2 (CMEC)</a></li><li><a href="/faa-medical-duration.html">FAA medical certificate duration</a></li><li><a href="/faa-medical-calculator.html">FAA medical expiration calculator</a></li><li><a href="/special-issuance.html">FAA Special Issuance</a></li></ul></div>
+      <div><h2 class="foot-h">Using the app</h2><ul><li><a href="/autofill.html">MedXPress autofill steps</a></li><li><a href="/windows.html">Autofill on a Windows PC</a></li><li><a href="/faa-medxpress-app.html">MedXPress autofill app</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><p>&copy; 2026 YellowArc LLC &middot; Pilot Medical Guardian</p><p>Not affiliated with or endorsed by the FAA.</p><p class="foot-legal"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></p></div>
+  </footer>
+</body>
+</html>
