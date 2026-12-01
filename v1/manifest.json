@@ -1,6 +1,6 @@
 {
-  "contentVersion": "2026-12-01.1",
-  "generatedAt": "2026-12-01T17:42:57Z",
+  "contentVersion": "2026-12-01.2",
+  "generatedAt": "2026-12-01T20:00:58Z",
   "windowsSetupLive": true,
   "appUpdate": {
     "mac": {
@@ -41,7 +41,7 @@
     {
       "filename": "caci_worksheets.json",
       "size": 23102,
-      "checksum": "98b3a9998e266a69dc93c178dacd890756e6f25e14a7f7ae946a49ee1fec3813"
+      "checksum": "3ae5417938fe30ceba35f08f797013a863958bc4775ef39fe78aa878725c53a9"
     },
     {
       "filename": "cert_durations.json",

@@ -184,8 +184,8 @@
     "envelope": {
       "code": "caci-colitis",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-09-21T14:30:00Z",
-      "sourceCitation": "FAA Guide for AMEs — CACI Colitis Worksheet (updated 04/29/2026)",
+      "lastVerified": "2026-12-01T20:00:58Z",
+      "sourceCitation": "FAA Guide for AMEs — CACI Colitis Worksheet (updated 11/18/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/C-CACIColitis.pdf"
     },
     "conditionName": "Colitis",
