@@ -2498,7 +2498,8 @@ def patch_med_seeds():
         s = SEED_RE.sub(lambda m: f"{m.group(1)}{SEED_OPEN}\n{seed_row(m.group(1), list_link, links)}{m.group(1)}{SEED_CLOSE}", s)
         open(p, "w", encoding="utf-8").write(s)
 
-# Last time the generated pages changed in a way a reader sees (main content, links, the app block): 2026-11-30 the
+# Last time the generated pages changed in a way a reader sees (main content, links, the app block): 2026-12-01 the
+# Guides menu and footer gained the FAA medical expiration calculator link on every page (Ryan 12/1); 2026-11-30 the
 # footer's two new links (About these pages and sources, the MedGuide table) on every page, approvals wave 2; before
 # that 2026-11-29 new titles, A-to-Z links, the "how the app helps" blocks. A page's <lastmod> is the later of this and
 # its own FAA check date. Bump it ONLY for a visible change to the generated pages, never for a CSS or ?v= bump: Google
@@ -2506,7 +2507,7 @@ def patch_med_seeds():
 # include "links on the page"), and Bing uses it to choose what to recrawl (index audit 2026-11-29: all 674 dates were
 # older than the pages). The wave 2 bump also keeps the sitemap in step with IndexNow, which submits every page whose
 # .html changed in the deploy.
-PAGES_CHANGED = "2026-11-30"
+PAGES_CHANGED = "2026-12-01"
 AME_CHANGED = "2026-11-30"   # the near-me finder on the AME index and 56 state pages (visible change)
 # The 13 medication pages whose FAA box became "My note" (ours_only). Set it to the day that change goes live: a
 # PAGES_CHANGED bump would re-date all 596 medication pages.
