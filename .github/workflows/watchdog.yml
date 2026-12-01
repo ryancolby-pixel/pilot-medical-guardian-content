@@ -42,6 +42,8 @@ jobs:
     steps:
       - name: Check out
         uses: actions/checkout@v5
+        with:
+          fetch-depth: 0   # check-watchdog.py dates a cron by the commit that added it; a shallow clone hides that
 
       - name: Check every scheduled workflow has run recently
         id: check

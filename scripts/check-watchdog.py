@@ -117,6 +117,38 @@ def registered_at(workflow_file: str) -> datetime.datetime | None:
     return datetime.datetime.fromisoformat(stamp.replace("Z", "+00:00"))
 
 
+def schedule_added_at(workflow_file: str) -> datetime.datetime | None:
+    """When the workflow's current cron line(s) landed in git (the commit date).
+
+    Added 2026-12-01 after a false alarm: pages.yml is months old (so `registered_at`
+    is old) but its weekly cron was only added on 11/30. The Monday watchdog ran 14.5
+    hours late, before that cron's first chance to fire, and reported "never run". A
+    schedule is no older than the commit that added it, so its allowance starts there.
+
+    For each cron in the file, the newest commit that changed that line is the one that
+    added the current copy (it is present now). The OLDEST of those across the file's
+    crons is used: the workflow has had a schedule at least since then.
+
+    Returns None in a shallow clone (a one-commit history makes every line look added
+    today, which would hide a dead cron) or when git finds nothing. None keeps the loud
+    answer, so watchdog.yml checks out with fetch-depth 0.
+    """
+    shallow = subprocess.run(["git", "rev-parse", "--is-shallow-repository"],
+                             cwd=ROOT, capture_output=True, text=True)
+    if shallow.returncode != 0 or shallow.stdout.strip() != "false":
+        return None
+    rel = f".github/workflows/{workflow_file}"
+    crons = re.findall(r'cron:\s*"([^"]+)"', (WORKFLOWS / workflow_file).read_text())
+    dates = []
+    for c in crons:
+        r = subprocess.run(["git", "log", "-1", "--format=%cI", f'-Scron: "{c}"', "--", rel],
+                           cwd=ROOT, capture_output=True, text=True)
+        stamp = r.stdout.strip()
+        if r.returncode == 0 and stamp:
+            dates.append(datetime.datetime.fromisoformat(stamp))
+    return min(dates) if dates else None
+
+
 def main() -> int:
     now = datetime.datetime.now(datetime.timezone.utc)
     workflows = scheduled_workflows()
@@ -130,7 +162,8 @@ def main() -> int:
         when = last_run(name)
         allowed = interval * GRACE_MULTIPLIER
         if when is None:
-            born = registered_at(name)
+            stamps = [t for t in (registered_at(name), schedule_added_at(name)) if t]
+            born = max(stamps) if stamps else None
             if born is not None and (now - born).total_seconds() / 86400 <= allowed:
                 age = (now - born).total_seconds() / 86400
                 print(f"  NEW         {name}  added {age:.1f}d ago, no scheduled run yet "
