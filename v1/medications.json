@@ -2657,11 +2657,11 @@
     ],
     "category": "Triptan (migraine)",
     "faaStatus": "conditional",
-    "faaStatusDescription": "Migraine relief, occasional use: 48-hour no-fly after each dose.\n\nListed as: \"eletriptan (Relpax)\" under \"Serotonin 5HT1 receptor agonist (longer half-life)\" in the \"CACI ACCEPTABLE - Migraine Relief/Rescue Medication\" table.\nMigraine Medication page (updated August 26, 2026): post-dose observation 48 hours.\nThe Headache or Migraine page agrees: \"Except eletriptan (Relpax) and frovatriptan (Frova): 48 hours\".\nUse: \"ACCEPTABLE when used occasionally. Unacceptable for daily use.\"\n\"If multiple relief medications are required on a recurring basis to stop symptoms, this is considered a complicated migraine, and the AME should Defer.\"\n\nSource: FAA Migraine Medication, updated August 26, 2026; FAA Headache or Migraine, updated September 24, 2025.\n\nThat is what the FAA publishes, not a determination about you.",
+    "faaStatusDescription": "Migraine relief, occasional use: 48-hour no-fly after each dose.\n\nListed as: \"eletriptan (Relpax)\" under \"Serotonin 5HT1 receptor agonist (longer half-life)\" in the \"CACI ACCEPTABLE - Migraine Relief/Rescue Medication\" table.\nMigraine Medication page (updated August 26, 2026): post-dose observation 48 hours.\nHeadache or Migraine page, CACI worksheet (updated August 26, 2026): \"Except eletriptan (Relpax) and frovatriptan (Frova): 48 hours\".\nUse: \"ACCEPTABLE when used occasionally. Unacceptable for daily use.\"\n\"If multiple relief medications are required on a recurring basis to stop symptoms, this is considered a complicated migraine, and the AME should Defer.\"\n\nSource: FAA Migraine Medication, updated August 26, 2026; FAA Headache or Migraine, updated September 24, 2025.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-eletriptan",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-12-01T17:19:50Z",
+      "lastVerified": "2026-12-01T17:42:56Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners: Migraine Medication (updated 08/26/2026); FAA Guide for Aviation Medical Examiners: Headache or Migraine (updated 09/24/2025)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/Migraine_Medication.pdf"
     },
@@ -3333,11 +3333,11 @@
     ],
     "category": "Triptan (migraine)",
     "faaStatus": "conditional",
-    "faaStatusDescription": "Migraine relief, occasional use: 48-hour no-fly after each dose.\n\nListed as: \"frovatriptan (Frova)\" under \"Serotonin 5HT1 receptor agonist (longer half-life)\" in the \"CACI ACCEPTABLE - Migraine Relief/Rescue Medication\" table.\nMigraine Medication page (updated August 26, 2026): post-dose observation 48 hours.\nThe Headache or Migraine page agrees: \"Except eletriptan (Relpax) and frovatriptan (Frova): 48 hours\".\nUse: \"ACCEPTABLE when used occasionally. Unacceptable for daily use.\"\n\"If multiple relief medications are required on a recurring basis to stop symptoms, this is considered a complicated migraine, and the AME should Defer.\"\n\nSource: FAA Migraine Medication, updated August 26, 2026; FAA Headache or Migraine, updated September 24, 2025.\n\nThat is what the FAA publishes, not a determination about you.",
+    "faaStatusDescription": "Migraine relief, occasional use: 48-hour no-fly after each dose.\n\nListed as: \"frovatriptan (Frova)\" under \"Serotonin 5HT1 receptor agonist (longer half-life)\" in the \"CACI ACCEPTABLE - Migraine Relief/Rescue Medication\" table.\nMigraine Medication page (updated August 26, 2026): post-dose observation 48 hours.\nHeadache or Migraine page, CACI worksheet (updated August 26, 2026): \"Except eletriptan (Relpax) and frovatriptan (Frova): 48 hours\".\nUse: \"ACCEPTABLE when used occasionally. Unacceptable for daily use.\"\n\"If multiple relief medications are required on a recurring basis to stop symptoms, this is considered a complicated migraine, and the AME should Defer.\"\n\nSource: FAA Migraine Medication, updated August 26, 2026; FAA Headache or Migraine, updated September 24, 2025.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-frovatriptan",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-12-01T17:19:50Z",
+      "lastVerified": "2026-12-01T17:42:56Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners: Migraine Medication (updated 08/26/2026); FAA Guide for Aviation Medical Examiners: Headache or Migraine (updated 09/24/2025)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/Migraine_Medication.pdf"
     },
@@ -6052,11 +6052,11 @@
     ],
     "category": "CGRP antagonist (migraine relief)",
     "faaStatus": "conditional",
-    "faaStatusDescription": "Migraine relief, occasional use: 24-hour no-fly after each dose.\n\nListed as: \"rimegepant (Nurtec)\" under \"Calcitonin Gene-Related Peptide (CGRP) Receptor Antagonist\" in the \"CACI ACCEPTABLE - Migraine Relief/Rescue Medication\" table.\nMigraine Medication page (updated August 26, 2026): post-dose observation 24 hours.\nThe Headache or Migraine page agrees: \"Calcitonin Gene-Related Peptide (CGRP) Receptor Antagonist with 24 hour no fly time\", naming \"Rimegepant (Nurtec)\".\nUse: \"ACCEPTABLE when used occasionally. Unacceptable for daily use.\"\n\"If multiple relief medications are required on a recurring basis to stop symptoms, this is considered a complicated migraine, and the AME should Defer.\"\n\nSource: FAA Migraine Medication, updated August 26, 2026; FAA Headache or Migraine, updated September 24, 2025.\n\nThat is what the FAA publishes, not a determination about you.",
+    "faaStatusDescription": "Migraine relief, occasional use: 24-hour no-fly after each dose.\n\nListed as: \"rimegepant (Nurtec)\" under \"Calcitonin Gene-Related Peptide (CGRP) Receptor Antagonist\" in the \"CACI ACCEPTABLE - Migraine Relief/Rescue Medication\" table.\nMigraine Medication page (updated August 26, 2026): post-dose observation 24 hours.\nHeadache or Migraine page, CACI worksheet (updated August 26, 2026): \"Calcitonin Gene-Related Peptide (CGRP) Receptor Antagonist with 24 hour no fly time\", naming \"Rimegepant (Nurtec)\".\nUse: \"ACCEPTABLE when used occasionally. Unacceptable for daily use.\"\n\"If multiple relief medications are required on a recurring basis to stop symptoms, this is considered a complicated migraine, and the AME should Defer.\"\n\nSource: FAA Migraine Medication, updated August 26, 2026; FAA Headache or Migraine, updated September 24, 2025.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-rimegepant",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-12-01T17:19:50Z",
+      "lastVerified": "2026-12-01T17:42:56Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners: Migraine Medication (updated 08/26/2026); FAA Guide for Aviation Medical Examiners: Headache or Migraine (updated 09/24/2025)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/Migraine_Medication.pdf"
     },
@@ -10797,11 +10797,11 @@
     ],
     "category": "CGRP antagonist (migraine relief)",
     "faaStatus": "conditional",
-    "faaStatusDescription": "Migraine relief, occasional use: 24-hour no-fly after each dose.\n\nListed as: \"ubrogepant (Ubrelvy)\" under \"Calcitonin Gene-Related Peptide (CGRP) Receptor Antagonist\" in the \"CACI ACCEPTABLE - Migraine Relief/Rescue Medication\" table.\nMigraine Medication page (updated August 26, 2026): post-dose observation 24 hours.\nThe Headache or Migraine page agrees: \"Calcitonin Gene-Related Peptide (CGRP) Receptor Antagonist with 24 hour no fly time\", naming \"ubrogepant (Ubrelvy)\".\nUse: \"ACCEPTABLE when used occasionally. Unacceptable for daily use.\"\n\"If multiple relief medications are required on a recurring basis to stop symptoms, this is considered a complicated migraine, and the AME should Defer.\"\n\nSource: FAA Migraine Medication, updated August 26, 2026; FAA Headache or Migraine, updated September 24, 2025.\n\nThat is what the FAA publishes, not a determination about you.",
+    "faaStatusDescription": "Migraine relief, occasional use: 24-hour no-fly after each dose.\n\nListed as: \"ubrogepant (Ubrelvy)\" under \"Calcitonin Gene-Related Peptide (CGRP) Receptor Antagonist\" in the \"CACI ACCEPTABLE - Migraine Relief/Rescue Medication\" table.\nMigraine Medication page (updated August 26, 2026): post-dose observation 24 hours.\nHeadache or Migraine page, CACI worksheet (updated August 26, 2026): \"Calcitonin Gene-Related Peptide (CGRP) Receptor Antagonist with 24 hour no fly time\", naming \"ubrogepant (Ubrelvy)\".\nUse: \"ACCEPTABLE when used occasionally. Unacceptable for daily use.\"\n\"If multiple relief medications are required on a recurring basis to stop symptoms, this is considered a complicated migraine, and the AME should Defer.\"\n\nSource: FAA Migraine Medication, updated August 26, 2026; FAA Headache or Migraine, updated September 24, 2025.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-ubrogepant",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-12-01T17:19:50Z",
+      "lastVerified": "2026-12-01T17:42:56Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners: Migraine Medication (updated 08/26/2026); FAA Guide for Aviation Medical Examiners: Headache or Migraine (updated 09/24/2025)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/Migraine_Medication.pdf"
     },
