@@ -152,6 +152,7 @@ GUIDE_LINKS = [("/medxpress-guide.html", "FAA MedXPress guide"),
                ("/basicmed-guide.html", "FAA BasicMed guide"),
                ("/faa-form-8700-2.html", "FAA Form 8700-2 (CMEC)"),
                ("/faa-medical-duration.html", "FAA medical certificate duration"),
+               ("/faa-medical-calculator.html", "FAA medical expiration calculator"),   # Ryan 12/1 "Lets do the calculator"
                ("/special-issuance.html", "FAA Special Issuance")]
 APP_LINKS = [("/autofill.html", "MedXPress autofill steps"),
              ("/windows.html", "Autofill on a Windows PC"),
@@ -2309,6 +2310,7 @@ STATIC_SHELL = {
     "faa-medxpress-app.html": ("seo-mxapp", "guides"), "medxpress-checklist.html": ("seo-checklist", "guides"),
     "medxpress-guide.html": ("seo-mxguide", "guides"), "special-issuance.html": ("seo-si", "guides"),
     "windows.html": ("windows-page", "guides"),
+    "faa-medical-calculator.html": ("seo-calc", "guides"),   # 12/1 calculator page (Ryan "Lets do the calculator"; no Google tag)
     "about.html": ("web-about", None),   # 11/30 "About these pages and sources" (hand-written; no Google tag)
 }
 HUBS = {"features.html", "lookups.html", "guides.html", "pricing.html", "faq.html"}
