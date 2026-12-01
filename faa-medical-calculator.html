@@ -220,7 +220,7 @@
     <div class="card calc" id="calc">
       <h3>Medical certificate: when does mine expire?</h3>
       <fieldset>
-        <legend>Class of privileges</legend>
+        <legend>Class of your medical certificate</legend>
         <div class="calc-seg">
           <label><input type="radio" name="calc-class" value="1"> First</label>
           <label><input type="radio" name="calc-class" value="2"> Second</label>
@@ -364,6 +364,7 @@
       // acting as PIC. Same integer month math as the medical calculator above: through the LAST DAY of the
       // Nth month after the month of the date typed. No Date parsing, no network, no storage.
       var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      var now = new Date(), thisMonth = now.getFullYear() * 12 + now.getMonth();   // this device's month; read here, never sent
       var box = document.getElementById('basicmed');
       var res = document.getElementById('bm-result'), need = document.getElementById('bm-need');
       var lines = document.getElementById('bm-lines');
@@ -371,7 +372,7 @@
         var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(el.value || '');
         if (!m) return null;
         var y = +m[1], mo = +m[2];
-        return (y < 2017 || y > 2100 || mo < 1 || mo > 12) ? null : [y, mo];
+        return (mo < 1 || mo > 12 || y * 12 + mo < 2017 * 12 + 5 || y > 2100) ? null : [y, mo];
       }
       function end(d, months) {
         var idx = (d[1] - 1) + months;
@@ -386,12 +387,16 @@
         lines.textContent = '';
         var ce = c ? end(c, 48) : null, ke = k ? end(k, 24) : null;
         function add(t) { var li = document.createElement('li'); li.textContent = t; lines.appendChild(li); }
-        if (ce && ke) {
-          add(ke.key === ce.key ? 'Next due: the course and the CMEC, both on ' + ke.text + '.'
-              : ke.key < ce.key ? 'Next due: the course, by ' + ke.text + '.' : 'Next due: the CMEC, by ' + ce.text + '.');
+        function say(label, e, n) {
+          return e.key < thisMonth ? label + ': counted through ' + e.text + ' (' + n + ' calendar months). That date has passed.'
+                                   : label + ': counts through ' + e.text + ' (' + n + ' calendar months).';
         }
-        if (ke) add('Course: counts through ' + ke.text + ' (24 calendar months).');
-        if (ce) add('CMEC: counts through ' + ce.text + ' (48 calendar months).');
+        if (ce && ke) {
+          add(ke.key === ce.key ? 'Both end on ' + ke.text + '.'
+              : ke.key < ce.key ? 'The earlier of the two: the course, ' + ke.text + '.' : 'The earlier of the two: the CMEC, ' + ce.text + '.');
+        }
+        if (ke) add(say('Course', ke, 24));
+        if (ce) add(say('CMEC', ce, 48));
         res.hidden = false;
         res.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       });
@@ -403,11 +408,12 @@
     <h2>Calendar months, through the last day of the month</h2>
     <p>Both calculators count calendar months, so the day of the month never makes a date shorter. In the FAA's duration table (14 CFR 61.23(d)), a first-class certificate held by a pilot under 40 runs to the end of the last day of the "12th month after the month of the date of examination shown on the medical certificate." The other rows work the same way with their own number of months. Enter the exam date printed on your certificate.</p>
     <p>Your age band is your age on the exam date. An exam on your 40th birthday counts as 40 or older. Turning 40 after the exam changes nothing on that certificate.</p>
-    <p>For BasicMed, 14 CFR 61.23(c)(3) says to complete the course "during the 24 calendar months before acting as pilot in command" and to receive the exam "during the 48 calendar months before acting as pilot in command". The calculator shows the last day of each one. The exam has counted in calendar months since a rule change on November 18, 2024.</p>
+    <p>For BasicMed, 14 CFR 61.23(c)(3) says to complete the course "during the 24 calendar months before acting as pilot in command" and to receive the exam "during the 48 calendar months before acting as pilot in command". The calculator shows the last day of each one. A November 2024 rule change made the exam count in calendar months too.</p>
 
     <h2>What the calculator can't know</h2>
     <ul>
       <li>A Special Issuance or other time-limited certificate shows its own end date, which can come before these. Check the date printed on your certificate.</li>
+      <li>An exam before July 24, 2008 fell under shorter FAA durations, so for an older certificate this calculator can show a later date than the real one. That matters for BasicMed, which needs a medical certificate held after July 14, 2006.</li>
       <li>Whether you can use BasicMed at all, and for which aircraft and flights: <a href="/basicmed-guide.html">FAA BasicMed guide</a>.</li>
       <li>Which class of medical your flying needs: <a href="/faa-medical-duration.html">FAA medical certificate duration</a>.</li>
     </ul>
