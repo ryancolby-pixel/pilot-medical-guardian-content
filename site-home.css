@@ -448,3 +448,16 @@ body.v2:not(.v2-home) .page-hero + .section, body.v2:not(.v2-home) .fjump + .sec
 .pg-pricing .price-terms + .links { margin-top: 18px; }
 .price-col.pro { border: 2px solid var(--accent); box-shadow: 0 12px 32px rgba(28,102,217,.14); }
 @media (max-width: 600px) { .price-terms { text-align: left; } }
+
+/* ---- Homepage 12/1 (Ryan): autofill lead line, Pro fine print, two review quotes, founder note ---- */
+.hero2-lead { margin: 14px 0 0; font-size: clamp(1.12rem, 1.5vw, 1.25rem); line-height: 1.42; font-weight: 600; color: var(--text); text-wrap: pretty; }
+.hero2 .hero2-lead { color: #fff; }
+.hero2-lead + .hero2-privacy { margin-top: 10px; font-size: 1.02rem; }
+.hero2-fine { margin: 10px 0 0; font-size: .86rem; line-height: 1.4; color: var(--muted); text-wrap: pretty; }
+.hero2 .hero2-fine { color: rgba(255,255,255,.78); }
+.home-quotes { padding: clamp(26px, 4vw, 40px) 0 0; }
+.home-quotes .wrap { max-width: 920px; }
+.home-quotes .quote-cards { grid-template-columns: 1fr 1fr; }
+@media (max-width: 760px) { .home-quotes .quote-cards { grid-template-columns: 1fr; } }
+.home-founder .prose-card { max-width: 760px; margin: 0 auto; }
+.home-founder h2 { font-size: clamp(1.3rem, 2.2vw, 1.55rem); margin: 0 0 10px; }
