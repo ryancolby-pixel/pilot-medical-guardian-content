@@ -47,6 +47,15 @@ OUT_HIMS = V1 / "ame_directory.json"
 ZIPS = DATA / "zip_centroids.csv"
 LEGACY = DATA / "legacy_ame_codes.json"
 
+# HIMS AMEs CONFIRMED GONE from the FAA locator, so the lost-code check below lets them drop.
+# Only add a code after searching the locator by name with no filters and finding nothing,
+# and only on Ryan's word. Their codes stay in the legacy map, so an AME who comes back gets
+# the same code again and no other doctor ever inherits it.
+DEPARTED_HIMS = {
+    "ame-hims-037": "James Louis Carpenter, Saint Louis MO: not in the locator 2026-12-03 (Ryan 12/3 'Yes, drop and rerun')",
+    "ame-hims-172": "Gregory L Ostrom, Elgin IL: not in the locator 2026-12-03 (Ryan 12/3 'Yes, drop and rerun')",
+}
+
 SOURCE_CITATION = "FAA Designee Locator (designee.faa.gov), active Aviation Medical Examiners"
 SOURCE_URL = "https://designee.faa.gov/#/designeeLocator"
 SUFFIXES = {"jr", "sr", "ii", "iii", "iv", "md", "do", "m.d.", "d.o."}
@@ -268,10 +277,17 @@ def main():
     print(f"wrote {OUT_FULL.relative_to(ROOT)} and {OUT_HIMS.relative_to(ROOT)} (HIMS only, for older builds)")
     if kept != len(legacy):
         found = {e["envelope"]["code"] for e in out}
+        unexpected = 0
         for loc, old in sorted(legacy.items(), key=lambda kv: kv[1]):
-            if old not in found:
+            if old in found:
+                continue
+            if old in DEPARTED_HIMS:
+                print(f"  departed: {old} {DEPARTED_HIMS[old]}")
+            else:
+                unexpected += 1
                 print(f"  lost: {old} (was locator {loc})")
-        sys.exit("an old ame-hims code lost its office; saved AMEs would disappear. Check the read.")
+        if unexpected:
+            sys.exit("an old ame-hims code lost its office; saved AMEs would disappear. Check the read.")
 
 
 if __name__ == "__main__":
