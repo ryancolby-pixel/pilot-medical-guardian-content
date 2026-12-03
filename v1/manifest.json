@@ -1,6 +1,6 @@
 {
-  "contentVersion": "2026-12-01.2",
-  "generatedAt": "2026-12-01T20:00:58Z",
+  "contentVersion": "2026-12-03.1",
+  "generatedAt": "2026-12-03T12:51:50Z",
   "windowsSetupLive": true,
   "appUpdate": {
     "mac": {
@@ -25,13 +25,13 @@
   "files": [
     {
       "filename": "ame_directory.json",
-      "size": 178402,
-      "checksum": "0e05c8037ec16fb86342d17409f36c87746f58f50268760f6897f88a4fdc73fd"
+      "size": 177048,
+      "checksum": "2d7e50b003ea658f7ee59016c363a6ba4ef1652c524313d8f34e4667bc220b9a"
     },
     {
       "filename": "ame_directory_full.json",
-      "size": 1347335,
-      "checksum": "dfd860918c7ada88c3838af63350d51c82116eb1d6aaa8009d6304187d8f7535"
+      "size": 1335483,
+      "checksum": "8c00c1a2246c325b9790235cf02bc549349e89c5a2a5ec485a3165f4dd885bc4"
     },
     {
       "filename": "basicmed_requirements.json",
