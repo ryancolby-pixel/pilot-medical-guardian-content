@@ -88,7 +88,11 @@ def flatten(rec, hims_numbers):
         "state": state,
         "zip": fmt_zip(a.get("zipCode")),
         "country": country,
-        "phone": fmt_phone(rec.get("phoneNumber") or a.get("phoneNumber")),
+        # CLINIC PHONE FIRST (Ryan 12/3 "Yes"): the locator has two numbers, the practice
+        # address's phone and the designee's own phone on file. About half differ (215 of 421
+        # in AZ/FL/OH/TX, 12/3), and a pilot booking an exam needs the clinic. Found when an AME
+        # asked us to show his clinic number, which the FAA already had on his address.
+        "phone": fmt_phone(a.get("phoneNumber") or rec.get("phoneNumber")),
         "email": (rec.get("email") or a.get("email") or "").strip(),
         "faa_office": rec.get("officeName") or "",
         "gender": rec.get("gender") or "",
