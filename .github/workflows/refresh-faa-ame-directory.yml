@@ -4,6 +4,7 @@ name: Refresh FAA AME directory (monthly)
 # v1/ame_directory_full.json (curated HIMS entries + FAA locator AMEs) and opens a PR.
 # Never merges itself: Ryan (Ryan 10/27: "have this script auto run every month on github")
 # reviews the counts in the PR and merges; Pages then republishes.
+# One read per month: the `gate` job skips a scheduled run once the month is done (see below).
 #
 # ⚠️ FIRST-RUN RISK: designee.faa.gov sits behind Akamai, which may refuse GitHub's cloud
 # IPs. If the scrape fails here, the run goes red (a broken instrument, the one case that
@@ -26,7 +27,49 @@ env:
   AME_OUT: /tmp/ame
 
 jobs:
+  # ONCE A MONTH (Ryan 12/3: "Yes, fix the job"). On 12/3 the refresh was run by hand before the
+  # cron fired, and scheduled runs in this repo land up to a day late, so the cron would have
+  # opened a SECOND refresh PR and email for the same month. A SCHEDULED run now stops here,
+  # green and quiet (a notice, no PR, no email), when this month's read is already on main or a
+  # refresh PR is still open. A manual run always refreshes. Fails open: if the check itself
+  # cannot read GitHub or the snapshot, the refresh runs as before (worst case the old duplicate).
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Skip a scheduled run if this month is already refreshed or a refresh PR is open
+        id: check
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -uo pipefail
+          if [ "$EVENT" != "schedule" ]; then
+            echo "Manual run: always refresh."
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          OPEN=$(gh pr list --state open --limit 100 --json headRefName \
+                   --jq '[.[] | select(.headRefName | startswith("faa-ame-directory-"))] | length' 2>/dev/null || echo 0)
+          LAST=$(python3 -c 'import json; print(json.load(open("scripts/data/faa_ame_locator.json"))["last_updated"][:7])' 2>/dev/null || echo none)
+          NOW=$(date -u +%Y-%m)
+          echo "open refresh PRs: ${OPEN:-0}; snapshot month on main: ${LAST}; this month: ${NOW}"
+          if [ "${OPEN:-0}" != "0" ]; then
+            echo "::notice::Skipped: a refresh PR is already open. Merge or close it; the next run reads again."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          elif [ "$LAST" = "$NOW" ]; then
+            echo "::notice::Skipped: this month's read is already published (snapshot ${LAST}). Run by hand to force a new read."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
   refresh:
+    needs: gate
+    if: needs.gate.outputs.skip != 'true'
     runs-on: ubuntu-latest
     # MEASURED 2026-10-27 from a Mac: ~13 s per search from a normal browser, up to ~3 min
     # from automation; 61 states and territories, 4 at a time.
@@ -134,7 +177,8 @@ jobs:
             cat /tmp/changes.txt
             echo '```'
             echo ""
-            echo "Checks: validate.py and check-med-claims.py passed in this run; content fidelity runs on this PR."
+            echo "Checks: validate.py and check-med-claims.py passed in this run. Content fidelity runs on main after you merge."
+            echo "A red \"Validate content\" mark with no jobs on this PR is expected: PRs the bot opens do not start PR checks (11/04 #24, 11/24 #30, 12/03 #34). Validate runs again on main after the merge."
             echo "Codes carry over month to month (same office keeps its code, an AME who moves takes it along), so pilots' saved AMEs survive."
             echo ""
             echo "Merge to publish. Pages republishes and the app picks it up on its next refresh."
