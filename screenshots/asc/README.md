@@ -148,6 +148,16 @@ still holds and this shot does not violate it.
 
 ### The eight slots (order since 2026-11-13), and what is actually IN frame
 
+### 2026-12-04 — iOS 2.5.3 (83) / Mac 1.4.3 (48): slot 8 on iPhone only (FAA summary paragraphs)
+From main `1eac8441` (Debug, fresh iPhone 17 sim on 27.2, `--time 9:41`, seeded once). FAA summaries now break into one
+sentence per paragraph at display time, so the BP threshold body in iPhone slot 8 is 3 paragraphs; frame aligned to the old
+top (title, Summary heading, full body, Source), so "View the FAA source" now sits just below the frame.
+- **Changed:** `iphone-new/faa-reference.png` -> `iphone-69-v2/08-faa-reference.png` (uploaded set) and `iphone-v2/08`.
+- **Unchanged, kept:** iPad slot 8 (search results sheet; sheet interior pixel-identical on the new build), Duo inner slot 8
+  (Common questions list, no summary text), Mac slot 8 (Certificate Duration record, no summary body; not re-shot, Ryan
+  12/4: "not much changed"), slot 4 on every set (no open Show more in any frame). Duo outer slot 8 shows the summary but
+  is not an uploaded set, so it was not re-shot.
+
 ### 2026-11-30 — iOS 2.5.2 (82) / Mac 1.4.2 (47): Mac all 8, slot 3 on the four mobile sets, site hero + two Features images
 From main `a7906cf0` / mac-companion `756f57ee` (Debug builds; the Mac one built as 1.4.99 into Xcode's own DerivedData).
 - **Mac, all 8 changed:** buttons pass (grey secondary buttons, no icons in push buttons, one blue button per region, "..." on
