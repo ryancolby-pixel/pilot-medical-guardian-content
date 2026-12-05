@@ -78,6 +78,19 @@ jobs:
         with:
           fetch-depth: 0
 
+      # 2026-12-05: the Cloudflare timer's GitHub key (docs repo cron-timer/) can re-run any run from the last 30
+      # days. A re-run builds its ORIGINAL commit, so re-running an old deploy would put old FAA content live on the
+      # site and in v1/ (what the app downloads). A first run, or a re-run of the newest commit, is not affected.
+      - name: Refuse to re-deploy an older commit
+        # Ask GitHub for main's tip: actions/checkout resets the local origin/main to the run's own commit, so a
+        # local `git rev-parse origin/main` would always match and this guard would never fire.
+        run: |
+          MAIN="$(git ls-remote origin refs/heads/main | cut -f1)"
+          if [ "${GITHUB_RUN_ATTEMPT:-1}" -gt 1 ] && [ -n "$MAIN" ] && [ "$MAIN" != "$GITHUB_SHA" ]; then
+            echo "::error::This is a re-run of an older commit and main has moved on. Deploying it would roll the site back. Start a fresh run instead."
+            exit 1
+          fi
+
       - name: Configure Pages
         uses: actions/configure-pages@v6
 

@@ -47,7 +47,8 @@ on:
       - "AME Desk FAA sources unchanged"              # check-amedesk-sources.yml
       - "Check what the FAA names that we do not"     # check-faa-additions.yml
       - "Condition pages match the FAA"               # check-condition-pages.yml
-      # Hourly (site-up.yml). Its scheduled runs are NOT relayed; only a run by hand is. See the first lines of the step.
+      # Hourly (site-up.yml). Its scheduled runs and its Cloudflare timer runs (named "Site is up (timer)", docs repo
+      # cron-timer/, 12/5) are NOT relayed; only a run by hand is. See the first lines of the step.
       - "Site is up"
     types: [completed]
 
@@ -56,7 +57,7 @@ permissions: {}          # needs nothing in this repo; it only calls out
 # A burst of checks finishing collapses to one rebuild. A scheduled hourly "Site is up" run (relays nothing, see
 # below) gets a group of its own, so it can never cancel a real ping that is still retrying.
 concurrency:
-  group: ${{ (github.event.workflow_run.name == 'Site is up' && github.event.workflow_run.event == 'schedule') && format('notify-ops-dashboard-routine-{0}', github.run_id) || 'notify-ops-dashboard' }}
+  group: ${{ (github.event.workflow_run.name == 'Site is up' && (github.event.workflow_run.event == 'schedule' || github.event.workflow_run.display_title == 'Site is up (timer)')) && format('notify-ops-dashboard-routine-{0}', github.run_id) || 'notify-ops-dashboard' }}
   cancel-in-progress: true
 
 jobs:
@@ -69,6 +70,7 @@ jobs:
           SOURCE: ${{ github.event.workflow_run.name }}
           RESULT: ${{ github.event.workflow_run.conclusion }}
           EVENT: ${{ github.event.workflow_run.event }}
+          TITLE: ${{ github.event.workflow_run.display_title }}
         run: |
           # 2026-12-04: the site check runs every hour. Relaying each run would rebuild the PRIVATE dashboard about
           # 720 times a month at about 2 billed minutes each, most of the 2,000 free private minutes (and over the
@@ -77,8 +79,9 @@ jobs:
           # cost about 48 private minutes a day. The dashboard's own 6-hourly rebuild shows it within 6 hours, a
           # run by hand is still relayed, and a down site reaches Ryan by its own email, not through here.
           # Keep this test in step with the concurrency group above.
-          if [ "$SOURCE" = "Site is up" ] && [ "$EVENT" = "schedule" ]; then
-            echo "Scheduled hourly site check: not relayed (saves private Actions minutes)."
+          # 12/5: the Cloudflare timer starts it hourly too, as a workflow_dispatch named "Site is up (timer)". Same rule.
+          if [ "$SOURCE" = "Site is up" ] && { [ "$EVENT" = "schedule" ] || [ "$TITLE" = "Site is up (timer)" ]; }; then
+            echo "Hourly site check (schedule or timer): not relayed (saves private Actions minutes)."
             exit 0
           fi
           if [ -z "${GH_TOKEN:-}" ]; then

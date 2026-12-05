@@ -1,4 +1,9 @@
 name: Site is up
+# The Cloudflare timer (docs repo cron-timer/, Ryan 12/5) starts this every hour at :07 with trigger "timer", because
+# GitHub's own schedule below ran on time only twice in a day (12/4 to 12/5); the cron stays as a backup and for the
+# watchdog. Timer runs are named "Site is up (timer)": notify-ops-dashboard.yml does not relay them, and
+# check-watchdog.py and the docs repo's needs_you.py count them as on-the-clock runs. Keep the name in step.
+run-name: ${{ inputs.trigger == 'timer' && 'Site is up (timer)' || 'Site is up' }}
 
 # Hourly check that pilotmedicalguardian.com and v1/manifest.json answer (Ryan 2026-12-04, the
 # "free watching pieces"). scripts/check-site-up.py says what "up" means; in short: the home page
@@ -12,7 +17,7 @@ name: Site is up
 #
 # 🔇 SHIPS QUIET (Ryan's rule: gates ship quiet, never tune a new gate in his inbox). While QUIET is
 # "1" a down site prints "would file: ..." in the log and the run summary, and files nothing.
-# REMOVE QUIET (or set it to "0") after the first clean scheduled runs. Then a down site files ONE
+# REMOVE QUIET (or set it to "0") after the first clean scheduled or timer runs. Then a down site files ONE
 # issue and ONE email (scripts/file-finding.sh), the hourly runs during that outage stay quiet, and
 # the issue closes itself on the first run that finds the site up again.
 #
@@ -25,7 +30,13 @@ name: Site is up
 on:
   schedule:
     - cron: "37 * * * *"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      trigger:
+        description: "Leave as manual. The Cloudflare timer sends timer."
+        required: false
+        default: manual
+        type: string
 
 permissions:
   contents: read

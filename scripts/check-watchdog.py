@@ -92,9 +92,38 @@ def last_run(workflow_file: str) -> datetime.datetime | None:
         cwd=ROOT, capture_output=True, text=True,
     )
     stamp = r.stdout.strip()
-    if r.returncode != 0 or not stamp:
+    sched = (datetime.datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+             if r.returncode == 0 and stamp else None)
+    timer = last_timer_run(workflow_file)
+    if sched and timer:
+        return max(sched, timer)
+    return sched or timer
+
+
+# 2026-12-05: the Cloudflare timer (docs repo cron-timer/) starts these on the clock, as a workflow_dispatch whose run
+# name says "(timer)", because GitHub's own schedule fired site-up on time only twice in a day. A timer run answers the
+# same question as a cron firing (did it run on a clock, without anyone?), so it counts. A plain run by hand still
+# does not (see last_run). Keep the name in step with the workflow's run-name line and cron-timer/worker.js.
+TIMER_RUNS = {"site-up.yml": "Site is up (timer)"}
+
+
+def last_timer_run(workflow_file: str) -> datetime.datetime | None:
+    title = TIMER_RUNS.get(workflow_file)
+    if not title:
         return None
-    return datetime.datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+    r = subprocess.run(
+        ["gh", "run", "list", "--workflow", workflow_file, "--event", "workflow_dispatch",
+         "--limit", "50", "--json", "createdAt,displayTitle"],
+        cwd=ROOT, capture_output=True, text=True,
+    )
+    if r.returncode != 0:
+        return None
+    try:
+        runs = json.loads(r.stdout or "[]")
+    except ValueError:
+        return None
+    stamps = [x["createdAt"] for x in runs if x.get("displayTitle") == title and x.get("createdAt")]
+    return datetime.datetime.fromisoformat(max(stamps).replace("Z", "+00:00")) if stamps else None
 
 
 def registered_at(workflow_file: str) -> datetime.datetime | None:
