@@ -1,15 +1,15 @@
 {
-  "contentVersion": "2026-12-03.1",
-  "generatedAt": "2026-12-03T12:51:50Z",
+  "contentVersion": "2026-12-04.1",
+  "generatedAt": "2026-12-04T23:48:15Z",
   "windowsSetupLive": true,
   "appUpdate": {
     "mac": {
-      "version": "1.4.0",
+      "version": "1.4.3",
       "minimumOS": "15.6",
       "notes": [
-        "Fill MedXPress now opens the FAA's MedXPress site right inside the app, with no Safari setup.",
-        "Your records fill the form, and you review every answer and submit it yourself.",
-        "Prefer Safari? It's still under More Ways to Fill."
+        "Long summaries of FAA requirements now break into short paragraphs. No words change.",
+        "Find an AME: a state code or state name now finds that state.",
+        "Dates now come out right even when your Mac uses another calendar, like Hebrew or Islamic."
       ]
     },
     "ios": {
