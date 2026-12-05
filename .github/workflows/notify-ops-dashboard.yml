@@ -39,14 +39,25 @@ on:
       - "Content fidelity check"
       - "Content re-verification deadline"
       - "Check secure link server"   # 2026-11-11, check-securelink.yml (name verified against its name: line)
-      - "Check AME request sheet quotes"   # 2026-11-12, check-sheet-quotes.yml (name verified against its name: line)
+      # 2026-12-04: the 11/12 line read "Check AME request sheet quotes", which matched nothing (the real name: line
+      # is below), so the sheet guard never refreshed the dashboard. Fixed, and the four checks added since then that
+      # were missing. Every string below copied from its workflow's name: line, not typed from memory.
+      - "Guard the AME request sheet's FAA quotes"   # check-sheet-quotes.yml
+      - "Archive FAA sources"                         # archive-faa-sources.yml
+      - "AME Desk FAA sources unchanged"              # check-amedesk-sources.yml
+      - "Check what the FAA names that we do not"     # check-faa-additions.yml
+      - "Condition pages match the FAA"               # check-condition-pages.yml
+      # Hourly (site-up.yml). Its scheduled runs are NOT relayed; only a run by hand is. See the first lines of the step.
+      - "Site is up"
     types: [completed]
 
 permissions: {}          # needs nothing in this repo; it only calls out
 
+# A burst of checks finishing collapses to one rebuild. A scheduled hourly "Site is up" run (relays nothing, see
+# below) gets a group of its own, so it can never cancel a real ping that is still retrying.
 concurrency:
-  group: notify-ops-dashboard
-  cancel-in-progress: true   # a burst of checks finishing collapses to one rebuild
+  group: ${{ (github.event.workflow_run.name == 'Site is up' && github.event.workflow_run.event == 'schedule') && format('notify-ops-dashboard-routine-{0}', github.run_id) || 'notify-ops-dashboard' }}
+  cancel-in-progress: true
 
 jobs:
   notify:
@@ -57,7 +68,19 @@ jobs:
           GH_TOKEN: ${{ secrets.PMG_DASHBOARD_DISPATCH }}
           SOURCE: ${{ github.event.workflow_run.name }}
           RESULT: ${{ github.event.workflow_run.conclusion }}
+          EVENT: ${{ github.event.workflow_run.event }}
         run: |
+          # 2026-12-04: the site check runs every hour. Relaying each run would rebuild the PRIVATE dashboard about
+          # 720 times a month at about 2 billed minutes each, most of the 2,000 free private minutes (and over the
+          # Cloudflare Pages 500 builds a month cap, see ops-dashboard.yml). So NO scheduled site run is relayed,
+          # red ones included: a red that repeats every hour (say, a broken selftest nobody has fixed yet) would
+          # cost about 48 private minutes a day. The dashboard's own 6-hourly rebuild shows it within 6 hours, a
+          # run by hand is still relayed, and a down site reaches Ryan by its own email, not through here.
+          # Keep this test in step with the concurrency group above.
+          if [ "$SOURCE" = "Site is up" ] && [ "$EVENT" = "schedule" ]; then
+            echo "Scheduled hourly site check: not relayed (saves private Actions minutes)."
+            exit 0
+          fi
           if [ -z "${GH_TOKEN:-}" ]; then
             echo "::warning::PMG_DASHBOARD_DISPATCH not set - dashboard not notified."
             exit 0

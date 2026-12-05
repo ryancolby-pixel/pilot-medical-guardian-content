@@ -45,6 +45,11 @@ jobs:
         with:
           fetch-depth: 0   # check-watchdog.py dates a cron by the commit that added it; a shallow clone hides that
 
+      # THE LIST IS THE CRON LINES: check-watchdog.py reads every workflow's `cron: "..."` line, so a new
+      # scheduled check is watched with no edit here (keep the cron in double quotes or it is missed).
+      # site-up.yml (2026-12-04, hourly "37 * * * *") is read as daily, so it counts as silent after
+      # 2.5 days with no scheduled run. That is the right max age for a weekly watchdog: GitHub delays
+      # and drops hourly crons under load, and a tighter allowance would false-alarm on ordinary lateness.
       - name: Check every scheduled workflow has run recently
         id: check
         env:

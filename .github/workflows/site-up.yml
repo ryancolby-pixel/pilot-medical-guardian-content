@@ -1,0 +1,110 @@
+name: Site is up
+
+# Hourly check that pilotmedicalguardian.com and v1/manifest.json answer (Ryan 2026-12-04, the
+# "free watching pieces"). scripts/check-site-up.py says what "up" means; in short: the home page
+# answers 200 with "Pilot Medical Guardian" on it, and the manifest answers 200 as valid JSON with a
+# contentVersion and a files list. A target is DOWN only if it fails 3 tries about 90 seconds apart
+# inside one run, so a blip never reaches Ryan.
+#
+# WHY HERE, in the public content repo: Actions minutes are free on a public repo, and an hourly job
+# would eat most of the 2,000 private minutes a month. The cost is that the logs are public, so the
+# script prints URLs, status codes and short reasons only.
+#
+# 🔇 SHIPS QUIET (Ryan's rule: gates ship quiet, never tune a new gate in his inbox). While QUIET is
+# "1" a down site prints "would file: ..." in the log and the run summary, and files nothing.
+# REMOVE QUIET (or set it to "0") after the first clean scheduled runs. Then a down site files ONE
+# issue and ONE email (scripts/file-finding.sh), the hourly runs during that outage stay quiet, and
+# the issue closes itself on the first run that finds the site up again.
+#
+# Green on a finding. Red only when the instrument itself breaks (the selftest fails, or the runner's
+# own network fails a control fetch too, once QUIET is off) or when the alert email did not go out.
+#
+# The watchdog (watchdog.yml) picks this up from the cron line below; it reads an hourly cron as
+# daily, so it calls this silent after 2.5 days with no scheduled run.
+
+on:
+  schedule:
+    - cron: "37 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  issues: write
+
+# One at a time, and never cancel a run mid-check: a cancelled run could be the one that saw the outage.
+concurrency:
+  group: site-up
+  cancel-in-progress: false
+
+env:
+  QUIET: "1"   # REMOVE after the first clean scheduled runs (see the header).
+  SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+  SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+  ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # The repo is about half a gigabyte; this job needs only scripts/.
+      - name: Check out the scripts
+        uses: actions/checkout@v5
+        with:
+          sparse-checkout: scripts
+
+      # Positive and negative controls first, so an edit can't quietly disarm the judgment.
+      - name: Selftest the judgments
+        run: python3 scripts/check-site-up.py --selftest
+
+      - name: Check the site and the manifest
+        id: check
+        run: |
+          set +e
+          python3 scripts/check-site-up.py | tee site-up-output.txt
+          code=${PIPESTATUS[0]}
+          # A Python crash also exits 1, but a real finding always writes its report. No report = broken instrument.
+          if [ "$code" = 1 ] && [ ! -f site-down-report.md ]; then code=2; fi
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+
+      - name: Note a run that could not tell
+        if: steps.check.outputs.code == '2'
+        run: |
+          echo "::warning title=Could not check the site::The runner's own network failed a control fetch too, or the script broke. Not a finding. See the log."
+
+      - name: Quiet mode, record the finding in the run summary only
+        if: steps.check.outputs.code == '1' && env.QUIET == '1'
+        run: |
+          { echo "## Site check: would file (QUIET mode, no issue or email)"; echo; cat site-down-report.md; } >> "$GITHUB_STEP_SUMMARY"
+          echo "::warning title=Site down (quiet mode)::would file: The website or the content manifest is down. See the run summary. No issue or email while QUIET is 1."
+
+      # ONE EMAIL PER FINDING (Ryan 2026-10-05): file-finding.sh opens one issue and sends one email, and stays
+      # quiet while the open issue already reports the same finding. Keep the label, title and subject in step
+      # with LABEL, TITLE and SUBJECT in scripts/check-site-up.py.
+      - name: File the finding
+        id: notify
+        if: steps.check.outputs.code == '1' && env.QUIET != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ./scripts/file-finding.sh site-down b60205 "The website or the content manifest is not answering" \
+            "The website or the content manifest is down" site-down-report.md \
+            "PMG: the website or the content manifest is down"
+
+      # The site is back: close the open finding once, with a comment (same as check-securelink.yml).
+      # Only on a run that found both targets up; a run that could not tell (code 2) leaves it open.
+      - name: Close the finding once the site is back
+        if: steps.check.outputs.code == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          EXISTING=$(gh issue list --state open --label site-down --author 'github-actions[bot]' --json number --jq '.[0].number' || true)
+          if [ -n "$EXISTING" ]; then
+            gh issue close "$EXISTING" --comment "The website and the content manifest answered again as of $(date -u +%Y-%m-%dT%H:%MZ). Closing."
+          fi
+
+      - name: Fail only if the instrument is broken or the alert email did not go out
+        if: (steps.check.outputs.code == '2' && env.QUIET != '1') || steps.notify.outputs.mail_failed == 'true'
+        run: |
+          echo "Either the check could not tell (runner network or a broken script), or the site-down email did not send. Red so GitHub notifies instead."
+          exit 1
