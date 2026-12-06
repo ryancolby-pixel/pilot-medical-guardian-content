@@ -184,6 +184,19 @@ def run(targets, fetcher=fetch, sleeper=time.sleep, attempts=ATTEMPTS, wait=WAIT
         got = ", ".join(tries[url]) if url in down else "up"
         lines.append(f"- {url}: {got}")
     lines += ["", f"Checked {when} (UTC)." + (f" Run: {run_url}" if run_url else ""), ""]
+    # site-up.yml REOPEN_WITHIN_HOURS (file-finding.sh): a second drop soon after this one sends no email, so
+    # the email says so. Below the first "## ", so it never changes the fingerprint.
+    hours = os.environ.get("REOPEN_WITHIN_HOURS", "")
+    if hours.isdigit() and int(hours) > 0:
+        lines += [
+            "## If it comes back and goes down again",
+            "",
+            f"Within {hours} hours of coming back, this issue reopens",
+            "and there is no second email.",
+            "If it is still down at 7:30 am, the daily email's",
+            "Needs you list shows it.",
+            "",
+        ]
     with open(REPORT, "w") as f:
         f.write("\n".join(lines))
 
@@ -237,6 +250,7 @@ def selftest():
     nothing = (None, "no connection")
     sleeps = []
     saved = os.environ.pop("QUIET", None)
+    saved_hours = os.environ.pop("REOPEN_WITHIN_HOURS", None)
     try:
         # 1. Both up on the first try: exit 0, no sleeping, no report.
         f = stub({"https://a.test/v1/": [mf], "https://a.test/": [up], "https://ctl.test/": [ctl]})
@@ -254,6 +268,15 @@ def selftest():
         assert "## What failed" in body and "HTTP 404, HTTP 404, HTTP 404" in body
         findings = body.split("## ")[0]
         assert "a.test" not in findings, "which target failed must stay out of the fingerprint"
+        assert "goes down again" not in body
+        os.remove(REPORT)
+        # 3b. With REOPEN_WITHIN_HOURS set the email explains the quiet reopen, and the fingerprint part is unchanged.
+        os.environ["REOPEN_WITHIN_HOURS"] = "6"
+        f = stub({"https://a.test/v1/": [mf], "https://a.test/": [(404, b"")], "https://ctl.test/": [ctl]})
+        assert run(targets, f, lambda s: None, 3, 90, "https://ctl.test/") == 1
+        body6 = open(REPORT).read()
+        assert "Within 6 hours of coming back" in body6 and body6.split("## ")[0] == findings
+        del os.environ["REOPEN_WITHIN_HOURS"]
         os.remove(REPORT)
         # 4. Down AND the control fails: exit 2 (could not tell), no report.
         f = stub({"https://a.test/v1/": [nothing], "https://a.test/": [nothing], "https://ctl.test/": [nothing]})
@@ -266,6 +289,9 @@ def selftest():
     finally:
         if saved is not None:
             os.environ["QUIET"] = saved
+        os.environ.pop("REOPEN_WITHIN_HOURS", None)
+        if saved_hours is not None:
+            os.environ["REOPEN_WITHIN_HOURS"] = saved_hours
         if os.path.exists(REPORT):
             os.remove(REPORT)
     print("selftest ok")

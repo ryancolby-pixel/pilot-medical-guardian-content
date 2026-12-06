@@ -15,14 +15,21 @@ run-name: ${{ inputs.trigger == 'timer' && 'Site is up (timer)' || 'Site is up' 
 # would eat most of the 2,000 private minutes a month. The cost is that the logs are public, so the
 # script prints URLs, status codes and short reasons only.
 #
-# 🔇 SHIPS QUIET (Ryan's rule: gates ship quiet, never tune a new gate in his inbox). While QUIET is
-# "1" a down site prints "would file: ..." in the log and the run summary, and files nothing.
-# REMOVE QUIET (or set it to "0") after the first clean scheduled or timer runs. Then a down site files ONE
-# issue and ONE email (scripts/file-finding.sh), the hourly runs during that outage stay quiet, and
-# the issue closes itself on the first run that finds the site up again.
+# 🔔 LIVE since 2026-12-06 (Ryan "Yes, do #1"). It shipped QUIET (Ryan's rule: gates ship quiet) and ran
+# clean on GitHub's schedule and the Cloudflare timer first. Set QUIET to "1" to mute it again: a down
+# site then prints "would file: ..." in the log and the run summary, and files nothing.
+# A down site files ONE issue and ONE email (scripts/file-finding.sh), the hourly runs during that outage
+# stay quiet, and the issue closes itself on the first run that finds the site up again.
+# FLAPPING: if it goes down again less than 6 hours after the issue closed (REOPEN_WITHIN_HOURS), the
+# same issue reopens with a short comment and NO second email. Ryan never gets an "it's back" email, so
+# his inbox still says "down" from the first one; the email says so (check-site-up.py), the issue page has
+# the history, and the 7:30 Needs you email lists the open issue while it is down.
+# EMAIL_EVEN_IF_ISSUE_FAILS: a GitHub incident can take the site and the issues API down together, so
+# the email goes out even if opening the issue fails (then the run goes red), and each run (about twice an
+# hour) emails again until the issue can be opened.
 #
 # Green on a finding. Red only when the instrument itself breaks (the selftest fails, or the runner's
-# own network fails a control fetch too, once QUIET is off) or when the alert email did not go out.
+# own network fails a control fetch too) or when the alert email or the GitHub issue did not go out.
 #
 # The watchdog (watchdog.yml) picks this up from the cron line below; it reads an hourly cron as
 # daily, so it calls this silent after 2.5 days with no scheduled run.
@@ -48,7 +55,9 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  QUIET: "1"   # REMOVE after the first clean scheduled runs (see the header).
+  QUIET: "0"   # "1" mutes it (see the header). Live since 2026-12-06.
+  REOPEN_WITHIN_HOURS: "6"        # file-finding.sh, and the line about it in the email (check-site-up.py)
+  EMAIL_EVEN_IF_ISSUE_FAILS: "1"  # file-finding.sh
   SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
   SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
   ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
@@ -90,8 +99,9 @@ jobs:
           echo "::warning title=Site down (quiet mode)::would file: The website or the content manifest is down. See the run summary. No issue or email while QUIET is 1."
 
       # ONE EMAIL PER FINDING (Ryan 2026-10-05): file-finding.sh opens one issue and sends one email, and stays
-      # quiet while the open issue already reports the same finding. Keep the label, title and subject in step
-      # with LABEL, TITLE and SUBJECT in scripts/check-site-up.py.
+      # quiet while the open issue already reports the same finding (site-up: or one that closed less than
+      # REOPEN_WITHIN_HOURS ago; it reopens, no second email). Keep the label, title and subject in step with
+      # LABEL, TITLE and SUBJECT in scripts/check-site-up.py.
       - name: File the finding
         id: notify
         if: steps.check.outputs.code == '1' && env.QUIET != '1'
