@@ -56,8 +56,10 @@ permissions: {}          # needs nothing in this repo; it only calls out
 
 # A burst of checks finishing collapses to one rebuild. A scheduled hourly "Site is up" run (relays nothing, see
 # below) gets a group of its own, so it can never cancel a real ping that is still retrying.
+# workflow_run.name is the RUN's name, not the workflow's: a timer run arrives as "Site is up (timer)" (12/6:
+# the first timer run was relayed because this test asked for "Site is up"). So the timer is matched by title alone.
 concurrency:
-  group: ${{ (github.event.workflow_run.name == 'Site is up' && (github.event.workflow_run.event == 'schedule' || github.event.workflow_run.display_title == 'Site is up (timer)')) && format('notify-ops-dashboard-routine-{0}', github.run_id) || 'notify-ops-dashboard' }}
+  group: ${{ ((github.event.workflow_run.name == 'Site is up' && github.event.workflow_run.event == 'schedule') || github.event.workflow_run.display_title == 'Site is up (timer)') && format('notify-ops-dashboard-routine-{0}', github.run_id) || 'notify-ops-dashboard' }}
   cancel-in-progress: true
 
 jobs:
@@ -80,7 +82,8 @@ jobs:
           # run by hand is still relayed, and a down site reaches Ryan by its own email, not through here.
           # Keep this test in step with the concurrency group above.
           # 12/5: the Cloudflare timer starts it hourly too, as a workflow_dispatch named "Site is up (timer)". Same rule.
-          if [ "$SOURCE" = "Site is up" ] && { [ "$EVENT" = "schedule" ] || [ "$TITLE" = "Site is up (timer)" ]; }; then
+          # SOURCE is the run's name, so a timer run arrives as "Site is up (timer)", never "Site is up" (12/6 fix).
+          if { [ "$SOURCE" = "Site is up" ] && [ "$EVENT" = "schedule" ]; } || [ "$TITLE" = "Site is up (timer)" ]; then
             echo "Hourly site check (schedule or timer): not relayed (saves private Actions minutes)."
             exit 0
           fi
