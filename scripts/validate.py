@@ -267,6 +267,26 @@ if not _guard_ran:
           "It is not protecting this run.")
 
 
+# ---------------------------------------------------------------------------
+# faaWordingChange: the one field that makes a pilot's device say "New FAA wording"
+# (spec approved by Ryan 2026-12-08, docs repo FAA_MED_CHANGE_ALERT_SPEC.md).
+#
+# Its shape is checked on every run. Any date that is new or changed against the
+# PUBLISHED version (origin/main after a fetch; in CI, PMG_PUBLISHED_REF, the commit
+# before the push) must be the push day, sit on a page the entry cites, come with a
+# real change to the entry's FAA text, and have a registry line in
+# .faa-wording-registry.json whose page fingerprint differs from the last one we
+# held. Content with no such field anywhere passes exactly as before.
+# All of it lives in scripts/faa_wording_guard.py.
+# ---------------------------------------------------------------------------
+from faa_wording_guard import check as _faa_wording_check  # noqa: E402
+
+_fw_errors, _fw_warnings = _faa_wording_check(ROOT, loaded)
+errors.extend(_fw_errors)
+for _w in _fw_warnings:
+    print(f"⚠️  {_w}")
+
+
 if errors:
     print("CONTENT VALIDATION FAILED:")
     for e in errors:

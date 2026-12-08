@@ -1,0 +1,12 @@
+{
+ "_comment": "One line per FAA wording change we published with a faaWordingChange date (v1/medications.json). Read by scripts/validate.py (scripts/faa_wording_guard.py). NOT shipped: a dotfile outside v1/, so it never enters the manifest, never reaches a device and is never published on the site. Append a line in the same push as the content fix; never edit or remove a published line.",
+ "_format": {
+  "date": "YYYY-MM-DD, the push day (UTC), equal to the entries' faaWordingChange.added",
+  "page": "the FAA page that changed, exactly as the entries' faaWordingChange.page",
+  "codes": "the entry codes that get the date for this page",
+  "fingerprint": "the page's NEW sha256 (64 hex) or its NEW printed date (YYYY-MM-DD or MM/DD/YYYY); must differ from the last one we held",
+  "changeLog": "the FAA_CHANGE_LOG_2026.md section that records the change, e.g. \"§17\"",
+  "bulk": "optional; required when more than 15 entries get a date in one push: a note naming Ryan's OK, e.g. \"Ryan OK 12/9: 'Yes, all 51'\""
+ },
+ "lines": []
+}

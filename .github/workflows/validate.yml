@@ -14,4 +14,11 @@ jobs:
         with:
           python-version: "3.12"
       - name: Validate content
+        env:
+          # faaWordingChange guard (2026-12-08): compare against what was published BEFORE
+          # this push (or the PR's base), not the commit being checked, which always passes.
+          # validate.py fetches that one commit itself. PMG_PUSH_TIME is the push's own time,
+          # so "added" must be the push day (UTC) even if this run starts a little later.
+          PMG_PUBLISHED_REF: ${{ github.event.pull_request.base.sha || github.event.before }}
+          PMG_PUSH_TIME: ${{ github.event_name == 'push' && github.event.repository.pushed_at || '' }}
         run: python3 scripts/validate.py
