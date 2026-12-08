@@ -27,6 +27,17 @@ The reference data here is curated from **authoritative FAA sources and cited to
 4. Medical / **Tier-B** content (meds / SI / thresholds-with-numbers) follows the project's content-pipeline direction — **verbatim-first / link-to-FAA**: quote or link the FAA's own source rather than paraphrase it, with editorial-advisor input where any authored text remains. **Tier-A** factual changes (Item 18 form text, CFR 61.23 durations, AME-directory facts) follow the lighter curator + CI path.
 5. Merge to `main` → GitHub Pages publishes within a minute → the app picks it up on its next refresh (cold launch + foreground re-check + best-effort daily background fetch).
 
+### Optional field on a medication entry: `faaWordingChange`
+
+```json
+"faaWordingChange": {"added": "2026-12-01", "page": "https://www.faa.gov/ame_guide/media/Headache_Migraine.pdf"}
+```
+
+- Set only when the FAA changed its own words about that drug on a page the entry cites, in the same commit as the content fix. `added` is the day we publish it (UTC); `page` is the FAA page that changed. The FAA's own printed date stays inside the quoted text.
+- Never for our own edits (citation dates, re-verification stamps, layout or wording, link titles, brand names from an unchanged FAA list, corrections), never on a new entry, and never for FAA punctuation, capitals or spacing.
+- Each date needs a line in `.faa-wording-registry.json` (not published): date, page, entry codes, the page's new fingerprint (sha256 or printed date) and the FAA change-log section. More than 15 dated entries in one push also need a `bulk` note naming the owner's OK.
+- `scripts/validate.py` checks all of this against the published version (`scripts/faa_wording_guard.py`); its tests run with `python3 scripts/test_faa_wording_guard.py`.
+
 ## Privacy
 
 The app fetches these files as plain anonymous GETs. No identifiers, no health data, no user content ever flows to this repo or the GitHub Pages CDN. The personal-data plane lives entirely on the pilot's device + their own iCloud private database — by design, the developer can't see it.
