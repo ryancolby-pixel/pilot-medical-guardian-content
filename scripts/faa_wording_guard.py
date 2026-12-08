@@ -19,13 +19,14 @@ changed. This file fails the run when:
   * a new or changed date is not the push day (UTC);
   * a published date moves backward or disappears;
   * the page is not one the entry cites (envelope sourceURL, a URL in sourceCitation, links);
-  * the entry's FAA text did not change against the PUBLISHED version, ignoring dates,
+  * the entry's quoted FAA text (faaStatusDescription; our status, CACI, wait-hours and note
+    fields do not count) did not change against the PUBLISHED version, ignoring dates,
     spacing, capitals and quote marks (a brand-new entry never gets the field);
   * there is no matching line in the registry (.faa-wording-registry.json, a dotfile, so it is
     never shipped to the app and never published on the site);
   * that line's fingerprint equals the last one we held for the page before this push
-    (.faa-caci-pdf-shas, source-dates.json, the MedGuide pinned copy, or an earlier registry
-    line);
+    (.faa-caci-pdf-shas, source-dates.json, the MedGuide pinned copy, an earlier registry
+    line, or for an FAA PDF the printed date our published citations and link titles show);
   * more than 15 entries get a date in one push and a matching registry line has no "bulk"
     note naming Ryan's OK.
 
@@ -56,15 +57,19 @@ SOURCE_DATES = "source-dates.json"
 MEDGUIDE_PIN = ".fidelity-pinned/faa-medguide-v1.json"
 PDF_BASE = "https://www.faa.gov/ame_guide/media/"
 BULK_LIMIT = 15
+CITED_DATES = "the printed dates our published citations and link titles show for this PDF"
 
 REG_REQUIRED = {"date", "page", "codes", "fingerprint", "changeLog"}
 REG_OPTIONAL = {"bulk"}
 
-# The fields that carry what the FAA says about the drug. Our labels and mapping (names, brand
-# names, category, link titles, the informational note) are left out ON PURPOSE: a change to
-# them is never an FAA change, so it must not satisfy the guard.
-FAA_TEXT_FIELDS = ("faaStatusDescription", "treatedConditionNote", "faaStatus", "isCACI",
-                   "preFlightWaitHours")
+# The one field that holds the FAA's quoted words about the drug (spec: "the entry's quoted FAA
+# text"). Everything else is ours and is left out ON PURPOSE, because a change to it is never an
+# FAA change and must not satisfy the guard: faaStatus and isCACI are our grouping,
+# preFlightWaitHours is our machine-readable copy of a number the description quotes,
+# treatedConditionNote and informationalNote are our own sentences, and names, brand names,
+# category and link titles are our labels. A real FAA change (a new wait time, a new status
+# heading) always changes the quoted words too.
+FAA_TEXT_FIELDS = ("faaStatusDescription",)
 
 DAY_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 SHA_RE = re.compile(r"^(?:sha256:)?([0-9a-fA-F]{64})$")
@@ -81,6 +86,11 @@ _DATES = re.compile(
     rf"|\b{_MONTH}\s+\d{{4}}\b",                                  # December 2026
     re.IGNORECASE)
 _QUOTES = re.compile("[\"'`‘’‚‛“”„‟′″«»]")
+_PRINTED = re.compile(                                            # printed dates in our citations
+    r"\b(\d{1,2})[/-](\d{1,2})[/-](\d{4})\b"                        # 08/26/2026, 10-27-2026
+    r"|\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2}),?\s+(\d{4})\b",
+    re.IGNORECASE)
+_MONTHS = ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec")
 
 
 # --------------------------------------------------------------------------- small helpers
@@ -122,6 +132,46 @@ def cited_pages(entry: dict) -> set[str]:
         if isinstance(link, dict) and isinstance(link.get("url"), str):
             pages.add(link["url"].strip())
     return pages
+
+
+def printed_dates(text) -> set[str]:
+    """Every date printed in a piece of our text, as YYYY-MM-DD."""
+    out = set()
+    for m in _PRINTED.finditer(text if isinstance(text, str) else ""):
+        try:
+            if m.group(1):
+                d = _dt.date(int(m.group(3)), int(m.group(1)), int(m.group(2)))
+            else:
+                d = _dt.date(int(m.group(6)), _MONTHS.index(m.group(4).lower()) + 1, int(m.group(5)))
+        except ValueError:
+            continue
+        out.add(d.isoformat())
+    return out
+
+
+def cited_printed_dates(page: str, entries) -> set[str]:
+    """The printed dates our published entries already show for this page: in the title of a
+    link to it, and in a citation that names it (the ';' part holding its URL, or the whole
+    citation when the page is the entry's sourceURL). The whole-citation case can also pick up
+    another source's date; that only ever fails a run (the safe direction), and a PDF can then
+    use its sha256 instead."""
+    out: set[str] = set()
+    for e in entries if isinstance(entries, list) else []:
+        if not isinstance(e, dict):
+            continue
+        env = e.get("envelope") or {}
+        cit = env.get("sourceCitation") if isinstance(env.get("sourceCitation"), str) else ""
+        if isinstance(env.get("sourceURL"), str) and env["sourceURL"].strip() == page:
+            out |= printed_dates(cit)
+        else:
+            for part in cit.split(";"):
+                if page in {u.rstrip(".") for u in URL_RE.findall(part)}:
+                    out |= printed_dates(part)
+        for link in e.get("links") or []:
+            if isinstance(link, dict) and isinstance(link.get("url"), str) \
+                    and link["url"].strip() == page:
+                out |= printed_dates(link.get("title"))
+    return out
 
 
 def fingerprint(value) -> tuple[str, str] | None:
@@ -247,6 +297,11 @@ def held_fingerprints(page: str, pub: Published, registry_lines: list[dict],
             cols = line.split()
             if len(cols) >= 2 and cols[1] == fname and fingerprint(cols[0]):
                 held.append((PDF_SHAS, fingerprint(cols[0])))
+        # source-dates.json holds no date for most FAA PDFs, so without this a PDF's OLD printed
+        # date (read off the PDF or our link title) would pass as its "new" one and skip the
+        # sha check. The printed date we already show for the PDF is the one we hold.
+        for d in sorted(cited_printed_dates(page, pub.json(f"v1/{MEDS}"))):
+            held.append((CITED_DATES, ("date", d)))
     sd = pub.json(SOURCE_DATES)
     if isinstance(sd, dict):
         src = (sd.get("sources") or {}).get(page)
@@ -408,14 +463,18 @@ def check(root: Path, loaded: dict) -> tuple[list[str], list[str]]:
                           f"(UTC). Set it to the day you publish.")
         if v["page"] not in cited_pages(e):
             errors.append(f"{where}.page is not a page this entry cites (sourceURL, sourceCitation "
-                          f"or links): {v['page']}")
+                          f"or links): {v['page']}. If the entry names this page by title only, "
+                          f"add it to the entry's links (title and url); never paste a URL into "
+                          f"sourceCitation.")
         if was is None:
             errors.append(f"{where}: a new entry never gets the field; it is only for FAA words "
                           f"that changed on an entry pilots could already link to.")
         elif faa_text(e) == faa_text(was):
-            errors.append(f"{where}: the entry's FAA text did not change against the published "
-                          f"version (dates, spacing, capitals and quote marks ignored). Set it only "
-                          f"when the FAA changed its own words about this drug.")
+            errors.append(f"{where}: the entry's quoted FAA text (faaStatusDescription) did not "
+                          f"change against the published version (dates, spacing, capitals and quote "
+                          f"marks ignored; our faaStatus, isCACI, preFlightWaitHours and "
+                          f"treatedConditionNote do not count). Set it only when the FAA changed its "
+                          f"own words about this drug.")
         matches = [ln for ln in registry if ln.get("date") == v["added"]
                    and ln.get("page") == v["page"] and code in (ln.get("codes") or [])]
         if not matches:
@@ -427,8 +486,12 @@ def check(root: Path, loaded: dict) -> tuple[list[str], list[str]]:
                 continue                  # shape error already reported
             for source, value in held_fingerprints(v["page"], pub, all_lines, v["added"]):
                 if value == fp:
+                    hint = (" If the PDF changed but its printed date did not, use its new sha256; "
+                            "if that sha is already published, do not set the field and tell the "
+                            "Hub." if source == CITED_DATES else "")
                     errors.append(f"{where}: the registry fingerprint {ln['fingerprint']} equals the "
-                                  f"last one we held in {source}, so the FAA page did not change.")
+                                  f"last one we held in {source}, so the FAA page did not change."
+                                  f"{hint}")
         changed[code] = matches
 
     # 6. A burst needs Ryan's OK on the registry line.

@@ -33,9 +33,9 @@ The reference data here is curated from **authoritative FAA sources and cited to
 "faaWordingChange": {"added": "2026-12-01", "page": "https://www.faa.gov/ame_guide/media/Headache_Migraine.pdf"}
 ```
 
-- Set only when the FAA changed its own words about that drug on a page the entry cites, in the same commit as the content fix. `added` is the day we publish it (UTC); `page` is the FAA page that changed. The FAA's own printed date stays inside the quoted text.
+- Set only when the FAA changed its own words about that drug on a page the entry cites, in the same commit as the content fix. `added` is the day we publish it (UTC); `page` is the FAA page that changed. The FAA's own printed date stays inside the quoted text. The new FAA words must show in `faaStatusDescription`; a change to our own `faaStatus`, `isCACI`, `preFlightWaitHours` or `treatedConditionNote` alone does not count.
 - Never for our own edits (citation dates, re-verification stamps, layout or wording, link titles, brand names from an unchanged FAA list, corrections), never on a new entry, and never for FAA punctuation, capitals or spacing.
-- Each date needs a line in `.faa-wording-registry.json` (not published): date, page, entry codes, the page's new fingerprint (sha256 or printed date) and the FAA change-log section. More than 15 dated entries in one push also need a `bulk` note naming the owner's OK.
+- Each date needs a line in `.faa-wording-registry.json` (not published): date, page, entry codes, the page's new fingerprint (sha256 or printed date; for an FAA PDF prefer the sha, since a printed date we already show for it fails) and the FAA change-log section. More than 15 dated entries in one push also need a `bulk` note naming the owner's OK.
 - `scripts/validate.py` checks all of this against the published version (`scripts/faa_wording_guard.py`); its tests run with `python3 scripts/test_faa_wording_guard.py`.
 
 ## Privacy
