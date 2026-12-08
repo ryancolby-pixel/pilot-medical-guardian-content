@@ -7837,7 +7837,7 @@
       "Lunesta"
     ],
     "category": "Sedative hypnotic (insomnia)",
-    "faaStatus": "notAcceptable",
+    "faaStatus": "conditional",
     "isCACI": false,
     "faaStatusDescription": "Eszopiclone (Lunesta): the FAA does not allow daily or nightly use of any sleep aid, regardless of the underlying cause. Occasional or limited use is allowable for pilots, and the FAA publishes a required minimum wait of 36 hours after the last dose before resuming pilot duties. Sleep aids are listed as a class on the FAA's Do Not Fly list. The FAA also states that a condition chronically interfering with sleep is disqualifying whether or not a sleep aid is used.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
