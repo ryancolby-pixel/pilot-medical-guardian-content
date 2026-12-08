@@ -172,6 +172,7 @@ class Published:
 
     def __init__(self, root: Path, ref: str):
         self.root, self.ref = root, ref
+        self._cache: dict[str, str | None] = {}
 
     def _git(self, *args, timeout=60):
         try:
@@ -187,8 +188,10 @@ class Published:
         return bool(r and r.returncode == 0)
 
     def text(self, path: str) -> str | None:
-        r = self._git("show", f"{self.ref}:{path}")
-        return r.stdout if r and r.returncode == 0 else None
+        if path not in self._cache:      # a burst reads the same few files once per entry
+            r = self._git("show", f"{self.ref}:{path}")
+            self._cache[path] = r.stdout if r and r.returncode == 0 else None
+        return self._cache[path]
 
     def json(self, path: str):
         t = self.text(path)
@@ -220,6 +223,7 @@ def open_published(root: Path, current_meds, warnings: list[str]) -> Published |
         stale = pub.json(f"v1/{MEDS}") if pub.resolves() else None
         if _any_field(current_meds) or _any_field(stale):
             r = pub._git("fetch", "--quiet", "--no-tags", "origin", "main", timeout=60)
+            pub._cache.clear()
             if not r or r.returncode != 0:
                 warnings.append(f"{FIELD} guard: could not fetch origin/main; comparing against "
                                 f"the last fetched copy, which may be behind what is published.")
@@ -385,7 +389,7 @@ def check(root: Path, loaded: dict) -> tuple[list[str], list[str]]:
                           f"({was[FIELD]['added']} -> {now[FIELD]['added']}). Dates only move forward.")
 
     # 5. Every new or changed date in this push.
-    today = push_day(errors)
+    today = None                          # read only when a date is in play
     changed: dict[str, list[dict]] = {}   # code -> its matching registry lines
     for code, e in current.items():
         v = e.get(FIELD)
@@ -398,6 +402,7 @@ def check(root: Path, loaded: dict) -> tuple[list[str], list[str]]:
                 v["added"] < was[FIELD]["added"]:
             continue                      # reported as backward above
         where = f"{MEDS}:{code} {FIELD}"
+        today = today or push_day(errors)
         if v["added"] != today.isoformat():
             errors.append(f"{where}.added is {v['added']}, not the push day {today.isoformat()} "
                           f"(UTC). Set it to the day you publish.")
