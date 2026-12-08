@@ -1,6 +1,6 @@
 {
-  "contentVersion": "2026-12-08.1",
-  "generatedAt": "2026-12-08T08:06:31Z",
+  "contentVersion": "2026-12-08.2",
+  "generatedAt": "2026-12-08T09:04:39Z",
   "windowsSetupLive": true,
   "appUpdate": {
     "mac": {
@@ -50,8 +50,8 @@
     },
     {
       "filename": "disposition_tables.json",
-      "size": 168726,
-      "checksum": "cdf35b3184f6e31bb85ee7f9fa8e7ee6c13fa8c6e7ea07637bd0dea50f2ed0ae"
+      "size": 165375,
+      "checksum": "5edce4027c5d63f4d26d7d57fe0dfed23ffcfca793d8f76c6c1910c0947ac817"
     },
     {
       "filename": "faa_submission_addresses.json",
@@ -65,8 +65,8 @@
     },
     {
       "filename": "medications.json",
-      "size": 994542,
-      "checksum": "791bf927d699ee3a0840a463b7fc23a713d18b05e68adb0eb2df788355ef0789"
+      "size": 995187,
+      "checksum": "eb373bddfa7f9304b665d77d19a39e9e4962742c6c8dcff0554ccd2ae8321370"
     },
     {
       "filename": "regulation_notices.json",
@@ -80,8 +80,8 @@
     },
     {
       "filename": "search_synonyms.json",
-      "size": 42208,
-      "checksum": "c936c4aae549733566f4d7046068e345bd8726eae1ae72b33695e2036d6df553"
+      "size": 43415,
+      "checksum": "e8a2a6e8d3c12d1a5d15a339936c1f92bb7352dfba76d8dd38bc748fca94733d"
     },
     {
       "filename": "si_conditions.json",

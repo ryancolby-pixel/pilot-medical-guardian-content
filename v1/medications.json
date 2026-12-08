@@ -7843,8 +7843,8 @@
     "envelope": {
       "code": "med-eszopiclone",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-12-08T09:30:00Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Pharmaceuticals, Sleep Aids (table last updated 12/03/2026)",
+      "lastVerified": "2026-12-08T08:10:00Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Pharmaceuticals, Sleep Aids (table last updated 12/03/2026), and Do Not Issue / Do Not Fly Medications tables (updated 09/30/2026) at https://www.faa.gov/ame_guide/media/DNI_DNF_tables.pdf",
       "sourceURL": "https://www.faa.gov/ame_guide/pharm/sleepaids"
     },
     "preFlightWaitHours": 36
@@ -9986,7 +9986,7 @@
     "envelope": {
       "code": "med-ramelteon",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-12-08T09:30:00Z",
+      "lastVerified": "2026-12-08T08:10:00Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, Pharmaceuticals: Sleep Aids (table updated 12/03/2026), and Do Not Issue / Do Not Fly Medications tables (updated 09/30/2026) at https://www.faa.gov/ame_guide/media/DNI_DNF_tables.pdf",
       "sourceURL": "https://www.faa.gov/ame_guide/pharm/sleepaids"
     },
@@ -10409,7 +10409,7 @@
     "envelope": {
       "code": "med-temazepam",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-12-08T09:30:00Z",
+      "lastVerified": "2026-12-08T08:10:00Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, Pharmaceuticals: Sleep Aids (table updated 12/03/2026), and Do Not Issue / Do Not Fly Medications tables (updated 09/30/2026) at https://www.faa.gov/ame_guide/media/DNI_DNF_tables.pdf",
       "sourceURL": "https://www.faa.gov/ame_guide/pharm/sleepaids"
     },
@@ -11213,7 +11213,7 @@
     "envelope": {
       "code": "med-zaleplon",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-12-08T09:30:00Z",
+      "lastVerified": "2026-12-08T08:10:00Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, Pharmaceuticals: Sleep Aids (table updated 12/03/2026), and Do Not Issue / Do Not Fly Medications tables (updated 09/30/2026) at https://www.faa.gov/ame_guide/media/DNI_DNF_tables.pdf",
       "sourceURL": "https://www.faa.gov/ame_guide/pharm/sleepaids"
     },
@@ -11326,8 +11326,8 @@
     "envelope": {
       "code": "med-zolpidem",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-12-08T09:30:00Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Pharmaceuticals: Sleep Aids (table updated 12/03/2026)",
+      "lastVerified": "2026-12-08T08:10:00Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Pharmaceuticals: Sleep Aids (table updated 12/03/2026), and Do Not Issue / Do Not Fly Medications tables (updated 09/30/2026) at https://www.faa.gov/ame_guide/media/DNI_DNF_tables.pdf",
       "sourceURL": "https://www.faa.gov/ame_guide/pharm/sleepaids"
     },
     "informationalOnly": false
@@ -11344,8 +11344,8 @@
     "envelope": {
       "code": "med-zolpidem-ambien",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-12-08T09:30:00Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Pharmaceuticals: Sleep Aids (table updated 12/03/2026)",
+      "lastVerified": "2026-12-08T08:10:00Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Pharmaceuticals: Sleep Aids (table updated 12/03/2026), and Do Not Issue / Do Not Fly Medications tables (updated 09/30/2026) at https://www.faa.gov/ame_guide/media/DNI_DNF_tables.pdf",
       "sourceURL": "https://www.faa.gov/ame_guide/pharm/sleepaids"
     },
     "faaStatus": "conditional",
@@ -11362,8 +11362,8 @@
     "envelope": {
       "code": "med-zolpimist",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-12-08T09:30:00Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Pharmaceuticals: Sleep Aids (table updated 12/03/2026)",
+      "lastVerified": "2026-12-08T08:10:00Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Pharmaceuticals: Sleep Aids (table updated 12/03/2026), and Do Not Issue / Do Not Fly Medications tables (updated 09/30/2026) at https://www.faa.gov/ame_guide/media/DNI_DNF_tables.pdf",
       "sourceURL": "https://www.faa.gov/ame_guide/pharm/sleepaids"
     },
     "faaStatus": "conditional",
@@ -11381,8 +11381,8 @@
     "envelope": {
       "code": "med-zolpidem-edluar",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-12-08T09:30:00Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Pharmaceuticals: Sleep Aids (table updated 12/03/2026)",
+      "lastVerified": "2026-12-08T08:10:00Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Pharmaceuticals: Sleep Aids (table updated 12/03/2026), and Do Not Issue / Do Not Fly Medications tables (updated 09/30/2026) at https://www.faa.gov/ame_guide/media/DNI_DNF_tables.pdf",
       "sourceURL": "https://www.faa.gov/ame_guide/pharm/sleepaids"
     },
     "faaStatus": "conditional",

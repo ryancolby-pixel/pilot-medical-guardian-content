@@ -3135,123 +3135,69 @@
   },
   {
     "envelope": {
-      "code": "dispo-item47-bipolar-disorder",
+      "code": "dispo-dispo-table-bipolar-psychosis-personality-disorders",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-10-17T16:12:25Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Aerospace Medical Dispositions, Item 47. Psychiatric Conditions - Psychiatric Conditions Table of Medical Dispositions (page last updated 05/29/2024): Bipolar Disorder",
-      "sourceURL": "https://www.faa.gov/ame_guide/app_process/exam_tech/item47/amd/table"
+      "lastVerified": "2026-12-08T08:44:40Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Aerospace Medical Dispositions, Item 47: Bipolar, Psychosis, or Personality Disorder(s) (updated 11/18/2026)",
+      "sourceURL": "https://www.faa.gov/ame_guide/media/Dispo_Table_Bipolar_Psychosis_Personality_Disorders.pdf"
     },
-    "title": "Item 47. Psychiatric Conditions - Psychiatric Conditions Table of Medical Dispositions: Bipolar Disorder",
+    "title": "Bipolar, Psychosis, or Personality Disorder(s)",
     "examItems": [
       "47"
     ],
     "item18Codes": [
       "item18-mental"
     ],
-    "updated": "2024-05-29",
+    "updated": "2026-11-18",
     "dateWord": "Updated"
   },
   {
     "envelope": {
-      "code": "dispo-item47-personality-disorders",
+      "code": "dispo-smoking-cessation-medications",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-10-17T16:12:25Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Aerospace Medical Dispositions, Item 47. Psychiatric Conditions - Psychiatric Conditions Table of Medical Dispositions (page last updated 05/29/2024): Personality Disorders",
-      "sourceURL": "https://www.faa.gov/ame_guide/app_process/exam_tech/item47/amd/table"
+      "lastVerified": "2026-12-08T08:44:40Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Pharmaceuticals: Smoking Cessation Medications (updated 11/18/2026)",
+      "sourceURL": "https://www.faa.gov/ame_guide/media/Smoking_Cessation_Medications.pdf"
     },
-    "title": "Item 47. Psychiatric Conditions - Psychiatric Conditions Table of Medical Dispositions: Personality Disorders",
+    "title": "Smoking Cessation Medications",
     "examItems": [
       "47"
     ],
     "item18Codes": [
       "item18-mental"
     ],
-    "updated": "2024-05-29",
+    "updated": "2026-11-18",
     "dateWord": "Updated"
   },
   {
     "envelope": {
-      "code": "dispo-item47-psychosis",
+      "code": "dispo-dispo-table-substance-use-disorders",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-10-17T16:12:25Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Aerospace Medical Dispositions, Item 47. Psychiatric Conditions - Psychiatric Conditions Table of Medical Dispositions (page last updated 05/29/2024): Psychosis",
-      "sourceURL": "https://www.faa.gov/ame_guide/app_process/exam_tech/item47/amd/table"
+      "lastVerified": "2026-12-08T08:44:40Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Substances of Dependence/Abuse (Drugs and Alcohol): Substance Use Disorders (DSM); Substance Abuse or Substance Dependence (DSM or CFR) (updated 09/30/2026)",
+      "sourceURL": "https://www.faa.gov/ame_guide/media/Dispo_Table_Substance_Use_Disorders.pdf"
     },
-    "title": "Item 47. Psychiatric Conditions - Psychiatric Conditions Table of Medical Dispositions: Psychosis",
-    "examItems": [
-      "47"
-    ],
-    "item18Codes": [
-      "item18-mental"
-    ],
-    "updated": "2024-05-29",
-    "dateWord": "Updated"
-  },
-  {
-    "envelope": {
-      "code": "dispo-item47-psychotropic-medications-for-smoking-cessation",
-      "contentVersion": "2026.0",
-      "lastVerified": "2026-10-17T16:12:25Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Aerospace Medical Dispositions, Item 47. Psychiatric Conditions - Psychiatric Conditions Table of Medical Dispositions (page last updated 05/29/2024): Psychotropic medications for Smoking Cessation",
-      "sourceURL": "https://www.faa.gov/ame_guide/app_process/exam_tech/item47/amd/table"
-    },
-    "title": "Item 47. Psychiatric Conditions - Psychiatric Conditions Table of Medical Dispositions: Psychotropic medications for Smoking Cessation",
-    "examItems": [
-      "47"
-    ],
-    "item18Codes": [
-      "item18-mental"
-    ],
-    "updated": "2024-05-29",
-    "dateWord": "Updated"
-  },
-  {
-    "envelope": {
-      "code": "dispo-item47-substance-abuse",
-      "contentVersion": "2026.0",
-      "lastVerified": "2026-10-17T16:12:25Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Aerospace Medical Dispositions, Item 47. Psychiatric Conditions - Psychiatric Conditions Table of Medical Dispositions (page last updated 05/29/2024): Substance Abuse",
-      "sourceURL": "https://www.faa.gov/ame_guide/app_process/exam_tech/item47/amd/table"
-    },
-    "title": "Item 47. Psychiatric Conditions - Psychiatric Conditions Table of Medical Dispositions: Substance Abuse",
+    "title": "Substance Use Disorders (DSM); Substance Abuse or Substance Dependence (DSM or CFR)",
     "examItems": [
       "47"
     ],
     "item18Codes": [
       "item18-substance",
+      "item18-alcohol",
       "item18-mental"
     ],
-    "updated": "2024-05-29",
+    "updated": "2026-09-30",
     "dateWord": "Updated"
   },
   {
     "envelope": {
-      "code": "dispo-item47-substance-dependence",
+      "code": "dispo-dispo-table-suicide-attempt",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-10-17T16:12:25Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Aerospace Medical Dispositions, Item 47. Psychiatric Conditions - Psychiatric Conditions Table of Medical Dispositions (page last updated 05/29/2024): Substance Dependence",
-      "sourceURL": "https://www.faa.gov/ame_guide/app_process/exam_tech/item47/amd/table"
+      "lastVerified": "2026-12-08T08:44:40Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Aerospace Medical Dispositions, Item 47: Suicide Attempt(s) (18 p.) (updated 11/18/2026)",
+      "sourceURL": "https://www.faa.gov/ame_guide/media/Dispo_Table_Suicide_Attempt.pdf"
     },
-    "title": "Item 47. Psychiatric Conditions - Psychiatric Conditions Table of Medical Dispositions: Substance Dependence",
-    "examItems": [
-      "47"
-    ],
-    "item18Codes": [
-      "item18-substance",
-      "item18-mental"
-    ],
-    "updated": "2024-05-29",
-    "dateWord": "Updated"
-  },
-  {
-    "envelope": {
-      "code": "dispo-item47-suicide-attempt",
-      "contentVersion": "2026.0",
-      "lastVerified": "2026-10-17T16:12:25Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Aerospace Medical Dispositions, Item 47. Psychiatric Conditions - Psychiatric Conditions Table of Medical Dispositions (page last updated 05/29/2024): Suicide Attempt",
-      "sourceURL": "https://www.faa.gov/ame_guide/app_process/exam_tech/item47/amd/table"
-    },
-    "title": "Item 47. Psychiatric Conditions - Psychiatric Conditions Table of Medical Dispositions: Suicide Attempt",
+    "title": "Suicide Attempt(s) (18 p.)",
     "examItems": [
       "47"
     ],
@@ -3259,7 +3205,7 @@
       "item18-suicide",
       "item18-mental"
     ],
-    "updated": "2024-05-29",
+    "updated": "2026-11-18",
     "dateWord": "Updated"
   },
   {
@@ -4038,24 +3984,6 @@
       "item18-kidney"
     ],
     "updated": "2020-07-29",
-    "dateWord": "Updated"
-  },
-  {
-    "envelope": {
-      "code": "dispo-ptsddispositiontable",
-      "contentVersion": "2026.0",
-      "lastVerified": "2026-10-13T15:31:35Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Aerospace Medical Dispositions, Item 47: Post-Traumatic Stress Disorder (PTSD) (updated 06/26/2024)",
-      "sourceURL": "https://www.faa.gov/ame_guide/media/PTSDDispositionTable.pdf"
-    },
-    "title": "Post-Traumatic Stress Disorder (PTSD)",
-    "examItems": [
-      "47"
-    ],
-    "item18Codes": [
-      "item18-mental"
-    ],
-    "updated": "2024-06-26",
     "dateWord": "Updated"
   },
   {

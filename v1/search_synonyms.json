@@ -1672,6 +1672,35 @@
       "why": "Plain words for an FAA disposition row added in the 2026-10-17 AME Guide sweep; the row's title carries only the FAA's clinical term. Single-word expandsTo (a multi-word expansion must appear contiguously in the record).",
       "confidence": "high",
       "weight": 1.0
+    },
+    {
+      "aliases": [
+        "ptsd",
+        "post-traumatic stress disorder",
+        "post traumatic stress disorder",
+        "posttraumatic stress disorder"
+      ],
+      "expandsTo": [
+        "depression and related conditions"
+      ],
+      "why": "12/8: the FAA retired its PTSD disposition table; its 11/18/2026 Anxiety, Depression, and Related Conditions List names Post Traumatic Stress Disorder (PTSD), so a pilot typing PTSD reaches those FAA documents. The full phrase, not 'related conditions' alone, which also matched osteoporosis drugs ('cancer-related conditions')",
+      "confidence": "high",
+      "weight": 1.0
+    },
+    {
+      "aliases": [
+        "psychiatric",
+        "psychiatric condition",
+        "psychiatric conditions",
+        "psychotropic",
+        "psychotropic medication"
+      ],
+      "expandsTo": [
+        "mental"
+      ],
+      "why": "12/8: the 7 retired Item 47 'Psychiatric Conditions Table of Medical Dispositions' rows were the only disposition TABLE text with 'psychiatric' or 'psychotropic', so those words would reach no FAA table; the FAA's current Item 47 documents say 'mental health'",
+      "confidence": "high",
+      "weight": 1.0
     }
   ]
 }
