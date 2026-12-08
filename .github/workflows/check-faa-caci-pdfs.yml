@@ -33,6 +33,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  issues: write   # the gone-PDF finding (file-finding.sh) creates/updates/closes an issue
 
 env:
   # Push half of the alerting. The issue/PR is the durable QUEUE; this is what
@@ -43,30 +44,105 @@ env:
   SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
   ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
   TRACK_FILE: .faa-caci-pdf-shas
+  # Gates ONLY the gone-PDF finding added 2026-12-08 (see its step). The reissue PR and its email
+  # are unaffected and stay live. Ships "1" (Ryan's rule: new gates ship quiet); "0" after a clean run.
+  QUIET: "1"
   BRANCH_PREFIX: faa-caci-pdfs
 
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # 🚨 ONE DEAD PDF MUST NOT BLIND THE REST (2026-12-08). This step used to `exit 1` on the
+      # first PDF that failed to download. On 12/8 the FAA had deleted 6 old mental-health PDFs;
+      # the first sat at line 53 of 206, so the run went red after 52 downloads, the compare step
+      # never ran, and NOT ONE of the 206 PDFs was compared that week. Two real reissues
+      # (Headache_Migraine 12/1, the Anxiety/Depression OFF table 12/3) went unflagged.
+      # Now every PDF is tried, and a file that did not download is skipped by the compare step
+      # (its old line is kept, so it never counts as "changed"). Each one is sorted:
+      #   OK:     curl exit 0, HTTP 200, and the file starts with %PDF-.
+      #   GONE:   curl exit 0 and HTTP 404/410, still so on a second try 20 s later. The FAA
+      #           deleted it: a FINDING, handled by the steps below.
+      #   SOFT:   HTTP 200 but no %PDF- in the first 1024 bytes (an HTML "not found" page), still
+      #           so on the second try. Also a finding, and ALWAYS reported here, because the
+      #           dead-link check sees the 200 and would never report it.
+      #   BROKEN: anything else (timeout, cut-off transfer, 5xx, DNS) after curl's retries. We
+      #           could not look, so the LAST step turns the run red, after everything else was
+      #           compared and any PR was opened. A cut-off transfer can still say 200, which is
+      #           why curl's own exit status decides first (reviewer test 12/8: exit 18 and 28 both
+      #           printed 200, and the old-style check would have filed a false "changed" PR).
+      # After 5 BROKEN in a row the rest are marked BROKEN unfetched (an FAA outage must end in
+      # minutes, not hit the job timeout). The list stays APPEND-ONLY (Ryan 11/21 "Option 1"):
+      # a GONE line is never deleted; it is skipped and warned every week.
       - name: Download every FAA PDF we cite
+        id: dl
         run: |
           set -euo pipefail
           mkdir -p /tmp/caci_check
           UA="pilot-medical-guardian-content/1.0 (+https://github.com/ryancolby-pixel/pilot-medical-guardian-content)"
-          while read line; do
+          GONE=""
+          SOFT=""
+          BROKEN=""
+          STREAK=0
+          fetch() {   # sets rc, code, pdf ("yes" when %PDF- is in the first 1024 bytes)
+            rc=0
+            code=$(curl -sS -L --retry 3 --retry-delay 10 --retry-max-time 120 --max-time 60 -A "$UA" -o "$out" -w '%{http_code}' "$url") || rc=$?
+            pdf=""
+            # Via a file, not a pipe: under pipefail an early-exiting grep -q can SIGPIPE head.
+            if [ -f "$out" ] && head -c 1024 "$out" > /tmp/caci_head && LC_ALL=C grep -aq '%PDF-' /tmp/caci_head; then pdf="yes"; fi
+            return 0
+          }
+          while read -r line || [ -n "$line" ]; do
             fname=$(echo "$line" | awk '{print $2}')
+            [ -n "$fname" ] || continue
             url="https://www.faa.gov/ame_guide/media/$fname"
-            if curl -sS -L --fail --retry 3 --retry-delay 10 --max-time 60 -A "$UA" -o "/tmp/caci_check/$fname" "$url"; then
+            out="/tmp/caci_check/$fname"
+            if [ "$STREAK" -ge 5 ]; then
+              BROKEN="$BROKEN $fname"
+              continue
+            fi
+            fetch
+            # A 404/410 or a non-PDF 200 gets one more try before it is called gone.
+            if [ "$rc" -eq 0 ] && { [ "$code" = "404" ] || [ "$code" = "410" ] || { [ "$code" = "200" ] && [ -z "$pdf" ]; }; }; then
+              sleep 20
+              fetch
+            fi
+            if [ "$rc" -eq 0 ] && [ "$code" = "200" ] && [ -n "$pdf" ]; then
               echo "  ✓ $fname"
+              STREAK=0
+              continue
+            fi
+            rm -f "$out"
+            if [ "$rc" -eq 0 ] && { [ "$code" = "404" ] || [ "$code" = "410" ]; }; then
+              echo "::warning title=FAA PDF gone::$fname: HTTP $code twice ($url). Skipped; the other PDFs are still compared."
+              GONE="$GONE $fname"
+              STREAK=0
+            elif [ "$rc" -eq 0 ] && [ "$code" = "200" ]; then
+              echo "::warning title=FAA PDF gone::$fname: HTTP 200 but not a PDF, twice ($url). Skipped; the other PDFs are still compared."
+              SOFT="$SOFT $fname"
+              STREAK=0
             else
-              echo "  ✗ FAILED $fname ($url)"
-              exit 1
+              echo "::warning title=FAA PDF not checked::$fname: curl exit $rc, HTTP '${code:-none}' after retries ($url). Skipped; the run ends red."
+              BROKEN="$BROKEN $fname"
+              STREAK=$((STREAK + 1))
             fi
           done < "$TRACK_FILE"
+          [ "$STREAK" -ge 5 ] && echo "::warning title=FAA unreachable::5 PDFs in a row could not be fetched; the rest were not tried this week."
+          echo "gone=$GONE" >> "$GITHUB_OUTPUT"
+          echo "soft=$SOFT" >> "$GITHUB_OUTPUT"
+          echo "broken=$BROKEN" >> "$GITHUB_OUTPUT"
+          {
+            echo "### FAA PDF download"
+            echo "Tracked: $(grep -c . "$TRACK_FILE"), downloaded: $(ls /tmp/caci_check | wc -l | tr -d ' ')"
+            [ -n "$GONE" ] && echo "Gone (skipped, see the finding step):$GONE"
+            [ -n "$SOFT" ] && echo "Not a PDF any more (skipped, see the finding step):$SOFT"
+            [ -n "$BROKEN" ] && echo "Not checked (network/server, skipped):$BROKEN"
+            true
+          } >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
           ls -la /tmp/caci_check/ | tail -5
 
       - name: Compare SHAs against tracked values
@@ -77,10 +153,16 @@ jobs:
           CHANGE_COUNT=0
           # Build a new SHA file in /tmp and diff against tracked.
           : > /tmp/caci_new_shas
-          while read line; do
+          while read -r line || [ -n "$line" ]; do
             fname=$(echo "$line" | awk '{print $2}')
+            [ -n "$fname" ] || continue
             old_sha=$(echo "$line" | awk '{print $1}')
             tag=$(echo "$line" | awk '{print $3}')
+            if [ ! -f "/tmp/caci_check/$fname" ]; then
+              # Did not download (see the step above): keep its line as it was, never "changed".
+              echo "$line" >> /tmp/caci_new_shas
+              continue
+            fi
             new_sha=$(shasum -a 256 "/tmp/caci_check/$fname" | awk '{print $1}')
             echo "$new_sha  $fname${tag:+  $tag}" >> /tmp/caci_new_shas
             if [ "$new_sha" != "$old_sha" ]; then
@@ -157,6 +239,115 @@ jobs:
 
           printf '%s\n' "$BODY" > pr-alert-body.md
           ./scripts/send-alert-email.sh "PMG: FAA PDF(s) we cite changed" pr-alert-body.md || echo "mail_failed=true" >> "$GITHUB_OUTPUT"
+
+      # A GONE PDF that the app bundles or a page/entry still CITES is a finding (Ryan 11/21
+      # "Option 1": one email, one issue, green run). Filters that keep it to one email per finding:
+      #  - BUNDLED (no "cited" tag in the list): always reported; the app ships that file.
+      #  - SOFT (200 but not a PDF) and cited: always reported; the dead-link check sees a 200.
+      #  - GONE, cited, and its URL already read by check-source-links.py (envelope.sourceURL in
+      #    v1, root *.html): that check files "A cited FAA source no longer resolves" itself, so
+      #    it is listed below the fingerprint only. What is left is the gap that check cannot see,
+      #    e.g. a PDF cited only in a medication's links[] or a faa-medications/ page.
+      #  - cited nowhere in v1/*.json or any *.html: a warning only. ⚠️ A NARROWING of Option 1
+      #    (12/8, flagged to Ryan): the append-only list keeps such lines forever, so filing them
+      #    would hold an issue open for good (or re-email weekly once closed by hand).
+      # Not filed in a week where any PDF was BROKEN (the run is red anyway): a gap PDF that
+      # flickers BROKEN would change the fingerprint and re-email for an unchanged finding.
+      # SHIPS QUIET ("1"), Ryan's new-check rule: the finding goes to the run summary only. After
+      # a clean run, set QUIET to "0" to file the issue and email.
+      - name: Which gone PDFs are still cited
+        id: gone
+        if: steps.dl.outputs.gone != '' || steps.dl.outputs.soft != ''
+        env:
+          GONE: ${{ steps.dl.outputs.gone }}
+          SOFT: ${{ steps.dl.outputs.soft }}
+        run: |
+          python3 - <<'PY'
+          import glob, importlib.util, os, pathlib
+          gone = os.environ.get("GONE", "").split()
+          soft = os.environ.get("SOFT", "").split()
+          tags = {}
+          for l in open(os.environ["TRACK_FILE"]):
+              p = l.split()
+              if len(p) >= 2:
+                  tags[p[1]] = p[2] if len(p) > 2 else ""
+          spec = importlib.util.spec_from_file_location("csl", "scripts/check-source-links.py")
+          csl = importlib.util.module_from_spec(spec); spec.loader.exec_module(csl)
+          covered = set(csl.cited_urls())
+          files = [p for p in glob.glob("v1/*.json") + glob.glob("**/*.html", recursive=True)]
+          gap, linkcheck, uncited = [], [], []
+          texts = {p: pathlib.Path(p).read_text(errors="ignore") for p in files}
+          for f in gone + soft:
+              where = sorted(p for p, t in texts.items() if f in t)
+              url = "https://www.faa.gov/ame_guide/media/" + f
+              why = "not a PDF any more (HTTP 200 with a web page)" if f in soft else "HTTP 404/410"
+              if tags.get(f) != "cited":
+                  gap.append((f, why + ", BUNDLED in the app", where))
+              elif not where:
+                  uncited.append(f)
+              elif url in covered and f not in soft:
+                  linkcheck.append((f, where))
+              else:
+                  gap.append((f, why, where))
+          with open("pdf-gone-report.md", "w") as r:
+              r.write("An FAA PDF the app bundles or cites is gone, and the dead-link check will not report it.\n\n")
+              for f, why, where in gap:
+                  r.write(f"- `{f}`: {why}\n  - cited in: {', '.join(where[:8]) or '(the app bundle only)'}{' and more' if len(where) > 8 else ''}\n")
+              r.write("\nFix: find the FAA's current document, read it against what the citing entries say, then re-point "
+                      "the citation. A BUNDLED one also needs its app copy replaced (or dropped) in the next build. "
+                      "The watcher keeps the line (append-only) and skips it.\n")
+              if linkcheck:
+                  r.write("\n## Also gone, reported by the dead-link check\n" + "".join(
+                      f"- `{f}` (also cited in: {', '.join(w[:8])}; re-point those too)\n" for f, w in linkcheck))
+              if uncited:
+                  r.write("\n## Gone and cited nowhere (no action)\n" + "".join(f"- `{f}`\n" for f in uncited))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as o:
+              o.write(f"gap={len(gap)}\n")
+          print(open("pdf-gone-report.md").read())
+          PY
+
+      - name: Gone PDF, quiet mode (run summary only)
+        if: steps.gone.outputs.gap != '' && steps.gone.outputs.gap != '0' && env.QUIET == '1'
+        run: |
+          { echo "### Gone FAA PDF: FINDING (quiet mode, no issue or email)"; echo; cat pdf-gone-report.md; } >> "$GITHUB_STEP_SUMMARY"
+          echo "::warning::An FAA PDF we cite is gone. See the run summary."
+
+      - name: Gone PDF, open / update the issue
+        id: gonefile
+        if: steps.gone.outputs.gap != '' && steps.gone.outputs.gap != '0' && env.QUIET != '1' && steps.dl.outputs.broken == ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          ./scripts/file-finding.sh faa-pdf-gone d93f0b "An FAA PDF we cite is gone" \
+            "An FAA PDF we cite is gone" pdf-gone-report.md "PMG: an FAA PDF we cite is gone"
+
+      - name: Gone PDF, close the issue when none is left
+        if: steps.dl.outputs.broken == '' && ((steps.dl.outputs.gone == '' && steps.dl.outputs.soft == '') || steps.gone.outputs.gap == '0')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          EXISTING=$(gh issue list --state open --label faa-pdf-gone --author 'github-actions[bot]' --json number --jq '.[0].number' || true)
+          if [ -n "$EXISTING" ]; then
+            gh issue close "$EXISTING" --comment "No cited FAA PDF is gone as of $(date -u +%Y-%m-%dT%H:%MZ). Closing."
+          fi
+
+      - name: Fail if the gone-PDF email did not go out
+        if: steps.gonefile.outputs.mail_failed == 'true'
+        run: |
+          echo "An FAA PDF we cite is gone and our alert email did NOT send, so this run is red to make GitHub notify instead."
+          exit 1
+
+      # The download step skipped a PDF it could not reach (timeout, cut-off transfer, 5xx, DNS)
+      # after retries. Everything else was compared above; red here because a PDF we watch went
+      # unread this week. A GONE PDF is NOT here: see the steps above.
+      - name: Fail if a PDF could not be checked
+        if: steps.dl.outputs.broken != ''
+        env:
+          BROKEN: ${{ steps.dl.outputs.broken }}
+        run: |
+          echo "Could not download, so not compared this week:$BROKEN"
+          exit 1
 
       # ONE EMAIL PER FINDING (Ryan 2026-10-05). A run that opened its PR and sent our alert email
       # is a SUCCESS, so GitHub does not mail "all jobs have failed" on top of it. Red only when our
