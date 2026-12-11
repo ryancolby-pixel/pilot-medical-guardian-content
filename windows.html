@@ -50,7 +50,7 @@
         <a class="nav-cta" href="https://apps.apple.com/app/apple-store/id6772534988?pt=128922811&amp;ct=windows-page&amp;mt=8" aria-label="Download on the App Store">Download</a>
       </nav>
     </div>
-    <script>(function(){var t=document.getElementById("navtoggle"),m=t&&t.parentNode.querySelector(".nav-links");if(!m)return;function x(){t.checked=false}m.addEventListener("click",function(e){if(e.target.closest("a"))x()});document.addEventListener("pointerdown",function(e){if(t.checked&&!e.target.closest(".nav-links,.nav-toggle,#navtoggle"))x()});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&t.checked){x();t.focus()}});addEventListener("pageshow",x)})();</script>
+    <script>(function(){var t=document.getElementById("navtoggle"),m=t&&t.parentNode.querySelector(".nav-links");if(!m)return;function x(){t.checked=false}m.addEventListener("click",function(e){if(e.target.closest("a"))x()});document.addEventListener("pointerdown",function(e){if(t.checked&&!e.target.closest(".nav-links,.nav-toggle,#navtoggle"))x()});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&t.checked){x();t.focus()}});addEventListener("pageshow",x)})();(function(){try{var d=navigator.userAgentData,p=(d&&d.platform)||"",u=navigator.userAgent||"";if((p==="Windows"||/Windows NT/.test(u))&&!/^\/windows(\.html)?$/.test(location.pathname))[].forEach.call(document.querySelectorAll(".site-nav .nav-cta,.site-nav .nav-cta-sm"),function(a){a.href="/windows.html";a.setAttribute("aria-label","Download: how it works on a Windows PC")})}catch(e){}})();</script>
   </header>
 
   <main id="main">
@@ -60,7 +60,9 @@
       <h1>MedXPress autofill on a Windows PC</h1>
       <p class="page-sub">Keep your records in Pilot Medical Guardian on your iPhone, iPad, or Mac. On the PC, a Chrome or Edge extension fills MedXPress from those records. There's no Windows app.</p>
       <p class="page-sub"><strong>Needs Guardian Pro,</strong> which you get in the app on your iPhone, iPad, or Mac.</p>
-      <div class="links cta" style="margin-top:18px"><a class="primary" href="/autofill.html#pc">See the setup steps</a></div>
+      <!-- Extension store buttons (12/11): the same two links as autofill.html#pc, so a Windows visitor sent here by the header Download
+           (gen_faa_pages.py NAV_JS) finds the one thing a PC installs on this page. -->
+      <div class="links cta" style="margin-top:18px"><a class="primary" href="/autofill.html#pc">See the setup steps</a><a class="secondary" href="https://chromewebstore.google.com/detail/dnckcfkjjlfblkpnogplbnjjieplmpbo" target="_blank" rel="noopener">Get it for Chrome</a><a class="secondary" href="https://microsoftedge.microsoft.com/addons/detail/egaemmdegmpepajddglefihapeogeeap" target="_blank" rel="noopener">Get it for Edge</a></div>
       <p class="privacy-line">Your records stay in your own iCloud. The extension keeps its copy only in the browser's memory, and sends nothing to me.</p>
       <p class="fineprint">Don't have the app yet? <a href="https://apps.apple.com/app/apple-store/id6772534988?pt=128922811&amp;ct=windows-page&amp;mt=8">Get Pilot Medical Guardian on the App Store.</a></p>
       <p class="desk-qr"><img src="/assets/qr-app-store.svg" width="92" height="92" alt="QR code that opens Pilot Medical Guardian on the App Store" loading="lazy"><span>On a computer? Point your iPhone or iPad camera here to get the app.</span></p>

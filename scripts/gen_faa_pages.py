@@ -168,7 +168,17 @@ NAV_JS = ('<script>(function(){var t=document.getElementById("navtoggle"),m=t&&t
           'm.addEventListener("click",function(e){if(e.target.closest("a"))x()});'
           'document.addEventListener("pointerdown",function(e){if(t.checked&&!e.target.closest(".nav-links,.nav-toggle,#navtoggle"))x()});'
           'document.addEventListener("keydown",function(e){if(e.key==="Escape"&&t.checked){x();t.focus()}});'
-          'addEventListener("pageshow",x)})();</script>')
+          'addEventListener("pageshow",x)})();'
+          # Windows (Ryan 12/11 "Should we do the windows download button?"): a PC cannot install from the App Store,
+          # so on a Windows computer the header Download (bar and menu) opens the PC page instead (setup steps, the
+          # App Store link and the QR for the phone). Runs as the header is parsed, before retag.js, which then leaves
+          # these two links alone (it only rewrites apps.apple.com links). Reads the browser's platform only; nothing
+          # is stored or sent. Same Windows test as OS_HINT and the duration page.
+          '(function(){try{var d=navigator.userAgentData,p=(d&&d.platform)||"",u=navigator.userAgent||"";'
+          'if((p==="Windows"||/Windows NT/.test(u))&&!/^\\/windows(\\.html)?$/.test(location.pathname))'
+          '[].forEach.call(document.querySelectorAll(".site-nav .nav-cta,.site-nav .nav-cta-sm"),function(a){'
+          'a.href="/windows.html";a.setAttribute("aria-label","Download: how it works on a Windows PC")})}catch(e){}})();'
+          '</script>')
 
 def nav(ct, current=None, exact=False):
     # Site header (reorg 11/25, Ryan's spec): Features, Free Lookups, Guides, Pricing, FAQ, Download.
