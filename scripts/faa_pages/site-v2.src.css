@@ -445,6 +445,18 @@ body:has(#lk-f:not(:placeholder-shown)) .types { display: none; }
 .app-block .app-line { margin: 12px 0 10px; padding-top: 10px; }
 .app-block { scroll-margin-top: calc(var(--v-nav) + var(--v-band-h) + 16px); }
 @media print { .app-block { display: none; } }
+/* Store badges and the Windows line in the medication app block (Ryan 12/11). html[data-os] comes from the
+   platform hint in each page head (gen_faa_pages.py OS_HINT); nothing is stored or sent. */
+.app-block .app-badges { margin: 4px 0 2px; }
+html[data-os="mac"] .app-block .app-badges a.store-badge.mac-desk { order: -1; }
+.app-block .win-only { display: none; }
+@media (min-width: 900px) and (hover: hover) {
+  html[data-os="win"] .app-block .win-only { display: block; margin: 10px 0 0; font-size: .9375rem; line-height: 1.45; color: var(--v-ink-2); max-width: 60ch; }
+}
+/* Android: there is no Android app, so no App Store buttons (header Download, the in-menu Download, the badges).
+   Medication pages only (the pages with the badge row); every other page keeps its links (review 12/11). Android
+   tablets in Chrome's default "desktop site" mode report Linux and are not detected: they see today's page. */
+html[data-os="android"] body:has(.app-badges) .nav-cta-sm, html[data-os="android"] body:has(.app-badges) .nav-links .nav-cta, html[data-os="android"] .app-block .app-badges { display: none !important; }
 
 /* The FAA MedGuide page's own NOTE, quoted under the lead (approvals wave 2, 4D): the FAA box's accent rail, so it reads
    as FAA words; the (FAA, date) line under it is the link to the FAA's page. */

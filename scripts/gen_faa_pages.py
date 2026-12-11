@@ -43,7 +43,7 @@ ap.add_argument("--check", action="store_true", help="verify built pages against
 args = ap.parse_args()
 SRC, OUT = args.src, args.out
 SITE = "https://pilotmedicalguardian.com"
-V = "20261130w2"   # cache-buster for site-v2.css, faa-lookup.js, index JSON
+V = "20261211a"   # cache-buster for site-v2.css, faa-lookup.js, index JSON
 SITE_CSS_V = "20261130s"   # cache-buster for /site.css on every page (static pages via patch_shell)
 HOME_CSS_V = "20261201a"   # cache-buster for /site-home.css (home, features, lookups, guides, pricing)
 
@@ -221,6 +221,16 @@ def footer(extra=""):
     <div class="foot-bottom"><p>&copy; 2026 YellowArc LLC &middot; Pilot Medical Guardian</p><p>Not affiliated with or endorsed by the FAA.</p><p class="foot-legal"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></p>{extra}</div>
   </footer>"""
 
+# Platform hint (Ryan 12/11 "Just do the changes now"): the browser's own platform, read here and never stored or
+# sent. Sets html[data-os] before first paint so nothing jumps: "win" shows the approved Windows line in the
+# medication app block, "mac" puts the Mac App Store badge first, "android" hides the App Store buttons (there is
+# no Android app). Same test as the duration page's hint (11/29), plus Android. iPads report "Macintosh" but have
+# touch points, so they are left out of "mac".
+OS_HINT = ('<script>(function(){try{var d=navigator.userAgentData,p=(d&&d.platform)||"",u=navigator.userAgent||"",'
+           'e=document.documentElement;if(p==="Windows"||/Windows NT/.test(u))e.setAttribute("data-os","win");'
+           'else if(p==="Android"||/Android/.test(u))e.setAttribute("data-os","android");'
+           'else if(/Macintosh/.test(u)&&(navigator.maxTouchPoints||0)<2)e.setAttribute("data-os","mac")}catch(x){}})();</script>')
+
 def page(path, title, desc, body, ld, ct, current=None, lastmod=None, gtag=False):
     canonical = SITE + path.replace("index.html", "")
     doc = f"""<!doctype html>
@@ -230,6 +240,7 @@ def page(path, title, desc, body, ld, ct, current=None, lastmod=None, gtag=False
 {RETAG_TAG}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  {OS_HINT}
   <title>{e(title)}</title>
   <meta name="description" content="{e(desc)}">
   <meta name="theme-color" content="#1c66d9">
@@ -383,10 +394,35 @@ APP_BLOCKS = {
         "month. Tap Use Current Location to sort it by distance from you, on your device. You can show only "
         "HIMS-trained AMEs and save your own AME. Free."]),
 }
+def store_badge(ct, platform):
+    """Apple's official badge, the same link form as the duration page (platform=iphone mt=8, platform=mac mt=12)."""
+    mt, img, alt, w = (("12", "mac-app-store.svg", "Download on the Mac App Store", 156) if platform == "mac"
+                       else ("8", "app-store.svg", "Download on the App Store", 120))
+    cls = "store-badge mac-desk" if platform == "mac" else "store-badge"
+    return (f'<a class="{cls}" href="https://apps.apple.com/us/app/pilot-medical-guardian/id6772534988?platform={platform}'
+            f'&amp;pt=128922811&amp;ct={ct}&amp;mt={mt}"><img src="/assets/badges/{img}" alt="{alt}" width="{w}" '
+            f'height="40" loading="lazy"></a>')
+
+# Medication app blocks (Ryan 12/11 "Just do the changes now", growth/2026-12-11-med-page-conversion.md): Apple's
+# badges in place of the small "Free to download on the App Store" text link (the Mac badge from 700px up, first on
+# a Mac), then the Windows line Ryan approved for the duration page on 11/29, word for word, shown only on a
+# Windows computer. Android hides the badges and the header Download, on these pages only (site-v2.src.css).
+# "Free to download." stays as plain text before the privacy line (the duration page's approved fineprint words).
+BADGE_KINDS = {"med", "med-note"}
+WIN_LINE = ('<p class="win-only">Doing MedXPress on this PC? Keep your records in the app on your iPhone, iPad, or Mac. '
+            'A Chrome or Edge extension then fills in MedXPress here for you to review and submit. '
+            '<strong>Needs Guardian Pro.</strong> <a href="/windows.html">How it works on a PC</a></p>')
+
 def app_block(kind, ct, **fill):
-    """The approved "how the app helps" block: heading, paragraphs, then the privacy line and the store link."""
+    """The approved "how the app helps" block: heading, paragraphs, then the privacy line and the store link
+    (medication blocks: the store badges and the Windows line, then the privacy line)."""
     h, paras = APP_BLOCKS[kind]
     body = "".join(f"<p>{x.format(**fill) if fill else x}</p>" for x in paras)
+    if kind in BADGE_KINDS:
+        return (f'<section class="app-block" id="app" aria-labelledby="app-h"><h2 class="app-h" id="app-h">{e(h)}</h2>{body}'
+                f'<div class="links app-badges">{store_badge(ct, "iphone")}{store_badge(ct, "mac")}</div>{WIN_LINE}'
+                f'<p class="app-line"><img src="/logo-96.png" alt="" width="24" height="24" loading="lazy">'
+                f'<span>Free to download. Your health data stays on your device and your own iCloud.</span></p></section>')
     return (f'<section class="app-block" id="app" aria-labelledby="app-h"><h2 class="app-h" id="app-h">{e(h)}</h2>{body}'
             f'<p class="app-line"><img src="/logo-96.png" alt="" width="24" height="24" loading="lazy">'
             f'<span>Your health data stays on your device and your own iCloud. '
