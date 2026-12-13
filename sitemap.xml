@@ -131,7 +131,7 @@
   <!-- FAA lookups -->
   <url>
     <loc>https://pilotmedicalguardian.com/faa-medications/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2393,7 +2393,7 @@
   </url>
   <url>
     <loc>https://pilotmedicalguardian.com/faa-medications/bupropion-sr-er-as-an-antidepressant.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

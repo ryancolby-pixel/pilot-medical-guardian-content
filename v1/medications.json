@@ -6865,11 +6865,11 @@
     ],
     "category": "NDRI antidepressant",
     "isCACI": false,
-    "faaStatusDescription": "Conditional on a Special Issuance, and only as a single agent. As an antidepressant the FAA lists \"buproprion (Wellbutrin) SR/ER formulations ONLY\" under \"CONDITIONALLY Acceptable Antidepressant Medications with SI\", \"Used as a single agent, if otherwise qualified.\"\n\nThe same FAA Antidepressant Medications page says where to look next, by use: \"Mental health condition, see Anxiety, Depression, and Related Conditions\" and \"Non-mental health condition, see Antidepressant Medication for Non-Mental Health Conditions\".",
+    "faaStatusDescription": "Conditional on a Special Issuance, and only as a single agent. As an antidepressant the FAA lists \"bupropion (Wellbutrin) SR/ER formulations ONLY\" under \"CONDITIONALLY Acceptable Antidepressant Medications with SI\", \"Used as a single agent, if otherwise qualified.\"\n\nThe same FAA Antidepressant Medications page says where to look next, by use: \"Mental health condition, see Anxiety, Depression, and Related Conditions\" and \"Non-mental health condition, see Antidepressant Medication for Non-Mental Health Conditions\".",
     "envelope": {
       "code": "med-bupropion-sr-er",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-22T15:13:15Z",
+      "lastVerified": "2026-12-13T12:30:17Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, Antidepressant Medications table (updated 11/18/2026), CONDITIONALLY Acceptable Antidepressant Medications with SI",
       "sourceURL": "https://www.faa.gov/ame_guide/media/Antidepressant_Medications.pdf"
     },
