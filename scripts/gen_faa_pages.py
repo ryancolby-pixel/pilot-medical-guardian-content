@@ -449,6 +449,10 @@ def related_links(guides, lookups):
 
 NEUTRAL = "This is what the FAA publishes, not a determination about you. Your AME decides."
 
+# "Preflight your medical" (Ryan 12/13): one short line after the answer and its FAA source on every medication and
+# condition page, pointing to the free checklist. Wording is Ryan's, word for word. Reuses .related, so no CSS change.
+PREP_LINK = '<p class="related prep-link">Getting ready for your medical? <a href="/medxpress-checklist.html">Use the free checklist</a>.</p>'
+
 # ---------------------------------------------------------------- medications
 slugs, seen = {}, collections.Counter()
 for m in MEDS:
@@ -657,6 +661,7 @@ def med_page(m):
           <p class="src-meta">I last checked this against the FAA source on {checked_long}.</p>{stale}
         </div>{below}
         <p class="neutral">{neutral}</p>
+        {PREP_LINK}
         {app_block('med-note' if ours_only(m) else 'med', 'seo-med')}
         {links}
         {related}
@@ -1086,6 +1091,7 @@ def cond_page(cp):
         {toc}
       </div>{"".join(blocks)}
       <div class="answer cdoc-end">
+        {PREP_LINK}
         {app_block(slug if slug in APP_BLOCKS else 'cond', ct, n_si=len(SI))}
         {medsec}
         {related_links(("/special-issuance.html", "/medxpress-checklist.html"), ("/faa-conditions/", "/faa-medications/", "/aviation-medical-examiners/"))}

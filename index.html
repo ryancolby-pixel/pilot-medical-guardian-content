@@ -100,6 +100,9 @@
     }
     html[data-os="mac"] .hero2 .mac-only { color: rgba(255,255,255,.85); margin-left: auto; margin-right: auto; }
     html[data-os="mac"] a.store-badge[href*="platform=mac"] { order: -1; }
+    /* "Get the free preflight checklist" (12/13) wraps to two lines on a 320px phone; site.css gives .links a
+       line-height 1, which jams the lines together. Same 44px box on one line. */
+    .hero2 .links a.secondary { line-height: 1.25; padding-top: 11px; padding-bottom: 11px; text-align: center; }
   </style>
 <link rel="stylesheet" href="/site-v2.css?v=20261211a">
 <script defer src="/faa-lookup.js?v=20261211a"></script>
@@ -138,14 +141,14 @@
     </div>
     <div class="container">
       <div class="hero2-text">
-        <span class="badge">Now on the App Store and the Mac&nbsp;App&nbsp;Store</span>
+        <span class="badge">Preflight your medical</span>
         <h1>Protect your FAA medical.</h1>
         <p class="hero2-lead">Autofill MedXPress from your own records, then review and submit it yourself. Keep your medical history in one place and see your next renewal coming.</p>
         <p class="hero2-privacy"><strong>Built so I can't see your data.</strong> It stays on your device and your own iCloud. No server of mine holds it.</p>
         <div class="links cta">
           <a class="store-badge" href="https://apps.apple.com/us/app/pilot-medical-guardian/id6772534988?platform=iphone&amp;pt=128922811&amp;ct=web-home&amp;mt=8"><img src="/assets/badges/app-store.svg" alt="Download on the App Store" width="120" height="40"></a>
           <a class="store-badge" href="https://apps.apple.com/us/app/pilot-medical-guardian/id6772534988?platform=mac&amp;pt=128922811&amp;ct=web-home&amp;mt=12"><img src="/assets/badges/mac-app-store.svg" alt="Download on the Mac App Store" width="156" height="40"></a>
-          <a class="secondary" href="#how">See what it does</a>
+          <a class="secondary" href="/medxpress-checklist.html">Get the free preflight checklist</a>
         </div>
         <p class="hero2-fine">Free to download. Your first MedXPress autofill is free; autofill every renewal is part of Guardian Pro.</p>
         <ul class="trust-row">
