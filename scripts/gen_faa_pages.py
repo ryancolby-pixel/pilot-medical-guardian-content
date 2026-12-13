@@ -610,8 +610,8 @@ def med_page(m):
     faa, inner = faa_part(m), note_inner(m)
     note = f'<section class="my-note" aria-labelledby="my-note-h">\n{inner}\n        </section>' if inner else ""
     box = f'        <section class="faa-text" aria-label="FAA reference text">\n{prose(faa)}\n        </section>' if faa else ""
-    # The FAA box keeps its source attached underneath and "My note" goes below both. With no FAA text, the note takes
-    # the box's place, above the source it points to ("cited below").
+    # The FAA box, then the download card (12/13), then its Source panel; "My note" goes below the source. With no FAA
+    # text, the note takes the box's place, above the card and the source it points to ("cited below").
     top, below = (box, f"\n        {note}" if note else "") if faa else (f"        {note}", "")
     # With no FAA text on the page, "This is what the FAA publishes" would not be true: the short line only.
     neutral = "Your AME decides." if not faa or "not a determination about you" in (faa + note_part(m)) else NEUTRAL
@@ -2634,14 +2634,18 @@ def check():
         # reference" (the 12/13 card says neither; this stays as a guard).
         if ours_only(m) and "keeps this same FAA medication reference" in doc:
             why.append('a My note page says "this same FAA medication reference"')
-        # The download card (12/13): exactly one, after the FAA box (or a first My note) and before Source; App Store
-        # tags only seo-med (header) and the card's own.
-        i_card, i_src = doc.find('class="app-block app-card"'), doc.find('<div class="src">')
+        # The download card (12/13): exactly one, directly after the FAA box (or a first My note: only whitespace
+        # between them) and before Source. Its two badges carry the card's own tag and nothing else on the page does;
+        # everything outside the card is seo-med (header, smart banner). Review wf_0178e8c3-061.
+        i_card, i_src = doc.find('<section class="app-block app-card"'), doc.find('<div class="src">')
         i_top = doc.find('class="faa-text"') if faa else doc.find('class="my-note"')
-        if doc.count('class="app-block') != 1 or not (0 <= i_top < i_card < i_src):
-            why.append("not exactly one download card between the FAA box and Source")
-        if set(re.findall(r"ct=([A-Za-z0-9_-]+)", doc)) != {"seo-med", MED_CARD_CT}:
-            why.append(f"App Store tags are {sorted(set(re.findall(r'ct=([A-Za-z0-9_-]+)', doc)))}, not seo-med and {MED_CARD_CT}")
+        j_top = doc.find("\n        </section>", i_top) if i_top >= 0 else -1
+        if (doc.count('class="app-block') != 1 or not (0 <= i_top < j_top < i_card < i_src)
+                or doc[j_top + len("\n        </section>"):i_card].strip()):
+            why.append("not exactly one download card directly after the FAA box and before Source")
+        card = doc[i_card:doc.find("</section>", i_card) + len("</section>")] if i_card >= 0 else ""
+        if re.findall(r"ct=([A-Za-z0-9_-]+)", card) != [MED_CARD_CT, MED_CARD_CT] or set(re.findall(r"ct=([A-Za-z0-9_-]+)", doc.replace(card, ""))) != {"seo-med"}:
+            why.append(f"App Store tags: the card's two badges must be {MED_CARD_CT} and everything else seo-med")
         if why:
             print("DIFFERS", m["genericName"] + ":", "; ".join(why)); bad += 1
         n_note += bool(inner); n_nobox += not faa
