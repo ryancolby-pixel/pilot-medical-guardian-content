@@ -43,7 +43,7 @@ ap.add_argument("--check", action="store_true", help="verify built pages against
 args = ap.parse_args()
 SRC, OUT = args.src, args.out
 SITE = "https://pilotmedicalguardian.com"
-V = "20261211a"   # cache-buster for site-v2.css, faa-lookup.js, index JSON
+V = "20261213a"   # cache-buster for site-v2.css, faa-lookup.js, index JSON
 SITE_CSS_V = "20261130s"   # cache-buster for /site.css on every page (static pages via patch_shell)
 HOME_CSS_V = "20261201a"   # cache-buster for /site-home.css (home, features, lookups, guides, pricing)
 
@@ -366,12 +366,6 @@ APP_BLOCKS = {
         "Pilot Medical Guardian keeps this same FAA medication reference in the app, next to your own medication list. "
         "Your list is still there at your next renewal. Free.",
         "The app can also fill your medications into MedXPress Item 17. " + _FILL]),
-    # The 13 "My note" pages (ours_only) have no FAA text, so "this same FAA medication reference" would not be true
-    # there. They take the approved 4E line instead (Ryan 11/30, approvals wave 2; review finding 2).
-    "med-note": ("Getting MedXPress ready?", [
-        "Pilot Medical Guardian keeps FAA medication references in the app, next to your own medication list. "
-        "Your list is still there at your next renewal. Free.",
-        "The app can also fill your medications into MedXPress Item 17. " + _FILL]),
     "cond": ("Tracking a Special Issuance?", [
         "Open any of these {n_si} conditions in Pilot Medical Guardian to read what the FAA asks for, with the source. Free.",
         f"With {PRO}, you track your own. See what's coming up for your condition, from the FAA's published requirements. "
@@ -418,10 +412,25 @@ def store_badge(ct, platform):
 # a Mac), then the Windows line Ryan approved for the duration page on 11/29, word for word, shown only on a
 # Windows computer. Android hides the badges and the header Download, on these pages only (site-v2.src.css).
 # "Free to download." stays as plain text before the privacy line (the duration page's approved fineprint words).
-BADGE_KINDS = {"med", "med-note"}
+BADGE_KINDS = {"med"}   # the medication list page; detail pages take med_card() (12/13)
 WIN_LINE = ('<p class="win-only">Doing MedXPress on this PC? Keep your records in the app on your iPhone, iPad, or Mac. '
             'A Chrome or Edge extension then fills in MedXPress here for you to review and submit. '
             '<strong>Needs Guardian Pro.</strong> <a href="/windows.html">How it works on a PC</a></p>')
+
+# Medication page download card (Ryan 12/13, spec pasted in the Support chat): one card on every medication detail
+# page, right after the FAA reference box (or My note, on a page with no FAA text) and before the Source section, so
+# the buttons sit near the top on a phone. Ryan's copy, word for word: it leads with the free medication list; the
+# app and pricing pages explain autofill and Guardian Pro. Apple's badges and the Windows line as before (12/11).
+# Its own App Store tag, shared by every medication page (the header keeps seo-med), to compare first-time downloads
+# per medication-page visit. The medication list page keeps APP_BLOCKS["med"].
+MED_CARD_CT = "seo-med-card"
+MED_CARD_H = "Keep your medication list ready for your next FAA medical."
+MED_CARD_P = ("Save your medications as they change, so your list is ready when it's time to fill out MedXPress. "
+              "Medication tracking is free. Your list stays on your devices and in your own iCloud.")
+def med_card():
+    return (f'<section class="app-block app-card" id="app" aria-labelledby="app-h"><h2 class="app-h" id="app-h">{MED_CARD_H}</h2>'
+            f'<p>{MED_CARD_P}</p><p class="app-dl">Download free</p>'
+            f'<div class="links app-badges">{store_badge(MED_CARD_CT, "iphone")}{store_badge(MED_CARD_CT, "mac")}</div>{WIN_LINE}</section>')
 
 def app_block(kind, ct, **fill):
     """The approved "how the app helps" block: heading, paragraphs, then the privacy line and the store link
@@ -654,6 +663,7 @@ def med_page(m):
     <div class="wrap wide">
       <div class="answer">
 {top}
+        {med_card()}
         <div class="src">
           <p class="src-h">Source</p>
           <ul class="src-list">{cites}</ul>
@@ -662,7 +672,6 @@ def med_page(m):
         </div>{below}
         <p class="neutral">{neutral}</p>
         {PREP_LINK}
-        {app_block('med-note' if ours_only(m) else 'med', 'seo-med')}
         {links}
         {related}
         {nearby}
@@ -2622,9 +2631,17 @@ def check():
                 if not (href.startswith("/faa-medications/") and os.path.exists(os.path.join(OUT, href.lstrip("/")))):
                     why.append(f"a link in My note opens a page that does not exist: {href}")
         # Review finding 2 (11/30): a page with no FAA text must not say the app keeps "this same FAA medication
-        # reference"; those pages carry the approved 4E line (APP_BLOCKS["med-note"]).
+        # reference" (the 12/13 card says neither; this stays as a guard).
         if ours_only(m) and "keeps this same FAA medication reference" in doc:
             why.append('a My note page says "this same FAA medication reference"')
+        # The download card (12/13): exactly one, after the FAA box (or a first My note) and before Source; App Store
+        # tags only seo-med (header) and the card's own.
+        i_card, i_src = doc.find('class="app-block app-card"'), doc.find('<div class="src">')
+        i_top = doc.find('class="faa-text"') if faa else doc.find('class="my-note"')
+        if doc.count('class="app-block') != 1 or not (0 <= i_top < i_card < i_src):
+            why.append("not exactly one download card between the FAA box and Source")
+        if set(re.findall(r"ct=([A-Za-z0-9_-]+)", doc)) != {"seo-med", MED_CARD_CT}:
+            why.append(f"App Store tags are {sorted(set(re.findall(r'ct=([A-Za-z0-9_-]+)', doc)))}, not seo-med and {MED_CARD_CT}")
         if why:
             print("DIFFERS", m["genericName"] + ":", "; ".join(why)); bad += 1
         n_note += bool(inner); n_nobox += not faa

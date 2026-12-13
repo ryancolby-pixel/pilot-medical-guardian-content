@@ -457,6 +457,14 @@ html[data-os="mac"] .app-block .app-badges a.store-badge.mac-desk { order: -1; }
    Medication pages only (the pages with the badge row); every other page keeps its links (review 12/11). Android
    tablets in Chrome's default "desktop site" mode report Linux and are not detected: they see today's page. */
 html[data-os="android"] body:has(.app-badges) .nav-cta-sm, html[data-os="android"] body:has(.app-badges) .nav-links .nav-cta, html[data-os="android"] .app-block .app-badges { display: none !important; }
+html[data-os="android"] .app-block .app-dl { display: none !important; }
+/* Medication page download card (12/13): it sits between the FAA box (or a first My note) and the Source panel, so
+   those two close on their own instead of joining, and the card runs the full width of the answer. */
+.answer > .faa-text:has(+ .app-card), .answer > .my-note:first-child:has(+ .app-card) { border-bottom: 1px solid var(--v-line); border-radius: var(--v-r-l); }
+.answer > .app-card { margin: var(--v-3) 0 0; max-width: none; }
+.answer > .app-card + .src { margin-top: var(--v-3); border-radius: var(--v-r-l); }
+.answer > .my-note:first-child ~ .src { border-left-color: var(--v-line-strong); }
+.app-block .app-dl { margin: 2px 0 6px; font-weight: 600; }
 
 /* The FAA MedGuide page's own NOTE, quoted under the lead (approvals wave 2, 4D): the FAA box's accent rail, so it reads
    as FAA words; the (FAA, date) line under it is the link to the FAA's page. */
