@@ -63,7 +63,7 @@
     "envelope": {
       "code": "med-acetaminophen",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -90,7 +90,7 @@
     "envelope": {
       "code": "med-acetaminophen-aspirin-caffeine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Over-the-Counter (OTC) Medications Reference Guide, What OTC Medications Can I Take and Still Be Safe to Fly? (updated 08-28-2024)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -148,7 +148,7 @@
     "envelope": {
       "code": "med-acoltremon-ophthalmic",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -163,7 +163,7 @@
     "envelope": {
       "code": "med-acyclovir",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -206,7 +206,7 @@
     "envelope": {
       "code": "med-adapalene-topical",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -258,7 +258,7 @@
     "envelope": {
       "code": "med-alcaftadine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Allergy - Antihistamine & Immunotherapy Medication (updated 09/30/2026); FAA Over-the-Counter (OTC) Medications Reference Guide, What OTC Medications Can I Take and Still Be Safe to Fly? (updated 08-28-2024)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -283,7 +283,7 @@
     "envelope": {
       "code": "med-alendronate",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -306,7 +306,7 @@
     "envelope": {
       "code": "med-alfuzosin",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -317,15 +317,21 @@
       "Praluent"
     ],
     "category": "PCSK9 inhibitor (cholesterol)",
-    "faaStatus": "conditional",
-    "faaStatusDescription": "FAA cholesterol list: ACCEPTABLE after a 48-hour ground trial.\n\nListed as \"alirocumab (Praluent)\" under \"Monoclonal Antibody - PCSK9 Inhibitor\".\nThe list is headed \"ACCEPTABLE Cholesterol Medications\", \"(as a single agent or in any combination product)\".\nThe page says: \"All drug classes require the minimum standard 48-hour initial ground trial.\"\n\nSource: FAA Cholesterol Medications, updated August 27, 2025.\n\nThat is what the FAA publishes, not a determination about you.",
+    "faaStatus": "acceptable",
+    "faaStatusDescription": "Allowed in the FAA MedGuide. Wait 24 hours after the first dose.\n\nBrands: Praluent\nUnderlying condition: Hypercholesterolemia, Hyperlipidemia\nFrequency limit: As prescribed\nInitial wait (after first dose): 24 hours\nSubsequent wait (after each dose): None\nDiscontinuation wait (after final dose): None\n\nThe FAA defines allowed as \"acceptable for use while performing flight or safety-related duties, provided the condition is stable/aeromedically acceptable and no adverse side effects are present.\"\n\nMedGuide says \"medications with minimal systemic effects may be shortened.\"\n\nMedGuide adds that \"an extended observation period may be required to verify clinical stability of the condition\" and that it is not \"the sole basis in making aeromedical determinations\".\n\nCholesterol Medications page, updated August 27, 2025:\nInitial wait (after first dose): 48 hours\n\nSource: FAA MedGuide, version 1.0, updated October 27, 2026.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-alirocumab",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-10-06T16:59:26Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners: Cholesterol Medications (updated 08/27/2025)",
-      "sourceURL": "https://www.faa.gov/ame_guide/media/Cholesterol_Medications.pdf"
-    }
+      "lastVerified": "2026-12-13T14:21:45Z",
+      "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Cholesterol Medications (updated 08/27/2025)",
+      "sourceURL": "https://www.faa.gov/ame_guide/medguide"
+    },
+    "links": [
+      {
+        "title": "FAA Guide for Aviation Medical Examiners: Cholesterol Medications (updated 08/27/2025)",
+        "url": "https://www.faa.gov/ame_guide/media/Cholesterol_Medications.pdf"
+      }
+    ]
   },
   {
     "genericName": "allergy shots (subcutaneous immunotherapy)",
@@ -336,7 +342,7 @@
     "envelope": {
       "code": "med-allergy-shots-subcutaneous-immunotherapy",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Allergy - Antihistamine & Immunotherapy Medication (updated 09/30/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -357,7 +363,7 @@
     "envelope": {
       "code": "med-allopurinol",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -430,7 +436,7 @@
     "envelope": {
       "code": "med-aluminum-hydroxide",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA Over-the-Counter (OTC) Medications Reference Guide, What OTC Medications Can I Take and Still Be Safe to Fly? (updated 08-28-2024); FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/pilots/medical_certification/media/OTCMedicationsforPilots.pdf"
     },
@@ -452,7 +458,7 @@
     "envelope": {
       "code": "med-aluminum-hydroxide-magnesium-hydroxide-simethicone",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -503,7 +509,7 @@
     "envelope": {
       "code": "med-amlexanox",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -546,7 +552,7 @@
     "envelope": {
       "code": "med-amoxicillin",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -563,7 +569,7 @@
     "envelope": {
       "code": "med-amoxicillin-clavulanate",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -599,7 +605,7 @@
     "envelope": {
       "code": "med-ampicillin",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -613,7 +619,7 @@
     "envelope": {
       "code": "med-amylase",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -629,7 +635,7 @@
     "envelope": {
       "code": "med-amylase-lipase-protease",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -645,7 +651,7 @@
     "envelope": {
       "code": "med-amylase-lipase-protease-cellulase",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -661,7 +667,7 @@
     "envelope": {
       "code": "med-amylase-lipase-protease-cellulase-hyoscyamine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-24T01:45:48Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: CACI - Colitis Worksheet (updated 11/18/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -765,7 +771,7 @@
     "envelope": {
       "code": "med-areds2-eye-vitamins",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -785,7 +791,7 @@
     "envelope": {
       "code": "med-artificial-tears",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Over-the-Counter (OTC) Medications Reference Guide, What OTC Medications Can I Take and Still Be Safe to Fly? (updated 08-28-2024)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -807,7 +813,7 @@
     "envelope": {
       "code": "med-asfotase-alfa",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -824,7 +830,7 @@
     "envelope": {
       "code": "med-aspirin-low-dose",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -930,7 +936,7 @@
     "envelope": {
       "code": "med-atorvastatin",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -991,7 +997,7 @@
     "envelope": {
       "code": "med-azelaic-acid-topical",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -1009,7 +1015,7 @@
     "envelope": {
       "code": "med-azelastine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Allergy - Antihistamine & Immunotherapy Medication (updated 09/30/2026); FAA Over-the-Counter (OTC) Medications Reference Guide, What OTC Medications Can I Take and Still Be Safe to Fly? (updated 08-28-2024)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -1035,7 +1041,7 @@
     "envelope": {
       "code": "med-azelastine-fluticasone-nasal",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -1051,7 +1057,7 @@
     "envelope": {
       "code": "med-azithromycin",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -1085,7 +1091,7 @@
     "envelope": {
       "code": "med-baloxavir-marboxil",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -1101,7 +1107,7 @@
     "envelope": {
       "code": "med-balsalazide-disodium",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -1139,7 +1145,7 @@
     "envelope": {
       "code": "med-bazedoxifene-conjugated-estrogens",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Osteoporosis Medication (updated 08/26/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -1161,7 +1167,7 @@
     "envelope": {
       "code": "med-bcg-vaccine-bacillus-calmette-guerin",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Vaccines (updated 12/03/2025)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -1184,7 +1190,7 @@
     "envelope": {
       "code": "med-beclomethasone-nasal",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -1201,7 +1207,7 @@
     "envelope": {
       "code": "med-bempedoic-acid",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Cholesterol Medications (updated 08/27/2025)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -1268,7 +1274,7 @@
     "envelope": {
       "code": "med-benzocaine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -1326,7 +1332,7 @@
     "envelope": {
       "code": "med-bepotastine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Allergy - Antihistamine & Immunotherapy Medication (updated 09/30/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -1378,7 +1384,7 @@
     "envelope": {
       "code": "med-biotin-vitamin-b7",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -1394,7 +1400,7 @@
     "envelope": {
       "code": "med-bismuth-subcitrate-metronidazole-tetracycline",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -1411,7 +1417,7 @@
     "envelope": {
       "code": "med-bismuth-subsalicylate",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Over-the-Counter (OTC) Medications Reference Guide, What OTC Medications Can I Take and Still Be Safe to Fly? (updated 08-28-2024)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -1513,7 +1519,7 @@
     "envelope": {
       "code": "med-bromfenac-ophthalmic",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -1574,7 +1580,7 @@
     "envelope": {
       "code": "med-budesonide",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-21T15:10:00Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: CACI - Colitis Worksheet (updated 11/18/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -1675,7 +1681,7 @@
     "envelope": {
       "code": "med-calcipotriene-betamethasone",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -1691,7 +1697,7 @@
     "envelope": {
       "code": "med-calcipotriol",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -1707,7 +1713,7 @@
     "envelope": {
       "code": "med-calcitriol-topical",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -1724,7 +1730,7 @@
     "envelope": {
       "code": "med-calcium-carbonate",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA Over-the-Counter (OTC) Medications Reference Guide, What OTC Medications Can I Take and Still Be Safe to Fly? (updated 08-28-2024); FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/pilots/medical_certification/media/OTCMedicationsforPilots.pdf"
     },
@@ -1744,7 +1750,7 @@
     "envelope": {
       "code": "med-calcium-citrate",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -1776,7 +1782,7 @@
     "envelope": {
       "code": "med-capsaicin-topical",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Over-the-Counter (OTC) Medications Reference Guide, What OTC Medications Can I Take and Still Be Safe to Fly? (updated 08-28-2024)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -1815,7 +1821,7 @@
     "envelope": {
       "code": "med-cefaclor",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -1831,7 +1837,7 @@
     "envelope": {
       "code": "med-cefadroxil",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -1847,7 +1853,7 @@
     "envelope": {
       "code": "med-cefdinir",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -1863,7 +1869,7 @@
     "envelope": {
       "code": "med-ceftriaxone",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -1879,7 +1885,7 @@
     "envelope": {
       "code": "med-cefuroxime",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -1895,7 +1901,7 @@
     "envelope": {
       "code": "med-cerivastatin",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -1937,7 +1943,7 @@
     "envelope": {
       "code": "med-cetrorelix",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -1954,7 +1960,7 @@
     "envelope": {
       "code": "med-chikungunya-vaccine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Vaccines (updated 12/03/2025)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -1978,7 +1984,7 @@
     "envelope": {
       "code": "med-chlorhexidine-gluconate",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -2032,7 +2038,7 @@
     "envelope": {
       "code": "med-cholecalciferol",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -2049,7 +2055,7 @@
     "envelope": {
       "code": "med-cholestyramine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Cholesterol Medications (updated 08/27/2025)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -2071,7 +2077,7 @@
     "envelope": {
       "code": "med-chondroitin-glucosamine-sulfate",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -2088,7 +2094,7 @@
     "envelope": {
       "code": "med-ciclesonide-nasal",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -2102,7 +2108,7 @@
     "envelope": {
       "code": "med-cidofovir-topical",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -2118,7 +2124,7 @@
     "envelope": {
       "code": "med-cimetidine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Over-the-Counter (OTC) Medications Reference Guide, What OTC Medications Can I Take and Still Be Safe to Fly? (updated 08-28-2024)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -2140,7 +2146,7 @@
     "envelope": {
       "code": "med-clascoterone-topical",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -2156,7 +2162,7 @@
     "envelope": {
       "code": "med-clocortolone-topical",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -2172,7 +2178,7 @@
     "envelope": {
       "code": "med-coenzyme-q10",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -2189,7 +2195,7 @@
     "envelope": {
       "code": "med-colchicine-probenecid",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Gout and Pseudogout, All Classes; CACI - Retained Kidney Stone(s) Worksheet (updated 04/27/2022)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -2211,7 +2217,7 @@
     "envelope": {
       "code": "med-colestipol",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Cholesterol Medications (updated 08/27/2025)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -2233,7 +2239,7 @@
     "envelope": {
       "code": "med-collagenase-topical",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -2242,19 +2248,27 @@
     "genericName": "COVID-19 vaccine",
     "brandNames": [
       "Comirnaty",
-      "Moderna",
-      "Novavax"
+      "Moderna COVID-19 Vaccine",
+      "Pfizer COVID-19 Vaccine",
+      "Novavax",
+      "Moderna"
     ],
     "category": "Vaccine",
-    "faaStatus": "conditional",
-    "faaStatusDescription": "FAA Vaccines page: 24-hour post-dose observation.\n\nListed under COVID-19 Vaccines (Comirnaty - Pfizer/BioNTech, Moderna, Novavax) with a post-dose observation of 24 hours.\nWith delayed symptoms \"(e.g. headache, fatigue, myalgia, or chills) 14 CFR 61.53 applies\", and the page says \"NO fly, NO safety-related duties (SRD) until symptom-free.\"\n\nSource: FAA Vaccines, updated December 3, 2025.\n\nThat is what the FAA publishes, not a determination about you.",
+    "faaStatus": "acceptable",
+    "faaStatusDescription": "Allowed in the FAA MedGuide. Wait 24 hours after the first dose.\n\nForm: mRNA vaccines\nBrands: Comirnaty, Moderna COVID-19 Vaccine, Pfizer COVID-19 Vaccine\nUnderlying condition: Immunization, COVID-19\nFrequency limit: As prescribed\nInitial wait (after first dose): 24 hours\nSubsequent wait (after each dose): 24 hours, and warning of prolonged/delayed symptom (to include headache, fatigue, myalgia, or chills) no-fly/SRD until symptom-free.\nDiscontinuation wait (after final dose): Same as subsequent dose wait time\n\nForm: protein-based vaccines\nBrands: Novavax\nUnderlying condition: Immunization, COVID-19\nFrequency limit: As prescribed\nInitial wait (after first dose): 24 hours\nSubsequent wait (after each dose): 24 hours, and warning of prolonged/delayed symptom (to include headache, fatigue, myalgia, or chills) no-fly/SRD until symptom-free.\nDiscontinuation wait (after final dose): Same as subsequent dose wait time\n\nThe FAA defines allowed as \"acceptable for use while performing flight or safety-related duties, provided the condition is stable/aeromedically acceptable and no adverse side effects are present.\"\n\nMedGuide says \"medications with minimal systemic effects may be shortened.\"\n\nMedGuide adds that \"an extended observation period may be required to verify clinical stability of the condition\" and that it is not \"the sole basis in making aeromedical determinations\".\n\nOther FAA pages add:\n\nThe FAA's Vaccines page (updated 12/03/2025) lists it with a post-dose observation of \"24 hours\".\n\nThe FAA's Vaccines page (updated 12/03/2025): if \"experiencing delayed symptoms (e.g. headache, fatigue, myalgia, or chills) 14 CFR 61.53 applies\", \"NO fly, NO safety-related duties (SRD) until symptom-free.\"\n\nSource: FAA MedGuide, version 1.0, updated October 27, 2026.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-covid-19-vaccine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-10-07T13:54:08Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners: Vaccines (updated 12/03/2025)",
-      "sourceURL": "https://www.faa.gov/ame_guide/media/Vaccines.pdf"
-    }
+      "lastVerified": "2026-12-13T14:21:45Z",
+      "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Vaccines (updated 12/03/2025)",
+      "sourceURL": "https://www.faa.gov/ame_guide/medguide"
+    },
+    "links": [
+      {
+        "title": "FAA Guide for Aviation Medical Examiners: Vaccines (updated 12/03/2025)",
+        "url": "https://www.faa.gov/ame_guide/media/Vaccines.pdf"
+      }
+    ]
   },
   {
     "genericName": "crisaborole",
@@ -2267,7 +2281,7 @@
     "envelope": {
       "code": "med-crisaborole",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -2283,7 +2297,7 @@
     "envelope": {
       "code": "med-cromolyn-nasal",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -2297,7 +2311,7 @@
     "envelope": {
       "code": "med-cyanocobalamin-vitamin-b12",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -2313,7 +2327,7 @@
     "envelope": {
       "code": "med-cyclosporine-ophthalmic",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -2329,7 +2343,7 @@
     "envelope": {
       "code": "med-dapsone-topical",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -2345,7 +2359,7 @@
     "envelope": {
       "code": "med-delgocitinib-topical",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -2361,7 +2375,7 @@
     "envelope": {
       "code": "med-desloratadine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Allergy - Antihistamine & Immunotherapy Medication (updated 09/30/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -2383,7 +2397,7 @@
     "envelope": {
       "code": "med-desonide-topical",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -2415,7 +2429,7 @@
     "envelope": {
       "code": "med-diclofenac-misoprostol",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -2431,7 +2445,7 @@
     "envelope": {
       "code": "med-diflunisal",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -2464,7 +2478,7 @@
     "envelope": {
       "code": "med-diosmin-hesperidin",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -2480,7 +2494,7 @@
     "envelope": {
       "code": "med-diphenhydramine-topical",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -2498,7 +2512,7 @@
     "envelope": {
       "code": "med-diphtheria-tetanus-pertussis-vaccine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Vaccines (updated 12/03/2025)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -2520,7 +2534,7 @@
     "envelope": {
       "code": "med-docosanol-topical",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -2536,7 +2550,7 @@
     "envelope": {
       "code": "med-docusate",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Over-the-Counter (OTC) Medications Reference Guide, What OTC Medications Can I Take and Still Be Safe to Fly? (updated 08-28-2024)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -2558,7 +2572,7 @@
     "envelope": {
       "code": "med-drospirenone",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -2575,7 +2589,7 @@
     "envelope": {
       "code": "med-drospirenone-ethinyl-estradiol",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -2613,7 +2627,7 @@
     "envelope": {
       "code": "med-dutasteride-tamsulosin",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -2629,7 +2643,7 @@
     "envelope": {
       "code": "med-ebastine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -2645,7 +2659,7 @@
     "envelope": {
       "code": "med-elagolix-estradiol-norethindrone",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -2684,7 +2698,7 @@
     "envelope": {
       "code": "med-epinastine-ophthalmic",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Allergy - Antihistamine & Immunotherapy Medication (updated 09/30/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -2723,7 +2737,7 @@
     "envelope": {
       "code": "med-ergocalciferol",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -2774,7 +2788,7 @@
     "envelope": {
       "code": "med-erythromycin",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -2790,7 +2804,7 @@
     "envelope": {
       "code": "med-esterified-estrogen",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -2808,7 +2822,7 @@
     "envelope": {
       "code": "med-esterified-estrogen-methyltestosterone",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -2825,7 +2839,7 @@
     "envelope": {
       "code": "med-estradiol-estriol-topical",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -2841,7 +2855,7 @@
     "envelope": {
       "code": "med-estradiol-norethindrone",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -2857,7 +2871,7 @@
     "envelope": {
       "code": "med-estradiol-progesterone",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -2873,7 +2887,7 @@
     "envelope": {
       "code": "med-estropipate",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -2911,7 +2925,7 @@
     "envelope": {
       "code": "med-ethinyl-estradiol-ethynodiol-diacetate",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -2929,7 +2943,7 @@
     "envelope": {
       "code": "med-ethinyl-estradiol-levonorgestrel",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -2945,7 +2959,7 @@
     "envelope": {
       "code": "med-ethyl-alcohol-intranasal-swab",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -2961,7 +2975,7 @@
     "envelope": {
       "code": "med-etidronate",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -2978,7 +2992,7 @@
     "envelope": {
       "code": "med-etodolac",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -2994,7 +3008,7 @@
     "envelope": {
       "code": "med-etonogestrel-implant",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -3027,7 +3041,29 @@
     "envelope": {
       "code": "med-ezetimibe-atorvastatin",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
+      "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Cholesterol Medications (updated 08/27/2025)",
+      "sourceURL": "https://www.faa.gov/ame_guide/medguide"
+    },
+    "links": [
+      {
+        "title": "FAA Guide for Aviation Medical Examiners: Cholesterol Medications (updated 08/27/2025)",
+        "url": "https://www.faa.gov/ame_guide/media/Cholesterol_Medications.pdf"
+      }
+    ]
+  },
+  {
+    "genericName": "ezetimibe + rosuvastatin",
+    "brandNames": [
+      "Reguchole"
+    ],
+    "category": "Cholesterol combination",
+    "faaStatus": "acceptable",
+    "faaStatusDescription": "Allowed in the FAA MedGuide. Wait 24 hours after the first dose.\n\nBrands: Reguchole [INTL]\nUnderlying condition: Hypercholesterolemia\nFrequency limit: As prescribed\nInitial wait (after first dose): 24 hours\nSubsequent wait (after each dose): None\nDiscontinuation wait (after final dose): None\n\nThe FAA defines allowed as \"acceptable for use while performing flight or safety-related duties, provided the condition is stable/aeromedically acceptable and no adverse side effects are present.\"\n\nMedGuide says \"medications with minimal systemic effects may be shortened.\"\n\nMedGuide adds that \"an extended observation period may be required to verify clinical stability of the condition\" and that it is not \"the sole basis in making aeromedical determinations\".\n\nCholesterol Medications page, updated August 27, 2025:\nInitial wait (after first dose): 48 hours\n\nSource: FAA MedGuide, version 1.0, updated October 27, 2026.\n\nThat is what the FAA publishes, not a determination about you.",
+    "envelope": {
+      "code": "med-ezetimibe-rosuvastatin",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Cholesterol Medications (updated 08/27/2025)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -3050,7 +3086,7 @@
     "envelope": {
       "code": "med-ezetimibe-simvastatin",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Cholesterol Medications (updated 08/27/2025)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -3072,7 +3108,7 @@
     "envelope": {
       "code": "med-famciclovir",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -3088,7 +3124,7 @@
     "envelope": {
       "code": "med-fenoprofen",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -3104,7 +3140,7 @@
     "envelope": {
       "code": "med-ferrous-gluconate",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -3120,7 +3156,7 @@
     "envelope": {
       "code": "med-ferrous-sulfate",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -3136,7 +3172,7 @@
     "envelope": {
       "code": "med-fexofenadine-pseudoephedrine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -3152,7 +3188,7 @@
     "envelope": {
       "code": "med-fezolinetant",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -3168,7 +3204,7 @@
     "envelope": {
       "code": "med-flavocoxid",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -3184,7 +3220,7 @@
     "envelope": {
       "code": "med-flunisolide-nasal",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -3202,7 +3238,7 @@
     "envelope": {
       "code": "med-fluocinolone-topical",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -3218,7 +3254,7 @@
     "envelope": {
       "code": "med-fluorouracil-topical",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -3236,7 +3272,7 @@
     "envelope": {
       "code": "med-flurbiprofen",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -3252,7 +3288,7 @@
     "envelope": {
       "code": "med-fluvastatin",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Cholesterol Medications (updated 08/27/2025)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -3272,7 +3308,7 @@
     "envelope": {
       "code": "med-folic-acid-vitamin-b9",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -3288,7 +3324,7 @@
     "envelope": {
       "code": "med-follitropin-alfa",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -3304,7 +3340,7 @@
     "envelope": {
       "code": "med-follitropin-beta",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -3378,7 +3414,7 @@
     "envelope": {
       "code": "med-ganirelix",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -3395,7 +3431,7 @@
     "envelope": {
       "code": "med-gatifloxacin-ophthalmic",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -3427,7 +3463,7 @@
     "envelope": {
       "code": "med-glucosamine-sulfate",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -3443,7 +3479,7 @@
     "envelope": {
       "code": "med-glycopyrrolate-topical",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -3486,7 +3522,7 @@
     "envelope": {
       "code": "med-guaifenesin",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Over-the-Counter (OTC) Medications Reference Guide, What OTC Medications Can I Take and Still Be Safe to Fly? (updated 08-28-2024)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -3508,7 +3544,7 @@
     "envelope": {
       "code": "med-guaifenesin-phenylephrine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Over-the-Counter (OTC) Medications Reference Guide, What OTC Medications Can I Take and Still Be Safe to Fly? (updated 08-28-2024)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -3532,7 +3568,7 @@
     "envelope": {
       "code": "med-guaifenesin-pseudoephedrine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Over-the-Counter (OTC) Medications Reference Guide, What OTC Medications Can I Take and Still Be Safe to Fly? (updated 08-28-2024)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -3596,7 +3632,7 @@
     "envelope": {
       "code": "med-hepatitis-a-vaccine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Vaccines (updated 12/03/2025)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -3619,7 +3655,7 @@
     "envelope": {
       "code": "med-hepatitis-b-vaccine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Vaccines (updated 12/03/2025)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -3639,7 +3675,7 @@
     "envelope": {
       "code": "med-hexylresorcinol",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -3655,7 +3691,7 @@
     "envelope": {
       "code": "med-hpv-vaccine-human-papillomavirus-9-valent",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Vaccines (updated 12/03/2025)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -3677,7 +3713,7 @@
     "envelope": {
       "code": "med-human-chorionic-gonadotropin-hcg",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Low Testosterone (Low T) Hypogonadism disposition table, All Classes (updated 04/29/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -3737,7 +3773,7 @@
     "envelope": {
       "code": "med-ibandronate",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Osteoporosis Medication (updated 08/26/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -3759,7 +3795,7 @@
     "envelope": {
       "code": "med-icosapent-ethyl",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Cholesterol Medications (updated 08/27/2025)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -3781,7 +3817,7 @@
     "envelope": {
       "code": "med-inclisiran",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -3797,7 +3833,7 @@
     "envelope": {
       "code": "med-indomethacin",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -3848,7 +3884,7 @@
     "envelope": {
       "code": "med-influenza-vaccine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Vaccines (updated 12/03/2025)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -3870,7 +3906,7 @@
     "envelope": {
       "code": "med-ipratropium-nasal",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -3886,7 +3922,7 @@
     "envelope": {
       "code": "med-iron-polysaccharide",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -3918,7 +3954,7 @@
     "envelope": {
       "code": "med-ivermectin-topical",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -3956,7 +3992,7 @@
     "envelope": {
       "code": "med-japanese-encephalitis-vaccine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Vaccines (updated 12/03/2025)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -3978,7 +4014,7 @@
     "envelope": {
       "code": "med-ketoconazole",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -3995,7 +4031,7 @@
     "envelope": {
       "code": "med-ketoprofen",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -4011,7 +4047,7 @@
     "envelope": {
       "code": "med-ketorolac",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners: Migraine Medication (updated 08/26/2026); FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/Migraine_Medication.pdf"
     },
@@ -4036,7 +4072,7 @@
     "envelope": {
       "code": "med-ketorolac-ophthalmic",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Migraine Medication (updated 08/26/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -4059,7 +4095,7 @@
     "envelope": {
       "code": "med-ketotifen",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Allergy - Antihistamine & Immunotherapy Medication (updated 09/30/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -4121,7 +4157,24 @@
     "envelope": {
       "code": "med-levocarnitine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
+      "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
+      "sourceURL": "https://www.faa.gov/ame_guide/medguide"
+    }
+  },
+  {
+    "genericName": "levonorgestrel (oral)",
+    "brandNames": [
+      "Plan B",
+      "Take Action"
+    ],
+    "category": "Emergency contraceptive",
+    "faaStatus": "acceptable",
+    "faaStatusDescription": "Allowed in the FAA MedGuide. Wait 48 hours after the first dose.\n\nBrands: Plan B, Take Action\nUnderlying condition: Emergency contraception\nFrequency limit: Per label directions\nInitial and subsequent wait: 48 hours\nDiscontinuation wait (after final dose): Same as subsequent dose wait time\n\nThe FAA defines allowed as \"acceptable for use while performing flight or safety-related duties, provided the condition is stable/aeromedically acceptable and no adverse side effects are present.\"\n\nMedGuide adds that \"an extended observation period may be required to verify clinical stability of the condition\" and that it is not \"the sole basis in making aeromedical determinations\".\n\nSource: FAA MedGuide, version 1.0, updated October 27, 2026.\n\nThat is what the FAA publishes, not a determination about you.",
+    "envelope": {
+      "code": "med-levonorgestrel-oral",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -4137,7 +4190,7 @@
     "envelope": {
       "code": "med-levonorgestrel-iud",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -4153,7 +4206,7 @@
     "envelope": {
       "code": "med-lidocaine-topical",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Over-the-Counter (OTC) Medications Reference Guide, What OTC Medications Can I Take and Still Be Safe to Fly? (updated 08-28-2024)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -4175,7 +4228,7 @@
     "envelope": {
       "code": "med-lifitegrast-ophthalmic",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -4228,7 +4281,7 @@
     "envelope": {
       "code": "med-lipase",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -4261,7 +4314,7 @@
     "envelope": {
       "code": "med-loratadine-pseudoephedrine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -4277,7 +4330,7 @@
     "envelope": {
       "code": "med-lotilaner-ophthalmic",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -4293,7 +4346,7 @@
     "envelope": {
       "code": "med-lovastatin-niacin",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Cholesterol Medications (updated 08/27/2025)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -4313,7 +4366,23 @@
     "envelope": {
       "code": "med-lutein",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
+      "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
+      "sourceURL": "https://www.faa.gov/ame_guide/medguide"
+    }
+  },
+  {
+    "genericName": "lymecycline",
+    "brandNames": [
+      "Tetralysal"
+    ],
+    "category": "Antibiotic (tetracycline)",
+    "faaStatus": "acceptable",
+    "faaStatusDescription": "Allowed in the FAA MedGuide. Wait 24 hours after the first dose.\n\nBrands: Tetralysal [INTL]\nUnderlying condition: Bacterial infections, Rosacea\nFrequency limit: As prescribed\nInitial wait (after first dose): 24 hours\nSubsequent wait (after each dose): None\nDiscontinuation wait (after final dose): None\n\nThe FAA defines allowed as \"acceptable for use while performing flight or safety-related duties, provided the condition is stable/aeromedically acceptable and no adverse side effects are present.\"\n\nMedGuide says \"medications with minimal systemic effects may be shortened.\"\n\nMedGuide adds that \"an extended observation period may be required to verify clinical stability of the condition\" and that it is not \"the sole basis in making aeromedical determinations\".\n\nSource: FAA MedGuide, version 1.0, updated October 27, 2026.\n\nThat is what the FAA publishes, not a determination about you.",
+    "envelope": {
+      "code": "med-lymecycline",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -4327,7 +4396,7 @@
     "envelope": {
       "code": "med-magnesium",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -4357,7 +4426,7 @@
     "envelope": {
       "code": "med-magnesium-hydroxide",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Over-the-Counter (OTC) Medications Reference Guide, What OTC Medications Can I Take and Still Be Safe to Fly? (updated 08-28-2024)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -4381,7 +4450,7 @@
     "envelope": {
       "code": "med-magnesium-oxide",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -4398,7 +4467,7 @@
     "envelope": {
       "code": "med-mebendazole",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -4414,7 +4483,7 @@
     "envelope": {
       "code": "med-mechlorethamine-topical",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -4430,7 +4499,7 @@
     "envelope": {
       "code": "med-meclofenamate",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -4446,7 +4515,7 @@
     "envelope": {
       "code": "med-mefenamic-acid",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -4481,7 +4550,7 @@
     "envelope": {
       "code": "med-meningococcal-vaccine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Vaccines (updated 12/03/2025)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -4503,7 +4572,7 @@
     "envelope": {
       "code": "med-menotropins",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -4568,7 +4637,7 @@
     "envelope": {
       "code": "med-methenamine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -4607,7 +4676,7 @@
     "envelope": {
       "code": "med-methoxsalen",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -4623,7 +4692,7 @@
     "envelope": {
       "code": "med-methylcellulose",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -4678,7 +4747,7 @@
     "envelope": {
       "code": "med-minocycline",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -4695,7 +4764,7 @@
     "envelope": {
       "code": "med-minoxidil-topical",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -4727,7 +4796,7 @@
     "envelope": {
       "code": "med-mirabegron",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -4765,7 +4834,7 @@
     "envelope": {
       "code": "med-misoprostol",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -4782,7 +4851,7 @@
     "envelope": {
       "code": "med-mmr-vaccine-measles-mumps-rubella",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Vaccines (updated 12/03/2025)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -4804,7 +4873,7 @@
     "envelope": {
       "code": "med-mmrv-vaccine-measles-mumps-rubella-varicella",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Vaccines (updated 12/03/2025)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -4828,7 +4897,7 @@
     "envelope": {
       "code": "med-multivitamin",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -4844,7 +4913,7 @@
     "envelope": {
       "code": "med-nabumetone",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -4878,7 +4947,7 @@
     "envelope": {
       "code": "med-naphazoline-pheniramine-ophthalmic",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Allergy - Antihistamine & Immunotherapy Medication (updated 09/30/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -4900,7 +4969,7 @@
     "envelope": {
       "code": "med-naproxen-esomeprazole",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -4965,7 +5034,7 @@
     "envelope": {
       "code": "med-nepafenac-ophthalmic",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -4981,7 +5050,7 @@
     "envelope": {
       "code": "med-nicotinamide",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -5012,7 +5081,7 @@
     "envelope": {
       "code": "med-nizatidine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Over-the-Counter (OTC) Medications Reference Guide, What OTC Medications Can I Take and Still Be Safe to Fly? (updated 08-28-2024)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -5060,7 +5129,7 @@
     "envelope": {
       "code": "med-nystatin-triamcinolone-topical",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -5076,7 +5145,7 @@
     "envelope": {
       "code": "med-ofloxacin",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -5095,7 +5164,7 @@
     "envelope": {
       "code": "med-olopatadine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Allergy - Antihistamine & Immunotherapy Medication (updated 09/30/2026); FAA Over-the-Counter (OTC) Medications Reference Guide, What OTC Medications Can I Take and Still Be Safe to Fly? (updated 08-28-2024)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -5121,7 +5190,7 @@
     "envelope": {
       "code": "med-olopatadine-mometasone-nasal",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Allergy - Antihistamine & Immunotherapy Medication (updated 09/30/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -5143,7 +5212,7 @@
     "envelope": {
       "code": "med-olsalazine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -5175,7 +5244,7 @@
     "envelope": {
       "code": "med-omega-3-acid-ethyl-esters",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Cholesterol Medications (updated 08/27/2025)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -5197,7 +5266,7 @@
     "envelope": {
       "code": "med-omeprazole-amoxicillin-rifabutin",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -5213,7 +5282,7 @@
     "envelope": {
       "code": "med-omeprazole-sodium-bicarbonate",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -5246,7 +5315,7 @@
     "envelope": {
       "code": "med-ospemifene",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -5262,7 +5331,7 @@
     "envelope": {
       "code": "med-oxaprozin",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -5296,7 +5365,7 @@
     "envelope": {
       "code": "med-oxymetazoline",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Allergy - Antihistamine & Immunotherapy Medication (updated 09/30/2026); FAA Over-the-Counter (OTC) Medications Reference Guide, What OTC Medications Can I Take and Still Be Safe to Fly? (updated 08-28-2024)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -5322,7 +5391,7 @@
     "envelope": {
       "code": "med-oxytocin-nasal",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -5338,7 +5407,7 @@
     "envelope": {
       "code": "med-pamidronate",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -5360,7 +5429,7 @@
     "envelope": {
       "code": "med-pancrelipase",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -5376,7 +5445,7 @@
     "envelope": {
       "code": "med-papain-urea",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -5392,7 +5461,7 @@
     "envelope": {
       "code": "med-penicillin",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -5410,7 +5479,7 @@
     "envelope": {
       "code": "med-perfluorohexyloctane-ophthalmic",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -5427,7 +5496,7 @@
     "envelope": {
       "code": "med-phenazopyridine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Over-the-Counter (OTC) Medications Reference Guide, What OTC Medications Can I Take and Still Be Safe to Fly? (updated 08-28-2024)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -5449,7 +5518,7 @@
     "envelope": {
       "code": "med-phenylephrine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA Over-the-Counter (OTC) Medications Reference Guide, What OTC Medications Can I Take and Still Be Safe to Fly? (updated 08-28-2024); FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/pilots/medical_certification/media/OTCMedicationsforPilots.pdf"
     },
@@ -5472,7 +5541,7 @@
     "envelope": {
       "code": "med-phytonadione",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -5488,7 +5557,7 @@
     "envelope": {
       "code": "med-pilocarpine-oral",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -5510,7 +5579,7 @@
     "envelope": {
       "code": "med-pimecrolimus",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -5526,7 +5595,7 @@
     "envelope": {
       "code": "med-piroxicam",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -5559,7 +5628,7 @@
     "envelope": {
       "code": "med-pneumonia-pneumococcal-vaccine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Vaccines (updated 12/03/2025)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -5581,7 +5650,7 @@
     "envelope": {
       "code": "med-policosanol",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -5597,7 +5666,7 @@
     "envelope": {
       "code": "med-poliovirus-vaccine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Vaccines (updated 12/03/2025)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -5619,7 +5688,7 @@
     "envelope": {
       "code": "med-polyethylene-glycol-3350",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Over-the-Counter (OTC) Medications Reference Guide, What OTC Medications Can I Take and Still Be Safe to Fly? (updated 08-28-2024)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -5664,7 +5733,7 @@
     "envelope": {
       "code": "med-posaconazole",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -5680,7 +5749,7 @@
     "envelope": {
       "code": "med-potassium-chloride",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -5696,7 +5765,7 @@
     "envelope": {
       "code": "med-potassium-citrate",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -5747,7 +5816,7 @@
     "envelope": {
       "code": "med-probenecid",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Gout and Pseudogout, All Classes; CACI - Retained Kidney Stone(s) Worksheet (updated 04/27/2022)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -5769,7 +5838,7 @@
     "envelope": {
       "code": "med-progesterone",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -5806,7 +5875,7 @@
     "envelope": {
       "code": "med-protease",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -5823,7 +5892,7 @@
     "envelope": {
       "code": "med-pyrantel-pamoate",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -5837,7 +5906,7 @@
     "envelope": {
       "code": "med-pyridoxine-vitamin-b6",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -5860,17 +5929,26 @@
   },
   {
     "genericName": "rabies vaccine",
-    "brandNames": [],
+    "brandNames": [
+      "Imovax Rabies",
+      "RabAvert"
+    ],
     "category": "Vaccine",
-    "faaStatus": "conditional",
-    "faaStatusDescription": "FAA Vaccines page: 72-hour post-dose observation.\n\nListed as Rabies with a post-dose observation of 72 hours.\nWith delayed symptoms \"(e.g. headache, fatigue, myalgia, or chills) 14 CFR 61.53 applies\", and the page says \"NO fly, NO safety-related duties (SRD) until symptom-free.\"\n\nSource: FAA Vaccines, updated December 3, 2025.\n\nThat is what the FAA publishes, not a determination about you.",
+    "faaStatus": "acceptable",
+    "faaStatusDescription": "Allowed in the FAA MedGuide. Wait 72 hours after the first dose.\n\nMedGuide lists it as: rabies virus vaccine\n\nBrands: Imovax Rabies, RabAvert\nUnderlying condition: Immunization\nFrequency limit: As prescribed\nInitial and subsequent wait: 72 hours\nDiscontinuation wait (after final dose): Same as subsequent dose wait time\n\nThe FAA defines allowed as \"acceptable for use while performing flight or safety-related duties, provided the condition is stable/aeromedically acceptable and no adverse side effects are present.\"\n\nMedGuide says \"Longer wait times may apply to higher risk medications\".\n\nMedGuide adds that \"an extended observation period may be required to verify clinical stability of the condition\" and that it is not \"the sole basis in making aeromedical determinations\".\n\nOther FAA pages add:\n\nThe FAA's Vaccines page (updated 12/03/2025) lists it with a post-dose observation of \"72 hours\".\n\nThe FAA's Vaccines page (updated 12/03/2025): if \"experiencing delayed symptoms (e.g. headache, fatigue, myalgia, or chills) 14 CFR 61.53 applies\", \"NO fly, NO safety-related duties (SRD) until symptom-free.\"\n\nSource: FAA MedGuide, version 1.0, updated October 27, 2026.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-rabies-vaccine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-10-07T13:54:08Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners: Vaccines (updated 12/03/2025)",
-      "sourceURL": "https://www.faa.gov/ame_guide/media/Vaccines.pdf"
-    }
+      "lastVerified": "2026-12-13T14:21:45Z",
+      "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Vaccines (updated 12/03/2025)",
+      "sourceURL": "https://www.faa.gov/ame_guide/medguide"
+    },
+    "links": [
+      {
+        "title": "FAA Guide for Aviation Medical Examiners: Vaccines (updated 12/03/2025)",
+        "url": "https://www.faa.gov/ame_guide/media/Vaccines.pdf"
+      }
+    ]
   },
   {
     "genericName": "raloxifene",
@@ -5883,7 +5961,7 @@
     "envelope": {
       "code": "med-raloxifene",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Osteoporosis Medication (updated 08/26/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -5905,7 +5983,7 @@
     "envelope": {
       "code": "med-ranitidine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Over-the-Counter (OTC) Medications Reference Guide, What OTC Medications Can I Take and Still Be Safe to Fly? (updated 08-28-2024)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -5944,7 +6022,7 @@
     "envelope": {
       "code": "med-relugolix-estradiol-norethindrone",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -5960,7 +6038,7 @@
     "envelope": {
       "code": "med-remibrutinib",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -6008,7 +6086,7 @@
     "envelope": {
       "code": "med-ribavirin-inhalation",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -6040,7 +6118,7 @@
     "envelope": {
       "code": "med-rimantadine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -6105,7 +6183,7 @@
     "envelope": {
       "code": "med-risedronate",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Osteoporosis Medication (updated 08/26/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -6115,6 +6193,22 @@
         "url": "https://www.faa.gov/ame_guide/media/Osteoporosis_Medication.pdf"
       }
     ]
+  },
+  {
+    "genericName": "ritlecitinib",
+    "brandNames": [
+      "Litfulo"
+    ],
+    "category": "JAK inhibitor (alopecia)",
+    "faaStatus": "acceptable",
+    "faaStatusDescription": "Allowed in the FAA MedGuide. Wait 2 weeks after the first dose.\n\nBrands: Litfulo\nUnderlying condition: Alopecia (Hair loss)\nFrequency limit: As prescribed\nInitial wait (after first dose): 2 weeks\nSubsequent wait (after each dose): None\nDiscontinuation wait (after final dose): None\n\nThe FAA defines allowed as \"acceptable for use while performing flight or safety-related duties, provided the condition is stable/aeromedically acceptable and no adverse side effects are present.\"\n\nMedGuide says \"Longer wait times may apply to higher risk medications\".\n\nMedGuide adds that \"an extended observation period may be required to verify clinical stability of the condition\" and that it is not \"the sole basis in making aeromedical determinations\".\n\nSource: FAA MedGuide, version 1.0, updated October 27, 2026.\n\nThat is what the FAA publishes, not a determination about you.",
+    "envelope": {
+      "code": "med-ritlecitinib",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-13T14:21:45Z",
+      "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
+      "sourceURL": "https://www.faa.gov/ame_guide/medguide"
+    }
   },
   {
     "genericName": "rituximab",
@@ -6149,7 +6243,7 @@
     "envelope": {
       "code": "med-roflumilast-topical",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -6231,7 +6325,7 @@
     "envelope": {
       "code": "med-ruxolitinib-topical",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -6243,11 +6337,11 @@
     ],
     "category": "Enzyme replacement (CSID)",
     "faaStatus": "acceptable",
-    "faaStatusDescription": "Allowed in the FAA MedGuide. Wait 7 days after the first dose.\n\nBrands: Sucraid\nUnderlying condition: Congenital sucrase-isomaltase deficiency (CSID)\nFrequency limit: As prescribed\nInitial wait (after first dose): 7 days\nSubsequent wait (after each dose): None\nDiscontinuation wait (after final dose): None\n\nThe FAA defines allowed as \"acceptable for use while performing flight or safety-related duties, provided the condition is stable/aeromedically acceptable and no adverse side effects are present.\"\n\nMedGuide says \"Longer wait times may apply to higher risk medications\".\n\nMedGuide adds that \"an extended observation period may be required to verify clinical stability of the condition\" and that it is not \"the sole basis in making aeromedical determinations\".\n\nSource: FAA MedGuide, version 1.0, updated October 27, 2026.\n\nThat is what the FAA publishes, not a determination about you.",
+    "faaStatusDescription": "Allowed in the FAA MedGuide. Wait 48 hours after the first dose.\n\nBrands: Sucraid\nUnderlying condition: Congenital sucrase-isomaltase deficiency (CSID)\nFrequency limit: As prescribed\nInitial wait (after first dose): 48 hours\nSubsequent wait (after each dose): None\nDiscontinuation wait (after final dose): None\n\nThe FAA defines allowed as \"acceptable for use while performing flight or safety-related duties, provided the condition is stable/aeromedically acceptable and no adverse side effects are present.\"\n\nMedGuide adds that \"an extended observation period may be required to verify clinical stability of the condition\" and that it is not \"the sole basis in making aeromedical determinations\".\n\nSource: FAA MedGuide, version 1.0, updated October 27, 2026.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-sacrosidase",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -6263,7 +6357,7 @@
     "envelope": {
       "code": "med-salsalate",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -6279,7 +6373,7 @@
     "envelope": {
       "code": "med-same-s-adenosylmethionine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -6295,7 +6389,7 @@
     "envelope": {
       "code": "med-sarecycline",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -6371,7 +6465,7 @@
     "envelope": {
       "code": "med-serum-derived-bovine-immunoglobulin-protein-isolate",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -6382,15 +6476,21 @@
       "Shingrix"
     ],
     "category": "Vaccine",
-    "faaStatus": "conditional",
-    "faaStatusDescription": "FAA Vaccines page: 24-hour post-dose observation.\n\nListed as Shingles with a post-dose observation of 24 hours.\nWith delayed symptoms \"(e.g. headache, fatigue, myalgia, or chills) 14 CFR 61.53 applies\", and the page says \"NO fly, NO safety-related duties (SRD) until symptom-free.\"\n\nSource: FAA Vaccines, updated December 3, 2025.\n\nThat is what the FAA publishes, not a determination about you.",
+    "faaStatus": "acceptable",
+    "faaStatusDescription": "Allowed in the FAA MedGuide. Wait 24 hours after the first dose.\n\nMedGuide lists it as: recombinant zoster (shingles) vaccine\n\nBrands: Shingrix\nUnderlying condition: Immunization\nFrequency limit: As prescribed\nInitial wait (after first dose): 24 hours\nSubsequent wait (after each dose): 24 hours, and warning of prolonged/delayed symptom (to include headache, fatigue, myalgia, or chills) no-fly/SRD until symptom-free.\nDiscontinuation wait (after final dose): Same as subsequent dose wait time\n\nThe FAA defines allowed as \"acceptable for use while performing flight or safety-related duties, provided the condition is stable/aeromedically acceptable and no adverse side effects are present.\"\n\nMedGuide says \"medications with minimal systemic effects may be shortened.\"\n\nMedGuide adds that \"an extended observation period may be required to verify clinical stability of the condition\" and that it is not \"the sole basis in making aeromedical determinations\".\n\nOther FAA pages add:\n\nThe FAA's Vaccines page (updated 12/03/2025) lists it with a post-dose observation of \"24 hours\".\n\nThe FAA's Vaccines page (updated 12/03/2025): if \"experiencing delayed symptoms (e.g. headache, fatigue, myalgia, or chills) 14 CFR 61.53 applies\", \"NO fly, NO safety-related duties (SRD) until symptom-free.\"\n\nSource: FAA MedGuide, version 1.0, updated October 27, 2026.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-shingles-vaccine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-10-07T13:54:08Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners: Vaccines (updated 12/03/2025)",
-      "sourceURL": "https://www.faa.gov/ame_guide/media/Vaccines.pdf"
-    }
+      "lastVerified": "2026-12-13T14:21:45Z",
+      "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Vaccines (updated 12/03/2025)",
+      "sourceURL": "https://www.faa.gov/ame_guide/medguide"
+    },
+    "links": [
+      {
+        "title": "FAA Guide for Aviation Medical Examiners: Vaccines (updated 12/03/2025)",
+        "url": "https://www.faa.gov/ame_guide/media/Vaccines.pdf"
+      }
+    ]
   },
   {
     "genericName": "simethicone",
@@ -6404,7 +6504,7 @@
     "envelope": {
       "code": "med-simethicone",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -6422,7 +6522,7 @@
     "envelope": {
       "code": "med-sodium-chloride-preparations",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -6438,7 +6538,7 @@
     "envelope": {
       "code": "med-sodium-hypochlorite",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -6454,7 +6554,7 @@
     "envelope": {
       "code": "med-sofpironium-topical",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -6501,7 +6601,7 @@
     "envelope": {
       "code": "med-sucralfate",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -6517,7 +6617,7 @@
     "envelope": {
       "code": "med-sulfamethoxazole",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -6533,7 +6633,7 @@
     "envelope": {
       "code": "med-sulindac",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -6549,7 +6649,7 @@
     "envelope": {
       "code": "med-tacrolimus-topical",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -6565,7 +6665,7 @@
     "envelope": {
       "code": "med-tapinarof-topical",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -6579,7 +6679,7 @@
     "envelope": {
       "code": "med-taurine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -6596,7 +6696,7 @@
     "envelope": {
       "code": "med-tazarotene-topical",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -6658,7 +6758,7 @@
     "envelope": {
       "code": "med-thiamine-vitamin-b1",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -6690,7 +6790,7 @@
     "envelope": {
       "code": "med-tinidazole",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -6706,7 +6806,7 @@
     "envelope": {
       "code": "med-tirbanibulin-topical",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -6722,7 +6822,7 @@
     "envelope": {
       "code": "med-tobramycin-ophthalmic",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -6818,7 +6918,7 @@
     "envelope": {
       "code": "med-tolmetin",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -6977,7 +7077,7 @@
     "envelope": {
       "code": "med-celecoxib",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -6993,7 +7093,7 @@
     "envelope": {
       "code": "med-cephalexin",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -7013,7 +7113,7 @@
     "envelope": {
       "code": "med-cetirizine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, Pharmaceuticals: Allergy, Antihistamines and Immunotherapy Medication (updated 09/30/2026); FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/AllergyAntihistamineImmunotherapyMedication.pdf"
     },
@@ -7146,7 +7246,7 @@
     "envelope": {
       "code": "med-clarithromycin",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -7185,7 +7285,7 @@
     "envelope": {
       "code": "med-clindamycin",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -7391,7 +7491,7 @@
     "envelope": {
       "code": "med-diclofenac",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -7518,7 +7618,7 @@
     "envelope": {
       "code": "med-diphenhydramine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, Pharmaceuticals: Allergy, Antihistamines and Immunotherapy Medication (updated 09/30/2026); also listed in the FAA Do Not Issue / Do Not Fly tables (updated 09/30/2026); FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/AllergyAntihistamineImmunotherapyMedication.pdf"
     },
@@ -7578,7 +7678,7 @@
     "envelope": {
       "code": "med-doxycycline",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -7659,7 +7759,7 @@
     "envelope": {
       "code": "med-dutasteride",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -7819,7 +7919,7 @@
     "envelope": {
       "code": "med-estradiol",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners: Pharmaceuticals, Contraceptives and Hormone Replacement Therapy",
       "sourceURL": "https://www.faa.gov/ame_guide/pharm/chrt"
     },
@@ -7883,7 +7983,7 @@
     "envelope": {
       "code": "med-ethinyl-estradiol-norethindrone",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -7901,15 +8001,21 @@
       "Repatha"
     ],
     "category": "PCSK9 inhibitor (cholesterol)",
-    "faaStatusDescription": "ACCEPTABLE on the FAA's cholesterol list, after a 48-hour ground trial. Its Cholesterol Medications page lists \"evolocumab (Repatha)\" under Monoclonal Antibody - PCSK9 Inhibitor. The FAA lists it under \"ACCEPTABLE Cholesterol Medications\", \"(as a single agent or in any combination product)\", and states that \"All drug classes require the minimum standard 48-hour initial ground trial.\"\n\nThat is what the FAA publishes, not a determination about you.",
+    "faaStatusDescription": "Allowed in the FAA MedGuide. Wait 24 hours after the first dose.\n\nBrands: Repatha\nUnderlying condition: Hypercholesterolemia, Hyperlipidemia\nFrequency limit: As prescribed\nInitial wait (after first dose): 24 hours\nSubsequent wait (after each dose): None\nDiscontinuation wait (after final dose): None\n\nThe FAA defines allowed as \"acceptable for use while performing flight or safety-related duties, provided the condition is stable/aeromedically acceptable and no adverse side effects are present.\"\n\nMedGuide says \"medications with minimal systemic effects may be shortened.\"\n\nMedGuide adds that \"an extended observation period may be required to verify clinical stability of the condition\" and that it is not \"the sole basis in making aeromedical determinations\".\n\nCholesterol Medications page, updated August 27, 2025:\nInitial wait (after first dose): 48 hours\n\nSource: FAA MedGuide, version 1.0, updated October 27, 2026.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-evolocumab",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-10-06T17:52:00Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners: Cholesterol Medications (updated 08/27/2025), ACCEPTABLE Cholesterol Medications",
-      "sourceURL": "https://www.faa.gov/ame_guide/media/Cholesterol_Medications.pdf"
+      "lastVerified": "2026-12-13T14:21:45Z",
+      "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Cholesterol Medications (updated 08/27/2025)",
+      "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
-    "faaStatus": "conditional"
+    "faaStatus": "acceptable",
+    "links": [
+      {
+        "title": "FAA Guide for Aviation Medical Examiners: Cholesterol Medications (updated 08/27/2025)",
+        "url": "https://www.faa.gov/ame_guide/media/Cholesterol_Medications.pdf"
+      }
+    ]
   },
   {
     "genericName": "exemestane",
@@ -7938,7 +8044,7 @@
     "envelope": {
       "code": "med-ezetimibe",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -7960,7 +8066,7 @@
     "envelope": {
       "code": "med-famotidine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -8053,7 +8159,7 @@
     "envelope": {
       "code": "med-fenofibrate",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -8075,7 +8181,7 @@
     "envelope": {
       "code": "med-fexofenadine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -8098,7 +8204,7 @@
     "envelope": {
       "code": "med-finasteride",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -8141,7 +8247,7 @@
     "envelope": {
       "code": "med-fluconazole",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -8181,7 +8287,7 @@
     "envelope": {
       "code": "med-fluticasone-inhaled",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners: CACI - Asthma Worksheet (updated 09/24/2025); FAA Over-the-Counter (OTC) Medications Reference Guide (updated 08-28-2024); Allergy - Antihistamine & Immunotherapy Medication (updated 09/30/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/C-CACIAsthma.pdf"
     },
@@ -8293,7 +8399,7 @@
     "envelope": {
       "code": "med-gemfibrozil",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -8419,7 +8525,7 @@
     "envelope": {
       "code": "med-hydrocortisone",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, Do Not Issue table, STEROIDS, HIGH DOSE (greater than 20 mg prednisone or prednisone equivalent per day), read with the CACI Colitis, Eosinophilic Esophagitis and Asthma worksheets and the Adrenal Insufficiency (Addison's Disease) disposition table; FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/DNI_DNF_tables.pdf"
     },
@@ -8443,7 +8549,7 @@
     "envelope": {
       "code": "med-ibuprofen",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -8915,7 +9021,7 @@
     "envelope": {
       "code": "med-loratadine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -9002,7 +9108,7 @@
     "envelope": {
       "code": "med-lovastatin",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -9060,7 +9166,7 @@
     "envelope": {
       "code": "med-meloxicam",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -9078,7 +9184,7 @@
     "envelope": {
       "code": "med-mesalamine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-24T01:45:48Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -9257,7 +9363,7 @@
     "envelope": {
       "code": "med-metronidazole",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -9308,7 +9414,7 @@
     "envelope": {
       "code": "med-mometasone-nasal",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -9381,7 +9487,7 @@
     "envelope": {
       "code": "med-naproxen",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -9435,7 +9541,7 @@
     "envelope": {
       "code": "med-niacin",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -9458,7 +9564,7 @@
     "envelope": {
       "code": "med-nicotine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-21T14:28:21Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -9516,7 +9622,7 @@
     "envelope": {
       "code": "med-nitrofurantoin",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -9617,7 +9723,7 @@
     "envelope": {
       "code": "med-orlistat",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -9642,7 +9748,7 @@
     "envelope": {
       "code": "med-oseltamivir",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -9805,7 +9911,7 @@
     "envelope": {
       "code": "med-pitavastatin",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -9821,7 +9927,7 @@
     "envelope": {
       "code": "med-pravastatin",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -9934,7 +10040,7 @@
     "envelope": {
       "code": "med-pseudoephedrine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -10065,7 +10171,7 @@
     "envelope": {
       "code": "med-rosuvastatin",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -10182,7 +10288,7 @@
     "envelope": {
       "code": "med-simvastatin",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -10273,7 +10379,7 @@
     "envelope": {
       "code": "med-sulfamethoxazole-trimethoprim",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -10356,7 +10462,7 @@
     "envelope": {
       "code": "med-tamsulosin",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -10425,7 +10531,7 @@
     "envelope": {
       "code": "med-terbinafine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -10442,7 +10548,7 @@
     "envelope": {
       "code": "med-testosterone",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners: Low Testosterone (Low T) Hypogonadism disposition table, All Classes (updated 04/29/2026); CACI - Low Testosterone (Low T) Hypogonadism Worksheet (updated 04/29/2026); Hormone Replacement Therapy (HRT) - Female disposition table, All Classes (updated 04/29/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/Low_T-Hypogonadism_Dispo.pdf"
     },
@@ -10641,7 +10747,7 @@
     "envelope": {
       "code": "med-tretinoin-topical",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -10657,7 +10763,7 @@
     "envelope": {
       "code": "med-triamcinolone",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Over-the-Counter (OTC) Medications Reference Guide, What OTC Medications Can I Take and Still Be Safe to Fly? (updated 08-28-2024); FAA Guide for Aviation Medical Examiners: Allergy - Antihistamine & Immunotherapy Medication (updated 09/30/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -10730,7 +10836,7 @@
     "envelope": {
       "code": "med-trifarotene-topical",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -10746,7 +10852,23 @@
     "envelope": {
       "code": "med-trimethoprim",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
+      "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
+      "sourceURL": "https://www.faa.gov/ame_guide/medguide"
+    }
+  },
+  {
+    "genericName": "trimethoprim + polymyxin B",
+    "brandNames": [
+      "Polytrim"
+    ],
+    "category": "Antibiotic eye drop",
+    "faaStatus": "acceptable",
+    "faaStatusDescription": "Allowed in the FAA MedGuide. Wait 24 hours after the first dose.\n\nBrands: Polytrim [INTL]\nUnderlying condition: Bacterial infections\nFrequency limit: As prescribed\nInitial wait (after first dose): 24 hours\nSubsequent wait (after each dose): None\nDiscontinuation wait (after final dose): None\n\nThe FAA defines allowed as \"acceptable for use while performing flight or safety-related duties, provided the condition is stable/aeromedically acceptable and no adverse side effects are present.\"\n\nMedGuide says \"medications with minimal systemic effects may be shortened.\"\n\nMedGuide adds that \"an extended observation period may be required to verify clinical stability of the condition\" and that it is not \"the sole basis in making aeromedical determinations\".\n\nSource: FAA MedGuide, version 1.0, updated October 27, 2026.\n\nThat is what the FAA publishes, not a determination about you.",
+    "envelope": {
+      "code": "med-trimethoprim-polymyxin-b",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -10762,7 +10884,7 @@
     "envelope": {
       "code": "med-tyloxapol-inhalation",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -10779,7 +10901,7 @@
     "envelope": {
       "code": "med-typhoid-vaccine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Vaccines (updated 12/03/2025)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -10812,6 +10934,22 @@
       }
     ],
     "treatedConditionNote": "The migraine condition itself is the FAA's primary interest."
+  },
+  {
+    "genericName": "ulipristal",
+    "brandNames": [
+      "Ella"
+    ],
+    "category": "Emergency contraceptive",
+    "faaStatus": "acceptable",
+    "faaStatusDescription": "Allowed in the FAA MedGuide. Wait 48 hours after the first dose.\n\nBrands: Ella\nUnderlying condition: Emergency contraception\nFrequency limit: As prescribed\nInitial and subsequent wait: 48 hours\nDiscontinuation wait (after final dose): Same as subsequent dose wait time\n\nThe FAA defines allowed as \"acceptable for use while performing flight or safety-related duties, provided the condition is stable/aeromedically acceptable and no adverse side effects are present.\"\n\nMedGuide adds that \"an extended observation period may be required to verify clinical stability of the condition\" and that it is not \"the sole basis in making aeromedical determinations\".\n\nSource: FAA MedGuide, version 1.0, updated October 27, 2026.\n\nThat is what the FAA publishes, not a determination about you.",
+    "envelope": {
+      "code": "med-ulipristal",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-13T14:21:45Z",
+      "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
+      "sourceURL": "https://www.faa.gov/ame_guide/medguide"
+    }
   },
   {
     "genericName": "upadacitinib",
@@ -10850,7 +10988,7 @@
     "envelope": {
       "code": "med-ursodiol",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -10891,7 +11029,7 @@
     "envelope": {
       "code": "med-valacyclovir",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -10960,7 +11098,7 @@
     "envelope": {
       "code": "med-vancomycin-oral",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -10975,7 +11113,7 @@
     "envelope": {
       "code": "med-varenicline",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-21T14:28:21Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, Smoking Cessation Medications (updated 11/18/2026): ACCEPTABLE Smoking Cessation Medications table, varenicline (oral) (Chantix) row, for the acceptable listing, the 1 week initial observation (ground trial), the None subsequent dose wait time and the Item 60 annotation; Section V Pharmaceutical Considerations for the standard treatment statement; DO NOT ISSUE (DNI) Medications table (updated 09/30/2026) for the note that smoking cessation aid varenicline (Chantix) is allowed",
       "sourceURL": "https://www.faa.gov/ame_guide/media/Smoking_Cessation_Medications.pdf"
     },
@@ -11000,7 +11138,7 @@
     "envelope": {
       "code": "med-varenicline-nasal",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -11090,7 +11228,7 @@
     "envelope": {
       "code": "med-vibegron",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -11121,7 +11259,7 @@
     "envelope": {
       "code": "med-vitamin-c",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -11137,7 +11275,7 @@
     "envelope": {
       "code": "med-vonoprazan",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -11190,7 +11328,7 @@
     "envelope": {
       "code": "med-yellow-fever-vaccine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Vaccines (updated 12/03/2025)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -11230,7 +11368,7 @@
     "envelope": {
       "code": "med-zanamivir",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -11261,7 +11399,7 @@
     "envelope": {
       "code": "med-zeaxanthin",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }
@@ -11275,7 +11413,7 @@
     "envelope": {
       "code": "med-zinc",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-13T14:21:45Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     }

@@ -340,7 +340,8 @@ def head_block(crumb_html, h1, sub=None, extra="", tail=""):
 APP_LINES = {
     "med": "Pilot Medical Guardian keeps this same FAA medication reference in the app, next to your own medication list.",
     # 4E (Ryan 11/30, approvals wave 2): the MedGuide table page only. "This same reference" could read as the whole
-    # table there, and one row (gatifloxacin, Litfulo) is in no app entry.
+    # table there, and one row (gatifloxacin, Litfulo) was in no app entry. (12/13: the FAA relabeled that row ritlecitinib,
+    # and it has an entry now; the approved line is unchanged, a claim change needs Ryan's read.)
     "medguide": "Pilot Medical Guardian keeps FAA medication references in the app, next to your own medication list.",
     "cond": "Pilot Medical Guardian keeps your records and your medical certificate dates organized, so you walk into every exam ready. Special Issuance tracking is part of Guardian Pro.",
     "ame": "Pilot Medical Guardian keeps your records, your medications, and your Item 18 answers organized before you sit down with your AME.",
@@ -1123,7 +1124,9 @@ def cond_page(cp):
 # show the MedGuide rows as a table, word for word). The FAA MedGuide (faa.gov/ame_guide/medguide) is a Tableau viewer
 # that search engines cannot read row by row, and curl gets 403 from it, so the rows come from the pinned capture the
 # fidelity checks already read (.fidelity-pinned/faa-medguide-v1.json). Method and history: docs repo
-# content/audit/2026-10-05-medguide/README.md and FAA_CHANGE_LOG_2026.md sections 9 and 14. Nothing is fetched here.
+# content/audit/2026-10-05-medguide/README.md and FAA_CHANGE_LOG_2026.md sections 9 and 14; the capture method that
+# works today (column "Link", decode by paneIndices/columnIndices, not by position) is in
+# content/audit/2026-12-13-medguide/README.md and section 20. Nothing is fetched here.
 # The FAA's Use column is left off (the plan: no colors or badges), so the build FAILS CLOSED: any row that is not
 # Use = ALLOW for User = Pilot stops it. MedGuide 1.0 lists allowed medications only and the FAA says later versions
 # add conditional and unacceptable ones, which must never land in this table looking like the rest (critic's gap).
@@ -1145,16 +1148,21 @@ MG_URL = "https://www.faa.gov/ame_guide/medguide"
 MG_PATH = "/faa-medications/medguide.html"
 MG_CT = "seo-med"   # pooled with the medication pages (the plan: no new App Store tags); --check refuses any other ct
 # The dates the page shows. When the FAA's MedGuide date changes: re-read the table in a browser session Ryan approves
-# (README method), replace the pinned file if any row changed, add the re-read to its "reverified" note, record
-# MG_USE_SEEN, advance source-dates.json, then update these together. The build stops while they disagree with the
+# (12/13 README method), replace the pinned file if any row changed, add the re-read to its "reverified" note, record
+# MG_USE_SEEN, advance source-dates.json, then update these together. The rows can also change under an UNCHANGED
+# date (12/13: 11 new, 2 changed, page still 10/27), and nothing watches the rows themselves (FAA_CHANGE_LOG_2026.md
+# section 20). The build stops while they disagree with the
 # pinned file, or with the registry by a missing, malformed, future or older date. A newer FAA date there (the
 # digest's, committed before the re-read) puts the page in Re-check pending instead (mg_reg_findings).
 MG_VERSION = "1.0"                                           # the FAA page: "This is version 1.0 of the MedGuide."
 MG_FAA_DATE = "2026-10-27"
-MG_FAA_DATE_TEXT = "Last updated: Tuesday, October 27, 2026"  # the FAA page's own date line (curl, 2026-11-29)
-MG_CAPTURED = "2026-10-05"       # rows read from the FAA's viewer (README, "TABLE CAPTURED 2026-10-05"; content 91f1f71)
-MG_ROWS_CHECKED = "2026-11-02"   # every row re-read against the 10/27 page, byte-identical (content b4a596b)
-MG_ROWS_SHA = "f1db2fdf66a8d15c8b2686f039eb13a719931a55c04d36ecc09c9cab1ae3ab3e"   # mg_sha() of those rows
+MG_FAA_DATE_TEXT = "Last updated: Tuesday, October 27, 2026"  # the FAA page's own date line (curl, 2026-11-29; again 2026-12-13)
+MG_CAPTURED = "2026-12-13"       # rows read from the FAA's viewer: the pinned rows are the 12/13 capture (docs repo
+                                 # content/audit/2026-12-13-medguide/README.md; 299 of its 312 rows byte-identical to the
+                                 # first capture, "TABLE CAPTURED 2026-10-05", content 91f1f71)
+MG_ROWS_CHECKED = "2026-12-13"   # every row re-read against the 10/27 page: 312 Pilot rows, the pinned file replaced with
+                                 # them (11 new, 2 changed; the 11/02 re-read, content b4a596b, found the 301 byte-identical)
+MG_ROWS_SHA = "f945862a54866f50e9664ef98c7890993671b45a8c8f4459f20e4e1fb7c682ad"   # mg_sha() of those rows
 MG_CHANGED = "2026-11-30"        # this page's own wording last changed (sitemap lastmod floor)
 MG_ALLOW = ("\U0001F7E2", "ALLOW")   # the green dot is what the FAA's viewer returned for every row of the Use = ALLOW capture
 # Why "All N rows ... for pilots" is true although the capture is filtered to Use = ALLOW: the FAA's own word that this
@@ -1171,9 +1179,10 @@ MG_ALLOW = ("\U0001F7E2", "ALLOW")   # the green dot is what the FAA's viewer re
 MG_USE_NOTE = ("NOTE: This version of the guide only shows those medications that are allowed. Subsequent versions of "
                "this tool will also show conditional and unacceptable medications.")
 MG_USE_SEEN = {
-    "viewer": ("2026-10-25", ("ALLOW",)),   # docs FAA_CHANGE_LOG_2026.md section 9: "Use Status still only ALLOW"
-    "page": ("2026-11-29", "NOTE: This version of the guide only shows those medications that are allowed. Subsequent "
-                           "versions of this tool will also show conditional and unacceptable medications."),   # curl, page dated 10/27
+    "viewer": ("2026-12-13", ("ALLOW",)),   # built-in browser 12/13: the Use Status filter offered only "(All)" and the
+                                            # green dot (ALLOW's alias, MG_ALLOW); 10/25 likewise (FAA_CHANGE_LOG_2026.md section 9)
+    "page": ("2026-12-13", "NOTE: This version of the guide only shows those medications that are allowed. Subsequent "
+                           "versions of this tool will also show conditional and unacceptable medications."),   # curl 12/13, page dated 10/27
 }
 MG_USE_UNRECORDED = "2026-11-02"   # the one re-read that did not record the viewer's Use choices (content b4a596b); the
                                    # 10/25 re-check before it did, and the FAA's 10/27 NOTE covers its version. Not reusable.
@@ -1186,7 +1195,8 @@ MG_WAIT_LABELS = ("Initial:", "Initial/Subsequent:", "Subsequent:", "Discontinua
 MG_NAME = "FAA MedGuide table"
 MG_TITLE = "FAA MedGuide Medication List for Pilots, With Wait Times"
 # "All {n}" is tied to my last check (reviewer 11/30): the page keeps its rows until a re-read, so a present-tense
-# "shows" could go false the day the FAA adds rows. The link sentence is gone: it was untrue for 2 rows (Flonase, Litfulo).
+# "shows" could go false the day the FAA adds rows (it did: 11 rows on 12/13). The link sentence is gone: it was untrue
+# for 2 rows on 11/30 (Flonase, Litfulo); after 12/13 (Litfulo now ritlecitinib, with an entry) see the build log's "no link".
 # MG_LEAD_ALL and MG_DESC are the rows' completeness claim. While mg_recheck() finds an FAA change they are not shown:
 # MG_RECHECK (after a bold "Re-check pending.", the condition pages' re-check line worded for this page) and
 # MG_DESC_RECHECK take their place. "Linked below" is the trust line under the lead, which links the FAA MedGuide.
@@ -1255,7 +1265,7 @@ def mg_cells(r):
     c, f = re.fullmatch(r"\n([^\n]+)", r["cond"]), re.fullmatch(r"\n([^\n]+)", r["freq"])
     if not c or not f:
         raise ValueError("the condition or frequency cell is not one line")
-    lines, prev = [l.strip() for l in r["wait"].split("\n") if l.strip()], "start"
+    lines, prev, last = [l.strip() for l in r["wait"].split("\n") if l.strip()], "start", ""
     for l in lines:
         if l in MG_WAIT_LABELS:
             if prev == "label":
@@ -1269,8 +1279,14 @@ def mg_cells(r):
             if prev != "value":
                 raise ValueError("a divider line does not follow a value")
             prev = "sep"
+        elif prev == "value" and last.endswith(", and") and not l.startswith("-"):
+            # 12/13: the FAA's new vaccine rows run one value onto a second line after its own ", and" ("- 24 hours,
+            # and" / "warning of prolonged/delayed symptom ... until symptom-free."). Only that shape: any other free
+            # line ("Note: see AME", mg_controls) is still a new layout and stops the build. Shown line for line.
+            prev = "value"
         else:
             raise ValueError(f"wait line {l!r} is not a label, a '- ' value or one of the two divider lines")
+        last = l
     if prev != "value":
         raise ValueError("the wait cell does not end with a value")
     return m.group(1).strip(), m.group(2).strip(), c.group(1).strip(), f.group(1).strip(), lines
@@ -1419,7 +1435,8 @@ def mg_warn(recheck, n, step):
     say = (f"The MedGuide page is built with the Re-check pending line in place of its 'All {n} rows' claim (lead and "
            "description); the rows and every other check are unchanged. This does not stop the build, --check or the Pages "
            "deploy, and nothing clears it on its own. Next: the table is re-read (docs repo "
-           "content/audit/2026-10-05-medguide/README.md), then the pinned file, MG_* and MG_USE_SEEN are updated together. "
+           "content/audit/2026-12-13-medguide/README.md, 'Capture method (works 12/13)'), then the pinned file, MG_* and "
+           "MG_USE_SEEN are updated together. "
            "A Use choice other than ALLOW or a new NOTE needs Ryan's ruling on what the page shows first.")
     # No ':' or ',' in the title: GitHub reads them as workflow-command syntax there.
     print(f"::warning title=MedGuide table Re-check pending::{'; '.join(recheck)}. {say}", flush=True)
@@ -1442,7 +1459,8 @@ def mg_load():
                  "\nThis page shows the FAA's Pilot rows with Use = ALLOW only, word for word, with the dates in MG_* "
                  "(scripts/gen_faa_pages.py). A row of another kind needs Ryan's ruling on what the page shows "
                  "before it can be built. New rows or new dates: re-read the table (docs repo "
-                 "content/audit/2026-10-05-medguide/README.md), record what the FAA showed about Use that day "
+                 "content/audit/2026-12-13-medguide/README.md, 'Capture method (works 12/13)'), record what the FAA "
+                 "showed about Use that day "
                  "(MG_USE_SEEN), then update the pinned file, source-dates.json and MG_* together. (A recorded FAA change "
                  "alone never stops this: a Use choice other than ALLOW, a new NOTE or a newer FAA date in "
                  "source-dates.json puts the page in Re-check pending instead.)"
@@ -1484,7 +1502,7 @@ def mg_entry_block(x):
                 out.append(MG_ENTRY_WAIT[lab] + " ".join(vals))
             lab, vals = l, []
         else:
-            vals.append(l[2:].strip())
+            vals.append(l[2:].strip() if l.startswith("- ") else l)   # a continuation line (mg_cells) is kept whole
     return out + [MG_ENTRY_WAIT[lab] + " ".join(vals)]
 
 def mg_block_at(m, block):

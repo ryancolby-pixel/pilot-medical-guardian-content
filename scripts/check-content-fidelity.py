@@ -210,9 +210,12 @@ def _blob(url: str, cache: Path) -> Path | None:
 # carries only the intro and definitions. The pilot table was read in a browser on 2026-10-05
 # (301 rows, `.fidelity-pinned/faa-medguide-v1.json`; method in the docs repo
 # `content/audit/2026-10-05-medguide/README.md`) and is appended to the live page text here.
+# Re-pinned 2026-12-13: 312 rows, the FAA's table changed under an unchanged page date
+# (docs repo `content/audit/2026-12-13-medguide/`, whose README has the capture method that works now).
 # ⚠️ THIS CHECKS QUOTES AGAINST OUR COPY, NOT THE LIVE TABLE. When the page's "Last updated"
 # moves, re-capture the table and replace the file, or a changed FAA row passes against a
-# stale one. The HTML half is still fetched live, so the intro and definitions stay honest.
+# stale one. A moved date is not the only sign: on 12/13 the rows changed under an unchanged
+# date, and nothing watches the rows themselves (FAA_CHANGE_LOG_2026.md section 20). The HTML half is still fetched live, so the intro and definitions stay honest.
 PINNED = {"https://www.faa.gov/ame_guide/medguide": ROOT / ".fidelity-pinned" / "faa-medguide-v1.json"}
 
 

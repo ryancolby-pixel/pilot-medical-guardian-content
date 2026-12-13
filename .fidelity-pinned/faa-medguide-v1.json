@@ -3,198 +3,8 @@
  "tableau": "https://explore.dot.gov/t/FAA/views/AAM_MedGuide/MedGuideMain",
  "user": "Pilot",
  "useStatus": "ALLOW",
- "pageLastUpdated": "2026-10-01", "reverified": "2026-11-02: page now Last updated 2026-10-27, still version 1.0; same 771 dropdown names; all 301 Pilot rows (drugs, condition, frequency, wait times, use) byte-identical to this capture",
+ "pageLastUpdated": "2026-10-01", "reverified": "2026-11-02: page now Last updated 2026-10-27, still version 1.0; same 771 dropdown names; all 301 Pilot rows (drugs, condition, frequency, wait times, use) byte-identical to this capture. 2026-12-13: page still Last updated 2026-10-27, version 1.0; 798 dropdown names (771 before, all still present); 312 Pilot rows: 299 byte-identical, 2 changed (sacrosidase Initial 7 days -> 48 hours; the gatifloxacin (ophthalmic) | Litfulo row now ritlecitinib | Litfulo), 11 new; rows replaced with the 12/13 capture (docs repo content/audit/2026-12-13-medguide/)",
  "rows": [
-  {
-   "drugs": "\nGeneric:\nInfluenza vaccine\n\nBrand Name:\nAfluria; Fluad; Fluad; Fluarix; Flucelvax; FluLaval Quadrivalent; Fluzone",
-   "cond": "\nImmunization",
-   "freq": "\nAs prescribed",
-   "wait": "\nInitial/Subsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "https://www.faa.gov/ame_guide/media/Vaccines.pdf",
-   "link2": "%null%",
-   "body": "VACCINES"
-  },
-  {
-   "drugs": "\nGeneric:\nSAMe; s-adenosylmethionine; ademetionine\n\nBrand Name:\nHeptral [INTL]",
-   "cond": "\nLiver disorders; Osteoarthritis",
-   "freq": "\nPer label directions",
-   "wait": "\nInitial:\n- 48 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "%null%",
-   "link2": "%null%",
-   "body": "GASTROINTESTINAL (GI); MUSCULOSKELETAL & RHEUMATOLOGY; MISCELLANEOUS THERAPEUTIC AGENTS"
-  },
-  {
-   "drugs": "\nGeneric:\nacetaminophen + aspirin + caffeine\n\nBrand Name:\nExcedrin",
-   "cond": "\nPain management; Migraine treatment",
-   "freq": "\nPer label directions",
-   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "https://www.faa.gov/ame_guide/media/Migraine_Medication.pdf",
-   "link2": "%null%",
-   "body": "MUSCULOSKELETAL & RHEUMATOLOGY"
-  },
-  {
-   "drugs": "\nGeneric:\nacetaminophen; paracetamol\n\nBrand Name:\nTylenol; Panadol",
-   "cond": "\nPain management; Fever",
-   "freq": "\nPer label directions",
-   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "%null%",
-   "link2": "%null%",
-   "body": "MUSCULOSKELETAL & RHEUMATOLOGY"
-  },
-  {
-   "drugs": "\nGeneric:\nacoltremon (ophthalmic)\n\nBrand Name:\nTryptyr",
-   "cond": "\nDry eye disease",
-   "freq": "\nAs prescribed",
-   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "%null%",
-   "link2": "%null%",
-   "body": "OPHTHALMOLOGY (EYES)"
-  },
-  {
-   "drugs": "\nGeneric:\nacyclovir\n\nBrand Name:\nZovirax",
-   "cond": "\nHerpes; Herpes zoster; Varicella; Viral infection",
-   "freq": "\nAs prescribed",
-   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "%null%",
-   "link2": "%null%",
-   "body": "INFECTIOUS DISEASE (ID)"
-  },
-  {
-   "drugs": "\nGeneric:\nadapalene (topical)\n\nBrand Name:\nDifferin",
-   "cond": "\nAcne",
-   "freq": "\nAs prescribed",
-   "wait": "\nInitial/Subsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "%null%",
-   "link2": "%null%",
-   "body": "DERMATOLOGY"
-  },
-  {
-   "drugs": "\nGeneric:\naspirin; acetylsalicylic acid\n\nBrand Name:\nAscriptin; Ecotrin; Entrophen; Primaspan [INTL]",
-   "cond": "\nArthritis; Pain management; Stroke",
-   "freq": "\nPer label directions",
-   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "%null%",
-   "link2": "%null%",
-   "body": "HEMATOLOGY & ONCOLOGY; MUSCULOSKELETAL & RHEUMATOLOGY"
-  },
-  {
-   "drugs": "\nGeneric:\ndapsone (topical)\n\nBrand Name:\nAczone",
-   "cond": "\nAcne",
-   "freq": "\nAs prescribed",
-   "wait": "\nInitial/Subsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "%null%",
-   "link2": "%null%",
-   "body": "DERMATOLOGY; INFECTIOUS DISEASE (ID)"
-  },
-  {
-   "drugs": "\nGeneric:\ndiphtheria + tetanus + pertussis vaccine; DTaP\n\nBrand Name:\nAdacel; Boostrix; Daptacel",
-   "cond": "\nImmunization",
-   "freq": "\nAs prescribed",
-   "wait": "\nInitial/Subsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "https://www.faa.gov/ame_guide/media/Vaccines.pdf",
-   "link2": "%null%",
-   "body": "VACCINES"
-  },
-  {
-   "drugs": "\nGeneric:\ndocosanol (topical)\n\nBrand Name:\nAbreva",
-   "cond": "\nHerpes; Viral infection",
-   "freq": "\nPer label directions",
-   "wait": "\nInitial/Subsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "%null%",
-   "link2": "%null%",
-   "body": "INFECTIOUS DISEASE (ID)"
-  },
-  {
-   "drugs": "\nGeneric:\nestradiol + norethindrone\n\nBrand Name:\nActivella",
-   "cond": "\nMenopause",
-   "freq": "\nAs prescribed",
-   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "%null%",
-   "link2": "%null%",
-   "body": "ENDOCRINOLOGY; REPRODUCTIVE"
-  },
-  {
-   "drugs": "\nGeneric:\nibuprofen\n\nBrand Name:\nAdvil; Motrin",
-   "cond": "\nMigraine treatment; Osteoarthritis; Pain management; Rheumatoid arthritis (RA)",
-   "freq": "\nPer label directions",
-   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "https://www.faa.gov/ame_guide/media/Migraine_Medication.pdf",
-   "link2": "%null%",
-   "body": "MUSCULOSKELETAL & RHEUMATOLOGY"
-  },
-  {
-   "drugs": "\nGeneric:\nketorolac (ophthalmic)\n\nBrand Name:\nAcular; Acuvail; Apsolox [INTL]",
-   "cond": "\nAllergic conjunctivitis; Postoperative surgery",
-   "freq": "\nAs prescribed",
-   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- Do not fly or perform SRD while experiencing blurry vision or pain.\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "%null%",
-   "link2": "%null%",
-   "body": "OPHTHALMOLOGY (EYES)"
-  },
-  {
-   "drugs": "\nGeneric:\nlovastatin + niacin\n\nBrand Name:\nAdvicor",
-   "cond": "\nHypercholesterolemia; Hyperlipidemia",
-   "freq": "\nAs prescribed",
-   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "%null%",
-   "link2": "%null%",
-   "body": "CARDIOLOGY (CV)"
-  },
-  {
-   "drugs": "\nGeneric:\noxymetazoline (nasal)\n\nBrand Name:\nAfrin; Dristan Spray",
-   "cond": "\nAllergic rhinitis",
-   "freq": "\nPer label directions or as prescribed",
-   "wait": "\nInitial/Subsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "%null%",
-   "link2": "%null%",
-   "body": "ENT AGENTS (EAR, NOSE AND THROAT)"
-  },
-  {
-   "drugs": "\nGeneric:\npapain + urea\n\nBrand Name:\nAccuzyme",
-   "cond": "\nNecrotic tissue debridement; Proteolytic needs",
-   "freq": "\nPer label directions",
-   "wait": "\nInitial/Subsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "%null%",
-   "link2": "%null%",
-   "body": "DERMATOLOGY"
-  },
-  {
-   "drugs": "\nGeneric:\nrisedronate\n\nBrand Name:\nActonel",
-   "cond": "\nOsteoporosis",
-   "freq": "\nAs prescribed",
-   "wait": "\nInitial:\n- 48 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "%null%",
-   "link2": "%null%",
-   "body": "MUSCULOSKELETAL & RHEUMATOLOGY"
-  },
-  {
-   "drugs": "\nGeneric:\nursodiol\n\nBrand Name:\nActigall",
-   "cond": "\nGallstone dissolution",
-   "freq": "\nAs prescribed",
-   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "%null%",
-   "link2": "%null%",
-   "body": "GASTROINTESTINAL (GI)"
-  },
   {
    "drugs": "\nGeneric:\nalcaftadine (ophthalmic)\n\nBrand Name:\nLastacaft",
    "cond": "\nAllergic conjunctivitis",
@@ -224,6 +34,16 @@
    "link": "%null%",
    "link2": "%null%",
    "body": "GENITOURINARY (GU)"
+  },
+  {
+   "drugs": "\nGeneric:\nalirocumab\n\nBrand Name:\nPraluent",
+   "cond": "\nHypercholesterolemia; Hyperlipidemia",
+   "freq": "\nAs prescribed",
+   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "CARDIOLOGY (CV)"
   },
   {
    "drugs": "\nGeneric:\nallopurinol\n\nBrand Name:\nAloprim; Zyloprim",
@@ -476,6 +296,16 @@
    "body": "ENDOCRINOLOGY; REPRODUCTIVE"
   },
   {
+   "drugs": "\nGeneric:\nketorolac (ophthalmic)\n\nBrand Name:\nAcular; Acuvail; Apsolox [INTL]",
+   "cond": "\nAllergic conjunctivitis; Postoperative surgery",
+   "freq": "\nAs prescribed",
+   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- Do not fly or perform SRD while experiencing blurry vision or pain.\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "OPHTHALMOLOGY (EYES)"
+  },
+  {
    "drugs": "\nGeneric:\nmesalamine\n\nBrand Name:\nAsacol; Apriso; Delzicol; Lialda; Pentasa; Canasa; Rowasa",
    "cond": "\nUlcerative Colitis (UC)",
    "freq": "\nAs prescribed",
@@ -526,16 +356,6 @@
    "body": "ENDOCRINOLOGY"
   },
   {
-   "drugs": "\nGeneric:\ntriamcinolone (topical)\n\nBrand Name:\nOralone; Triderm; Aristocort A [INTL]; Kenacort [INTL]",
-   "cond": "\nDermatitis (Allergic/Atopic)",
-   "freq": "\nAs prescribed",
-   "wait": "\nInitial/Subsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "%null%",
-   "link2": "%null%",
-   "body": "DERMATOLOGY"
-  },
-  {
    "drugs": "\nGeneric:\nartificial tears; carboxymethylcellulose; propylene glycol; tetrahydrozoline (ophthalmic)\n\nBrand Name:\nLubriTears; Refresh; Rohto; Systane; Visine AC [OTC]",
    "cond": "\nEye redness",
    "freq": "\nPer label directions",
@@ -554,6 +374,16 @@
    "link": "%null%",
    "link2": "%null%",
    "body": "ENDOCRINOLOGY"
+  },
+  {
+   "drugs": "\nGeneric:\naspirin; acetylsalicylic acid\n\nBrand Name:\nAscriptin; Ecotrin; Entrophen; Primaspan [INTL]",
+   "cond": "\nArthritis; Pain management; Stroke",
+   "freq": "\nPer label directions",
+   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "HEMATOLOGY & ONCOLOGY; MUSCULOSKELETAL & RHEUMATOLOGY"
   },
   {
    "drugs": "\nGeneric:\natorvastatin\n\nBrand Name:\nLipitor; Litorva [INTL]; Sortis [INTL]",
@@ -666,6 +496,16 @@
    "body": "DERMATOLOGY"
   },
   {
+   "drugs": "\nGeneric:\ntriamcinolone (topical)\n\nBrand Name:\nOralone; Triderm; Aristocort A [INTL]; Kenacort [INTL]",
+   "cond": "\nDermatitis (Allergic/Atopic)",
+   "freq": "\nAs prescribed",
+   "wait": "\nInitial/Subsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "DERMATOLOGY"
+  },
+  {
    "drugs": "\nGeneric:\nazithromycin\n\nBrand Name:\nZithromax",
    "cond": "\nBacterial infections",
    "freq": "\nAs prescribed",
@@ -764,16 +604,6 @@
    "link": "%null%",
    "link2": "%null%",
    "body": "CARDIOLOGY (CV)"
-  },
-  {
-   "drugs": "\nGeneric:\nclarithromycin\n\nBrand Name:\nBiaxin; Iset [INTL]",
-   "cond": "\nBacterial infections",
-   "freq": "\nAs prescribed",
-   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "%null%",
-   "link2": "%null%",
-   "body": "INFECTIOUS DISEASE (ID)"
   },
   {
    "drugs": "\nGeneric:\ndiphenhydramine (topical)\n\nBrand Name:\nBanophen; Itch Relief",
@@ -896,6 +726,16 @@
    "body": "DERMATOLOGY; VITAMINS"
   },
   {
+   "drugs": "\nGeneric:\nclarithromycin\n\nBrand Name:\nBiaxin; Iset [INTL]",
+   "cond": "\nBacterial infections",
+   "freq": "\nAs prescribed",
+   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "INFECTIOUS DISEASE (ID)"
+  },
+  {
    "drugs": "\nGeneric:\ndiclofenac (oral)\n\nBrand Name:\nCambia; Lofena; Zipsor; Zorvolex; Cataflam [INTL]",
    "cond": "\nOsteoarthritis; Pain management; Rheumatoid arthritis (RA)",
    "freq": "\nAs prescribed",
@@ -906,6 +746,16 @@
    "body": "MUSCULOSKELETAL & RHEUMATOLOGY"
   },
   {
+   "drugs": "\nGeneric:\ndiphtheria + tetanus + pertussis vaccine; DTaP\n\nBrand Name:\nAdacel; Boostrix; Daptacel",
+   "cond": "\nImmunization",
+   "freq": "\nAs prescribed",
+   "wait": "\nInitial/Subsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "https://www.faa.gov/ame_guide/media/Vaccines.pdf",
+   "link2": "%null%",
+   "body": "VACCINES"
+  },
+  {
    "drugs": "\nGeneric:\nestradiol + progesterone\n\nBrand Name:\nBijuva",
    "cond": "\nMenopause",
    "freq": "\nAs prescribed",
@@ -914,16 +764,6 @@
    "link": "%null%",
    "link2": "%null%",
    "body": "ENDOCRINOLOGY; REPRODUCTIVE"
-  },
-  {
-   "drugs": "\nGeneric:\nfluocinolone (topical)\n\nBrand Name:\nCapex; Derma-Smoothe; Synalar",
-   "cond": "\nDermatitis (Allergic/Atopic); Plaque psoriasis",
-   "freq": "\nAs prescribed",
-   "wait": "\nInitial/Subsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "%null%",
-   "link2": "%null%",
-   "body": "DERMATOLOGY"
   },
   {
    "drugs": "\nGeneric:\nibandronate\n\nBrand Name:\nBoniva",
@@ -1036,14 +876,14 @@
    "body": "OPHTHALMOLOGY (EYES)"
   },
   {
-   "drugs": "\nGeneric:\ncetrorelix\n\nBrand Name:\nCetrotide",
-   "cond": "\nInfertility; In-vitro fertilization (IVF)",
+   "drugs": "\nGeneric:\nfluocinolone (topical)\n\nBrand Name:\nCapex; Derma-Smoothe; Synalar",
+   "cond": "\nDermatitis (Allergic/Atopic); Plaque psoriasis",
    "freq": "\nAs prescribed",
-   "wait": "\nInitial:\n- 7 days\n················\nSubsequent:\n- 4 hours\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- Same as subsequent dose wait time\n\n",
+   "wait": "\nInitial/Subsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
    "use": "🟢",
    "link": "%null%",
    "link2": "%null%",
-   "body": "ENDOCRINOLOGY; REPRODUCTIVE"
+   "body": "DERMATOLOGY"
   },
   {
    "drugs": "\nGeneric:\nlevocarnitine\n\nBrand Name:\nCarnitor",
@@ -1064,6 +904,16 @@
    "link": "%null%",
    "link2": "%null%",
    "body": "GASTROINTESTINAL (GI)"
+  },
+  {
+   "drugs": "\nGeneric:\ncetrorelix\n\nBrand Name:\nCetrotide",
+   "cond": "\nInfertility; In-vitro fertilization (IVF)",
+   "freq": "\nAs prescribed",
+   "wait": "\nInitial:\n- 7 days\n················\nSubsequent:\n- 4 hours\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- Same as subsequent dose wait time\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "ENDOCRINOLOGY; REPRODUCTIVE"
   },
   {
    "drugs": "\nGeneric:\nchikungunya vaccine\n\nBrand Name:\nVimkunya (recombinant) ; Ixchiq (live-attenuated) [DSC]",
@@ -1226,6 +1076,26 @@
    "body": "CARDIOLOGY (CV)"
   },
   {
+   "drugs": "\nGeneric:\nCOVID-19 mRNA vaccines\n\nBrand Name:\nComirnaty; Moderna COVID-19 Vaccine; Pfizer COVID-19 Vaccine",
+   "cond": "\nImmunization; COVID-19",
+   "freq": "\nAs prescribed",
+   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- 24 hours, and\nwarning of prolonged/delayed symptom (to include headache, fatigue, myalgia, or chills) no-fly/SRD until symptom-free.\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- Same as subsequent dose wait time\n\n",
+   "use": "🟢",
+   "link": "https://www.faa.gov/ame_guide/media/Vaccines.pdf",
+   "link2": "%null%",
+   "body": "VACCINES"
+  },
+  {
+   "drugs": "\nGeneric:\nCOVID-19 protein-based vaccines\n\nBrand Name:\nNovavax",
+   "cond": "\nImmunization; COVID-19",
+   "freq": "\nAs prescribed",
+   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- 24 hours, and\nwarning of prolonged/delayed symptom (to include headache, fatigue, myalgia, or chills) no-fly/SRD until symptom-free.\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- Same as subsequent dose wait time\n\n",
+   "use": "🟢",
+   "link": "https://www.faa.gov/ame_guide/media/Vaccines.pdf",
+   "link2": "%null%",
+   "body": "VACCINES"
+  },
+  {
    "drugs": "\nGeneric:\nclocortolone (topical)\n\nBrand Name:\nCloderm",
    "cond": "\nDermatitis (Allergic/Atopic); Eczema",
    "freq": "\nAs prescribed",
@@ -1276,26 +1146,6 @@
    "body": "DERMATOLOGY"
   },
   {
-   "drugs": "\nGeneric:\ncrisaborole\n\nBrand Name:\nEucrisa",
-   "cond": "\nDermatitis (Allergic/Atopic)",
-   "freq": "\nAs prescribed",
-   "wait": "\nInitial/Subsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "%null%",
-   "link2": "%null%",
-   "body": "DERMATOLOGY"
-  },
-  {
-   "drugs": "\nGeneric:\ncromolyn (nasal)\n\nBrand Name:\nNasalCrom",
-   "cond": "\nAllergic rhinitis",
-   "freq": "\nAs prescribed",
-   "wait": "\nInitial/Subsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "%null%",
-   "link2": "%null%",
-   "body": "ENT AGENTS (EAR, NOSE AND THROAT)"
-  },
-  {
    "drugs": "\nGeneric:\ndocusate\n\nBrand Name:\nColace",
    "cond": "\nConstipation",
    "freq": "\nPer label directions",
@@ -1326,26 +1176,6 @@
    "body": "DERMATOLOGY"
   },
   {
-   "drugs": "\nGeneric:\npancrelipase\n\nBrand Name:\nCreon; Pancreaze; Pancrelipase; Pertzye; Ultresa; Viokace; Zenpep",
-   "cond": "\nExocrine pancreatic insufficiency",
-   "freq": "\nAs prescribed",
-   "wait": "\nInitial:\n- 48 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "%null%",
-   "link2": "%null%",
-   "body": "GASTROINTESTINAL (GI)"
-  },
-  {
-   "drugs": "\nGeneric:\nrosuvastatin\n\nBrand Name:\nCrestor",
-   "cond": "\nHypercholesterolemia; Hyperlipidemia",
-   "freq": "\nAs prescribed",
-   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "%null%",
-   "link2": "%null%",
-   "body": "CARDIOLOGY (CV)"
-  },
-  {
    "drugs": "\nGeneric:\nsulindac\n\nBrand Name:\nClinoril",
    "cond": "\nOsteoarthritis; Pain management; Rheumatoid arthritis (RA)",
    "freq": "\nAs prescribed",
@@ -1354,6 +1184,26 @@
    "link": "%null%",
    "link2": "%null%",
    "body": "MUSCULOSKELETAL & RHEUMATOLOGY"
+  },
+  {
+   "drugs": "\nGeneric:\ncrisaborole\n\nBrand Name:\nEucrisa",
+   "cond": "\nDermatitis (Allergic/Atopic)",
+   "freq": "\nAs prescribed",
+   "wait": "\nInitial/Subsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "DERMATOLOGY"
+  },
+  {
+   "drugs": "\nGeneric:\ncromolyn (nasal)\n\nBrand Name:\nNasalCrom",
+   "cond": "\nAllergic rhinitis",
+   "freq": "\nAs prescribed",
+   "wait": "\nInitial/Subsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "ENT AGENTS (EAR, NOSE AND THROAT)"
   },
   {
    "drugs": "\nGeneric:\ncycloSPORINE (ophthalmic)\n\nBrand Name:\nRestasis",
@@ -1366,6 +1216,16 @@
    "body": "OPHTHALMOLOGY (EYES)"
   },
   {
+   "drugs": "\nGeneric:\ndapsone (topical)\n\nBrand Name:\nAczone",
+   "cond": "\nAcne",
+   "freq": "\nAs prescribed",
+   "wait": "\nInitial/Subsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "DERMATOLOGY; INFECTIOUS DISEASE (ID)"
+  },
+  {
    "drugs": "\nGeneric:\ndesonide (topical)\n\nBrand Name:\nDesonate",
    "cond": "\nDermatitis (Allergic/Atopic); Eczema",
    "freq": "\nAs prescribed",
@@ -1374,26 +1234,6 @@
    "link": "%null%",
    "link2": "%null%",
    "body": "DERMATOLOGY"
-  },
-  {
-   "drugs": "\nGeneric:\ndiclofenac (ophthalmic)\n\nBrand Name:\n(no brand)",
-   "cond": "\nPain management; Postoperative surgery",
-   "freq": "\nAs prescribed",
-   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "%null%",
-   "link2": "%null%",
-   "body": "OPHTHALMOLOGY (EYES)"
-  },
-  {
-   "drugs": "\nGeneric:\ndiclofenac (topical)\n\nBrand Name:\nVoltaren",
-   "cond": "\nPain management",
-   "freq": "\nAs prescribed",
-   "wait": "\nInitial/Subsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "%null%",
-   "link2": "%null%",
-   "body": "MUSCULOSKELETAL & RHEUMATOLOGY"
   },
   {
    "drugs": "\nGeneric:\ndiosmin [INTL] + hesperidin [INTL]\n\nBrand Name:\nDaflon [INTL]",
@@ -1414,16 +1254,6 @@
    "link": "%null%",
    "link2": "%null%",
    "body": "ENDOCRINOLOGY"
-  },
-  {
-   "drugs": "\nGeneric:\netidronate\n\nBrand Name:\nDidronel",
-   "cond": "\nPaget disease",
-   "freq": "\nAs prescribed",
-   "wait": "\nInitial:\n- 48 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "%null%",
-   "link2": "%null%",
-   "body": "MUSCULOSKELETAL & RHEUMATOLOGY"
   },
   {
    "drugs": "\nGeneric:\nguaiFENesin + phenylephrine\n\nBrand Name:\nDeconex IR",
@@ -1456,6 +1286,56 @@
    "body": "MUSCULOSKELETAL & RHEUMATOLOGY"
   },
   {
+   "drugs": "\nGeneric:\npancrelipase\n\nBrand Name:\nCreon; Pancreaze; Pancrelipase; Pertzye; Ultresa; Viokace; Zenpep",
+   "cond": "\nExocrine pancreatic insufficiency",
+   "freq": "\nAs prescribed",
+   "wait": "\nInitial:\n- 48 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "GASTROINTESTINAL (GI)"
+  },
+  {
+   "drugs": "\nGeneric:\nrosuvastatin\n\nBrand Name:\nCrestor",
+   "cond": "\nHypercholesterolemia; Hyperlipidemia",
+   "freq": "\nAs prescribed",
+   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "CARDIOLOGY (CV)"
+  },
+  {
+   "drugs": "\nGeneric:\nadapalene (topical)\n\nBrand Name:\nDifferin",
+   "cond": "\nAcne",
+   "freq": "\nAs prescribed",
+   "wait": "\nInitial/Subsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "DERMATOLOGY"
+  },
+  {
+   "drugs": "\nGeneric:\ndiclofenac (ophthalmic)\n\nBrand Name:\n(no brand)",
+   "cond": "\nPain management; Postoperative surgery",
+   "freq": "\nAs prescribed",
+   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "OPHTHALMOLOGY (EYES)"
+  },
+  {
+   "drugs": "\nGeneric:\ndiclofenac (topical)\n\nBrand Name:\nVoltaren",
+   "cond": "\nPain management",
+   "freq": "\nAs prescribed",
+   "wait": "\nInitial/Subsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "MUSCULOSKELETAL & RHEUMATOLOGY"
+  },
+  {
    "drugs": "\nGeneric:\ndiflunisal\n\nBrand Name:\nDolobid",
    "cond": "\nOsteoarthritis; Pain management; Rheumatoid arthritis (RA)",
    "freq": "\nAs prescribed",
@@ -1464,6 +1344,16 @@
    "link": "%null%",
    "link2": "%null%",
    "body": "MUSCULOSKELETAL & RHEUMATOLOGY"
+  },
+  {
+   "drugs": "\nGeneric:\ndocosanol (topical)\n\nBrand Name:\nAbreva",
+   "cond": "\nHerpes; Viral infection",
+   "freq": "\nPer label directions",
+   "wait": "\nInitial/Subsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "INFECTIOUS DISEASE (ID)"
   },
   {
    "drugs": "\nGeneric:\ndoxycycline\n\nBrand Name:\nDoryx; Vibramycin [INTL]; Periostat [INTL]",
@@ -1496,6 +1386,16 @@
    "body": "ENDOCRINOLOGY"
   },
   {
+   "drugs": "\nGeneric:\netidronate\n\nBrand Name:\nDidronel",
+   "cond": "\nPaget disease",
+   "freq": "\nAs prescribed",
+   "wait": "\nInitial:\n- 48 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "MUSCULOSKELETAL & RHEUMATOLOGY"
+  },
+  {
    "drugs": "\nGeneric:\nfluconazole\n\nBrand Name:\nDiflucan",
    "cond": "\nFungal infections",
    "freq": "\nAs prescribed",
@@ -1506,26 +1406,6 @@
    "body": "INFECTIOUS DISEASE (ID)"
   },
   {
-   "drugs": "\nGeneric:\nguaiFENesin\n\nBrand Name:\nMucinex; Duratuss [INTL]",
-   "cond": "\nCongestion",
-   "freq": "\nPer label directions",
-   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "%null%",
-   "link2": "%null%",
-   "body": "ENT AGENTS (EAR, NOSE AND THROAT)"
-  },
-  {
-   "drugs": "\nGeneric:\nguaiFENesin + pseudoephedrine\n\nBrand Name:\nMucus-D; Duratuss GP [INTL]; Entex [INTL]",
-   "cond": "\nAllergic rhinitis; Congestion",
-   "freq": "\nPer label directions",
-   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "%null%",
-   "link2": "%null%",
-   "body": "ENT AGENTS (EAR, NOSE AND THROAT)"
-  },
-  {
    "drugs": "\nGeneric:\nolsalazine\n\nBrand Name:\nDipentum",
    "cond": "\nUlcerative Colitis (UC)",
    "freq": "\nAs prescribed",
@@ -1534,6 +1414,16 @@
    "link": "%null%",
    "link2": "%null%",
    "body": "GASTROINTESTINAL (GI)"
+  },
+  {
+   "drugs": "\nGeneric:\noxymetazoline (nasal)\n\nBrand Name:\nAfrin; Dristan Spray",
+   "cond": "\nAllergic rhinitis",
+   "freq": "\nPer label directions or as prescribed",
+   "wait": "\nInitial/Subsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "ENT AGENTS (EAR, NOSE AND THROAT)"
   },
   {
    "drugs": "\nGeneric:\ndutasteride + tamsulosin\n\nBrand Name:\nJalyn",
@@ -1596,6 +1486,26 @@
    "body": "DERMATOLOGY"
   },
   {
+   "drugs": "\nGeneric:\nguaiFENesin\n\nBrand Name:\nMucinex; Duratuss [INTL]",
+   "cond": "\nCongestion",
+   "freq": "\nPer label directions",
+   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "ENT AGENTS (EAR, NOSE AND THROAT)"
+  },
+  {
+   "drugs": "\nGeneric:\nguaiFENesin + pseudoephedrine\n\nBrand Name:\nMucus-D; Duratuss GP [INTL]; Entex [INTL]",
+   "cond": "\nAllergic rhinitis; Congestion",
+   "freq": "\nPer label directions",
+   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "ENT AGENTS (EAR, NOSE AND THROAT)"
+  },
+  {
    "drugs": "\nGeneric:\nhepatitis B (HepB) vaccine\n\nBrand Name:\nEngerix-B; Recombivax HB",
    "cond": "\nImmunization",
    "freq": "\nAs prescribed",
@@ -1636,24 +1546,14 @@
    "body": "ENT AGENTS (EAR, NOSE AND THROAT)"
   },
   {
-   "drugs": "\nGeneric:\nserum derived bovine immunoglobulin/protein isolate\n\nBrand Name:\nEnteraGam",
-   "cond": "\nIrritable bowel syndrome (IBS)",
+   "drugs": "\nGeneric:\nulipristal\n\nBrand Name:\nElla",
+   "cond": "\nEmergency contraception",
    "freq": "\nAs prescribed",
-   "wait": "\nInitial/Subsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "wait": "\nInitial/Subsequent:\n- 48 hours\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- Same as subsequent dose wait time\n\n",
    "use": "🟢",
    "link": "%null%",
    "link2": "%null%",
-   "body": "GASTROINTESTINAL (GI)"
-  },
-  {
-   "drugs": "\nGeneric:\ntyloxapol (inhalation) [INTL]\n\nBrand Name:\nEnuclene [INTL]",
-   "cond": "\nExpectorant",
-   "freq": "\nAs prescribed",
-   "wait": "\nInitial/Subsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "%null%",
-   "link2": "%null%",
-   "body": "ENT AGENTS (EAR, NOSE AND THROAT)"
+   "body": "ENDOCRINOLOGY"
   },
   {
    "drugs": "\nGeneric:\nergocalciferol\n\nBrand Name:\nVitamin D2",
@@ -1676,6 +1576,16 @@
    "body": "ENDOCRINOLOGY; REPRODUCTIVE"
   },
   {
+   "drugs": "\nGeneric:\nestradiol + norethindrone\n\nBrand Name:\nActivella",
+   "cond": "\nMenopause",
+   "freq": "\nAs prescribed",
+   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "ENDOCRINOLOGY; REPRODUCTIVE"
+  },
+  {
    "drugs": "\nGeneric:\nestropipate\n\nBrand Name:\nOgen",
    "cond": "\nHypoestrogenism; Vasomotor symptoms",
    "freq": "\nAs prescribed",
@@ -1684,6 +1594,36 @@
    "link": "%null%",
    "link2": "%null%",
    "body": "ENDOCRINOLOGY"
+  },
+  {
+   "drugs": "\nGeneric:\nserum derived bovine immunoglobulin/protein isolate\n\nBrand Name:\nEnteraGam",
+   "cond": "\nIrritable bowel syndrome (IBS)",
+   "freq": "\nAs prescribed",
+   "wait": "\nInitial/Subsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "GASTROINTESTINAL (GI)"
+  },
+  {
+   "drugs": "\nGeneric:\ntyloxapol (inhalation) [INTL]\n\nBrand Name:\nEnuclene [INTL]",
+   "cond": "\nExpectorant",
+   "freq": "\nAs prescribed",
+   "wait": "\nInitial/Subsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "ENT AGENTS (EAR, NOSE AND THROAT)"
+  },
+  {
+   "drugs": "\nGeneric:\nacetaminophen + aspirin + caffeine\n\nBrand Name:\nExcedrin",
+   "cond": "\nPain management; Migraine treatment",
+   "freq": "\nPer label directions",
+   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "https://www.faa.gov/ame_guide/media/Migraine_Medication.pdf",
+   "link2": "%null%",
+   "body": "MUSCULOSKELETAL & RHEUMATOLOGY"
   },
   {
    "drugs": "\nGeneric:\nethyl alcohol (intranasal swab)\n\nBrand Name:\nNozin",
@@ -1716,6 +1656,16 @@
    "body": "ENDOCRINOLOGY"
   },
   {
+   "drugs": "\nGeneric:\nevolocumab\n\nBrand Name:\nRepatha",
+   "cond": "\nHypercholesterolemia; Hyperlipidemia",
+   "freq": "\nAs prescribed",
+   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "CARDIOLOGY (CV)"
+  },
+  {
    "drugs": "\nGeneric:\nexcipient (pharmacologically inactive substance)\n\nBrand Name:\nTaurine",
    "cond": "\nAntioxidant; Stabilize cell membranes",
    "freq": "\nAs prescribed",
@@ -1727,6 +1677,16 @@
   },
   {
    "drugs": "\nGeneric:\nezetimibe\n\nBrand Name:\nZetia; Ezetrol [INTL]",
+   "cond": "\nHypercholesterolemia",
+   "freq": "\nAs prescribed",
+   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "CARDIOLOGY (CV)"
+  },
+  {
+   "drugs": "\nGeneric:\nezetimibe + rosuvastatin\n\nBrand Name:\nReguchole [INTL]",
    "cond": "\nHypercholesterolemia",
    "freq": "\nAs prescribed",
    "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
@@ -1764,36 +1724,6 @@
    "link": "%null%",
    "link2": "%null%",
    "body": "GASTROINTESTINAL (GI)"
-  },
-  {
-   "drugs": "\nGeneric:\nfenoprofen\n\nBrand Name:\nNalfon",
-   "cond": "\nOsteoarthritis; Pain management; Rheumatoid arthritis (RA)",
-   "freq": "\nAs prescribed",
-   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "%null%",
-   "link2": "%null%",
-   "body": "MUSCULOSKELETAL & RHEUMATOLOGY"
-  },
-  {
-   "drugs": "\nGeneric:\nferrous gluconate\n\nBrand Name:\nFergon",
-   "cond": "\nAnemia",
-   "freq": "\nPer label directions",
-   "wait": "\nInitial/Subsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "%null%",
-   "link2": "%null%",
-   "body": "HEMATOLOGY & ONCOLOGY"
-  },
-  {
-   "drugs": "\nGeneric:\nferrous sulfate\n\nBrand Name:\nFeosol",
-   "cond": "\nAnemia",
-   "freq": "\nPer label directions",
-   "wait": "\nInitial/Subsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "%null%",
-   "link2": "%null%",
-   "body": "HEMATOLOGY & ONCOLOGY; VITAMINS"
   },
   {
    "drugs": "\nGeneric:\nperfluorohexyloctane (ophthalmic)\n\nBrand Name:\nMiebo; EvoTears [INTL]; NovaTears [INTL]",
@@ -1836,6 +1766,46 @@
    "body": "DERMATOLOGY"
   },
   {
+   "drugs": "\nGeneric:\nInfluenza vaccine\n\nBrand Name:\nAfluria; Fluad; Fluad; Fluarix; Flucelvax; FluLaval Quadrivalent; Fluzone",
+   "cond": "\nImmunization",
+   "freq": "\nAs prescribed",
+   "wait": "\nInitial/Subsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "https://www.faa.gov/ame_guide/media/Vaccines.pdf",
+   "link2": "%null%",
+   "body": "VACCINES"
+  },
+  {
+   "drugs": "\nGeneric:\nfenoprofen\n\nBrand Name:\nNalfon",
+   "cond": "\nOsteoarthritis; Pain management; Rheumatoid arthritis (RA)",
+   "freq": "\nAs prescribed",
+   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "MUSCULOSKELETAL & RHEUMATOLOGY"
+  },
+  {
+   "drugs": "\nGeneric:\nferrous gluconate\n\nBrand Name:\nFergon",
+   "cond": "\nAnemia",
+   "freq": "\nPer label directions",
+   "wait": "\nInitial/Subsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "HEMATOLOGY & ONCOLOGY"
+  },
+  {
+   "drugs": "\nGeneric:\nferrous sulfate\n\nBrand Name:\nFeosol",
+   "cond": "\nAnemia",
+   "freq": "\nPer label directions",
+   "wait": "\nInitial/Subsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "HEMATOLOGY & ONCOLOGY; VITAMINS"
+  },
+  {
    "drugs": "\nGeneric:\nfezolinetant\n\nBrand Name:\nVeozah",
    "cond": "\nVasomotor symptoms",
    "freq": "\nAs prescribed",
@@ -1864,26 +1834,6 @@
    "link": "%null%",
    "link2": "%null%",
    "body": "MUSCULOSKELETAL & RHEUMATOLOGY"
-  },
-  {
-   "drugs": "\nGeneric:\nflunisolide (nasal)\n\nBrand Name:\nNasalide [INTL]",
-   "cond": "\nAllergic rhinitis",
-   "freq": "\nAs prescribed",
-   "wait": "\nInitial/Subsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "%null%",
-   "link2": "%null%",
-   "body": "ENT AGENTS (EAR, NOSE AND THROAT)"
-  },
-  {
-   "drugs": "\nGeneric:\nflurbiprofen (ophthalmic)\n\nBrand Name:\nOcufen [DSC]",
-   "cond": "\nIntraoperative miosis",
-   "freq": "\nAs prescribed",
-   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "%null%",
-   "link2": "%null%",
-   "body": "OPHTHALMOLOGY (EYES)"
   },
   {
    "drugs": "\nGeneric:\nfluticasone (nasal)\n\nBrand Name:\nFlonase; Veramyst; Xhance",
@@ -1916,16 +1866,6 @@
    "body": "ENT AGENTS (EAR, NOSE AND THROAT); INFECTIOUS DISEASE (ID); OPHTHALMOLOGY (EYES)"
   },
   {
-   "drugs": "\nGeneric:\nrimantadine\n\nBrand Name:\nFlumadine",
-   "cond": "\nInfluenza; Viral infection",
-   "freq": "\nAs prescribed",
-   "wait": "\nInitial:\n- 48 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "%null%",
-   "link2": "%null%",
-   "body": "INFECTIOUS DISEASE (ID)"
-  },
-  {
    "drugs": "\nGeneric:\ntamsulosin\n\nBrand Name:\nFlomax",
    "cond": "\nBenign Prostatic Hypertrophy (BPH)",
    "freq": "\nAs prescribed",
@@ -1946,14 +1886,24 @@
    "body": "INFECTIOUS DISEASE (ID)"
   },
   {
-   "drugs": "\nGeneric:\nHuman papillomavirus 9-valent vaccine (9vHPV)\n\nBrand Name:\nGardasil 9",
-   "cond": "\nImmunization",
+   "drugs": "\nGeneric:\nflunisolide (nasal)\n\nBrand Name:\nNasalide [INTL]",
+   "cond": "\nAllergic rhinitis",
    "freq": "\nAs prescribed",
    "wait": "\nInitial/Subsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
    "use": "🟢",
-   "link": "https://www.faa.gov/ame_guide/media/Vaccines.pdf",
+   "link": "%null%",
    "link2": "%null%",
-   "body": "VACCINES"
+   "body": "ENT AGENTS (EAR, NOSE AND THROAT)"
+  },
+  {
+   "drugs": "\nGeneric:\nflurbiprofen (ophthalmic)\n\nBrand Name:\nOcufen [DSC]",
+   "cond": "\nIntraoperative miosis",
+   "freq": "\nAs prescribed",
+   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "OPHTHALMOLOGY (EYES)"
   },
   {
    "drugs": "\nGeneric:\nfluvastatin\n\nBrand Name:\nLescol",
@@ -1986,36 +1936,6 @@
    "body": "ENDOCRINOLOGY"
   },
   {
-   "drugs": "\nGeneric:\ngatifloxacin (ophthalmic)\n\nBrand Name:\nLitfulo",
-   "cond": "\nAlopecia (Hair loss)",
-   "freq": "\nAs prescribed",
-   "wait": "\nInitial:\n- 2 weeks\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "%null%",
-   "link2": "%null%",
-   "body": "DERMATOLOGY"
-  },
-  {
-   "drugs": "\nGeneric:\ngatifloxacin (ophthalmic)\n\nBrand Name:\nZymaxid; Tequin [INTL]",
-   "cond": "\nConjunctivitis",
-   "freq": "\nAs prescribed",
-   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "%null%",
-   "link2": "%null%",
-   "body": "OPHTHALMOLOGY (EYES)"
-  },
-  {
-   "drugs": "\nGeneric:\ngemfibrozil\n\nBrand Name:\nLopid",
-   "cond": "\nHyperlipidemia; Hypertriglyceridemia",
-   "freq": "\nAs prescribed",
-   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "%null%",
-   "link2": "%null%",
-   "body": "CARDIOLOGY (CV)"
-  },
-  {
    "drugs": "\nGeneric:\nmenotropins; FSH+LH\n\nBrand Name:\nMenopur",
    "cond": "\nInfertility; In-vitro fertilization (IVF); Spermatogenesis",
    "freq": "\nAs prescribed",
@@ -2046,34 +1966,54 @@
    "body": "INFECTIOUS DISEASE (ID)"
   },
   {
-   "drugs": "\nGeneric:\nsimethicone\n\nBrand Name:\nGas-X; Phazyme",
-   "cond": "\nGastrointestinal conditions",
-   "freq": "\nPer label directions",
-   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "%null%",
-   "link2": "%null%",
-   "body": "GASTROINTESTINAL (GI)"
-  },
-  {
-   "drugs": "\nGeneric:\nsulfamethoxazole\n\nBrand Name:\nGantanol",
-   "cond": "\nUrinary tract infections (UTI)",
+   "drugs": "\nGeneric:\nrimantadine\n\nBrand Name:\nFlumadine",
+   "cond": "\nInfluenza; Viral infection",
    "freq": "\nAs prescribed",
-   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "wait": "\nInitial:\n- 48 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
    "use": "🟢",
    "link": "%null%",
    "link2": "%null%",
    "body": "INFECTIOUS DISEASE (ID)"
   },
   {
-   "drugs": "\nGeneric:\nvibegron\n\nBrand Name:\nGemtesa",
-   "cond": "\nOveractive Bladder (OAB)",
+   "drugs": "\nGeneric:\nHuman papillomavirus 9-valent vaccine (9vHPV)\n\nBrand Name:\nGardasil 9",
+   "cond": "\nImmunization",
    "freq": "\nAs prescribed",
-   "wait": "\nInitial:\n- 2 weeks\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "wait": "\nInitial/Subsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "https://www.faa.gov/ame_guide/media/Vaccines.pdf",
+   "link2": "%null%",
+   "body": "VACCINES"
+  },
+  {
+   "drugs": "\nGeneric:\nSAMe; s-adenosylmethionine; ademetionine\n\nBrand Name:\nHeptral [INTL]",
+   "cond": "\nLiver disorders; Osteoarthritis",
+   "freq": "\nPer label directions",
+   "wait": "\nInitial:\n- 48 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
    "use": "🟢",
    "link": "%null%",
    "link2": "%null%",
-   "body": "GENITOURINARY (GU)"
+   "body": "GASTROINTESTINAL (GI); MUSCULOSKELETAL & RHEUMATOLOGY; MISCELLANEOUS THERAPEUTIC AGENTS"
+  },
+  {
+   "drugs": "\nGeneric:\ngatifloxacin (ophthalmic)\n\nBrand Name:\nZymaxid; Tequin [INTL]",
+   "cond": "\nConjunctivitis",
+   "freq": "\nAs prescribed",
+   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "OPHTHALMOLOGY (EYES)"
+  },
+  {
+   "drugs": "\nGeneric:\ngemfibrozil\n\nBrand Name:\nLopid",
+   "cond": "\nHyperlipidemia; Hypertriglyceridemia",
+   "freq": "\nAs prescribed",
+   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "CARDIOLOGY (CV)"
   },
   {
    "drugs": "\nGeneric:\nglucosamine sulfate\n\nBrand Name:\nOptiFlex-G",
@@ -2106,6 +2046,46 @@
    "body": "VACCINES"
   },
   {
+   "drugs": "\nGeneric:\nnicotine (oral)\n\nBrand Name:\nNicoderm CQ Patch; Habitrol [INTL]",
+   "cond": "\nSmoking cessation",
+   "freq": "\nPer label directions",
+   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "https://www.faa.gov/ame_guide/media/Smoking_Cessation_Medications.pdf",
+   "link2": "%null%",
+   "body": "NEUROLOGY & PSYCHIATRY (CNS)"
+  },
+  {
+   "drugs": "\nGeneric:\nsimethicone\n\nBrand Name:\nGas-X; Phazyme",
+   "cond": "\nGastrointestinal conditions",
+   "freq": "\nPer label directions",
+   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "GASTROINTESTINAL (GI)"
+  },
+  {
+   "drugs": "\nGeneric:\nsulfamethoxazole\n\nBrand Name:\nGantanol",
+   "cond": "\nUrinary tract infections (UTI)",
+   "freq": "\nAs prescribed",
+   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "INFECTIOUS DISEASE (ID)"
+  },
+  {
+   "drugs": "\nGeneric:\nvibegron\n\nBrand Name:\nGemtesa",
+   "cond": "\nOveractive Bladder (OAB)",
+   "freq": "\nAs prescribed",
+   "wait": "\nInitial:\n- 2 weeks\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "GENITOURINARY (GU)"
+  },
+  {
    "drugs": "\nGeneric:\nhexylresorcinol\n\nBrand Name:\n(no brand)",
    "cond": "\nAnesthesia",
    "freq": "\nAs prescribed",
@@ -2126,34 +2106,14 @@
    "body": "ENDOCRINOLOGY"
   },
   {
-   "drugs": "\nGeneric:\nmandelamine\n\nBrand Name:\nHiprex",
-   "cond": "\nUrinary tract infections (UTI)",
-   "freq": "\nAs prescribed",
-   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "%null%",
-   "link2": "%null%",
-   "body": "INFECTIOUS DISEASE (ID)"
-  },
-  {
-   "drugs": "\nGeneric:\nnicotine (oral)\n\nBrand Name:\nNicoderm CQ Patch; Habitrol [INTL]",
-   "cond": "\nSmoking cessation",
+   "drugs": "\nGeneric:\nibuprofen\n\nBrand Name:\nAdvil; Motrin",
+   "cond": "\nMigraine treatment; Osteoarthritis; Pain management; Rheumatoid arthritis (RA)",
    "freq": "\nPer label directions",
    "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
    "use": "🟢",
-   "link": "https://www.faa.gov/ame_guide/media/Smoking_Cessation_Medications.pdf",
+   "link": "https://www.faa.gov/ame_guide/media/Migraine_Medication.pdf",
    "link2": "%null%",
-   "body": "NEUROLOGY & PSYCHIATRY (CNS)"
-  },
-  {
-   "drugs": "\nGeneric:\nJapanese ecephalitis vaccine\n\nBrand Name:\nIxiaro",
-   "cond": "\nImmunization",
-   "freq": "\nAs prescribed",
-   "wait": "\nInitial/Subsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "https://www.faa.gov/ame_guide/media/Vaccines.pdf",
-   "link2": "%null%",
-   "body": "VACCINES"
+   "body": "MUSCULOSKELETAL & RHEUMATOLOGY"
   },
   {
    "drugs": "\nGeneric:\nicosapent ethyl (E-EPA)\n\nBrand Name:\nVascepa",
@@ -2206,14 +2166,14 @@
    "body": "HEMATOLOGY & ONCOLOGY; VITAMINS"
   },
   {
-   "drugs": "\nGeneric:\nivermectin (topical)\n\nBrand Name:\nSklice [OTC]; Soolantra",
-   "cond": "\nLice; Rosacea",
+   "drugs": "\nGeneric:\nmandelamine\n\nBrand Name:\nHiprex",
+   "cond": "\nUrinary tract infections (UTI)",
    "freq": "\nAs prescribed",
-   "wait": "\nInitial/Subsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
    "use": "🟢",
    "link": "%null%",
    "link2": "%null%",
-   "body": "DERMATOLOGY"
+   "body": "INFECTIOUS DISEASE (ID)"
   },
   {
    "drugs": "\nGeneric:\npoliovirus vaccine\n\nBrand Name:\nIpol",
@@ -2224,6 +2184,36 @@
    "link": "https://www.faa.gov/ame_guide/media/Vaccines.pdf",
    "link2": "%null%",
    "body": "VACCINES"
+  },
+  {
+   "drugs": "\nGeneric:\nrabies virus vaccine\n\nBrand Name:\nImovax Rabies; RabAvert",
+   "cond": "\nImmunization",
+   "freq": "\nAs prescribed",
+   "wait": "\nInitial/Subsequent:\n- 72 hours\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- Same as subsequent dose wait time\n\n",
+   "use": "🟢",
+   "link": "https://www.faa.gov/ame_guide/media/Vaccines.pdf",
+   "link2": "%null%",
+   "body": "VACCINES"
+  },
+  {
+   "drugs": "\nGeneric:\nJapanese ecephalitis vaccine\n\nBrand Name:\nIxiaro",
+   "cond": "\nImmunization",
+   "freq": "\nAs prescribed",
+   "wait": "\nInitial/Subsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "https://www.faa.gov/ame_guide/media/Vaccines.pdf",
+   "link2": "%null%",
+   "body": "VACCINES"
+  },
+  {
+   "drugs": "\nGeneric:\nivermectin (topical)\n\nBrand Name:\nSklice [OTC]; Soolantra",
+   "cond": "\nLice; Rosacea",
+   "freq": "\nAs prescribed",
+   "wait": "\nInitial/Subsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "DERMATOLOGY"
   },
   {
    "drugs": "\nGeneric:\nketoconazole\n\nBrand Name:\nNizoral",
@@ -2246,16 +2236,6 @@
    "body": "MUSCULOSKELETAL & RHEUMATOLOGY"
   },
   {
-   "drugs": "\nGeneric:\nlapase\n\nBrand Name:\n(no brand)",
-   "cond": "\nSupplement",
-   "freq": "\nPer label directions",
-   "wait": "\nInitial/Subsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "%null%",
-   "link2": "%null%",
-   "body": "GASTROINTESTINAL (GI)"
-  },
-  {
    "drugs": "\nGeneric:\npotassium chloride\n\nBrand Name:\nKlor-Con",
    "cond": "\nSupplement",
    "freq": "\nPer label directions",
@@ -2266,16 +2246,6 @@
    "body": "CARDIOLOGY (CV)"
   },
   {
-   "drugs": "\nGeneric:\nterbinafine\n\nBrand Name:\nLamISIL [INTL]",
-   "cond": "\nFungal infections",
-   "freq": "\nAs prescribed",
-   "wait": "\nInitial:\n- None (if topical formulation); or \n\n- 48 hours (if oral formulation)\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "%null%",
-   "link2": "%null%",
-   "body": "INFECTIOUS DISEASE (ID)"
-  },
-  {
    "drugs": "\nGeneric:\ntirbanibulin (topical)\n\nBrand Name:\nKlisyri",
    "cond": "\nActinic or solar keratosis",
    "freq": "\nAs prescribed",
@@ -2284,6 +2254,26 @@
    "link": "%null%",
    "link2": "%null%",
    "body": "DERMATOLOGY"
+  },
+  {
+   "drugs": "\nGeneric:\nlapase\n\nBrand Name:\n(no brand)",
+   "cond": "\nSupplement",
+   "freq": "\nPer label directions",
+   "wait": "\nInitial/Subsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "GASTROINTESTINAL (GI)"
+  },
+  {
+   "drugs": "\nGeneric:\nlevonorgestrel (oral)\n\nBrand Name:\nPlan B; Take Action",
+   "cond": "\nEmergency contraception",
+   "freq": "\nPer label directions",
+   "wait": "\nInitial/Subsequent:\n- 48 hours\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- Same as subsequent dose wait time\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "ENDOCRINOLOGY"
   },
   {
    "drugs": "\nGeneric:\nlevonorgestrel IUD\n\nBrand Name:\nMirena",
@@ -2316,14 +2306,14 @@
    "body": "OPHTHALMOLOGY (EYES)"
   },
   {
-   "drugs": "\nGeneric:\npitavastatin\n\nBrand Name:\nLivalo",
-   "cond": "\nHypercholesterolemia; Hyperlipidemia",
+   "drugs": "\nGeneric:\nterbinafine\n\nBrand Name:\nLamISIL [INTL]",
+   "cond": "\nFungal infections",
    "freq": "\nAs prescribed",
-   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "wait": "\nInitial:\n- None (if topical formulation); or \n\n- 48 hours (if oral formulation)\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
    "use": "🟢",
    "link": "%null%",
    "link2": "%null%",
-   "body": "CARDIOLOGY (CV)"
+   "body": "INFECTIOUS DISEASE (ID)"
   },
   {
    "drugs": "\nGeneric:\nlotilaner (ophthalmic)\n\nBrand Name:\nXdemvy",
@@ -2336,24 +2326,24 @@
    "body": "INFECTIOUS DISEASE (ID); OPHTHALMOLOGY (EYES)"
   },
   {
-   "drugs": "\nGeneric:\nmagnesium hydroxide\n\nBrand Name:\nMilk of Magnesia",
-   "cond": "\nAntacid",
-   "freq": "\nPer label directions",
+   "drugs": "\nGeneric:\nlovastatin + niacin\n\nBrand Name:\nAdvicor",
+   "cond": "\nHypercholesterolemia; Hyperlipidemia",
+   "freq": "\nAs prescribed",
    "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
    "use": "🟢",
    "link": "%null%",
    "link2": "%null%",
-   "body": "GASTROINTESTINAL (GI)"
+   "body": "CARDIOLOGY (CV)"
   },
   {
-   "drugs": "\nGeneric:\nmagnesium oxide\n\nBrand Name:\nMag-200; Mag-Ox; Maox",
-   "cond": "\nAntacid",
-   "freq": "\nPer label directions",
+   "drugs": "\nGeneric:\nlymecycline [INTL]\n\nBrand Name:\nTetralysal [INTL]",
+   "cond": "\nBacterial infections; Rosacea",
+   "freq": "\nAs prescribed",
    "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
    "use": "🟢",
    "link": "%null%",
    "link2": "%null%",
-   "body": "GASTROINTESTINAL (GI)"
+   "body": "INFECTIOUS DISEASE (ID)"
   },
   {
    "drugs": "\nGeneric:\nmeasles + mumps + rubella vaccines (MMR)\n\nBrand Name:\nM-M-R II; Priorix",
@@ -2374,6 +2364,46 @@
    "link": "%null%",
    "link2": "%null%",
    "body": "CARDIOLOGY (CV)"
+  },
+  {
+   "drugs": "\nGeneric:\npitavastatin\n\nBrand Name:\nLivalo",
+   "cond": "\nHypercholesterolemia; Hyperlipidemia",
+   "freq": "\nAs prescribed",
+   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "CARDIOLOGY (CV)"
+  },
+  {
+   "drugs": "\nGeneric:\nritlecitinib\n\nBrand Name:\nLitfulo",
+   "cond": "\nAlopecia (Hair loss)",
+   "freq": "\nAs prescribed",
+   "wait": "\nInitial:\n- 2 weeks\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "DERMATOLOGY"
+  },
+  {
+   "drugs": "\nGeneric:\nmagnesium hydroxide\n\nBrand Name:\nMilk of Magnesia",
+   "cond": "\nAntacid",
+   "freq": "\nPer label directions",
+   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "GASTROINTESTINAL (GI)"
+  },
+  {
+   "drugs": "\nGeneric:\nmagnesium oxide\n\nBrand Name:\nMag-200; Mag-Ox; Maox",
+   "cond": "\nAntacid",
+   "freq": "\nPer label directions",
+   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "GASTROINTESTINAL (GI)"
   },
   {
    "drugs": "\nGeneric:\nmeasles + mumps + rubella + varicella virus vaccine (MMRV)\n\nBrand Name:\nProQuad",
@@ -2486,16 +2516,6 @@
    "body": "ENT AGENTS (EAR, NOSE AND THROAT)"
   },
   {
-   "drugs": "\nGeneric:\npolyethylene glycol 3350\n\nBrand Name:\nMiraLax",
-   "cond": "\nConstipation",
-   "freq": "\nPer label directions",
-   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "%null%",
-   "link2": "%null%",
-   "body": "GASTROINTESTINAL (GI)"
-  },
-  {
    "drugs": "\nGeneric:\nnabumetone\n\nBrand Name:\nRelafen",
    "cond": "\nOsteoarthritis; Pain management; Rheumatoid arthritis (RA)",
    "freq": "\nAs prescribed",
@@ -2516,16 +2536,6 @@
    "body": "OPHTHALMOLOGY (EYES)"
   },
   {
-   "drugs": "\nGeneric:\nnaproxen + esomeprazole\n\nBrand Name:\nVimovo",
-   "cond": "\nOsteoarthritis; Pain management; Rheumatoid arthritis (RA)",
-   "freq": "\nPer label directions",
-   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "%null%",
-   "link2": "%null%",
-   "body": "GASTROINTESTINAL (GI)"
-  },
-  {
    "drugs": "\nGeneric:\nnystatin + triamcinolone (topical)\n\nBrand Name:\nMyco-Triacet II",
    "cond": "\nCutaneous candidiasis; Nosebleeds (Epistaxis) [OL]",
    "freq": "\nPer label directions",
@@ -2534,6 +2544,16 @@
    "link": "%null%",
    "link2": "%null%",
    "body": "ENT AGENTS (EAR, NOSE AND THROAT)"
+  },
+  {
+   "drugs": "\nGeneric:\npolyethylene glycol 3350\n\nBrand Name:\nMiraLax",
+   "cond": "\nConstipation",
+   "freq": "\nPer label directions",
+   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "GASTROINTESTINAL (GI)"
   },
   {
    "drugs": "\nGeneric:\nrelugolix + estradiol + norethindrone\n\nBrand Name:\nMyfembree",
@@ -2546,14 +2566,14 @@
    "body": "ENDOCRINOLOGY; REPRODUCTIVE"
   },
   {
-   "drugs": "\nGeneric:\ntriamcinolone (nasal)\n\nBrand Name:\nNasacort",
-   "cond": "\nAllergic rhinitis",
+   "drugs": "\nGeneric:\nnaproxen + esomeprazole\n\nBrand Name:\nVimovo",
+   "cond": "\nOsteoarthritis; Pain management; Rheumatoid arthritis (RA)",
    "freq": "\nPer label directions",
-   "wait": "\nInitial/Subsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
    "use": "🟢",
    "link": "%null%",
    "link2": "%null%",
-   "body": "ENT AGENTS (EAR, NOSE AND THROAT)"
+   "body": "GASTROINTESTINAL (GI)"
   },
   {
    "drugs": "\nGeneric:\nnepafenac (ophthalmic)\n\nBrand Name:\nNevanac",
@@ -2576,6 +2596,16 @@
    "body": "CARDIOLOGY (CV)"
   },
   {
+   "drugs": "\nGeneric:\ntriamcinolone (nasal)\n\nBrand Name:\nNasacort",
+   "cond": "\nAllergic rhinitis",
+   "freq": "\nPer label directions",
+   "wait": "\nInitial/Subsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "ENT AGENTS (EAR, NOSE AND THROAT)"
+  },
+  {
    "drugs": "\nGeneric:\nnicotinamide\n\nBrand Name:\nNicomide",
    "cond": "\nSupplement; Inflammatory conditions [OL]; Skin conditions [OL]; Pellagra [OL]",
    "freq": "\nPer label directions",
@@ -2594,6 +2624,16 @@
    "link": "https://www.faa.gov/ame_guide/media/Smoking_Cessation_Medications.pdf",
    "link2": "%null%",
    "body": "NEUROLOGY & PSYCHIATRY (CNS)"
+  },
+  {
+   "drugs": "\nGeneric:\nposaconazole\n\nBrand Name:\nNoxafil",
+   "cond": "\nFungal infections",
+   "freq": "\nAs prescribed",
+   "wait": "\nInitial:\n- 48 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "INFECTIOUS DISEASE (ID)"
   },
   {
    "drugs": "\nGeneric:\nolopatadine (nasal)\n\nBrand Name:\nPatanase",
@@ -2646,14 +2686,24 @@
    "body": "GASTROINTESTINAL (GI)"
   },
   {
-   "drugs": "\nGeneric:\nposaconazole\n\nBrand Name:\nNoxafil",
-   "cond": "\nFungal infections",
+   "drugs": "\nGeneric:\nruxolitinib (topical)\n\nBrand Name:\nOpzelura",
+   "cond": "\nDermatitis (Allergic/Atopic)",
    "freq": "\nAs prescribed",
-   "wait": "\nInitial:\n- 48 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "wait": "\nInitial/Subsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
    "use": "🟢",
    "link": "%null%",
    "link2": "%null%",
-   "body": "INFECTIOUS DISEASE (ID)"
+   "body": "DERMATOLOGY"
+  },
+  {
+   "drugs": "\nGeneric:\nacetaminophen; paracetamol\n\nBrand Name:\nTylenol; Panadol",
+   "cond": "\nPain management; Fever",
+   "freq": "\nPer label directions",
+   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "MUSCULOSKELETAL & RHEUMATOLOGY"
   },
   {
    "drugs": "\nGeneric:\noseltamivir\n\nBrand Name:\nTamiflu",
@@ -2696,9 +2746,9 @@
    "body": "ENDOCRINOLOGY"
   },
   {
-   "drugs": "\nGeneric:\nruxolitinib (topical)\n\nBrand Name:\nOpzelura",
-   "cond": "\nDermatitis (Allergic/Atopic)",
-   "freq": "\nAs prescribed",
+   "drugs": "\nGeneric:\npapain + urea\n\nBrand Name:\nAccuzyme",
+   "cond": "\nNecrotic tissue debridement; Proteolytic needs",
+   "freq": "\nPer label directions",
    "wait": "\nInitial/Subsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
    "use": "🟢",
    "link": "%null%",
@@ -2736,6 +2786,16 @@
    "body": "ENT AGENTS (EAR, NOSE AND THROAT)"
   },
   {
+   "drugs": "\nGeneric:\npyrantel pamoate\n\nBrand Name:\nPin-Away; Reeses Pinworm Medicine",
+   "cond": "\nIntestinal nematode infection",
+   "freq": "\nPer label directions",
+   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "INFECTIOUS DISEASE (ID)"
+  },
+  {
    "drugs": "\nGeneric:\npneumonia vaccine\n\nBrand Name:\nPrevnar 13; Pneumovax 23",
    "cond": "\nImmunization",
    "freq": "\nAs prescribed",
@@ -2766,14 +2826,24 @@
    "body": "CARDIOLOGY (CV)"
   },
   {
-   "drugs": "\nGeneric:\npyrantel pamoate\n\nBrand Name:\nPin-Away; Reeses Pinworm Medicine",
-   "cond": "\nIntestinal nematode infection",
-   "freq": "\nPer label directions",
+   "drugs": "\nGeneric:\ntrimethoprim\n\nBrand Name:\nPrimsol",
+   "cond": "\nUrinary tract infections (UTI)",
+   "freq": "\nAs prescribed",
    "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
    "use": "🟢",
    "link": "%null%",
    "link2": "%null%",
    "body": "INFECTIOUS DISEASE (ID)"
+  },
+  {
+   "drugs": "\nGeneric:\ntrimethoprim + polymyxin B\n\nBrand Name:\nPolytrim [INTL]",
+   "cond": "\nBacterial infections",
+   "freq": "\nAs prescribed",
+   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "INFECTIOUS DISEASE (ID); OPHTHALMOLOGY (EYES)"
   },
   {
    "drugs": "\nGeneric:\nprogesterone\n\nBrand Name:\nPrometruim",
@@ -2806,16 +2876,6 @@
    "body": "DERMATOLOGY"
   },
   {
-   "drugs": "\nGeneric:\ntrimethoprim\n\nBrand Name:\nPrimsol",
-   "cond": "\nUrinary tract infections (UTI)",
-   "freq": "\nAs prescribed",
-   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "%null%",
-   "link2": "%null%",
-   "body": "INFECTIOUS DISEASE (ID)"
-  },
-  {
    "drugs": "\nGeneric:\nraNITIdine\n\nBrand Name:\nZantac",
    "cond": "\nStomach ulcers",
    "freq": "\nPer label directions",
@@ -2826,6 +2886,16 @@
    "body": "GASTROINTESTINAL (GI)"
   },
   {
+   "drugs": "\nGeneric:\nrecombinant zoster (shingles) vaccine\n\nBrand Name:\nShingrix",
+   "cond": "\nImmunization",
+   "freq": "\nAs prescribed",
+   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- 24 hours, and\nwarning of prolonged/delayed symptom (to include headache, fatigue, myalgia, or chills) no-fly/SRD until symptom-free.\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- Same as subsequent dose wait time\n\n",
+   "use": "🟢",
+   "link": "https://www.faa.gov/ame_guide/media/Vaccines.pdf",
+   "link2": "%null%",
+   "body": "VACCINES"
+  },
+  {
    "drugs": "\nGeneric:\nremibrutinib\n\nBrand Name:\nRhapsido",
    "cond": "\nUrticaria",
    "freq": "\nAs prescribed",
@@ -2834,16 +2904,6 @@
    "link": "%null%",
    "link2": "%null%",
    "body": "DERMATOLOGY"
-  },
-  {
-   "drugs": "\nGeneric:\nribavirin (inhalation)\n\nBrand Name:\nVirazole",
-   "cond": "\nRespiratory syncytial virus",
-   "freq": "\nAs prescribed",
-   "wait": "\nInitial/Subsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
-   "use": "🟢",
-   "link": "%null%",
-   "link2": "%null%",
-   "body": "INFECTIOUS DISEASE (ID)"
   },
   {
    "drugs": "\nGeneric:\ntretinoin (topical)\n\nBrand Name:\nRetin-A (topical)",
@@ -2866,6 +2926,26 @@
    "body": "INFECTIOUS DISEASE (ID)"
   },
   {
+   "drugs": "\nGeneric:\nribavirin (inhalation)\n\nBrand Name:\nVirazole",
+   "cond": "\nRespiratory syncytial virus",
+   "freq": "\nAs prescribed",
+   "wait": "\nInitial/Subsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "INFECTIOUS DISEASE (ID)"
+  },
+  {
+   "drugs": "\nGeneric:\nrisedronate\n\nBrand Name:\nActonel",
+   "cond": "\nOsteoporosis",
+   "freq": "\nAs prescribed",
+   "wait": "\nInitial:\n- 48 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "MUSCULOSKELETAL & RHEUMATOLOGY"
+  },
+  {
    "drugs": "\nGeneric:\nroflumilast (topical)\n\nBrand Name:\nZoryve",
    "cond": "\nPsoriasis",
    "freq": "\nAs prescribed",
@@ -2879,7 +2959,7 @@
    "drugs": "\nGeneric:\nsacrosidase\n\nBrand Name:\nSucraid",
    "cond": "\nCongenital sucrase-isomaltase deficiency (CSID)",
    "freq": "\nAs prescribed",
-   "wait": "\nInitial:\n- 7 days\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "wait": "\nInitial:\n- 48 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
    "use": "🟢",
    "link": "%null%",
    "link2": "%null%",
@@ -2976,6 +3056,16 @@
    "body": "MUSCULOSKELETAL & RHEUMATOLOGY"
   },
   {
+   "drugs": "\nGeneric:\nacoltremon (ophthalmic)\n\nBrand Name:\nTryptyr",
+   "cond": "\nDry eye disease",
+   "freq": "\nAs prescribed",
+   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "OPHTHALMOLOGY (EYES)"
+  },
+  {
    "drugs": "\nGeneric:\ntyphoid vaccine (injection, oral)\n\nBrand Name:\nTyphim Vi; Vivotif",
    "cond": "\nImmunization; Typhoid prevention",
    "freq": "\nAs prescribed",
@@ -2984,6 +3074,16 @@
    "link": "https://www.faa.gov/ame_guide/media/Vaccines.pdf",
    "link2": "%null%",
    "body": "VACCINES"
+  },
+  {
+   "drugs": "\nGeneric:\nursodiol\n\nBrand Name:\nActigall",
+   "cond": "\nGallstone dissolution",
+   "freq": "\nAs prescribed",
+   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "GASTROINTESTINAL (GI)"
   },
   {
    "drugs": "\nGeneric:\nvalacyclovir\n\nBrand Name:\nValtrex",
@@ -3014,6 +3114,16 @@
    "link": "%null%",
    "link2": "%null%",
    "body": "GASTROINTESTINAL (GI)"
+  },
+  {
+   "drugs": "\nGeneric:\nacyclovir\n\nBrand Name:\nZovirax",
+   "cond": "\nHerpes; Herpes zoster; Varicella; Viral infection",
+   "freq": "\nAs prescribed",
+   "wait": "\nInitial:\n- 24 hours\n················\nSubsequent:\n- None\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDiscontinuation:\n- None\n\n",
+   "use": "🟢",
+   "link": "%null%",
+   "link2": "%null%",
+   "body": "INFECTIOUS DISEASE (ID)"
   }
  ]
 }

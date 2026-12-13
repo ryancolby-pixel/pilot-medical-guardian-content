@@ -1,6 +1,6 @@
 {
-  "contentVersion": "2026-12-13.1",
-  "generatedAt": "2026-12-13T12:30:24Z",
+  "contentVersion": "2026-12-13.2",
+  "generatedAt": "2026-12-13T14:54:22Z",
   "windowsSetupLive": true,
   "appUpdate": {
     "mac": {
@@ -65,8 +65,8 @@
     },
     {
       "filename": "medications.json",
-      "size": 995184,
-      "checksum": "e2f12c3aaeca8c1b3dfa10d63927d9f9898d41af2bfe68fe8245e2b76aee42d2"
+      "size": 1009755,
+      "checksum": "84c6f38f3d677773006770d44cf9e7fb052e5b0dc15499a31679a9f7674ecaeb"
     },
     {
       "filename": "regulation_notices.json",
@@ -80,8 +80,8 @@
     },
     {
       "filename": "search_synonyms.json",
-      "size": 43415,
-      "checksum": "e8a2a6e8d3c12d1a5d15a339936c1f92bb7352dfba76d8dd38bc748fca94733d"
+      "size": 43451,
+      "checksum": "35e34dc817ac62d1160246ddbaaf1f62baf758817f99b910d15636c4b6935996"
     },
     {
       "filename": "si_conditions.json",

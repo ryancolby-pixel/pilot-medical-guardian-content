@@ -273,7 +273,8 @@ def main() -> int:
             "`source-dates.json`, that page "
             "shows a Re-check pending line in place of its \"All N rows\" claim, and the deploy "
             "goes on. It clears only after the table itself is re-read (docs repo "
-            "`content/audit/2026-10-05-medguide/README.md`) and the pinned file, `MG_*` and "
+            "`content/audit/2026-12-13-medguide/README.md`, \"Capture method (works 12/13)\") and "
+            "the pinned file, `MG_*` and "
             "`MG_USE_SEEN` are updated together.",
             "",
         ]
