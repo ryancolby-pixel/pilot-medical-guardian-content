@@ -1150,8 +1150,8 @@ MG_CT = "seo-med"   # pooled with the medication pages (the plan: no new App Sto
 # The dates the page shows. When the FAA's MedGuide date changes: re-read the table in a browser session Ryan approves
 # (12/13 README method), replace the pinned file if any row changed, add the re-read to its "reverified" note, record
 # MG_USE_SEEN, advance source-dates.json, then update these together. The rows can also change under an UNCHANGED
-# date (12/13: 11 new, 2 changed, page still 10/27), and nothing watches the rows themselves (FAA_CHANGE_LOG_2026.md
-# section 20). The build stops while they disagree with the
+# date (12/13: 11 new, 2 changed, page still 10/27); since then a weekly browser capture compares every row
+# (scripts/check-medguide-rows.py, FAA_CHANGE_LOG_2026.md section 20). The build stops while they disagree with the
 # pinned file, or with the registry by a missing, malformed, future or older date. A newer FAA date there (the
 # digest's, committed before the re-read) puts the page in Re-check pending instead (mg_reg_findings).
 MG_VERSION = "1.0"                                           # the FAA page: "This is version 1.0 of the MedGuide."

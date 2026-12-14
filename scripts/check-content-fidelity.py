@@ -215,7 +215,7 @@ def _blob(url: str, cache: Path) -> Path | None:
 # ⚠️ THIS CHECKS QUOTES AGAINST OUR COPY, NOT THE LIVE TABLE. When the page's "Last updated"
 # moves, re-capture the table and replace the file, or a changed FAA row passes against a
 # stale one. A moved date is not the only sign: on 12/13 the rows changed under an unchanged
-# date, and nothing watches the rows themselves (FAA_CHANGE_LOG_2026.md section 20). The HTML half is still fetched live, so the intro and definitions stay honest.
+# date; since then a weekly browser capture compares every row (scripts/check-medguide-rows.py, FAA_CHANGE_LOG_2026.md section 20). The HTML half is still fetched live, so the intro and definitions stay honest.
 PINNED = {"https://www.faa.gov/ame_guide/medguide": ROOT / ".fidelity-pinned" / "faa-medguide-v1.json"}
 
 
