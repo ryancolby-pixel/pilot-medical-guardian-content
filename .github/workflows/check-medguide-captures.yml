@@ -1,0 +1,98 @@
+name: MedGuide captures arriving
+
+# The staleness half of the MedGuide row check (2026-12-13). check-medguide-rows.yml compares the FAA MedGuide rows
+# only when the weekly task on Ryan's Mac dispatches it with a capture (the FAA's viewer answers only a real browser,
+# so GitHub cannot read it). If the Mac task stops (asleep, Chrome closed, gh signed out, a broken probe), nothing
+# else would notice. This workflow does: no successful dispatched run of check-medguide-rows.yml in 10 days is a
+# broken instrument, so one issue + one email (file-finding.sh, label faa-medguide-capture-missing), quiet while
+# unchanged, closed by itself when a capture arrives (here, or by check-medguide-rows.yml). Green while filed (one
+# email per finding; a red run every Monday would mail Ryan weekly for the same miss).
+#
+# Its own file (not a job in check-medguide-rows.yml) so the ops dashboard, which shows the newest run per file, shows
+# a red capture run there instead of this job's weekly green.
+#
+# SHIPS QUIET ("1"): while QUIET is "1" a staleness goes to the run summary and a warning only: no issue, no email.
+# Set "0" after a clean dispatched capture. Red only when GitHub's run list cannot be read or our email did not send.
+
+on:
+  schedule:
+    - cron: "0 20 * * 1"    # Mondays 20:00 UTC. The Mac task tries daily and captures once a week.
+  workflow_dispatch: {}
+
+permissions: {}
+
+concurrency:
+  group: check-medguide-captures
+  cancel-in-progress: false
+
+env:
+  QUIET: "1"
+
+jobs:
+  staleness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+      actions: read    # reads check-medguide-rows.yml's run list
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Has a capture arrived in the last 10 days
+        id: stale
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set +e
+          gh run list --workflow check-medguide-rows.yml --event workflow_dispatch --status success --limit 1 \
+            --json createdAt,conclusion > "$RUNNER_TEMP/medguide-runs.json"
+          rc1=$?
+          CREATED=$(gh api "repos/$GH_REPO/actions/workflows/check-medguide-rows.yml" --jq .created_at)
+          rc2=$?
+          if [ "$rc1" -ne 0 ] || [ "$rc2" -ne 0 ] || [ -z "$CREATED" ]; then
+            echo "Could not read check-medguide-rows.yml's runs from GitHub (gh exit $rc1 / $rc2)."
+            echo "code=2" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          python3 scripts/check-medguide-rows.py --staleness "$RUNNER_TEMP/medguide-runs.json" \
+            --workflow-created "$CREATED" --report "$RUNNER_TEMP/medguide-stale-report.md"
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          { echo "### MedGuide capture staleness"; echo; cat "$RUNNER_TEMP/medguide-stale-report.md"; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Quiet mode, report in the run summary only
+        if: steps.stale.outputs.code == '1' && env.QUIET == '1'
+        run: echo "::warning title=No MedGuide capture (quiet mode)::See the run summary. No issue or email while QUIET is 1."
+
+      - name: Open / update the no-capture issue
+        id: notify
+        if: steps.stale.outputs.code == '1' && env.QUIET != '1'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./scripts/file-finding.sh faa-medguide-capture-missing d93f0b "No MedGuide capture reached the row check" \
+            "No MedGuide capture is reaching the row check" "$RUNNER_TEMP/medguide-stale-report.md" "PMG: the MedGuide row check is not getting captures"
+
+      - name: Close the no-capture issue when captures are arriving
+        if: steps.stale.outputs.code == '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          EXISTING=$(gh issue list --state open --label faa-medguide-capture-missing --author 'github-actions[bot]' --json number --jq '.[0].number' || true)
+          if [ -n "$EXISTING" ]; then
+            gh issue close "$EXISTING" --comment "MedGuide captures are arriving again as of $(date -u +%Y-%m-%dT%H:%MZ). Closing."
+          fi
+
+      - name: Fail only on a broken lookup or an alert email that did not go out
+        if: (steps.stale.outputs.code != '0' && steps.stale.outputs.code != '1') || steps.notify.outputs.mail_failed == 'true'
+        run: |
+          echo "MedGuide staleness: GitHub's run list could not be read, or our alert email did NOT send."
+          exit 1

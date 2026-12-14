@@ -1,0 +1,115 @@
+name: MedGuide rows match the FAA
+
+# Weekly guard for the FAA MedGuide table's ROWS (2026-12-13; Ryan: "Yez" to "build a weekly check that catches
+# MedGuide row changes"). That day the FAA changed the table (11 new rows, 2 changed) while its faa.gov page kept
+# "Last updated: Tuesday, October 27, 2026". Every weekly check read our pinned copy
+# (.fidelity-pinned/faa-medguide-v1.json) and the page-date watcher saw no change, so nothing alerted.
+#
+# HOW IT IS SPLIT. The FAA's viewer (explore.dot.gov) answers only a real browser, so GitHub cannot read it, and it is
+# never fetched any other way (no curl, no faked headers). A weekly task on Ryan's Mac reads the table in Chrome with
+# scripts/medguide-probe.js and dispatches THIS workflow with the compact capture (row hashes and first drug names,
+# about 12 KB) as the "capture" input. This workflow is the record and the alarm, and runs ONLY on a dispatch, so its
+# newest run is always the newest capture (the ops dashboard shows the newest run per file):
+#   0 clean -> close any open row issue. 1 finding -> one issue + one email (file-finding.sh, label
+#   faa-medguide-rows), quiet while unchanged. 2 instrument (a bad, old, edited or mis-copied capture, or a probe
+#   that is not this repo's file) -> red. A capture that was compared (0 or 1) also closes the "no capture" issue.
+# The staleness alarm (no good capture for 10 days) is its own file, check-medguide-captures.yml, so its weekly green
+# run never hides a red capture here.
+#
+# SHIPS QUIET ("1"): Ryan's rule, never tune a new gate in his inbox. While QUIET is "1" a finding goes to the run
+# summary and a warning only: no issue, no email. Set "0" after a clean dispatched run.
+#
+# Red only for a broken instrument (exit 2 or a selftest failure) or an alert email that did not go out, never for a
+# finding (repo rule: a check that filed its issue ends green).
+#
+# The dispatch input is capped by GitHub at 65,535 characters in all; the probe and the script both hold a capture
+# under 40,000. The input reaches the shell through an env var only (never ${{ }} inside run:), so a capture cannot
+# inject shell. The mail secrets are given only to the step that can send mail.
+
+on:
+  workflow_dispatch:
+    inputs:
+      capture:
+        description: "Compact capture JSON from scripts/medguide-probe.js (sent by the weekly Mac task)"
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: check-medguide-rows
+  cancel-in-progress: false
+
+env:
+  QUIET: "1"
+
+jobs:
+  rows:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Selftest
+        run: python3 scripts/check-medguide-rows.py --selftest
+
+      - name: Compare the capture with the pinned rows
+        id: check
+        shell: bash
+        env:
+          CAPTURE: ${{ inputs.capture }}
+        run: |
+          set +e
+          printf '%s' "$CAPTURE" > "$RUNNER_TEMP/medguide-capture.json"
+          python3 scripts/check-medguide-rows.py "$RUNNER_TEMP/medguide-capture.json" --report "$RUNNER_TEMP/medguide-rows-report.md"
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          { echo "### MedGuide rows"; echo; cat "$RUNNER_TEMP/medguide-rows-report.md"; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Quiet mode, report in the run summary only
+        if: steps.check.outputs.code == '1' && env.QUIET == '1'
+        run: echo "::warning title=MedGuide rows changed (quiet mode)::See the run summary. No issue or email while QUIET is 1."
+
+      - name: Open / update the MedGuide rows issue
+        id: notify
+        if: steps.check.outputs.code == '1' && env.QUIET != '1'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./scripts/file-finding.sh faa-medguide-rows d93f0b "The FAA MedGuide rows differ from our pinned copy" \
+            "The FAA MedGuide rows changed" "$RUNNER_TEMP/medguide-rows-report.md" "PMG: the FAA MedGuide rows changed"
+
+      - name: Close the MedGuide rows issue when the capture matches
+        if: steps.check.outputs.code == '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          EXISTING=$(gh issue list --state open --label faa-medguide-rows --author 'github-actions[bot]' --json number --jq '.[0].number' || true)
+          if [ -n "$EXISTING" ]; then
+            gh issue close "$EXISTING" --comment "The FAA MedGuide rows match our pinned copy again as of $(date -u +%Y-%m-%dT%H:%MZ). Closing."
+          fi
+
+      - name: Close the no-capture issue (a capture arrived and was compared)
+        if: steps.check.outputs.code == '0' || steps.check.outputs.code == '1'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          EXISTING=$(gh issue list --state open --label faa-medguide-capture-missing --author 'github-actions[bot]' --json number --jq '.[0].number' || true)
+          if [ -n "$EXISTING" ]; then
+            gh issue close "$EXISTING" --comment "A MedGuide capture arrived and was compared on $(date -u +%Y-%m-%dT%H:%MZ). Closing."
+          fi
+
+      - name: Fail only on a broken instrument or an alert email that did not go out
+        if: (steps.check.outputs.code != '0' && steps.check.outputs.code != '1') || steps.notify.outputs.mail_failed == 'true'
+        run: |
+          echo "MedGuide rows: the capture could not be trusted (see the run summary), or our alert email did NOT send."
+          exit 1

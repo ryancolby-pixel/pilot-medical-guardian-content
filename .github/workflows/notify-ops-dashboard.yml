@@ -47,6 +47,8 @@ on:
       - "AME Desk FAA sources unchanged"              # check-amedesk-sources.yml
       - "Check what the FAA names that we do not"     # check-faa-additions.yml
       - "Condition pages match the FAA"               # check-condition-pages.yml
+      - "MedGuide rows match the FAA"                 # check-medguide-rows.yml (2026-12-13; name copied from its name: line)
+      - "MedGuide captures arriving"                  # check-medguide-captures.yml (2026-12-13; name copied from its name: line)
       # Hourly (site-up.yml). Its scheduled runs and its Cloudflare timer runs (named "Site is up (timer)", docs repo
       # cron-timer/, 12/5) are NOT relayed; only a run by hand is. See the first lines of the step.
       - "Site is up"
