@@ -1205,7 +1205,7 @@ MG_DESC = ("All {n} FAA MedGuide rows for pilots as of {chk}, word for word: dru
 MG_DESC_RECHECK = ("FAA MedGuide rows for pilots as of {chk}, word for word. Re-check pending: the FAA's MedGuide page "
                    "has changed. Information, not advice.")
 MG_H1 = "The FAA MedGuide for pilots, in the FAA's words"
-MG_LEAD_ALL = ("All {n} rows the FAA's MedGuide showed for pilots when I last checked it, copied word for word: drugs "
+MG_LEAD_ALL = ("All {n} rows the FAA's MedGuide showed for pilots when last checked, copied word for word: drugs "
                "and brand names, underlying condition, frequency and wait times.")
 MG_RECHECK = ("The FAA's MedGuide page has changed, so these {n} rows may not be every row it shows for pilots. "
               "Rely on the FAA source linked below.")
