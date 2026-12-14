@@ -41,7 +41,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  QUIET: "1"
+  QUIET: "0"   # ARMED 2026-12-14: first dispatched capture clean (run 49210267357); Ryan approved the about.html line that promises the email
 
 jobs:
   rows:
