@@ -669,7 +669,7 @@ def med_page(m):
           <p class="src-h">Source</p>
           <ul class="src-list">{cites}</ul>
           <p class="src-meta"><a href="{e(env['sourceURL'])}" rel="noopener">Open the FAA source{I_EXT}</a><span class="src-url">{e(env['sourceURL'].replace('https://', ''))}</span></p>
-          <p class="src-meta">I last checked this against the FAA source on {checked_long}.</p>{stale}
+          <p class="src-meta">Last checked against the FAA source on {checked_long}.</p>{stale}
         </div>{below}
         <p class="neutral">{neutral}</p>
         {PREP_LINK}
@@ -1082,7 +1082,7 @@ def cond_page(cp):
           <p class="src-h">Source</p>
           <ul class="src-list"><li>{e(b['cite'])}</li><li>FAA date: {e(b['dateText'])}</li></ul>
           <p class="src-meta"><a href="{e(b['url'])}" rel="noopener">Open the FAA {kind}{I_EXT}</a><span class="src-url">{e(b['url'].replace('https://', ''))}</span></p>
-          <p class="src-meta">I last checked this word for word against the FAA's copy on {iso_nice(checked)}.</p>{old}
+          <p class="src-meta">Last checked word for word against the FAA's copy on {iso_nice(checked)}.</p>{old}
           <p class="src-meta"><a href="#on-this-page">Back to the list of documents</a></p>
         </div>
       </section>""")
