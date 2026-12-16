@@ -2,11 +2,11 @@
   "_about": "FAA documents AME Desk (myamedesk.com, a separate YellowArc web app for AME offices) copies or relies on. Checked weekly by scripts/check-amedesk-sources.py. A PDF is tracked by its SHA-256; a web page by a sentence that must still be on it. When the FAA changes one: read it, update the AME Desk code named in 'feeds', deploy, then update the sha (or quote) here. Added 2026-12-01.",
   "sources": [
     {
-      "name": "AMCS Document Types (Revised 11/01/2026)",
+      "name": "AMCS Document Types (Revised 12/01/2026)",
       "url": "https://www.faa.gov/other_visit/aviation_industry/designees_delegations/designee_types/ame/amcs/media/AMCS_DocumentTypes.pdf",
       "kind": "pdf",
-      "sha256": "f97877688032eed4d684a1e7d438056d729b754935c57149c122ac9ccab903d3",
-      "feeds": "AMEDesk server/src/handoff.mjs DOC_TYPES and DOC_TYPES_REVISED (the 122 pilot-exam Document Types, word for word)"
+      "sha256": "8b594650025bd0c443cdb2b0378855c2762171aad2bf1f47dd78c7880b3e5b9c",
+      "feeds": "AMEDesk server/src/handoff.mjs DOC_TYPES and DOC_TYPES_REVISED (the 126 pilot-exam Document Types, word for word; 12/01 revision in AMEDesk bcbe74b, live 12/16)"
     },
     {
       "name": "HIMS AME Checklist, Drug and Alcohol Monitoring (Updated 11/18/2026)",
