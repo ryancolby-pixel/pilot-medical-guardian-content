@@ -3,7 +3,7 @@
     "envelope": {
       "code": "caci-arthritis",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-26T21:43:58Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for AMEs — Arthritis Disposition Table (updated 04/29/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/ArthritisDispositionTable.pdf"
     },
@@ -69,7 +69,7 @@
     "envelope": {
       "code": "caci-breast-cancer",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-26T21:43:58Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for AMEs — Breast Cancer Disposition Table (updated 09/27/2017)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/BreastCancerDispositionTable.pdf"
     },
@@ -89,7 +89,7 @@
     "envelope": {
       "code": "caci-c-itp-chronic-immune-thrombocytopenia",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-26T21:43:58Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for AMEs — Thrombocytopenia (Platelet count < 150,000) Disposition Table (updated 09/25/2019)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/ThrombocytopeniaDispositionTable.pdf"
     },
@@ -161,7 +161,7 @@
     "envelope": {
       "code": "caci-chronic-lymphocytic-leukemia-cll-small-lymphocytic-lymphoma-sll",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-26T21:43:58Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for AMEs — Chronic Lymphocytic Leukemia (CLL) / Small Lymphocytic Lymphoma (SLL) Disposition Table",
       "sourceURL": "https://www.faa.gov/ame_guide/media/CLL_SLL_dispo_table.pdf"
     },
@@ -208,7 +208,7 @@
     "envelope": {
       "code": "caci-colon-cancer-colorectal-cancer",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-26T21:43:58Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for AMEs — Colon Cancer / Colorectal Cancer Disposition Table (updated 02/25/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/ColonCancerDispositionTable.pdf"
     },
@@ -255,7 +255,7 @@
     "envelope": {
       "code": "caci-essential-tremor",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-26T21:43:58Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for AMEs — Tremor Disposition Table (updated 01/25/2023)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/Tremor.pdf"
     },
@@ -347,7 +347,7 @@
     "envelope": {
       "code": "caci-hypothyroidism",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-26T21:43:58Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for AMEs — Hypothyroid or Hypothyroidism (Including Hashimoto's Disease) Disposition Table (updated 01/25/2023)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/Hypothryroid_Hypothyroidism.pdf"
     },
@@ -369,7 +369,7 @@
     "envelope": {
       "code": "caci-low-testosterone-low-t-hypogonadism",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-26T21:43:58Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for AMEs — Low Testosterone (Low T) Hypogonadism Disposition Table (updated 04/29/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/Low_T-Hypogonadism_Dispo.pdf"
     },
@@ -417,7 +417,7 @@
     "envelope": {
       "code": "caci-migraine-and-chronic-headache",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-26T21:43:58Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for AMEs — Headache or Migraine Disposition Table (updated 09/24/2025)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/Headache_Migraine.pdf"
     },
@@ -442,7 +442,7 @@
     "envelope": {
       "code": "caci-mitral-valve-repair",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-26T21:43:58Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for AMEs — Mitral Valve Repair Disposition Table (updated 05/29/2024)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/Mitral_Valve_Repair_disposition_table.pdf"
     },
@@ -465,7 +465,7 @@
     "envelope": {
       "code": "caci-polycystic-ovarian-syndrome-pcos",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-26T21:43:58Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for AMEs — Polycystic Ovarian Syndrome (PCOS) Disposition Table (updated 09/27/2023)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/PCOS_dispo_Table.pdf"
     },
@@ -511,7 +511,7 @@
     "envelope": {
       "code": "caci-primary-hemochromatosis",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-26T21:43:58Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for AMEs — Primary Hemochromatosis Disposition Table (updated 10/27/2021)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/PrimaryHemochromatosisDispositionTable.pdf"
     },
@@ -554,7 +554,7 @@
     "envelope": {
       "code": "caci-psoriasis",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-26T21:43:58Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for AMEs — Psoriasis Disposition Table (updated 08/27/2025)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/Psoriasis_dispo_table.pdf"
     },
@@ -598,7 +598,7 @@
     "envelope": {
       "code": "caci-retained-kidney-stone-s",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-26T21:43:58Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for AMEs — Kidney Stone(s) (Nephrolithiasis, Renal Calculi) or Renal Colic Disposition Table (updated 06/28/2017)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/KidneyStoneDispositionTable.pdf"
     },
@@ -643,7 +643,7 @@
     "envelope": {
       "code": "caci-weight-loss-management",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-26T21:43:58Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for AMEs — CACI Weight Loss Management Worksheet (updated 09/30/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/CACI_weight_loss_management.pdf"
     },
@@ -651,7 +651,6 @@
     "item18Codes": [],
     "matchKeywords": [
       "weight loss",
-      "bariatric",
       "obesity"
     ],
     "bundledPDFFilename": "CACI_weight_loss_management.pdf",

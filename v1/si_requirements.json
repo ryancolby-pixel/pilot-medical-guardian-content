@@ -1,11 +1,11 @@
 [
   {
-    "cadenceRaw": "annual",
+    "cadenceRaw": "everyExam",
     "documentTypeNeededRaw": "physicianLetter",
     "envelope": {
       "code": "si-htn-physician-letter",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI Hypertension",
       "sourceURL": "https://www.faa.gov/ame_guide/special_iss/all_classes/hypertension"
     },
@@ -17,11 +17,11 @@
     "envelope": {
       "code": "si-htn-bp-log",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI Hypertension",
       "sourceURL": "https://www.faa.gov/ame_guide/special_iss/all_classes/hypertension"
     },
-    "requirementText": "Not listed among the FAA's own reissue items for this condition. The FAA asks for the Authorization plus a current status report from your treating physician, including the name and dosage of your medications. Keep your readings in case your physician or AME wants them when writing that report."
+    "requirementText": "Not listed among the FAA's own reissue items for this condition. The FAA asks for the Authorization plus a current status report from your treating physician detailing whether the condition is stable and for how long, any secondary cause of the hypertension, any co-morbid condition such as diabetes or obstructive sleep apnea, any history of end organ damage, and the name and dosage of your medications with any side effects. Keep your readings in case your physician or AME wants them when writing that report."
   },
   {
     "cadenceRaw": "annual",
@@ -47,11 +47,11 @@
     "envelope": {
       "code": "si-osa-compliance-report",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI Sleep Apnea (OSA)",
+      "lastVerified": "2026-12-16T12:03:16Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI Sleep Apnea (OSA), OSA Treated Status Report, and OSA Treated with PAP and Use of Two Machines (or more)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/AASI_Sleep_Apnea_OSA.pdf"
     },
-    "requirementText": "If your OSA is treated with CPAP, BiPAP, or APAP, the FAA asks for \"a copy of the cumulative annual PAP device report which shows actual time used (rather than a report typically generated for insurance providers which only shows if use is greater or less than 4 hours).\" The FAA's stated target is use on at least 75% of sleep periods with an average minimum of 6 hours per sleep period, and its OSA Treated Status Report adds a treated Apnea Hypopnea Index of 5 or less. The AASI page directs your AME to \"Defer to the AMCD or the Region for further review\" for \"Concerns about adequacy of therapy or non-compliance\" or for \"Significant weight gain or development of conditions known to be co-morbid with OSA (e.g., diabetes mellitus, hypertension treated with more than two medications, atrial fibrillation, etc).\" If you use more than one machine, such as a travel unit, the FAA's guidance on two or more machines says continuation is based on the cumulative time used: submit the downloads from every machine over the same one year date range where possible, submit all device downloads for the past year, and state how many machines you use on your 8500-8, in a letter from you, or on your physician's status report. For an established OSA diagnosis with a CPAP that does not record data, the FAA allows a one year exception for a personal statement that you regularly use CPAP and use it before each shift when performing flight or safety duties."
+    "requirementText": "If your OSA is treated with CPAP, BiPAP, or APAP, the FAA asks for \"a copy of the cumulative annual PAP device report which shows actual time used (rather than a report typically generated for insurance providers which only shows if use is greater or less than 4 hours).\" The FAA's stated target is use on at least 75% of sleep periods with an average minimum of 6 hours per sleep period, and its OSA Treated Status Report adds a treated Apnea Hypopnea Index of 5 or less. The AASI page directs your AME to \"Defer to the AMCD or the Region for further review\" for \"Concerns about adequacy of therapy or non-compliance\" or for \"Significant weight gain or development of conditions known to be co-morbid with OSA (e.g., diabetes mellitus, hypertension treated with more than two medications, atrial fibrillation, etc).\" If you use more than one machine, such as a travel unit, the FAA's guidance on two or more machines says continuation is based on the cumulative time used. If all your machines are used within a normal month (a continuous 30 day period), use the same one year date range for each machine where possible and submit downloads from all machines used. If one machine was used for more than a month before others were added, verify the compliance reports identify the date range used and submit all device downloads for the past year. Either way, state how many machines you use on your 8500-8, in a letter from you, or on your physician's status report. For an established OSA diagnosis with a CPAP that does not record data, the FAA allows a one year exception for a personal statement that you regularly use CPAP and use it before each shift when performing flight or safety duties."
   },
   {
     "cadenceRaw": "annual",
@@ -59,23 +59,23 @@
     "envelope": {
       "code": "si-osa-physician-letter",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, OSA Treated Status Report, and AASI Sleep Apnea (OSA)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/AASI_Sleep_Apnea_OSA.pdf"
     },
-    "requirementText": "At reissue the FAA accepts one of two documents covering your OSA treatment: a completed and signed FAA \"OSA Treated Status Report,\" or \"a current Detailed Clinical Progress Note from your treating physician indicating that OSA treatment is still effective,\" submitted together with your device usage report. On the Status Report you first mark that you have been using your prescribed device and sign that you are \"tolerating therapy well and have no symptoms of OSA (e.g., daytime sleepiness, lack of mental attention or concentration, or cognitive impairment).\" The form states that \"For FAA purposes, initial untreated AHI of 15 or higher requires treatment with a PAP device.\" Your physician then records your initial untreated Apnea Hypopnea Index and answers four questions: whether the primary diagnosis is uncomplicated OSA; whether you fly or work safely, which the FAA illustrates with not using a medication from its Do Not Issue or Do Not Fly list, such as trazodone or ropinirole, not using a sleep aid such as zolpidem or eszopiclone chronically, which the FAA defines as more than two times per week, and complying with no fly periods; whether current treatment is effective and well tolerated with no clinical concerns; and whether there is evidence of adequate compliance. Under that second question the form adds: \"Diphenhydramine (Benadryl) is not encouraged as a sleep aid. If using, do not fly or perform Safety Related Duties for minimum of 60 hours after last use.\" If your physician writes a progress note instead, the FAA asks that it address all of the same items. Bring the completed report to your AME for upload into your FAA file."
+    "requirementText": "At reissue the FAA accepts one of two documents covering your OSA treatment: a completed and signed FAA \"OSA Treated Status Report,\" or \"a current Detailed Clinical Progress Note from your treating physician indicating that OSA treatment is still effective,\" submitted together with your device usage report. On the Status Report you first mark that you have been using your prescribed device and sign that you are \"tolerating therapy well and have no symptoms of OSA (e.g., daytime sleepiness, lack of mental attention or concentration, or cognitive impairment).\" The form states that \"For FAA purposes, initial untreated AHI of 15 or higher requires treatment with a PAP device.\" Your physician then records your initial untreated Apnea Hypopnea Index and answers four questions: whether the primary diagnosis is uncomplicated OSA; whether you fly or work safely, which the FAA illustrates with not using a medication from its Do Not Issue or Do Not Fly list, such as trazodone or ropinirole, not using a sleep aid such as zolpidem or eszopiclone chronically, which the FAA defines as more than two times per week, and complying with no fly periods; whether current treatment is effective and well tolerated, with no symptoms such as daytime fatigue or cognitive impairment and no clinical concerns; and whether there is evidence of adequate compliance, which the form defines for FAA purposes as 75% or more of nights used, 6 hours or more per night on average, a treated AHI of 5 or less, and, for a dental device, no symptoms and daily use of the device. Under that second question the form adds: \"Diphenhydramine (Benadryl) is not encouraged as a sleep aid. If using, do not fly or perform Safety Related Duties for minimum of 60 hours after last use.\" The form also says that with any concerns about the quality or duration of sleep, or any NO answer, \"you MUST DEFER or contact AAM.\" If your physician writes a progress note instead, the FAA asks that it address all of the same items. Bring the completed report to your AME for upload into your FAA file."
   },
   {
-    "cadenceRaw": "annual",
+    "cadenceRaw": "everyExam",
     "documentTypeNeededRaw": "testResult",
     "envelope": {
       "code": "si-dm2-a1c-report",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Protocol for Diabetes Mellitus Treated with Any Medication Other Than Insulin",
+      "lastVerified": "2026-12-16T12:03:16Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Protocol for Diabetes Mellitus Treated with Any Medication Other Than Insulin, Diabetes or Hyperglycemia on Medications Status Report, and AASI Diabetes",
       "sourceURL": "https://www.faa.gov/ame_guide/dec_cons/disease_prot/diabetes_med"
     },
-    "requirementText": "A current hemoglobin A1C lab result. The FAA's protocol for diabetes treated with any medication other than insulin asks for a \"Current Hemoglobin A1C lab test performed no more than 90 days* prior to the AME exam (and 30 days after medication change)\", and adds \"*Note: This was previously 30 days.\" The FAA's own status report form states the same rule: the A1C \"must be taken more than 30 days after medication change and within 90 days of re/certification\". Both halves matter. A lab drawn less than 30 days after any change to your diabetes medication does not count, however recent it is. Note that the FAA's AASI page for this condition still words the physician letter alternative differently, as including \"a current HgA1c level performed within last 30 days.\" A result drawn within 30 days meets both versions."
+    "requirementText": "A current hemoglobin A1C lab result. The FAA's protocol for diabetes treated with any medication other than insulin asks for a \"Current Hemoglobin A1C lab test performed no more than 90 days* prior to the AME exam (and 30 days after medication change)\", and adds \"*Note: This was previously 30 days.\" The FAA's Diabetes or Hyperglycemia on Medications Status Report says the A1C lab value \"must be taken more than 30 days after medication change and within 90 days of re/certification\". Both halves matter. A lab drawn less than 30 days after any change to your diabetes medication does not count, however recent it is. The FAA's AASI page for this condition lists, for a status report from your treating physician, \"a current HgA1c level performed within last 30 days.\""
   },
   {
     "cadenceRaw": "annual",
@@ -83,20 +83,20 @@
     "envelope": {
       "code": "si-dm2-physician-letter",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI Diabetes",
+      "lastVerified": "2026-12-16T12:03:16Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI Diabetes, Protocol for Diabetes Mellitus Treated with Any Medication Other Than Insulin, and Diabetes or Hyperglycemia on Medications Status Report",
       "sourceURL": "https://www.faa.gov/ame_guide/special_iss/all_classes/diabetes"
     },
-    "requirementText": "The FAA gives you two ways to satisfy this and you provide one of them. Its AASI for this condition says an Examiner may reissue when you provide \"An Authorization granted by the FAA AND either\" a \"Diabetes or Hyperglycemia on Medications Status Report\" or \"A current status report from the physician treating the airman's diabetes\". The status report is a single page your provider fills in and signs, and the form itself notes that \"copies of this status report for future follow-ups can be found at www.faa.gov/go/diabetic.\" If your physician writes their own report instead, the AASI names three things it must include: \"A statement attesting that the airman is maintaining his or her diabetic diet\"; \"A statement regarding any diabetic symptomatology, including any history of hypoglycemic events and any cardiovascular, renal, neurologic, or ophthalmologic complications\"; and \"The results of a current HgA1c level performed within last 30 days.\" Read that second item closely: the FAA asks your physician to report any hypoglycemic events, not to certify that none occurred. Note also that the FAA's protocol describes this free text route more demandingly than the AASI does, as \"A current Detailed Clinical Progress Note from the treating physician, which contains the above information,\" where that information includes history of the condition, treatments and outcomes, current medications and side effects, physical exam findings, test results, diagnosis, assessment, plan and follow-up. The FAA's own status report form is the one route whose required contents are not in question. The protocol sets the interval: \"Follow-up evaluation by the treating physician is required annually\"."
+    "requirementText": "The FAA gives you two ways to satisfy this and you provide one of them. Its AASI for this condition says an Examiner may reissue when you provide \"An Authorization granted by the FAA AND either\" a \"Diabetes or Hyperglycemia on Medications Status Report\" or \"A current status report from the physician treating the airman's diabetes\". The status report is a single page your provider fills in and signs, and the form itself notes that \"copies of this status report for future follow-ups can be found at www.faa.gov/go/diabetic.\" If your physician writes their own report instead, the AASI names three things it must include: \"A statement attesting that the airman is maintaining his or her diabetic diet\"; \"A statement regarding any diabetic symptomatology, including any history of hypoglycemic events and any cardiovascular, renal, neurologic, or ophthalmologic complications\"; and \"The results of a current HgA1c level performed within last 30 days.\" Read that second item closely: the FAA asks your physician to report any hypoglycemic events, not to certify that none occurred. For subsequent exams, the FAA's diabetes protocol lists the alternative to the status report as \"A current Detailed Clinical Progress Note from the treating physician, which contains the above information,\" where that information includes history of the condition, treatments and outcomes, current medications and side effects, physical exam findings, test results, diagnosis, assessment, plan and follow-up, and whether there is any evidence of progressive diabetes-induced end organ disease or any hypoglycemia episodes in the past year. The protocol sets the interval: \"Follow-up evaluation by the treating physician is required annually\"."
   },
   {
-    "cadenceRaw": "annual",
+    "cadenceRaw": "everyExam",
     "documentTypeNeededRaw": "physicianLetter",
     "envelope": {
       "code": "si-dm2-med-list",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-26T22:09:45Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Acceptable Combinations of Diabetes Medications (updated 08/26/2026)",
+      "lastVerified": "2026-12-16T12:03:16Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Acceptable Combinations of Diabetes Medications (updated 09/30/2026), Diabetes or Hyperglycemia on Medications Status Report, Protocol for Diabetes Mellitus Treated with Any Medication Other Than Insulin, and AASI Diabetes",
       "sourceURL": "https://www.faa.gov/ame_guide/media/diabetesmeds_acceptablecomb.pdf"
     },
     "links": [
@@ -105,7 +105,7 @@
         "url": "https://www.faa.gov/ame_guide/media/diabetes_or_hyperglycemia_on_meds_report.pdf"
       }
     ],
-    "requirementText": "The FAA's status report asks your provider to \"List ALL current medications (for any condition)\", not only your diabetes medications, and to give the \"Date of most recent DIABETES MEDICATION change\". That date does more than fill a blank. It sets when your A1C can be drawn, and it starts a waiting period. The FAA's chart of Acceptable Combinations of Diabetes Medications publishes \"Observation times\" that run from a medication change, and the length depends on which group the drug falls in and on whether you are starting new therapy, adding to an established regimen, or switching dose or formulation within the same drug class. For the non-insulin medications this pathway covers, the published times run from 48 hours to 60 days, so look up your own situation on the chart rather than assuming. The same chart says to \"Only ONE Medication allowed from each group (A–G)\", counts each component of a fixed dose combination as an individual medication, and states that \"Combinations of up to 3 non-insulin medications are considered acceptable for routine treatment\". The rewritten chart also states \"Initial Certification/Clearance decision is made by the FAA. The AME must defer.\" and, for anything it does not list, \"Unlisted Medications: Consult AMCD or RFS.\" The protocol adds that \"The individual should not perform pilot or safety-related duties until required recovery periods have elapsed and the treating physician has consulted with the AME who issued the certificate, AMCD, or RFS and has determined that the condition is\" under control, stable, and presents no risk to aviation safety. Reissue under your Authorization depends on remaining \"on an acceptable oral medication therapy according to the chart\". If you have started insulin this pathway no longer applies, and the FAA's form says so at the top: \"If you take any type of insulin. STOP. Do not use this page.\""
+    "requirementText": "The FAA's status report asks your provider to \"List ALL current medications (for any condition)\", not only your diabetes medications, and to give the \"Date of most recent DIABETES MEDICATION change\". That date does more than fill a blank. It sets when your A1C can be drawn, and it starts a waiting period. The FAA's chart of Acceptable Combinations of Diabetes Medications publishes \"Observation times\" that run from a medication change, and the length depends on which group the drug falls in and on whether you are starting new therapy, adding to an established regimen, or switching dose or formulation within the same drug class. For the non-insulin medications this pathway covers, the published times run from 48 hours to 60 days, so look up your own situation on the chart rather than assuming. The same chart says to \"Only ONE Medication allowed from each group (A–G)\", counts each component of a fixed dose combination as an individual medication, and states that \"Combinations of up to 3 non-insulin medications are considered acceptable for routine treatment\" and that \"4 or more medications may be considered on a case-by-case basis.\" It marks meglitinides (nateglinide, repaglinide) as not allowed with Group D, the group that holds the GLP1 mimetics, GLP-1/GIP and DPP4 drugs, such as semaglutide, tirzepatide and sitagliptin. The rewritten chart also states \"Initial Certification/Clearance decision is made by the FAA. The AME must defer.\" and, for anything it does not list, \"Unlisted Medications: Consult AMCD or RFS.\" The protocol adds that \"The individual should not perform pilot or safety-related duties until required recovery periods have elapsed and the treating physician has consulted with the AME who issued the certificate, AMCD, or RFS and has determined that the condition is\" under control, stable, and presents no risk to aviation safety. Reissue under your Authorization depends on remaining \"on an acceptable oral medication therapy according to the chart\". If you have started insulin this pathway no longer applies, and the FAA's form says so at the top: \"If you take any type of insulin. STOP. Do not use this page.\""
   },
   {
     "cadenceRaw": "onceAtIssuance",
@@ -199,11 +199,11 @@
     "envelope": {
       "code": "si-cardiac-cardiology-eval",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, Decision Considerations - Disease Protocols: Coronary Heart Disease 1st and 2nd Class, and Coronary Heart Disease 3rd Class",
       "sourceURL": "https://www.faa.gov/ame_guide/media/Coronary_Heart_Disease_Protocol_1st-2nd_class.pdf"
     },
-    "requirementText": "The FAA publishes the package for a first application after a coronary event in two documents: Protocol for Coronary Heart Disease 1st and 2nd Class and ATCS, and Protocol for Coronary Heart Disease (CHD) 3rd Class. Use the one for your class. Your AME must defer, and the package goes to the FAA. Item 2 in both is the cardiology narrative: \"A current evaluation by the cardiologist in the form of a detailed Clinical Progress Note.\" The FAA lists what it must include: a detailed summary of the history of any cardiac or co-morbid conditions; personal and family medical history including premature heart disease; current medications, dosage and side effects; clinical cardiac and general physical exam findings; results of any testing performed; diagnosis; assessment and plan; and prognosis and follow-up. It must also specifically include a summary of the events that led to the intervention or treatment, a statement on your functional capacity and whether you have been returned to regular activity, attempts to meet the guidelines for modifiable risk factors such as lipid levels, aspirin use, beta blocker use and smoking cessation per the American College of Cardiology and American Heart Association, and a prognosis for incapacitation. Timing matters. For first and second class the FAA sets a recovery period first (6 months after coronary artery bypass grafting, 3 months after a myocardial infarction, 3 months after a stent in any coronary artery including left main) and states \"Post-event testing should NOT be obtained until AFTER the recovery period.\" For third class the FAA states there is no mandatory recovery period per Public Law 114-190, but says you should be released by your treating physician before obtaining the evaluations. This narrative is one numbered item of several, and the FAA states that no consideration will be given until all the required data has been received. The third class protocol lists four items: hospital records, this narrative, labs performed no more than 90 days before the AME exam, and an exercise stress test with electrical tracings performed after the event and within 90 days of the exam. The first and second class protocol lists six: hospital records, this narrative, the same labs, a post-event radionuclide stress test with imaging (the FAA notes \"A Stress echo cannot take the place of the stress RS for 1st or 2nd class\"), a CAMI Limited Certificate Petition, which the FAA says \"should be submitted regardless of the answer chosen,\" and, for first class and full second class, a post-event heart catheterization with imaging."
+    "requirementText": "The FAA publishes the package for a first application after a coronary event in two documents: Protocol for Coronary Heart Disease 1st and 2nd Class and ATCS, and Protocol for Coronary Heart Disease (CHD) 3rd Class. Use the one for your class. Your AME must defer, and the package goes to the FAA. Item 2 in both is the cardiology narrative: a current evaluation by a cardiologist \"in the form of a detailed Clinical Progress Note\". The FAA lists what it must include: a detailed summary of the history of any cardiac or co-morbid conditions; personal and family medical history including premature heart disease; current medications, dosage and side effects; clinical cardiac and general physical exam findings; results of any testing performed; diagnosis; assessment and plan; and prognosis and follow-up. It must also specifically include a summary of the events that led to the intervention or treatment, a statement on your functional capacity and whether you have been returned to regular activity, attempts to meet the guidelines for modifiable risk factors such as lipid levels, aspirin use, beta blocker use and smoking cessation per the American College of Cardiology and American Heart Association, and a prognosis for incapacitation. Timing matters. For first and second class the FAA sets a recovery period first (6 months after coronary artery bypass grafting, 3 months after a myocardial infarction, 3 months after a stent in any coronary artery including left main) and states \"Post-event testing should NOT be obtained until AFTER the recovery period.\" For third class the FAA states there is no mandatory recovery period per Public Law 114-190, but says you should be released by your treating physician before obtaining the evaluations. This narrative is one numbered item of several, and the FAA states that no consideration will be given until all the required data has been received. The third class protocol lists four items: hospital records, this narrative, labs performed no more than 90 days before the AME exam, and an exercise stress test with electrical tracings performed after the event and within 90 days of the exam that meets the FAA's Exercise Stress Test (EST) Protocol Requirements, plus the reports of any radionuclide stress test or cardiac catheterization that was performed. The first and second class protocol lists six: hospital records, this narrative, labs performed no more than 90 days before the AME exam, a post-event radionuclide stress test with imaging (the FAA notes \"A Stress echo cannot take the place of the stress RS for 1st or 2nd class\"), a CAMI Limited Certificate Petition, which the FAA says \"should be submitted regardless of the answer chosen,\" and, for first class and full second class, a post-event heart catheterization with imaging, which for new applicants must have been performed within the last five years."
   },
   {
     "cadenceRaw": "everyExam",
@@ -211,11 +211,11 @@
     "envelope": {
       "code": "si-cardiac-functional-test",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI for Coronary Heart Disease (CHD)",
+      "lastVerified": "2026-12-16T12:03:16Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI for Coronary Heart Disease (CHD); Coronary Heart Disease (CHD)/Coronary Artery Disease (CAD) Recertification Status Summary",
       "sourceURL": "https://www.faa.gov/ame_guide/special_iss/third_class/chd"
     },
-    "requirementText": "A Coronary Heart Disease (CHD) / Coronary Artery Disease (CAD) Recertification Status Summary, completed, signed and dated by your cardiologist within the past 90 days. This is the form the FAA names for reissue, alongside your Authorization. It carries your blood pressure, LDL-C and A1c from labs collected no more than 90 days before your exam, plus your current medication list, and the FAA notes A1c must be submitted even if you have no diagnosis of diabetes. A NO answer on that form does two things. It calls for another document, in the form's own words to you: \"If any 'NO*' responses or change in your condition(s), you must also submit a current, detailed Clinical Progress Note addressing ALL items.\" The same applies after a significant interval change, not only a NO. And it stops a reissue at the desk: \"The AME must defer medical certification if: Any item falls into the 'NO*' column on the Coronary Heart Disease (CHD)/ Coronary Artery Disease (CAD) Recertification Status Summary.\" The form repeats that in capitals: \"IF ANY ANSWER FALLS IN NO* COLUMN ABOVE OR THERE HAS BEEN SIGNIFICANT INTERVAL HISTORY CHANGE OR ANY CONCERNS, THE AME MUST DEFER.\" On stress testing, the FAA's AASI page states: \"As of 05/29/24 - For routine cases, follow-up stress test is no longer required provided ALL items on the CHD/CAD Recertification Status Summary are in the 'YES' column. If risk factors are not controlled, any significant interval history change, or any concerns, the AME must defer.\""
+    "requirementText": "A Coronary Heart Disease (CHD) / Coronary Artery Disease (CAD) Recertification Status Summary, completed, signed and dated by your cardiologist within the past 90 days. This is the form the FAA names for reissue, alongside your Authorization. It carries your blood pressure, LDL-C and A1c from labs collected no more than 90 days before your exam, plus your current medication list, and the FAA notes A1c must be submitted even if you have no diagnosis of diabetes. A NO answer on that form does two things. It calls for another document, in the form's own words to you: \"If any 'NO*' responses or change in your condition(s), you must also submit a current, detailed Clinical Progress Note addressing ALL items.\" The same applies after a significant interval change, not only a NO. And it stops a reissue at the desk: \"The AME must defer medical certification if: Any item falls into the 'NO*' column on the Coronary Heart Disease (CHD)/ Coronary Artery Disease (CAD) Recertification Status Summary\". The same list names seven more reasons to defer: any other disqualifying medical conditions or therapy not previously reported; any other reason for not renewing an AASI; \"Bleeding that required medical intervention or other\"; chest pain at any time, unless it has a firm diagnosis of a non-cardiac cause; a new event, a new condition, or an additional cardiac condition not previously reported; being placed on a long acting nitrate for any reason; and inadequately controlled risk factors. The form states in capitals: \"IF ANY ANSWER FALLS IN NO* COLUMN ABOVE OR THERE HAS BEEN SIGNIFICANT INTERVAL HISTORY CHANGE OR ANY CONCERNS, THE AME MUST DEFER.\" On stress testing, the FAA's AASI page states: \"As of 05/29/24 - For routine cases, follow-up stress test is no longer required provided ALL items on the CHD/CAD Recertification Status Summary are in the 'YES' column. If risk factors are not controlled, any significant interval history change, or any concerns, the AME must defer.\" The form also states: \"If after FAA review it is determined that a stress test is required, this status summary and a current, detailed Clinical Progress Note must be submitted.\""
   },
   {
     "cadenceRaw": "everyExam",
@@ -223,11 +223,11 @@
     "envelope": {
       "code": "si-cardiac-med-list",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, CHD/CAD Recertification Status Summary",
+      "lastVerified": "2026-12-16T12:03:16Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, CHD/CAD Recertification Status Summary, AASI for Coronary Heart Disease (CHD), and Protocol for Coronary Heart Disease",
       "sourceURL": "https://www.faa.gov/ame_guide/media/CHD_CAD_Recert_Status_Summary.pdf"
     },
-    "requirementText": "The FAA does not ask for a separate medication letter for coronary heart disease. Your medications go on the CHD/CAD Recertification Status Summary, on the line that reads \"Current medication list attached OR list all current therapy (medication and dose).\" Read that literally: it is all of your current therapy, not only your cardiac medications, and it asks for the dose. The form's first question is whether you are \"on guideline directed medical therapy\" in accordance with the reference the FAA names on the form, the 2023 AHA/ACC/ACCP/ASPC/NLA/PCNA Guideline for the Management of Patients With Chronic Coronary Disease. Your cardiologist answers that question and signs the form. One medication item stands on its own: the FAA's AASI page lists \"Nitrate - Is placed on a long acting nitrate for any reason\" among the situations in which the AME must defer instead of reissuing. If this is a first application rather than a reissue, the same information belongs in the cardiology narrative, where the FAA asks for \"Current medications, dosage, and side effects (if any).\""
+    "requirementText": "The FAA does not ask for a separate medication letter for coronary heart disease. Your medications go on the CHD/CAD Recertification Status Summary, on the line that reads \"Current medication list attached OR list all current therapy (medication and dose).\" Read that literally: it is all of your current therapy, not only your cardiac medications, and it asks for the dose. The form's first question is whether you are \"on guideline directed medical therapy\" in accordance with the reference the FAA names on the form, the 2023 AHA/ACC/ACCP/ASPC/NLA/PCNA Guideline for the Management of Patients With Chronic Coronary Disease. Your cardiologist answers that question and signs the form. Nitrates come up twice. Question 5 on the form asks your cardiologist to confirm you have been free of \"use of nitrates for any reason\" in the past year, and the FAA's AASI page lists \"Nitrate - Is placed on a long acting nitrate for any reason\" among the situations in which the AME must defer instead of reissuing. If this is a first application rather than a reissue, the same information belongs in the cardiology narrative, where the FAA asks for \"Current medications, dosage, and side effects (if any).\""
   },
   {
     "cadenceRaw": "other",
@@ -235,11 +235,11 @@
     "envelope": {
       "code": "si-cardiac-followup",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI for Coronary Heart Disease (CHD), and General Information on Authorizations for Special Issuance",
       "sourceURL": "https://www.faa.gov/ame_guide/special_iss/third_class/chd"
     },
-    "requirementText": "The FAA does not publish a separate periodic follow-up report for coronary heart disease. Its published reissue list is two items: the Authorization granted by the FAA, and the CHD/CAD Recertification Status Summary completed within the past 90 days. What else you owe, and how often, comes from your own paperwork. The FAA states that \"The Authorization letter is accompanied by attachments that specify the information that treating physician(s) must provide for the re-issuance determination,\" and it quotes the letter itself: \"as long as reports are submitted as outlined in your Authorization letter, certificates are issued correctly, and there have been no changes in your medical condition(s), no further correspondence will be sent from our office.\" So the attachments to your own Authorization letter are where your reporting interval and any items specific to you are written. Your Authorization also carries a specified validity period, and a certificate issued under it \"expires no later than the Authorization expiration date.\" Between exams, the AASI page lists what obliges your AME to defer rather than reissue: another event, a new condition, or an additional cardiac condition not previously reported; chest pain at any time, other than chest pain with a firm diagnosis of a non-cardiac cause; bleeding that required medical intervention; being placed on a long acting nitrate for any reason; inadequately controlled risk factors; or any other disqualifying condition or therapy not previously reported."
+    "requirementText": "The FAA does not publish a separate periodic follow-up report for coronary heart disease. Its published reissue list is two items: the Authorization granted by the FAA, and the CHD/CAD Recertification Status Summary completed within the past 90 days. What else you owe, and how often, comes from your own paperwork. The FAA states that \"The Authorization letter is accompanied by attachments that specify the information that treating physician(s) must provide for the re-issuance determination,\" and it quotes the letter itself: \"as long as reports are submitted as outlined in your Authorization letter, certificates are issued correctly, and there have been no changes in your medical condition(s), no further correspondence will be sent from our office.\" So the attachments to your own Authorization letter are where your reporting interval and any items specific to you are written. Your Authorization also carries a specified validity period, and a certificate issued under it \"expires no later than the Authorization expiration date or upon its withdrawal.\" Between exams, the AASI page lists what obliges your AME to defer rather than reissue: any item in the \"NO*\" column of the CHD/CAD Recertification Status Summary; another event, a new condition, or an additional cardiac condition not previously reported; chest pain at any time, other than chest pain with a firm diagnosis of a non-cardiac cause; bleeding that required medical intervention; being placed on a long acting nitrate for any reason; inadequately controlled risk factors; any other disqualifying condition or therapy not previously reported; or any other reason for not renewing an AASI. Its note adds that any significant interval history change, or any concerns, also mean the AME must defer."
   },
   {
     "cadenceRaw": "onceAtIssuance",
@@ -247,7 +247,7 @@
     "envelope": {
       "code": "si-cad-pci-stability",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, Protocol for Coronary Heart Disease, 1st and 2nd Class and ATCS",
       "sourceURL": "https://www.faa.gov/ame_guide/media/Coronary_Heart_Disease_Protocol_1st-2nd_class.pdf"
     },
@@ -259,11 +259,11 @@
     "envelope": {
       "code": "si-cad-pci-specialist-eval",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, Protocol for Coronary Heart Disease (1st and 2nd Class and ATCS, and 3rd Class), and CHD/CAD Recertification Status Summary",
       "sourceURL": "https://www.faa.gov/ame_guide/media/Coronary_Heart_Disease_Protocol_1st-2nd_class.pdf"
     },
-    "requirementText": "At initial certification the FAA asks for a current evaluation by your cardiologist in the form of a detailed Clinical Progress Note. The Protocol for Coronary Heart Disease lists what it must contain: a detailed summary of the history of any cardiac or co-morbid conditions; personal and family medical history including premature heart disease; current medications, dosage and side effects; clinical cardiac and general physical exam findings; results of any testing performed; diagnosis; assessment and plan; and prognosis and follow-up. It must also specifically include a summary of the events that led to your stent, a statement on your functional capacity and whether you have been returned to your regular activity, your attempts to meet the guidelines for modifiable risk factors such as lipid levels, aspirin use, beta-blocker use and smoking cessation, and a prognosis for incapacitation. The same protocol lists the rest of the initial package alongside it, and the FAA states that no consideration will be given until all of the required data has been received, so it is worth treating the list as one package rather than a set of options. Hospital records: the admission history and physical, the operative report for the stent, the discharge summary from the physician, which the FAA specifically notes is not the discharge instructions handed to you when you left, and the coronary catheterization or ischemia work up if one was performed, submitted as both the printed report and the images on CD. On that discharge summary the third class protocol adds: \"Typically, the patient portal notes or after visit summary (AVS) that can be printed from the electronic medical record are NOT sufficient for pilot medical certification purposes.\" Labs performed no more than 90 days before the AME exam: hemoglobin A1c, and a lipid profile with total cholesterol, HDL, LDL and triglycerides, plus monthly INR readings if you take warfarin. Post-event stress testing, which for first and second class is a radionuclide stress test with imaging, and the FAA states a stress echo cannot take its place, and for third class is an exercise stress test with electrical tracings within 90 days of the AME exam. For first and second class the FAA also lists a Civil Aerospace Medical Institute (CAMI) Limited Certificate Petition, which tells the FAA whether you would accept a lower class of certificate, and the protocol says it should be submitted regardless of the answer you choose. First class and full second class also require a post-event heart catheterization with images. At reissue you do not send this narrative routinely. The FAA asks for it only if an item on the Recertification Status Summary falls in the NO column or your condition has changed."
+    "requirementText": "At initial certification the FAA asks for a current evaluation by your cardiologist in the form of a detailed Clinical Progress Note. The Protocol for Coronary Heart Disease lists what it must contain: a detailed summary of the history of any cardiac or co-morbid conditions; personal and family medical history including premature heart disease; current medications, dosage and side effects; clinical cardiac and general physical exam findings; results of any testing performed; diagnosis; assessment and plan; and prognosis and follow-up. It must also specifically include a summary of the events that led to your stent, a statement on your functional capacity and whether you have been returned to your regular activity, your attempts to meet the guidelines for modifiable risk factors such as lipid levels, aspirin use, beta-blocker use and smoking cessation, and a prognosis for incapacitation. The same protocol lists the rest of the initial package alongside it, and the FAA states that no consideration will be given until all of the required data has been received, so it is worth treating the list as one package rather than a set of options. Hospital records: the admission history and physical, the operative report for the stent, the discharge summary from the physician, which the FAA specifically notes is not the discharge instructions handed to you when you left, and the coronary catheterization or ischemia work up if one was performed, submitted as both the printed report and the images on CD. On that discharge summary the third class protocol adds: \"Typically, the patient portal notes or after visit summary (AVS) that can be printed from the electronic medical record are NOT sufficient for pilot medical certification purposes.\" Labs performed no more than 90 days before the AME exam: hemoglobin A1c, and a lipid profile with total cholesterol, HDL, LDL and triglycerides, plus monthly INR readings if you take warfarin. Post-event stress testing, which for first and second class is a radionuclide stress test with imaging, and the FAA states a stress echo cannot take its place, and for third class is an exercise stress test with electrical tracings within 90 days of the AME exam. For first and second class the FAA also lists a Civil Aerospace Medical Institute (CAMI) Limited Certificate Petition, which tells the FAA whether you would accept a lower class of certificate, and the protocol says it should be submitted regardless of the answer you choose. First class and full second class also require a post-event heart catheterization with images. For new applicants, the first and second class protocol says that cath must have been performed within the last five years. At reissue you do not send this narrative routinely. The FAA asks for it if an item on the Recertification Status Summary falls in the NO column or your condition has changed, or if the FAA determines after its review that a stress test is required."
   },
   {
     "cadenceRaw": "everyExam",
@@ -271,7 +271,7 @@
     "envelope": {
       "code": "si-cad-pci-functional-test",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI for Coronary Heart Disease (CHD), and CHD/CAD Recertification Status Summary",
       "sourceURL": "https://www.faa.gov/ame_guide/special_iss/third_class/chd"
     },
@@ -283,11 +283,11 @@
     "envelope": {
       "code": "si-cad-pci-med-list",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, CHD/CAD Recertification Status Summary, AASI for Coronary Heart Disease (CHD), and Protocol for Coronary Heart Disease",
       "sourceURL": "https://www.faa.gov/ame_guide/media/CHD_CAD_Recert_Status_Summary.pdf"
     },
-    "requirementText": "The FAA collects your medications on the CHD/CAD Recertification Status Summary itself rather than as a separate letter. The form carries the line \"Current medication list attached OR list all current therapy (medication and dose)\", so either attach a current printed list or have your cardiologist write out each medication and its dose on the form. The FAA does not describe this as checking your regimen against an approved list. Question 1 on the form asks whether you are \"on guideline directed medical therapy in accordance with the above reference\", and the reference the form names is the 2023 AHA/ACC/ACCP/ASPC/NLA/PCNA Guideline for the Management of Patients With Chronic Coronary Disease. One medication change stands on its own for certification. The FAA's AASI page for Coronary Heart Disease lists among the reasons an AME must defer: \"Nitrate - Is placed on a long acting nitrate for any reason.\" Question 5 on the form asks the same thing, whether you have been free of \"use of nitrates for any reason\" in the past year. At initial certification the same medication information goes inside the cardiology Clinical Progress Note, which the protocol requires to state \"Current medications, dosage, and side effects (if any).\""
+    "requirementText": "The FAA collects your medications on the CHD/CAD Recertification Status Summary itself rather than as a separate letter. The form carries the line \"Current medication list attached OR list all current therapy (medication and dose)\", so either attach a current printed list or have your cardiologist write out each medication and its dose on the form. The FAA does not describe this as checking your regimen against an approved list. Question 1 on the form asks whether you are \"on guideline directed medical therapy in accordance with the above reference\", and the reference the form names is the 2023 AHA/ACC/ACCP/ASPC/NLA/PCNA Guideline for the Management of Patients With Chronic Coronary Disease. One medication change stands on its own for certification. The FAA's AASI page for Coronary Heart Disease lists among the reasons an AME must defer: \"Nitrate - Is placed on a long acting nitrate for any reason.\" Question 5 on the form also asks whether you have been free of \"use of nitrates for any reason\" in the past year. At initial certification the same medication information goes inside the cardiology Clinical Progress Note, which the protocol requires to state \"Current medications, dosage, and side effects (if any).\""
   },
   {
     "cadenceRaw": "onceAtIssuance",
@@ -295,11 +295,11 @@
     "envelope": {
       "code": "si-cabg-stability",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Protocol for Coronary Heart Disease, 1st and 2nd Class and ATCS, and Protocol for Coronary Heart Disease (CHD) 3rd Class",
+      "lastVerified": "2026-12-16T12:03:16Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Protocol for Coronary Heart Disease, 1st and 2nd Class and ATCS, Protocol for Coronary Heart Disease (CHD) 3rd Class, and AASI for Coronary Heart Disease (CHD)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/Coronary_Heart_Disease_Protocol_1st-2nd_class.pdf"
     },
-    "requirementText": "The FAA does not publish a recurrence-free interval for a coronary bypass. What it does publish is a recovery period that has to pass before it will look at your case. In its Protocol for Coronary Heart Disease, 1st and 2nd Class and ATCS, the recovery period table lists Coronary Artery Bypass Graft (CABG) at 6 months for first or second class pilots and 3 months for air traffic control specialists. That is longer than the 3 months the same table gives for a heart attack or for a stent, so bypass runs on its own clock. The protocol then says: \"Post-event testing should NOT be obtained until AFTER the recovery period.\" Schedule the stress test and any catheterization after that window closes, not during it. Third class is different. The Protocol for Coronary Heart Disease (CHD) 3rd Class says: \"There is NO mandatory recovery period per Public Law 114-190 5/2017, but the applicant should be released by the treating physician before obtaining the following evaluations.\" This is a one time step for your initial Authorization. Once you hold one, reissue runs on the CHD/CAD Recertification Status Summary instead."
+    "requirementText": "The FAA does not publish a recurrence-free interval for a coronary bypass. What it does publish is a recovery period that has to pass before it will look at your case. In its Protocol for Coronary Heart Disease, 1st and 2nd Class and ATCS, the recovery period table lists Coronary Artery Bypass Graft (CABG) at 6 months for first or second class pilots and 3 months for air traffic control specialists. The protocol then says: \"Post-event testing should NOT be obtained until AFTER the recovery period.\" Schedule the stress test and any catheterization after that window closes, not during it. For third class, the Protocol for Coronary Heart Disease (CHD) 3rd Class says: \"There is NO mandatory recovery period per Public Law 114-190 5/2017, but the applicant should be released by the treating physician before obtaining the following evaluations.\" This is a one time step for your initial Authorization. Once you hold one, reissue runs on the CHD/CAD Recertification Status Summary instead."
   },
   {
     "cadenceRaw": "onceAtIssuance",
@@ -307,11 +307,11 @@
     "envelope": {
       "code": "si-cabg-specialist-eval",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Protocol for Coronary Heart Disease, 1st and 2nd Class and ATCS",
+      "lastVerified": "2026-12-16T12:03:16Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Protocol for Coronary Heart Disease, 1st and 2nd Class and ATCS; Protocol for Coronary Heart Disease (CHD) 3rd Class; AASI for Coronary Heart Disease (CHD); Coronary Heart Disease (CHD)/Coronary Artery Disease (CAD) Recertification Status Summary",
       "sourceURL": "https://www.faa.gov/ame_guide/media/Coronary_Heart_Disease_Protocol_1st-2nd_class.pdf"
     },
-    "requirementText": "The FAA calls this the Cardiology narrative, and it is specific about what goes in it. Its Protocol for Coronary Heart Disease asks for \"A current evaluation by the cardiologist in the form of a detailed Clinical Progress Note which must include\" a detailed summary of the history of any cardiac or co-morbid conditions, personal and family medical history including premature heart disease, current medications with dosage and side effects, clinical cardiac and general physical exam findings, results of any testing performed, diagnosis, assessment and plan, and prognosis and follow-up. The FAA then says it must specifically include a summary of the events that led to the bypass, \"A statement regarding the individual's functional capacity and if they have been returned to their regular activity,\" attempts to meet the guidelines for modifiable risk factors such as lipid levels, aspirin use, beta-blocker use and smoking cessation, and \"Prognosis for incapacitation.\" The same protocol asks for labs performed no more than 90 days before the AME exam: hemoglobin A1c, a lipid profile with total cholesterol, HDL, LDL and triglycerides, and monthly INR readings if you take warfarin. The narrative goes in alongside your hospital records, which include the operative report from the bypass. The FAA publishes this protocol in two versions, one for 1st and 2nd class and ATCS and one for 3rd class, and both carry the same narrative contents and the same 90 day labs in nearly identical words, so the note your cardiologist writes is the same either way. The two versions do not match on the rest of the package, and the post-event testing they name is not the same for every class, so read the version for the class you are applying for before booking anything. The FAA's AASI page for Coronary Heart Disease says: \"The Authorization letter is accompanied by attachments that specify the information that treating physician(s) must provide for the issuance determination.\" So once you hold an Authorization, its attachments are the controlling list. You are not asked for a fresh narrative every year. At reissue the FAA asks for a current, detailed Clinical Progress Note when an item on the Recertification Status Summary is answered NO or your condition has changed, and again if the FAA reviews your file and determines a stress test is required. That NO is not only a paperwork step. The form states: \"IF ANY ANSWER FALLS IN NO* COLUMN ABOVE OR THERE HAS BEEN SIGNIFICANT INTERVAL HISTORY CHANGE OR ANY CONCERNS, THE AME MUST DEFER.\""
+    "requirementText": "The FAA calls this the Cardiology narrative, and it is specific about what goes in it. Its Protocol for Coronary Heart Disease asks for \"A current evaluation by the cardiologist in the form of a detailed Clinical Progress Note which must include\" a detailed summary of the history of any cardiac or co-morbid conditions, personal and family medical history including premature heart disease, current medications with dosage and side effects, clinical cardiac and general physical exam findings, results of any testing performed, diagnosis, assessment and plan, and prognosis and follow-up. The FAA then says it must specifically include a summary of the events that led to the bypass, \"A statement regarding the individual's functional capacity and if they have been returned to their regular activity,\" attempts to meet the guidelines for modifiable risk factors such as lipid levels, aspirin use, beta-blocker use and smoking cessation, and \"Prognosis for incapacitation.\" The same protocol asks for labs performed no more than 90 days before the AME exam: hemoglobin A1c, a lipid profile with total cholesterol, HDL, LDL and triglycerides, and monthly INR readings if you take warfarin. The narrative goes in alongside your hospital records, which include the operative report from the bypass. The FAA publishes this protocol in two versions, one for 1st and 2nd class and ATCS and one for 3rd class. The protocol wording quoted above is from the 1st and 2nd class version. Read the version for the class you are applying for before booking anything. The FAA's AASI page for Coronary Heart Disease says: \"The Authorization letter is accompanied by attachments that specify the information that treating physician(s) must provide for the issuance determination.\" So once you hold an Authorization, its attachments are the controlling list. You are not asked for a fresh narrative every year. At reissue the FAA asks for a current, detailed Clinical Progress Note when an item on the Recertification Status Summary is answered NO or your condition has changed, and again if the FAA reviews your file and determines a stress test is required. That NO is not only a paperwork step. The form states: \"IF ANY ANSWER FALLS IN NO* COLUMN ABOVE OR THERE HAS BEEN SIGNIFICANT INTERVAL HISTORY CHANGE OR ANY CONCERNS, THE AME MUST DEFER.\""
   },
   {
     "cadenceRaw": "everyExam",
@@ -319,11 +319,11 @@
     "envelope": {
       "code": "si-cabg-functional-test",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI for Coronary Heart Disease (CHD)",
+      "lastVerified": "2026-12-16T12:03:16Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI for Coronary Heart Disease (CHD); Coronary Heart Disease (CHD)/Coronary Artery Disease (CAD) Recertification Status Summary",
       "sourceURL": "https://www.faa.gov/ame_guide/special_iss/third_class/chd"
     },
-    "requirementText": "A Coronary Heart Disease (CHD) / Coronary Artery Disease (CAD) Recertification Status Summary, completed, signed and dated by your cardiologist within the past 90 days. This is the form the FAA names for reissue, alongside your Authorization. It carries your blood pressure, LDL-C and A1c from labs collected no more than 90 days before your exam, plus your current medication list, and the FAA notes A1c must be submitted even if you have no diagnosis of diabetes. A NO answer on that form does two things. It calls for another document, in the form's own words to you: \"If any 'NO*' responses or change in your condition(s), you must also submit a current, detailed Clinical Progress Note addressing ALL items.\" The same applies after a significant interval change, not only a NO. And it stops a reissue at the desk: \"The AME must defer medical certification if: Any item falls into the 'NO*' column on the Coronary Heart Disease (CHD)/ Coronary Artery Disease (CAD) Recertification Status Summary.\" The form repeats that in capitals: \"IF ANY ANSWER FALLS IN NO* COLUMN ABOVE OR THERE HAS BEEN SIGNIFICANT INTERVAL HISTORY CHANGE OR ANY CONCERNS, THE AME MUST DEFER.\" On stress testing, the FAA's AASI page states: \"As of 05/29/24 - For routine cases, follow-up stress test is no longer required provided ALL items on the CHD/CAD Recertification Status Summary are in the 'YES' column.\""
+    "requirementText": "A Coronary Heart Disease (CHD) / Coronary Artery Disease (CAD) Recertification Status Summary, completed, signed and dated by your cardiologist within the past 90 days. This is the form the FAA names for reissue, alongside your Authorization. It carries your blood pressure, LDL-C and A1c from labs collected no more than 90 days before your exam, plus your current medication list, and the FAA notes A1c must be submitted even if you have no diagnosis of diabetes. A NO answer on that form does two things. It calls for another document, in the form's own words to you: \"If any 'NO*' responses or change in your condition(s), you must also submit a current, detailed Clinical Progress Note addressing ALL items.\" The same applies after a significant interval change, not only a NO. And it stops a reissue at the desk: \"The AME must defer medical certification if: Any item falls into the 'NO*' column on the Coronary Heart Disease (CHD)/ Coronary Artery Disease (CAD) Recertification Status Summary\". The same list names seven more reasons to defer: any other disqualifying medical conditions or therapy not previously reported; any other reason for not renewing an AASI; \"Bleeding that required medical intervention or other\"; chest pain at any time, unless it has a firm diagnosis of a non-cardiac cause; a new event, a new condition, or an additional cardiac condition not previously reported; being placed on a long acting nitrate for any reason; and inadequately controlled risk factors. The form states in capitals: \"IF ANY ANSWER FALLS IN NO* COLUMN ABOVE OR THERE HAS BEEN SIGNIFICANT INTERVAL HISTORY CHANGE OR ANY CONCERNS, THE AME MUST DEFER.\" On stress testing, the FAA's AASI page states: \"As of 05/29/24 - For routine cases, follow-up stress test is no longer required provided ALL items on the CHD/CAD Recertification Status Summary are in the 'YES' column. If risk factors are not controlled, any significant interval history change, or any concerns, the AME must defer.\" The form also states: \"If after FAA review it is determined that a stress test is required, this status summary and a current, detailed Clinical Progress Note must be submitted.\""
   },
   {
     "cadenceRaw": "everyExam",
@@ -331,8 +331,8 @@
     "envelope": {
       "code": "si-cabg-med-list",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, CHD/CAD Recertification Status Summary",
+      "lastVerified": "2026-12-16T12:03:16Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, CHD/CAD Recertification Status Summary, and AASI for Coronary Heart Disease (CHD)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/CHD_CAD_Recert_Status_Summary.pdf"
     },
     "requirementText": "The FAA does ask for your medications, but not as a separate letter. The line is on the Coronary Heart Disease (CHD) / Coronary Artery Disease (CAD) Recertification Status Summary your cardiologist completes, signs and dates: \"Current medication list attached OR list all current therapy (medication and dose).\" What you take also feeds two of the questions on that same form. Question 1 asks \"Is the individual on guideline directed medical therapy in accordance with the above reference?\", and the reference the form names is the 2023 AHA/ACC/ACCP/ASPC/NLA/PCNA Guideline for the Management of Patients With Chronic Coronary Disease. Question 5 asks your cardiologist to confirm you have been free of new events or procedures, bleeding which required intervention, \"or use of nitrates for any reason\" in the past year. Nitrates appear a second time outside the form: the FAA's CHD AASI page lists \"Nitrate - Is placed on a long acting nitrate for any reason\" among the situations in which the AME must defer rather than reissue. Having your current medications and doses written down before the appointment is what lets your cardiologist complete this section from a record instead of from memory."
@@ -343,11 +343,11 @@
     "envelope": {
       "code": "si-afib-specialist-eval",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI Atrial Fibrillation",
+      "lastVerified": "2026-12-16T12:03:16Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI Atrial Fibrillation, and Non-Valvular Atrial Fibrillation (AFIB)/A-Flutter Status Summary",
       "sourceURL": "https://www.faa.gov/ame_guide/special_iss/all_classes/afib"
     },
-    "requirementText": "The FAA asks for a completed Non-Valvular Atrial Fibrillation (AFIB)/A-Flutter Status Summary plus \"a cardiologist evaluation that addresses all items on the status report.\" The form is linked from the FAA's AASI page for Atrial Fibrillation, and its instructions say: \"Please have the cardiologist who treats your AFib or A-Flutter complete, sign, and date this sheet or submit a current, detailed Clinical Progress Note that addresses ALL items below,\" then \"Return this sheet (or a current, Detailed Clinical Progress note from the cardiologist) AND a current cardiac monitor report to your AME for electronic upload to the FAA.\" Its eight items cover whether your condition worsened in the past year, any definitive or suspicious history of stroke, TIA, or other thromboembolic event, whether treatment is indicated and what it is, your CHA2DS2-VASc score, and any significant clinical history changes since your last evaluation."
+    "requirementText": "The FAA asks for a completed Non-Valvular Atrial Fibrillation (AFIB)/A-Flutter Status Summary plus \"a cardiologist evaluation that addresses all items on the status report.\" The form is linked from the FAA's AASI page for Atrial Fibrillation, and its instructions say: \"Please have the cardiologist who treats your AFib or A-Flutter complete, sign, and date this sheet or submit a current, detailed Clinical Progress Note that addresses ALL items below,\" then \"Return this sheet (or a current, Detailed Clinical Progress note from the cardiologist) AND a current cardiac monitor report to your AME for electronic upload to the FAA.\" Its eight items cover whether your condition worsened in the past year; any definitive or suspicious history of stroke, TIA, or other thromboembolic event; whether treatment is indicated and what it is; your CHA2DS2-VASc score; if that score is 2 or more, whether you are treated with NOAC/DOAC, LAA closure, or warfarin; whether a current monitor of 24 hours or more shows poor rate control or you are functionally symptomatic; whether you are non-compliant with or not tolerating treatment or emboli mitigation medication, or have significant side effects; and any significant clinical history changes since your last evaluation."
   },
   {
     "cadenceRaw": "everyExam",
@@ -355,11 +355,11 @@
     "envelope": {
       "code": "si-afib-monitoring",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI Atrial Fibrillation",
+      "lastVerified": "2026-12-16T12:03:16Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI Atrial Fibrillation, and Non-Valvular Atrial Fibrillation (AFIB)/A-Flutter Status Summary",
       "sourceURL": "https://www.faa.gov/ame_guide/special_iss/all_classes/afib"
     },
-    "requirementText": "The FAA asks for \"a report of a minimum 24-hour cardiac monitor performed within last 90 days,\" and it is specific about what that report contains: the \"cardiac monitor report must be submitted, even if findings are normal, and should include 1-page computerized summary and the representative full-scale multi-lead ECG tracings.\" The 90 day window runs to the date of your exam, so the monitor has to be a current one, not the report from your last cycle. The status summary form asks your cardiologist to address any concerns if the average heart rate is above 100, the maximum non-exertional rate is above 120, or there is a single pause longer than 3 seconds. What the form does not say on its face is what a concern costs you. Those answers sit in a YES* column, and the form closes: \"IF ANY ANSWER FALLS IN YES* COLUMN ABOVE, THE AME MUST DEFER.\" The FAA's page lists the same thing among its deferral triggers: \"Cardiology interpretation indicates questionable or poor rate control. Average heart rate is > 100, maximum (non-exercise) is > 120, or a single pause is > 3 seconds.\" So the numbers are your cardiologist's prompt, and his answer is what decides whether your AME can reissue."
+    "requirementText": "The FAA asks for \"a report of a minimum 24-hour cardiac monitor performed within last 90 days,\" and it is specific about what that report contains: the \"cardiac monitor report must be submitted, even if findings are normal, and should include 1-page computerized summary and the representative full-scale multi-lead ECG tracings.\" The 90 day window runs to the date of your exam, so the monitor has to be a current one, not the report from your last cycle. The status summary form asks your cardiologist to address any concerns if the average heart rate is above 100, the maximum non-exertional rate is above 120, or there is a single pause longer than 3 seconds. What the form does not say on its face is what a concern costs you. Those answers sit in a YES* column, and the form closes: \"IF ANY ANSWER FALLS IN YES* COLUMN ABOVE, THE AME MUST DEFER.\" The FAA's page lists among its deferral triggers: \"Cardiology interpretation indicates questionable or poor rate control. Average heart rate is > 100, maximum (non-exercise) is > 120, or a single pause is > 3 seconds.\""
   },
   {
     "cadenceRaw": "other",
@@ -367,11 +367,11 @@
     "envelope": {
       "code": "si-afib-med-list",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI Atrial Fibrillation",
+      "lastVerified": "2026-12-16T12:03:16Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI Atrial Fibrillation, Non-Valvular Atrial Fibrillation (AFIB)/A-Flutter Status Summary, and Emboli Mitigation in Non-Valvular Atrial Fibrillation (AFIB)",
       "sourceURL": "https://www.faa.gov/ame_guide/special_iss/all_classes/afib"
     },
-    "requirementText": "The FAA does not publish a general medication list requirement for atrial fibrillation. What it asks about is emboli mitigation. The status summary form records your CHA2DS2-VASc score and then asks, \"If CHA2DS2-VASc is 2 or more, is the patient treated with NOAC/DOAC, LAA closure, or warfarin (Jantoven)?\" The AASI page narrows that for reissue: \"Acceptable emboli mitigation under AASI authorization is anti-coagulation with either NOAC/DOAC/warfarin,\" and it tells the Examiner to defer to the FAA if you have had left atrial appendage (LAA) occlusion (Watchman) or excision. On warfarin the form says it \"requires 6 weeks of stabilization with 80% of INRs between 2.0 and 3.0. Submit a copy of the last 6 monthly INR values.\" At a score of 0 or 1, the FAA's emboli mitigation table says mitigation is \"usually not required for FAA purposes.\" The form also asks whether you are not tolerating the treatment or having significant side effects."
+    "requirementText": "The FAA does not publish a general medication list requirement for atrial fibrillation. What it asks about is emboli mitigation. The status summary form records your CHA2DS2-VASc score and then asks, \"If CHA2DS2-VASc is 2 or more, is the patient treated with NOAC/DOAC, LAA closure, or warfarin (Jantoven)?\" The AASI page says: \"Acceptable emboli mitigation under AASI authorization is anti-coagulation with either NOAC/DOAC/warfarin,\" and it tells the Examiner to defer to the FAA if you have had left atrial appendage (LAA) occlusion (Watchman) or excision. On warfarin the form says it \"requires 6 weeks of stabilization with 80% of INRs between 2.0 and 3.0. Submit a copy of the last 6 monthly INR values.\" For a NOAC/DOAC you are just beginning, the FAA's emboli mitigation document lists a \"Minimum observation time of 2 weeks after initiation of therapy\" plus any required observation time for the underlying condition. At a score of 0 or 1, the FAA's emboli mitigation table says mitigation is \"usually not required for FAA purposes.\" The form also asks whether you are non-compliant or not tolerating the treatment, or having significant side effects."
   },
   {
     "cadenceRaw": "other",
@@ -379,7 +379,7 @@
     "envelope": {
       "code": "si-afib-physician-letter",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI Atrial Fibrillation",
       "sourceURL": "https://www.faa.gov/ame_guide/special_iss/all_classes/afib"
     },
@@ -391,7 +391,7 @@
     "envelope": {
       "code": "si-pacemaker-stability",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, Protocol for Initial Evaluation of Implanted Pacemaker, and Pacemaker disposition table (All Classes)",
       "sourceURL": "https://www.faa.gov/ame_guide/dec_cons/disease_prot/pacemaker"
     },
@@ -403,11 +403,11 @@
     "envelope": {
       "code": "si-pacemaker-specialist-eval",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, Protocol for Initial Evaluation of Implanted Pacemaker",
       "sourceURL": "https://www.faa.gov/ame_guide/dec_cons/disease_prot/pacemaker"
     },
-    "requirementText": "The FAA asks for \"a typed narrative or clinical note from your cardiologist detailing your interim and current cardiac condition, functional capacity, medical history, and medications.\" For a pacemaker it must also address the device itself: \"Evaluation of pacemaker function, programmed pacemaker parameters, exclusion of myopotential inhibition and pacemaker induced hypotension (pacemaker syndrome), elective replacement indicator/end of life (ERI/EOL), and battery voltage.\"\n\nThe FAA's initial protocol lists four more items alongside that narrative, all dated after the 2-month recovery period:\n\nLab: hemoglobin A1c and a current blood lipid profile including total cholesterol, HDL, LDL, and triglycerides.\n\nCardiac monitor: a current Holter or similar evaluation over at least 24 consecutive hours with representative tracings, listing atrial and ventricular ectopic counts, hourly tabular data including the longest pause and counts of all pauses over 2.0 or 2.5 seconds, maximum and minimum heart rate with histograms and frequency graphs, and percentage of time in atrial fibrillation or flutter.\n\nEcho: a current M-mode, 2-dimensional echocardiogram with Doppler.\n\nStress test: a current maximal Graded Exercise Stress Test. If a radionuclide stress test or cardiac angiogram was performed, submit those images and reports too. The FAA warns that \"Due to poor image quality, Xeroxed or faxed images will not be accepted.\"\n\nOne thing the FAA has dropped: \"Evaluation of Pacemaker Dependency is no longer required for any class as of 08/25/2021.\""
+    "requirementText": "The FAA asks for \"a typed narrative or clinical note from your cardiologist detailing your interim and current cardiac condition, functional capacity, medical history, and medications.\" For a pacemaker it must also address the device itself: \"Evaluation of pacemaker function, programmed pacemaker parameters, exclusion of myopotential inhibition and pacemaker induced hypotension (pacemaker syndrome), elective replacement indicator/end of life (ERI/EOL), and battery voltage.\"\n\nBesides that narrative, the FAA's initial protocol lists your hospital records about the pacemaker, a Pacemaker Status Summary, which it says \"is not required, however, it will help to streamline and significantly DECREASE FAA review time,\" and four tests, all dated after the 2-month recovery period:\n\nLab: hemoglobin A1c and a current blood lipid profile including total cholesterol, HDL, LDL, and triglycerides.\n\nCardiac monitor: a current Holter or similar evaluation over at least 24 consecutive hours with representative tracings, listing atrial and ventricular ectopic counts, hourly tabular data including the longest pause and counts of all pauses over 2.0 or 2.5 seconds, maximum and minimum heart rate with histograms and frequency graphs, and percentage of time in atrial fibrillation or flutter.\n\nEcho: a current M-mode, 2-dimensional echocardiogram with Doppler.\n\nStress test: a current maximal Graded Exercise Stress Test. If a radionuclide stress test or cardiac angiogram was performed, submit those images and reports too. The FAA warns that \"Due to poor image quality, Xeroxed or faxed images will not be accepted.\"\n\nOne thing the FAA has dropped: \"Evaluation of Pacemaker Dependency is no longer required for any class as of 08/25/2021.\""
   },
   {
     "cadenceRaw": "annual",
@@ -415,11 +415,11 @@
     "envelope": {
       "code": "si-pacemaker-device-check",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, Pacemaker Status Summary, and Pacemaker disposition table (All Classes)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/Pacemaker_Status_Summary.pdf"
     },
-    "requirementText": "The FAA does not publish a generic reissue checklist for a pacemaker. There is no pacemaker AASI page in either the all classes or the third class AME Assisted Special Issuance index, and every time the FAA's pacemaker disposition table addresses follow-up, it gives the same answer: \"Follow up Issuance Will be per the airman's authorization letter.\" Your Authorization letter and its attachments are your list. Work from that, not from a generic template.\n\nThe FAA does publish two things about follow-up. On duration: \"Routine medical certificate will be annually until there is less than 12 months until the Elective Replacement Interval (ERI). At that point, the aeromedical certification will terminate the month before the ERI.\" So as your device nears replacement, expect a certificate shorter than a year that ends the month before your ERI.\n\nOn the device data itself, the FAA publishes a Pacemaker Status Summary your cardiologist completes. It captures the date the pacer data was obtained, manufacturer and model, implant date, whether a defibrillator circuit is enabled, the ERI, pacer mode, current atrial and ventricular output in volts, current and previous atrial and ventricular impedance, whether the pacemaker has functioned normally with no significant abnormality in cardiac response for the past 6 months (the form directs that if a lead or generator was replaced, the answer is No), and whether any lead or generator has been recalled. The FAA says this form \"is NOT required; however, it will help to streamline and significantly DECREASE FAA review time,\" and that you submit either the summary or all supporting documentation addressing each item to your AME, who uploads it as \"Cardiac - Pacemaker Info.\"\n\nTwo model-specific notes appear in the same table and apply only to those models: the \"Medtronic EnRhythm Pacemaker is not acceptable for medical certification,\" and for the Medtronic REVO, \"Estimated battery longevity is required for recertification and we cannot issue without this specific piece of information,\" with battery voltage and RRT, ERI, or EOL flags expressly not acceptable substitutes. The same note says how that number is obtained: \"the pacer clinic will need to call Medtronic at 1-800-505-4636 with a current scan in order to determine battery longevity.\""
+    "requirementText": "The FAA does not publish a generic reissue checklist for a pacemaker. There is no pacemaker AASI page in either the all classes or the third class AME Assisted Special Issuance index, and every time the FAA's pacemaker disposition table addresses follow-up, it gives the same answer: \"Follow up Issuance Will be per the airman's authorization letter.\" Your Authorization letter and its attachments are your list. Work from that, not from a generic template.\n\nThe FAA does publish three things about follow-up. On duration: \"Routine medical certificate will be annually until there is less than 12 months until the Elective Replacement Interval (ERI). At that point, the aeromedical certification will terminate the month before the ERI.\" So as your device nears replacement, expect a certificate shorter than a year that ends the month before your ERI.\n\nOn the device data itself, the FAA publishes a Pacemaker Status Summary your cardiologist completes. It captures the date the pacer data was obtained, manufacturer and model, implant date, whether a defibrillator circuit is enabled, the ERI, pacer mode, current atrial and ventricular output in volts, current and previous atrial and ventricular impedance, whether the pacemaker has functioned normally with no significant abnormality in cardiac response for the past 6 months (the form directs that if a lead or generator was replaced, the answer is No), and whether any lead or generator has been recalled. The FAA says this form \"is NOT required; however, it will help to streamline and significantly DECREASE FAA review time,\" and that you submit either the summary or all supporting documentation addressing each item to your AME, who uploads it as \"Cardiac - Pacemaker Info.\"\n\nOn replacements, the FAA's pacemaker disposition table has two rows. For a lead replacement, \"After a 2-month recovery period (to ensure lead stability)\", the procedure note, a Pacemaker Status Summary and a surgeon's status report go to the FAA and the case is deferred; airmen who currently hold a medical certificate and have a lead replaced \"should NOT fly\" until that information is submitted and the FAA authorizes the Special Issuance. For a battery or generator replacement, the AME can issue after a 14-day recovery period if the cardiologist or AME verifies the pocket is healing well, you are off pain medications and there are no complications, and the procedure note and a Pacemaker Status Summary go to the FAA for your file. Pilots who currently hold a medical certificate and have not yet met those criteria \"should NOT fly\".\n\nTwo model-specific notes appear in the same table and apply only to those models: the \"Medtronic EnRhythm Pacemaker is not acceptable for medical certification,\" and for the Medtronic REVO, \"Estimated battery longevity is required for recertification and we cannot issue without this specific piece of information,\" with battery voltage and RRT, ERI, or EOL flags expressly not acceptable substitutes. The same note says how that number is obtained: \"the pacer clinic will need to call Medtronic at 1-800-505-4636 with a current scan in order to determine battery longevity.\""
   },
   {
     "cadenceRaw": "onceAtIssuance",
@@ -427,11 +427,11 @@
     "envelope": {
       "code": "si-valve-stability",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, Protocol for Cardiac Valve Replacement",
       "sourceURL": "https://www.faa.gov/ame_guide/media/CardiacValveReplacementProtocol.pdf"
     },
-    "requirementText": "The FAA's Protocol for Cardiac Valve Replacement sets a post-operative waiting period, not a recurrence-free interval. A repaired or replaced valve cannot recur, so there is nothing of that kind to document. For first and second class the protocol states applicants \"must have a 6-month recovery period after procedure to ensure stabilization,\" and that they \"may be reviewed by the Federal Air Surgeon's (FAS) Cardiology Panel or FAS Cardiology Consultant.\" The protocol does not mention third class anywhere, so it sets no recovery period for third class; if that is your class, go by your treating physician and by your own FAA Authorization letter rather than assuming an interval in either direction. Your AME cannot issue your first certificate after valve surgery. The AME must defer the package to the FAA for the initial decision. For all classes the protocol lists six items in that initial package: hospital records (admission history and physical, discharge summary, pathology report, and the operative report with the valve make, model, serial number and size); a current report from your treating cardiologist on the status of the valve replacement, which the protocol says \"should address your general cardiovascular condition, any symptoms of valve or heart failure, any related abnormal physical findings, and must substantiate satisfactory recovery and cardiac function without evidence of embolic phenomena, significant arrhythmia, structural abnormality, or ischemic disease\"; if you are on warfarin (Jantoven), your attending physician's confirmation of stability, with dose history, schedule and monthly INR values for the past six months; a current 24-hour Holter monitor with select representative tracings; a current M-mode, 2-dimensional and M-mode Doppler echocardiogram showing chamber dimensions and valvular gradients, on CD-ROM in DICOM format; and, if cardiac catheterization and coronary angiography have been performed, all reports and films. Ask for the operative report before you leave the hospital. The valve serial number is difficult to retrieve years later."
+    "requirementText": "The FAA's Protocol for Cardiac Valve Replacement sets a post-operative waiting period, not a recurrence-free interval. For first and second class the protocol states applicants \"must have a 6-month recovery period after procedure to ensure stabilization,\" and that they \"may be reviewed by the Federal Air Surgeon's (FAS) Cardiology Panel or FAS Cardiology Consultant.\" The protocol does not mention third class anywhere, so it sets no recovery period for third class; if that is your class, go by your treating physician and by your own FAA Authorization letter rather than assuming an interval in either direction. Your AME cannot issue your first certificate after valve surgery. The AME must defer the package to the FAA for the initial decision. For all classes the protocol lists six items in that initial package: hospital records (admission history and physical, discharge summary, pathology report, and the operative report with the valve make, model, serial number and size); a current report from your treating cardiologist on the status of the valve replacement, which the protocol says \"should address your general cardiovascular condition, any symptoms of valve or heart failure, any related abnormal physical findings, and must substantiate satisfactory recovery and cardiac function without evidence of embolic phenomena, significant arrhythmia, structural abnormality, or ischemic disease\"; if you are on warfarin (Jantoven), your attending physician's confirmation of stability without complications, with dose history, schedule and monthly INR values for the past six months, which must be within acceptable range; a current 24-hour Holter monitor with select representative tracings; a current M-mode, 2-dimensional and M-mode Doppler echocardiogram showing chamber dimensions and valvular gradients, on CD-ROM in DICOM format; and, if cardiac catheterization and coronary angiography have been performed, all reports and films. Ask for the operative report before you leave the hospital."
   },
   {
     "cadenceRaw": "everyExam",
@@ -439,7 +439,7 @@
     "envelope": {
       "code": "si-valve-specialist-eval",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI for Single Valve Replacement or Repair, Protocol for Coronary Heart Disease (1st and 2nd Class and ATCS; 3rd Class), and Protocol for Cardiac Valve Replacement",
       "sourceURL": "https://www.faa.gov/ame_guide/special_iss/third_class/valve_rep"
     },
@@ -451,7 +451,7 @@
     "envelope": {
       "code": "si-valve-functional-test",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI for Single Valve Replacement or Repair, and Protocol for Cardiac Valve Replacement",
       "sourceURL": "https://www.faa.gov/ame_guide/special_iss/third_class/valve_rep"
     },
@@ -463,7 +463,7 @@
     "envelope": {
       "code": "si-valve-med-list",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI for Single Valve Replacement or Repair, Protocol for Cardiac Valve Replacement, and Protocol for Coronary Heart Disease (1st and 2nd Class and ATCS; 3rd Class)",
       "sourceURL": "https://www.faa.gov/ame_guide/special_iss/third_class/valve_rep"
     },
@@ -589,7 +589,7 @@
     "envelope": {
       "code": "si-thyroid-labs",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI Hypothyroidism and AASI Hyperthyroidism",
       "sourceURL": "https://www.faa.gov/ame_guide/special_iss/all_classes/hypothyroidism"
     },
@@ -601,7 +601,7 @@
     "envelope": {
       "code": "si-thyroid-med-list",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI Hypothyroidism and AASI Hyperthyroidism",
       "sourceURL": "https://www.faa.gov/ame_guide/special_iss/all_classes/hypothyroidism"
     },
@@ -613,7 +613,7 @@
     "envelope": {
       "code": "si-thyroid-physician-letter",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI Hypothyroidism and AASI Hyperthyroidism",
       "sourceURL": "https://www.faa.gov/ame_guide/special_iss/all_classes/hypothyroidism"
     },
@@ -625,11 +625,11 @@
     "envelope": {
       "code": "si-stroke-stability",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, Item 46. Neurologic, Stroke (CVA) or Transient Ischemic Attack (TIA) disposition table",
       "sourceURL": "https://www.faa.gov/ame_guide/media/Stroke-CVA-TIA.pdf"
     },
-    "requirementText": "The FAA sets a recovery period that runs from the date of injury or event, not a recurrence-free interval. Its table states: \"Cortical stroke or TIA: 2-year recovery\" and \"Sub-cortical stroke: 1-year recovery.\" It adds that if the specific cause of a TIA or subcortical stroke is known and corrected, for example a high-grade carotid stenosis fully treated or a PFO with a known acute venous clot fully treated, \"these may be considered on a case-by-case basis sooner than one year,\" while \"Cortical strokes typically require a 2-year recovery period, regardless of cause.\" Your event date and your stroke type come from the hospital record, so request it early. The FAA lists what it wants from the hospitalization: the admission History and Physical; the hospital discharge summary; the Emergency Medical Services or ambulance run sheet, if applicable; hospital consultant reports; lab reports; operative or procedure reports, if applicable; and the interpretive radiology report for every imaging study performed. It warns that patient portal notes or an after visit summary printed from an electronic medical record \"are NOT sufficient for pilot medical certification purposes,\" and it says do not submit miscellaneous hospital records such as flowsheets, nursing notes, physician orders, and medication administration records."
+    "requirementText": "The FAA sets a required recovery period. Its table states: \"Cortical stroke or TIA: 2-year recovery\" and \"Sub-cortical stroke: 1-year recovery.\" It adds that if the specific cause of a TIA or subcortical stroke is known and corrected, for example a high-grade carotid stenosis fully treated or a PFO with a known acute venous clot fully treated, \"these may be considered on a case-by-case basis sooner than one year,\" while \"Cortical strokes typically require a 2-year recovery period, regardless of cause.\" Your event date and your stroke type come from the hospital record, so request it early. The FAA lists what it wants from the hospitalization: the admission History and Physical; the hospital discharge summary; the Emergency Medical Services or ambulance run sheet, if applicable; hospital consultant reports; lab reports; operative or procedure reports, if applicable; and the interpretive radiology report for every imaging study performed. It warns that patient portal notes or an after visit summary printed from an electronic medical record \"are NOT sufficient for pilot medical certification purposes,\" and it says do not submit miscellaneous hospital records such as flowsheets, nursing notes, physician orders, and medication administration records."
   },
   {
     "cadenceRaw": "annual",
@@ -637,8 +637,8 @@
     "envelope": {
       "code": "si-stroke-specialist-eval",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI for Cerebrovascular Disease (CVA/Stroke/TIA), and Specifications for Neurologic Evaluation (03/27/2024)",
+      "lastVerified": "2026-12-16T12:03:16Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI for Cerebrovascular Disease (CVA/Stroke/TIA), Item 46. Neurologic, Stroke (CVA) or Transient Ischemic Attack (TIA) disposition table (04/26/2023), and Specifications for Neurologic Evaluation (03/27/2024)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/AASI_CVA-Stroke.pdf"
     },
     "requirementText": "Once you hold an Authorization this is an annual item. The FAA's AASI requires an \"Annual current, detailed Clinical Progress Note generated from a clinic visit with the treating neurologist no more than 90 days before the AME exam.\" It must include \"a detailed interim summary; current medications, dosage, and side effects (if any); physical exam findings; results of all testing performed; diagnosis; assessment and plan (prognosis); and follow-up,\" and it must \"specifically describe if there has been any change in symptoms, exam findings, or control of risk factors.\" Book the neurology visit first and the AME exam second, so the note stays inside that 90 day window. The same AASI then tells your Examiner what to do if that note or the exam turns something up: \"AME must defer and describe in Block 60 what item(s) caused the deferral if the neurologist evaluation or AME exam identifies any of the following: An interval change or worsening of the condition; New neurologic symptom(s), diagnosis, or episode - focal or non-focal including a new CVA/Stroke/TIA based on symptoms or imaging; Atrial fibrillation or atrial flutter - new onset or not previously reported; Bleeding which required medical intervention; New or not previously reported neurologic diagnosis or disqualifying medical condition or therapy; Physical exam changes identified by either the neurologist or AME; and/or Inadequate risk factor control - new risk factor identified OR inadequate control of known risk factors such as hypertension, hyperlipidemia, diabetes, smoking, hypercoagulable conditions, and/or obstructive sleep apnea.\" For a first application, before any Authorization exists, the FAA instead requires \"a detailed neurological evaluation that meets FAA Specifications for Neurologic Evaluation,\" also from a visit within 90 days. That specification sheet requires a neurologist holding current board certification from the American Board of Psychiatry and Neurology or an equivalent authority, and a mental status screen using the MoCA, the Kokmen Short Test of Mental Status, or SLUMS. That screen \"is not required if a current comprehensive neuropsychological assessment has been performed,\" and in that case \"The neuropsychological report and testing scores must be submitted.\" The specification sheet states the Folstein MMSE \"is NOT acceptable,\" and that an evaluation which does not meet its criteria will \"cause a delay in the processing of your medical application.\" The FAA recommends sharing all pages of that specification sheet with your neurologist."
@@ -649,8 +649,8 @@
     "envelope": {
       "code": "si-stroke-imaging",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Item 46. Neurologic, Stroke (CVA) or Transient Ischemic Attack (TIA) disposition table",
+      "lastVerified": "2026-12-16T12:03:16Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Item 46. Neurologic, Stroke (CVA) or Transient Ischemic Attack (TIA) disposition table, and AASI for Cerebrovascular Disease (CVA/Stroke/TIA)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/Stroke-CVA-TIA.pdf"
     },
     "requirementText": "The FAA requires one imaging study for this condition, a brain MRI. For a first application it must have been \"performed within the previous 12 months,\" and the FAA notes that \"New imaging may be required after FAA physician review.\" Once you hold an Authorization, the AASI requires a \"Brain MRI (report with comparison to prior studies) every 24-months,\" so ask the radiologist to compare against your earlier scans rather than reading the new one on its own. Send the interpretive report on paper and the images on a CD in DICOM readable format, and note the FAA's specific instruction that there must be a file named DICOMDIR in the root directory of the CD-ROM. The FAA asks you to verify the CD displays the images before sending, and to retain a copy of all films \"as a safeguard if lost in the mail.\" Send copies of imaging you have already had, \"such as CT, MRI, MRA, or other radiological tests,\" rather than repeating those studies. For tests you have not had, the FAA publishes an optional list that includes carotid ultrasound, echocardiogram, stress test and Holter monitor, and says \"New testing should not be obtained for aeromedical purposes until requested by FAA physicians.\" It also notes that a carotid ultrasound \"is NOT acceptable in place of an MRA or CTA.\" Read that gate narrowly. It covers that optional list and the case-by-case items such as neuropsychological testing. It does not cover what the FAA requires up front, which includes the cardiac monitoring it asks for after a TIA or a cryptogenic stroke."
@@ -661,8 +661,8 @@
     "envelope": {
       "code": "si-stroke-med-list",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Specifications for Neurologic Evaluation (03/27/2024), and AASI for Cerebrovascular Disease (CVA/Stroke/TIA)",
+      "lastVerified": "2026-12-16T12:03:16Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Specifications for Neurologic Evaluation (03/27/2024), AASI for Cerebrovascular Disease (CVA/Stroke/TIA), and Item 46. Neurologic, Stroke (CVA) or Transient Ischemic Attack (TIA) disposition table (04/26/2023)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/AASI_CVA-Stroke.pdf"
     },
     "requirementText": "The FAA does not ask you for a standalone medication list for this condition. It asks that your medications appear inside the neurologist's note. The AASI states that the annual note must include \"current medications, dosage, and side effects (if any).\" For a first application the FAA Specifications for Neurologic Evaluation ask the neurologist to \"include all herbal, over-the-counter, and/or prescription medications,\" to document \"the name, dosage, frequency, reason for use, and side effects,\" to note the date and reason for anything \"recently started, stopped, or changed,\" and to note any drug allergies. So the practical step is to bring your own current list, including over-the-counter and herbal products, to the neurology appointment, because the note is what your AME reads. If you already hold an Authorization, its attachments \"specify the information that treating physician(s) must provide for the re-issuance determination,\" so check your own letter against this."
@@ -673,11 +673,11 @@
     "envelope": {
       "code": "si-seizure-stability",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, Item 46. Neurologic, Seizure and Epilepsy disposition table, and General Information on Authorizations for Special Issuance",
       "sourceURL": "https://www.faa.gov/ame_guide/media/Seizures_Epilepsy.pdf"
     },
-    "requirementText": "The FAA publishes a different recovery interval for each seizure pathway, so start by identifying which one applies to you. The pathways below come from the FAA's Seizures and Epilepsy disposition table. Not every seizure history carries a recovery period, but that narrow exception is the AME's call and not yours: Row A of the seizure table covers a simple febrile seizure occurring at age 5 or younger, and its disposition is \"ISSUE\", but only \"If the AME can determine all of the following apply: A single seizure only; Condition fully resolved age 5 or younger; NO recurrence; NO anticonvulsant medication given; AND Condition has resolved without sequelae with NO symptoms or current problems that would interfere with flight duties\". If he cannot determine all of that, the FAA requires a detailed neurological evaluation that meets its Specifications for Neurologic Evaluation, and that row applies only if the evaluation verifies the condition was a simple febrile seizure. Everything else the row routes onward: \"All others, go to Row C\", the four-year row below. Row B, single seizure provoked by a known cause that has been corrected, \"After a One (1)-year recovery period, submit the following for FAA review,\" with the note \"In some cases, a longer recovery period will be required based on the underlying cause.\" The FAA routes two causes out of that row entirely: \"If due to TBI or post concussive seizure - see that section\" and \"If due to drug or alcohol withdrawal - see D&A section.\" Both of those read in plain English as a corrected known cause, so check them before you count a year. Single seizure event UNPROVOKED, or a complex febrile seizure, \"After a four (4)-year recovery period and the last two (2) years must be without anticonvulsant medication.\" Epilepsy by history, \"Seizure-free for ten (10) years AND Off medication for the last 3 years.\" SeLECTS, also called Rolandic or Benign Rolandic Epilepsy, BECTS or CECTS, \"Seizure-free for four (4) years AND Off medication for the last two (2) years.\" The FAA adds: \"If 2 or more seizures in a lifetime, from any cause, go to the Epilepsy section.\" Alongside the interval, the FAA requires the \"FAA Airman Seizure Questionnaire completed by the applicant,\" which is printed inside the same PDF. The FAA does not list seizure or epilepsy on its AASI page, so it publishes no standing reissue checklist for this condition; it states that the Authorization letter \"is accompanied by attachments that specify the information that treating physician(s) must provide for the re-issuance determination,\" so work from your own Authorization attachments at each renewal."
+    "requirementText": "The FAA publishes a different recovery interval for each seizure pathway, so start by identifying which one applies to you. The pathways below come from the FAA's Seizures and Epilepsy disposition table. Not every seizure history carries a recovery period, but that narrow exception is the AME's call and not yours: Row A of the seizure table covers a simple febrile seizure occurring at age 5 or younger, and its disposition is \"ISSUE\", but only \"If the AME can determine all of the following apply: A single seizure only; Condition fully resolved age 5 or younger; NO recurrence; NO anticonvulsant medication given; AND Condition has resolved without sequelae with NO symptoms or current problems that would interfere with flight duties\". If he cannot determine all of that, the FAA requires a detailed neurological evaluation that meets its Specifications for Neurologic Evaluation, and that row applies only if the evaluation verifies the condition was a simple febrile seizure. Everything else the row routes onward: \"All others, go to Row C\", the four-year row below. Row B, single seizure provoked by a known cause that has been corrected, \"After a One (1)-year recovery period, submit the following for FAA review,\" with the note \"In some cases, a longer recovery period will be required based on the underlying cause.\" The FAA routes two causes out of that row entirely: \"If due to TBI or post concussive seizure - see that section\" and \"If due to drug or alcohol withdrawal - see D&A section.\" Both of those read in plain English as a corrected known cause, so check them before you count a year. Single seizure event UNPROVOKED (no known cause), a complex or atypical febrile seizure, or febrile seizures treated with medication as a child (usually age 5 or younger), \"After a four (4)-year recovery period and the last two (2) years must be without anticonvulsant medication.\" Epilepsy by history, \"Seizure-free for ten (10) years AND Off medication for the last 3 years.\" SeLECTS, also called Rolandic or Benign Rolandic Epilepsy, BECTS or CECTS, \"Seizure-free for four (4) years AND Off medication for the last two (2) years.\" The FAA adds: \"If 2 or more seizures in a lifetime, from any cause, go to the Epilepsy section.\" Alongside the interval, the FAA requires the \"FAA Airman Seizure Questionnaire completed by the applicant,\" which is printed inside the same PDF. The FAA does not list seizure or epilepsy on its AASI page, so it publishes no standing reissue checklist for this condition; it states that the Authorization letter \"is accompanied by attachments that specify the information that treating physician(s) must provide for the re-issuance determination,\" so work from your own Authorization attachments at each renewal."
   },
   {
     "cadenceRaw": "onceAtIssuance",
@@ -685,11 +685,11 @@
     "envelope": {
       "code": "si-seizure-specialist-eval",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, FAA Specifications for Neurologic Evaluation, and Item 46. Neurologic, Seizure and Epilepsy disposition table",
       "sourceURL": "https://www.faa.gov/ame_guide/media/Seizures_Epilepsy.pdf"
     },
-    "requirementText": "A current, detailed neurological evaluation that meets the FAA Specifications for Neurologic Evaluation, generated from a clinic visit with your treating neurologist \"no more than 90 days before the AME exam.\" For epilepsy the FAA names the treating neurologist \"(epileptologist preferred).\" The FAA requires that the evaluation \"must specifically include the date of last seizure activity and dates medication(s) discontinued.\" The specification sheet adds that the neurologist must hold \"a current board certification by the American Board of Psychiatry and Neurology or equivalent accrediting authority,\" and that the report must cover a detailed chronological history of the condition, all herbal, over-the-counter and prescription medications with name, dosage, frequency, reason for use and side effects, a comprehensive neurological exam including a mental status screen using the MoCA, Kokmen Short Test of Mental Status or SLUMS (performed in accordance with the published instructions for the specific test, with \"a copy of the testing score sheets\" submitted; the FAA states \"The Folstein Mini Mental Status Examination (MMSE) is NOT acceptable\", and adds \"The screening is not required if a current comprehensive neuropsychological assessment has been performed. The neuropsychological report and testing scores must be submitted.\"), diagnosis and etiology, the treatment plan, and the neurologist's opinion on the potential for sudden or subtle incapacitation. The FAA tells the airman directly: \"we strongly recommend that you share all pages of this specification sheet with your neurologist.\""
+    "requirementText": "A current, detailed neurological evaluation that meets the FAA Specifications for Neurologic Evaluation, generated from a clinic visit with your treating neurologist \"no more than 90 days before the AME exam.\" For epilepsy the FAA names the treating neurologist \"(epileptologist preferred).\" The FAA requires that the evaluation \"must specifically include the date of last seizure activity and dates medication(s) discontinued.\" The specification sheet adds that the neurologist must hold \"a current board certification by the American Board of Psychiatry and Neurology or equivalent accrediting authority,\" and that the report must include, at a minimum, 13 items: the neurologist's name, address and phone number; the date of the evaluation; a detailed chronological history of the condition; past treatments and outcomes; past medical, surgical and psychiatric history; all herbal, over-the-counter and prescription medications with name, dosage, frequency, reason for use and side effects, the date and reason for any recent change, and any drug allergies; social and family history; a comprehensive neurological exam including a mental status screen using the MoCA, Kokmen Short Test of Mental Status or SLUMS (performed in accordance with the published instructions for the specific test, with \"a copy of the testing score sheets\" submitted; the FAA states \"The Folstein Mini Mental Status Examination (MMSE) is NOT acceptable\", and adds \"The screening is not required if a current comprehensive neuropsychological assessment has been performed. The neuropsychological report and testing scores must be submitted.\"); results of imaging, testing or procedures and their significance; diagnosis and etiology; the treatment plan; the neurologist's opinion on the potential for sudden or subtle incapacitation; and copies of pertinent medical records reviewed. The FAA tells the airman directly: \"we strongly recommend that you share all pages of this specification sheet with your neurologist.\""
   },
   {
     "cadenceRaw": "onceAtIssuance",
@@ -697,11 +697,11 @@
     "envelope": {
       "code": "si-seizure-eeg",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, Item 46. Neurologic, Seizure and Epilepsy disposition table",
       "sourceURL": "https://www.faa.gov/ame_guide/media/Seizures_Epilepsy.pdf"
     },
-    "requirementText": "Two studies, both named by the FAA. EEG: \"performed no more than 12 months before the AME exam. It must be sleep-deprived EEG: awake, asleep, and with provocation (hyperventilation, photic/strobe light).\" For epilepsy the FAA adds \"A 24-hour EEG study is preferred.\" If one has not already been done, a current EEG is required, and the FAA asks you to \"Submit any previous EEG(s) available for comparison.\" Submit both the interpretive report on paper and a copy of the EEG recording on CD \"with proprietary opening software that is compatible with Windows 10.\" Brain MRI: \"MRI brain performed at any time after the seizure activity started,\" and \"If not already performed, a current brain MRI is required.\" Submit both the interpretive report on paper and the imaging on CD in DICOM readable format, which the FAA specifies means \"there must be a file named 'DICOMDIR' in the root directory of the CD-ROM.\" The FAA advises verifying the CD will display the images before sending, and retaining a copy in case it is lost in the mail."
+    "requirementText": "Two studies, both named by the FAA. EEG: \"performed no more than 12 months before the AME exam. It must be sleep-deprived EEG: awake, asleep, and with provocation (hyperventilation, photic/strobe light).\" For epilepsy the FAA adds \"A 24-hour EEG study is preferred.\" If one has not already been done, a current EEG is required, and the FAA asks you to \"Submit any previous EEG(s) available for comparison.\" For a single seizure, the seizure table asks for \"BOTH the interpretive report on paper and imaging on CD in DICOM readable format\" for the EEG. For epilepsy, including SeLECTS, the epilepsy table asks for the interpretive report(s) on paper and a copy of the EEG recording(s) on CD \"with proprietary opening software that is compatible with Windows 10.\" Brain MRI: \"MRI brain performed at any time after the seizure activity started,\" and \"If not already performed, a current brain MRI is required.\" Submit both the interpretive report on paper and the imaging on CD in DICOM readable format, which the FAA specifies means \"there must be a file named 'DICOMDIR' in the root directory of the CD-ROM.\" The FAA advises verifying the CD will display the images before sending, and retaining a copy in case it is lost in the mail."
   },
   {
     "cadenceRaw": "onceAtIssuance",
@@ -733,11 +733,11 @@
     "envelope": {
       "code": "si-tbi-neuropsych",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, Specifications for Neuropsychological Evaluations for Potential Neurocognitive Impairment",
       "sourceURL": "https://www.faa.gov/ame_guide/media/NPevalspecs_neurocog_impairment.pdf"
     },
-    "requirementText": "The FAA does not leave this to case-by-case instruction. Its Head Injury or Brain Injury table requires it at the moderate and severe tiers, and does not list it at all for a mild injury (Row B2). Rows C and D: \"A Neuropsychological evaluation that meets FAA Specifications for Neuropsychological Evaluations for Potential Neurocognitive Impairment from a clinic visit with the treating neuropsychologist no more than 90 days before the AME exam.\"\n\nThose specifications say the evaluation \"should be conducted by a qualified neuropsychologist with additional training in aviation-specific topics,\" and the FAA publishes an FAA Neuropsychologist List of providers \"who meet all FAA quality criteria.\" Before the appointment, make your records available to the neuropsychologist, including a complete copy of your FAA medical records, which you request using FAA Form 8065-2.\n\nThe report must cover a review of all available records, a thorough clinical interview, a mental status examination, and interpretation of a full test battery. It must be submitted with \"Copies of all computer score reports\" and \"An appended score summary sheet that includes all scores for all tests administered,\" using pilot norms where they exist. The FAA states: \"The FAA will not proceed with a review of the test findings without the above data.\"\n\nTwo practical notes. The core test battery is held on a secure FAA portal for authorized professionals only, so your neuropsychologist obtains it from the FAA rather than you looking it up. And if you have this evaluation, the FAA Specifications for Neurologic Evaluation say the neurologist's separate mental status screening is not required \"if a current comprehensive neuropsychological assessment has been performed,\" as long as the neuropsychological report and testing scores are submitted."
+    "requirementText": "The FAA does not leave this to case-by-case instruction. Its Head Injury or Brain Injury table requires it at the moderate and severe tiers, and does not list it at all for a mild injury (Row B2). Rows C and D: \"A Neuropsychological evaluation that meets FAA Specifications for Neuropsychological Evaluations for Potential Neurocognitive Impairment from a clinic visit with the treating neuropsychologist no more than 90 days before the AME exam.\"\n\nThose specifications say the evaluation \"should be conducted by a qualified neuropsychologist with additional training in aviation-specific topics,\" and the FAA publishes an FAA Neuropsychologist List of providers \"who meet all FAA quality criteria.\" Before the appointment, make your records available to the neuropsychologist, including a complete copy of your FAA medical records, which you request using FAA Form 8065-2.\n\nThe report must cover a review of all available records, a thorough clinical interview, a mental status examination, interpretation of a full test battery, and an integrated summary of findings with an explicit diagnostic statement and the neuropsychologist's opinions and recommendations on clinically or aeromedically significant findings and their potential impact on aviation safety. It must be submitted with \"Copies of all computer score reports\" and \"An appended score summary sheet that includes all scores for all tests administered,\" using pilot norms where they exist. The FAA states: \"The FAA will not proceed with a review of the test findings without the above data.\"\n\nTwo practical notes. The core test battery is held on a secure FAA portal for authorized professionals only, so your neuropsychologist obtains it from the FAA rather than you looking it up. And if you have this evaluation, the FAA Specifications for Neurologic Evaluation say the neurologist's separate mental status screening is not required \"if a current comprehensive neuropsychological assessment has been performed,\" as long as the neuropsychological report and testing scores are submitted."
   },
   {
     "cadenceRaw": "everyExam",
@@ -745,19 +745,19 @@
     "envelope": {
       "code": "si-migraine-physician-letter",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI Migraine",
       "sourceURL": "https://www.faa.gov/ame_guide/special_iss/all_classes/migraine"
     },
-    "requirementText": "At reissue the FAA asks for two statements about your headaches, in its own words: \"A statement regarding the frequency of headaches and/or other associated symptoms since last followup report\" and \"A statement regarding if the characteristics of the headaches changed.\" Bring your FAA Authorization letter as well, which is the first item on the FAA's list. The only other published item is your medications with doses and side effects, which this checklist lists separately. The FAA publishes no headache-free interval, no brain imaging and no neurological evaluation for reissue, so the attachments to your own Authorization letter are what tell your treating physician exactly what to write. It does publish a deferral trigger keyed to the very statement above: \"The Examiner should defer to the AMCD or Region if: The frequency of headaches and/or other symptoms increase since the last followup report; or The applicant is placed on medication(s), such as isometheptene mucate, narcotic analgesic, tramadol, tricyclic-antidepressant medication, etc.\" The FAA says \"should defer\" here, not \"must.\""
+    "requirementText": "At reissue the FAA asks for two statements about your headaches, in its own words: \"A statement regarding the frequency of headaches and/or other associated symptoms since last followup report\" and \"A statement regarding if the characteristics of the headaches changed.\" Bring your FAA Authorization letter as well, which is the first item on the FAA's list. The only other published item is your medications with doses and side effects, which this checklist lists separately. The FAA publishes no headache-free interval, no brain imaging and no neurological evaluation for reissue, so the attachments to your own Authorization letter are what tell your treating physician exactly what to write. It does publish a deferral trigger keyed to the very statement above: \"The Examiner should defer to the AMCD or Region if: The frequency of headaches and/or other symptoms increase since the last followup report; or The applicant is placed on medication(s), such as isometheptene mucate, narcotic analgesic, tramadol, tricyclic-antidepressant medication, etc.\""
   },
   {
-    "cadenceRaw": "annual",
+    "cadenceRaw": "everyExam",
     "documentTypeNeededRaw": "physicianLetter",
     "envelope": {
       "code": "si-migraine-med-list",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI Migraine",
       "sourceURL": "https://www.faa.gov/ame_guide/special_iss/all_classes/migraine"
     },
@@ -769,11 +769,11 @@
     "envelope": {
       "code": "si-hims-specialist-eval",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Specifications for Psychiatric and Neuropsychological Evaluations for Substance Abuse/Dependence",
+      "lastVerified": "2026-12-16T12:03:16Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Specifications for Psychiatric and Neuropsychological Evaluations for Substance Abuse/Dependence, FAA Certification Aid - HIMS Drug and Alcohol - INITIAL (Updated 01/27/2021), FAA Certification Aid - Drug and Alcohol Monitoring Recertification (Updated 5/25/2016), HIMS AME Checklist - Drug and Alcohol Monitoring Recertification (Updated 11/18/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/dec_cons/disease_prot/saspec"
     },
-    "requirementText": "At your first Special Issuance the FAA requires two separate specialist reports, not one. Its specification says separate evaluations and reports are required from both a qualified psychiatrist and a qualified clinical psychologist. The psychiatrist must be board certified by the American Board of Psychiatry and Neurology or the American Board of Osteopathic Neurology and Psychiatry, and must either be board certified in Addiction Psychiatry or have completed HIMS training. The neuropsychologist must be on the FAA Neuropsychologist List, and the FAA Certification Aid - HIMS Drug and Alcohol - INITIAL lists two testing results for that report: \"CogScreen-Aeromedical Edition (CogScreen-AE)\" and the \"Remainder of the core test battery,\" submitted with all computer score reports and a score summary sheet for every test given. The FAA does not publish what that battery is, because \"itemized lists of tests comprising psychological/neuropsychological test batteries have been moved to a secure site\" to promote test security; your neuropsychologist obtains them from the FAA portal. The FAA's recertification documents do not list a repeat neuropsychological evaluation, so expect another one only if your Authorization letter asks for it. Every report in the package must be current within the last 90 days."
+    "requirementText": "At your first Special Issuance the FAA requires two separate specialist reports, not one. Its specification says separate evaluations and reports are required from both a qualified psychiatrist and a qualified clinical psychologist. The psychiatrist must be board certified by the American Board of Psychiatry and Neurology or the American Board of Osteopathic Neurology and Psychiatry, and must either be board certified in Addiction Psychiatry or have completed HIMS training. The FAA Certification Aid - HIMS Drug and Alcohol - INITIAL says that in most cases 1st and 2nd class commercial airmen need a HIMS trained psychiatrist for this evaluation, and most others need a board certified psychiatrist. The neuropsychologist must be on the FAA Neuropsychologist List, and the FAA Certification Aid - HIMS Drug and Alcohol - INITIAL lists two testing results for that report: \"CogScreen-Aeromedical Edition (CogScreen-AE)\" and the \"Remainder of the core test battery,\" submitted with all computer score reports and a score summary sheet for every test given. The FAA does not publish what that battery is, because \"itemized lists of tests comprising psychological/neuropsychological test batteries have been moved to a secure site\" to promote test security; your neuropsychologist obtains them from the FAA portal. The FAA's recertification documents do not list a repeat neuropsychological evaluation, so expect another one only if your Authorization letter asks for it. Every report in the package must be current within the last 90 days."
   },
   {
     "cadenceRaw": "other",
@@ -781,11 +781,11 @@
     "envelope": {
       "code": "si-hims-monitoring",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, HIMS AME Checklist, Drug and Alcohol Monitoring Recertification",
+      "lastVerified": "2026-12-16T12:03:16Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, HIMS AME Checklist, Drug and Alcohol Monitoring Recertification; Substances of Dependence/Abuse (Drugs and Alcohol); HIMS AME Huddle Electronic Case Submission and FAQs (Updated 01/27/2021); Pilot Information, HIMS Step Down Plan (Updated 10/25/2023)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/HIMS_Drug_Alcohol_Monitoring_Checklist.pdf"
     },
-    "requirementText": "Your reissue reaches the FAA as one package that your HIMS AME assembles. The recertification checklist tells the AME to submit the signed and dated checklist plus the supporting documentation reviewed to complete it, including the HIMS AME's written report, \"within 14 days\" to the Aerospace Medical Certification Division, AAM-313, at CAMI in Oklahoma City. If you fly for an airline that has a HIMS Chairman, first and second class cases go electronically through Huddle with a HIMS Data Sheet, because the FAA stopped accepting paper for those cases after January 1, 2023. All other drug and alcohol cases go to AMCD by mail. Anything beyond the standard items is \"required ONLY when specified by the Authorization letter,\" so read your letter and get those reports to your AME too. The FAA warns that a package missing an item delays the decision."
+    "requirementText": "Your reissue reaches the FAA as one package that your HIMS AME assembles. The recertification checklist tells the AME to submit the signed and dated checklist plus the supporting documentation reviewed to complete it, including the HIMS AME's written report, \"within 14 days\" to the Aerospace Medical Certification Division, AAM-313, at CAMI in Oklahoma City. Under the checklist, the AME reviews the aftercare counselor, chief pilot and peer pilot reports and does not submit them to the FAA unless concerns are noted. If you fly for an airline that has a HIMS Chairman, first and second class cases go electronically through Huddle with a HIMS Data Sheet, because the FAA stopped accepting paper for those cases after January 1, 2023. All other drug and alcohol cases go to AMCD by mail. Anything beyond the standard items is \"required ONLY when specified by the Authorization letter,\" so read your letter and get those reports to your AME too. The FAA warns that a package missing an item delays the decision."
   },
   {
     "cadenceRaw": "onceAtIssuance",
@@ -793,8 +793,8 @@
     "envelope": {
       "code": "si-hims-stability",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Pilot Information, HIMS Step Down Plan",
+      "lastVerified": "2026-12-16T12:03:16Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Pilot Information, HIMS Step Down Plan; HIMS AME Information, HIMS Step Down Plan; HIMS AME Checklist, Drug and Alcohol Monitoring Recertification; 14 CFR 67.107(a)(4), 67.207(a)(4), 67.307(a)(4)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/HIMSPilotStepDownPlan.pdf"
     },
     "requirementText": "The FAA does not publish a sobriety interval you must reach before a HIMS Special Issuance is granted. The dates that apply to you are in your Authorization letter. What the FAA does publish is this. The regulation says substance dependence is disqualifying \"except where there is established clinical evidence, satisfactory to the Federal Air Surgeon, of recovery, including sustained total abstinence from the substance(s) for not less than the preceding 2 years,\" which is the standard for qualifying without a Special Issuance. The pilot Step Down Plan says \"Permanent abstinence from mind and mood altering substances is required for the duration of the flying career.\" Your monitoring clock, which the FAA calls Time in Phase, starts on the date your initial Special Issuance is authorized, and if you relapse or an authorization is withdrawn at any time it resets to the date of the most recent Authorization letter."
@@ -847,7 +847,7 @@
     "envelope": {
       "code": "si-asthma-physician-letter",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-26T22:27:10Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI for Asthma (updated 08/26/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/AASI_Asthma.pdf"
     },
@@ -859,11 +859,11 @@
     "envelope": {
       "code": "si-asthma-med-list",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-26T22:31:37Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI for Asthma (updated 08/26/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/AASI_Asthma.pdf"
     },
-    "requirementText": "The name and dosage of every asthma medication you take, covering both what you use to treat an attack and what you take to prevent one, together with your physician's comment on side effects. In the FAA's AASI protocol this sits inside the Clinical Progress Note, which must include \"current medications, dosage, and side effects (if any)\". Preventive or maintenance inhalers count even though you do not reach for them during an attack, and the comment on side effects is part of the item rather than an optional extra. A reissue at the desk is conditional rather than automatic: \"AMEs may re-issue an airman medical certificate under the provisions of an Authorization if the applicant provides the following\". The FAA then sets out where a reissue stops. \"The AME must defer recertification if:\" \"There is a worsening of the condition such as increased symptoms or an increase in the frequency of emergency room, hospital, or outpatient visits\"; \"The FEV1 is less than 70% predicted value\"; or \"The applicant is taking steroid doses equivalent to more than 20 mg of prednisone per day\", for which the FAA links a steroid conversion calculator. A deferral means the decision goes to the FAA rather than being made at your exam. The medication detail sits inside the Clinical Progress Note, and the FAA sets out the whole of what that note carries: \"It must include a detailed interim summary; current medications, dosage, and side effects (if any); physical exam findings; results of all testing performed; diagnosis; assessment and plan (prognosis); and follow-up.\" It adds that \"It must specifically include if there has been any worsening in symptoms, hospitalizations, exacerbations, or inadequate compliance with treatment.\""
+    "requirementText": "The name and dosage of every medication you currently take, including what you use to treat an asthma attack and what you take to prevent one, together with your physician's comment on side effects. In the FAA's AASI protocol this sits inside the Clinical Progress Note, which must include \"current medications, dosage, and side effects (if any)\". Preventive or maintenance inhalers count even though you do not reach for them during an attack, and the comment on side effects is part of the item rather than an optional extra. A reissue at the desk is conditional rather than automatic: \"AMEs may re-issue an airman medical certificate under the provisions of an Authorization if the applicant provides the following\". The FAA then sets out where a reissue stops. \"The AME must defer recertification if:\" \"There is a worsening of the condition such as increased symptoms or an increase in the frequency of emergency room, hospital, or outpatient visits\"; \"The FEV1 is less than 70% predicted value\"; or \"The applicant is taking steroid doses equivalent to more than 20 mg of prednisone per day\", for which the FAA links a steroid conversion calculator. A deferral means the decision goes to the FAA rather than being made at your exam. The medication detail sits inside the Clinical Progress Note, and the FAA sets out the whole of what that note carries: \"It must include a detailed interim summary; current medications, dosage, and side effects (if any); physical exam findings; results of all testing performed; diagnosis; assessment and plan (prognosis); and follow-up.\" It adds that \"It must specifically include if there has been any worsening in symptoms, hospitalizations, exacerbations, or inadequate compliance with treatment.\""
   },
   {
     "cadenceRaw": "everyExam",
@@ -871,7 +871,7 @@
     "envelope": {
       "code": "si-asthma-pft",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-26T22:31:37Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI for Asthma (updated 08/26/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/AASI_Asthma.pdf"
     },
@@ -883,8 +883,8 @@
     "envelope": {
       "code": "si-copd-pft",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI COPD",
+      "lastVerified": "2026-12-16T12:03:16Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI COPD, COPD Status Summary, and Six-Minute Walk Test (6MWT) FAA Result Sheet",
       "sourceURL": "https://www.faa.gov/ame_guide/special_iss/all_classes/copd"
     },
     "requirementText": "Bring two test results, both performed no more than 90 days before your AME exam: a Pulmonary Function Test (PFT) and a 6-Minute Walk Test (6MWT). Attach copies of both. The FAA's stated PFT threshold is a post-bronchodilator FEV1 greater than 60 percent predicted, and the AME Guide directs your AME to defer to the FAA if FEV1 is less than 60 percent. For the 6MWT the FAA publishes its own Six-Minute Walk Test Result Sheet for your treating provider to complete, requires the test be done to American Thoracic Society guidelines, and directs your AME to defer if the results show a 4 percent drop in SpO2 from baseline or less than 400 meters walked. The result sheet is in the AME Guide under Disease Protocols. Your AME uploads both results to the FAA for your file."
@@ -895,11 +895,11 @@
     "envelope": {
       "code": "si-copd-physician-letter",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, COPD Status Summary",
+      "lastVerified": "2026-12-16T12:03:16Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, COPD Status Summary, and AASI COPD",
       "sourceURL": "https://www.faa.gov/ame_guide/media/COPD_Status_Summary.pdf"
     },
-    "requirementText": "For reissue, the FAA's COPD page accepts either a completed COPD Status Summary verifying all items are YES, or a current, detailed Clinical Progress Note which addresses each item. The Status Summary form itself asks for both: its instruction to your physician reads, \"Submit this summary and a current, detailed Clinical Progress Note addressing each item.\" Have your pulmonologist, or whichever physician manages your COPD, complete it no more than 90 days before your AME exam. The form's items are: GOLD stage 1 or 2a and stable, with no hospitalizations and no moderate or severe exacerbations in the past year; resting oxygen saturation of 96 percent or higher; your PFT result; your 6-minute walk test result; your medications; and a written explanation of any NO answers or other concerns, for which the form directs your physician to attach a current, detailed Clinical Progress Note. The AME Guide directs your AME to defer to the FAA if resting oxygen saturation is 95 percent or lower. Download the COPD Status Summary from the FAA's COPD page and take it to the appointment."
+    "requirementText": "For reissue, the FAA's COPD page accepts either a completed COPD Status Summary verifying all items are YES, or a current, detailed Clinical Progress Note which addresses each item. The Status Summary form's instructions read, \"Submit this summary and a current, detailed Clinical Progress Note addressing each item.\" Have your pulmonologist, or whichever physician manages your COPD, complete it no more than 90 days before your AME exam. The form's items are: GOLD stage 1 or 2a and stable, with no hospitalizations and no moderate or severe exacerbations in the past year; resting oxygen saturation of 96 percent or higher; your PFT result; your 6-minute walk test result; your medications; and a written explanation of any NO answers or other concerns, for which the form directs your physician to attach a current, detailed Clinical Progress Note. The AME Guide lists four findings that require your AME to defer to the FAA: resting oxygen saturation of 95 percent or lower; FEV1 less than 60 percent; a 6-minute walk test showing a 4 percent drop in SpO2 from baseline or less than 400 meters walked; and taking 4 or more medications for COPD or daily oral steroid use. Download the COPD Status Summary from the FAA's COPD page and take it to the appointment."
   },
   {
     "cadenceRaw": "everyExam",
@@ -907,8 +907,8 @@
     "envelope": {
       "code": "si-copd-med-list",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI COPD",
+      "lastVerified": "2026-12-16T12:03:16Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI COPD, COPD Status Summary, and Six-Minute Walk Test (6MWT) FAA Result Sheet",
       "sourceURL": "https://www.faa.gov/ame_guide/special_iss/all_classes/copd"
     },
     "requirementText": "The FAA does not ask for a separate medication list document for COPD. Medications appear inside two FAA forms instead. On the COPD Status Summary, item 5 has the physician who manages your COPD confirm you are treated with three or fewer COPD medications, not counting a rescue inhaler (the FAA's own example is Trelegy plus albuterol), and that oral prednisone or similar is not needed and not used daily. On the Six-Minute Walk Test Result Sheet, item 2 asks your provider to list all current cardiopulmonary medications. The AME Guide directs your AME to defer to the FAA if you are taking 4 or more medications for COPD or are on daily oral steroid use. Bring your current names and doses to the appointment so both can be filled in accurately."
@@ -919,11 +919,11 @@
     "envelope": {
       "code": "si-pe-dvt-physician-letter",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI for Venous Thromboembolism (VTE), DVT, PE and Hypercoagulopathies",
       "sourceURL": "https://www.faa.gov/ame_guide/special_iss/all_classes/dvt"
     },
-    "requirementText": "A summary of your medical condition since your last FAA medical examination. The FAA requires it to include \"a statement regarding any further episodes of VTE (DVT, PE) or other complication of hypercoagulopathy,\" your future treatment plan, and your prognosis. If you take a NOAC or DOAC such as Xarelto, Eliquis, Pradaxa or Savaysa, the FAA additionally asks you to obtain a statement from your treating or prescribing physician giving details of the underlying condition, how well you tolerate the medication including whether you have had side effects, any bleeding episodes that required medical attention, and any occurrence or recurrence of deep vein thrombosis or pulmonary embolism. The FAA publishes no stability or recurrence free waiting period for reissue under this Authorization. It does instruct your AME to defer to the FAA's Aerospace Medical Certification Division or Regional Flight Surgeon, rather than reissue at the exam, if you have developed \"emboli, thrombosis, bleeding, or any other cardiac or neurologic condition previously not diagnosed or reported.\""
+    "requirementText": "A summary of your medical condition since your last FAA medical examination. The FAA requires it to include \"a statement regarding any further episodes of VTE (DVT, PE) or other complication of hypercoagulopathy,\" your future treatment plan, and your prognosis. If you take a NOAC or DOAC such as Xarelto, Eliquis, Pradaxa or Savaysa, the FAA additionally asks you to obtain a statement from your treating or prescribing physician giving details of the underlying condition, how well you tolerate the medication including whether you have had side effects, any bleeding episodes that required medical attention, and any occurrence or recurrence of deep vein thrombosis or pulmonary embolism. The FAA publishes no stability or recurrence free waiting period for reissue under this Authorization. It does instruct your AME to defer to the FAA's Aerospace Medical Certification Division or Regional Flight Surgeon, rather than reissue at the exam, in three cases: you take warfarin (Jantoven) and more than 20% of your INR values are below 2.0 or above 3.0; you \"experienced any side effects or bleeding episodes requiring medical attention\"; or you have developed \"emboli, thrombosis, bleeding, or any other cardiac or neurologic condition previously not diagnosed or reported.\""
   },
   {
     "cadenceRaw": "everyExam",
@@ -931,8 +931,8 @@
     "envelope": {
       "code": "si-pe-dvt-med-list",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI for Venous Thromboembolism (VTE), DVT, PE and Hypercoagulopathies",
+      "lastVerified": "2026-12-16T12:03:16Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI for Venous Thromboembolism (VTE), DVT, PE and Hypercoagulopathies; Pharmaceuticals, Anticoagulants",
       "sourceURL": "https://www.faa.gov/ame_guide/special_iss/all_classes/dvt"
     },
     "requirementText": "The name and dosage of every medication you take to treat or prevent clots, with a comment on side effects if you have had any. The FAA's wording is \"the name and dosage of all medication(s) used for treatment and/or prevention with comment regarding side effects, if any,\" so medication you take preventively counts, not only what you take for an active clot. The side effect comment carries weight at the exam: the FAA instructs your AME to defer to its Aerospace Medical Certification Division or Regional Flight Surgeon, rather than reissue, if you \"experienced any side effects or bleeding episodes requiring medical attention.\" If you take warfarin (Jantoven), the FAA's Anticoagulants page also asks that the treating physician's status report cover your \"drug dose history and schedule.\""
@@ -943,7 +943,7 @@
     "envelope": {
       "code": "si-pe-dvt-labs",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI for Venous Thromboembolism (VTE), DVT, PE and Hypercoagulopathies",
       "sourceURL": "https://www.faa.gov/ame_guide/special_iss/all_classes/dvt"
     },
@@ -955,7 +955,7 @@
     "envelope": {
       "code": "si-kidney-stones-imaging",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI Renal Calculi",
       "sourceURL": "https://www.faa.gov/ame_guide/special_iss/all_classes/renal_calculi"
     },
@@ -967,7 +967,7 @@
     "envelope": {
       "code": "si-kidney-stones-physician-letter",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI Renal Calculi",
       "sourceURL": "https://www.faa.gov/ame_guide/special_iss/all_classes/renal_calculi"
     },
@@ -979,7 +979,7 @@
     "envelope": {
       "code": "si-cancer-melanoma-specialist-eval",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, Item 40. Skin, Skin Cancer disposition table",
       "sourceURL": "https://www.faa.gov/ame_guide/app_process/exam_tech/item40/amd/malignantmelanoma"
     },
@@ -991,11 +991,11 @@
     "envelope": {
       "code": "si-cancer-melanoma-staging",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI for Melanoma",
+      "lastVerified": "2026-12-16T12:03:16Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI for Melanoma, and Item 40. Skin, Skin Cancer disposition table",
       "sourceURL": "https://www.faa.gov/ame_guide/special_iss/all_classes/melanoma"
     },
-    "requirementText": "The FAA works from one measurement on your pathology report, the Breslow depth in millimeters, together with whether there is metastasis. Neither the FAA's melanoma AASI page nor its Item 40 Skin Cancer disposition table uses a cancer stage number. The AASI page states: \"A Special Issuance or AASI is required for any melanoma which exhibits Breslow Level equal to or deeper than 0.75 mm with or without metastasis,\" and \"A Special Issuance or AASI is required for any metastatic melanoma regardless of Breslow level,\" and \"A melanoma that exhibits a Breslow Level of less than 0.75 mm and no evidence of metastasis may be regular issued.\" So the document to keep is the pathology report showing the Breslow measurement, the margins, and whether any metastatic disease was found. Even for a melanoma under 0.75 mm the Item 40 table has the reports sent in \"for retention in the file,\" so your AME will ask for them either way."
+    "requirementText": "The FAA works from one measurement on your pathology report, the Breslow depth in millimeters, together with whether there is metastasis. Neither the FAA's melanoma AASI page nor its Item 40 Skin Cancer disposition table uses a cancer stage number. The AASI page states: \"A Special Issuance or AASI is required for any melanoma which exhibits Breslow Level equal to or deeper than 0.75 mm with or without metastasis,\" and \"A Special Issuance or AASI is required for any metastatic melanoma regardless of Breslow level,\" and \"A melanoma that exhibits a Breslow Level of less than 0.75 mm and no evidence of metastasis may be regular issued.\" So the documents to keep are the medical records describing the diagnosis and treatment and the pathology report showing the Breslow measurement, the margins, and whether any metastatic disease was found. Even for a melanoma under 0.75 mm the Item 40 table has the reports sent in \"for retention in the file,\" so your AME will ask for them either way."
   },
   {
     "cadenceRaw": "everyExam",
@@ -1003,7 +1003,7 @@
     "envelope": {
       "code": "si-cancer-melanoma-followup",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI for Melanoma",
       "sourceURL": "https://www.faa.gov/ame_guide/special_iss/all_classes/melanoma"
     },
@@ -1015,11 +1015,11 @@
     "envelope": {
       "code": "si-cancer-prostate-specialist-eval",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-26T15:40:52Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Item 41. G-U System, Prostate Conditions disposition table",
+      "lastVerified": "2026-12-16T12:03:16Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Item 41. G-U System, Prostate Conditions disposition table, CACI Prostate Cancer Worksheet, and AASI for Prostate Cancer",
       "sourceURL": "https://www.faa.gov/ame_guide/app_process/exam_tech/item41/amd/nd/prostatic"
     },
-    "requirementText": "This one applies at the initial decision, before you hold an Authorization. The FAA's prostate cancer disposition table sends one row to a Special Issuance: prostate cancer \"with Metastatic disease current OR any time in the past OR Recurrence of disease including a biochemical recurrence (BCR) after prostatectomy,\" which the FAA marks \"DEFER\" and \"Initial Special Issuance.\" For that row, the FAA lists what gets submitted for FAA review: a \"Current status report from oncologist describing treatment plan, how long the condition has been stable, and prognosis\"; a \"List of medications and presence or absence of side effects with specific attention to any chemotherapy, steroids, or hormone agents and dates used\"; \"Treatment records including clinic notes or a summary letter describing initial staging, disease course, locations of metastatic disease, and stability\"; \"Operative notes and discharge summary, if applicable\"; \"Pathology report(s), if applicable\"; and \"Results of MRI/CT or PET scan reports,\" noting that \"In some cases, the actual CDs will be required in DICOM format for FAA review.\" The FAA adds: \"If the airman is currently on radiation or chemotherapy, the treatment course should be completed before medical certification can be considered.\" If that row does not describe your case, this is not your list. The FAA routes non metastatic prostate cancer elsewhere: a regular issuance if treatment finished five or more years ago with no recurrence, otherwise the CACI Prostate Cancer Worksheet. On that worksheet, the AME's own decision line for a case that does not qualify reads \"NOT CACI qualified prostate cancer. I have deferred. (Submit supporting documents.)\" The FAA publishes no separate document list for a file that reaches it that way, so work from the attachments to your own Authorization letter, which the FAA says \"specify the information that treating physician(s) must provide.\" Once your Authorization is granted, reissue runs on the shorter AASI list, not this one."
+    "requirementText": "This one applies at the initial decision, before you hold an Authorization. The FAA's prostate cancer disposition table sends one row to a Special Issuance: prostate cancer \"with Metastatic disease current OR any time in the past OR Recurrence of disease including a biochemical recurrence (BCR) after prostatectomy,\" which the FAA marks \"DEFER\" and \"Initial Special Issuance.\" For that row, the FAA lists what gets submitted for FAA review: a \"Current status report from oncologist describing treatment plan, how long the condition has been stable, and prognosis\"; a \"List of medications and presence or absence of side effects with specific attention to any chemotherapy, steroids, or hormone agents and dates used\"; \"Treatment records including clinic notes or a summary letter describing initial staging, disease course, locations of metastatic disease, and stability\"; \"Operative notes and discharge summary, if applicable\"; \"Pathology report(s), if applicable\"; and \"Results of MRI/CT or PET scan reports,\" noting that \"In some cases, the actual CDs will be required in DICOM format for FAA review.\" The FAA adds: \"If the airman is currently on radiation or chemotherapy, the treatment course should be completed before medical certification can be considered.\" If that row does not describe your case, this is not your list. The FAA routes non metastatic prostate cancer elsewhere: a regular issuance if treatment finished five or more years ago with no recurrence, otherwise the CACI Prostate Cancer Worksheet. On that worksheet, the AME's own decision line for a case that does not qualify reads \"NOT CACI qualified prostate cancer. I have deferred. (Submit supporting documents.)\" That worksheet has the AME review a current, detailed Clinical Progress Note from a clinic visit with your treating physician or specialist no more than 90 days before the AME exam, and a current PSA from within the last 6 months. Once your Authorization is granted, reissue runs on the shorter AASI list, not this one. The FAA says the attachments to that Authorization letter \"specify the information that treating physician(s) must provide for the re-issuance determination.\""
   },
   {
     "cadenceRaw": "everyExam",
@@ -1027,7 +1027,7 @@
     "envelope": {
       "code": "si-cancer-prostate-labs",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI for Prostate Cancer",
       "sourceURL": "https://www.faa.gov/ame_guide/special_iss/all_classes/prostate_cancer"
     },
@@ -1039,11 +1039,11 @@
     "envelope": {
       "code": "si-cancer-prostate-followup",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI for Prostate Cancer",
       "sourceURL": "https://www.faa.gov/ame_guide/special_iss/all_classes/prostate_cancer"
     },
-    "requirementText": "At each reissue your AME needs, in the FAA's words, \"An Authorization granted by the FAA\" and \"A current status of the medical condition to include any testing deemed necessary.\" The FAA publishes no template, form, page count or required specialty for that status report on its prostate cancer AASI page. What it does say is that \"The Authorization letter is accompanied by attachments that specify the information that treating physician(s) must provide for the re-issuance determination,\" so the attachments to your own Authorization letter are the list to work from. Three things stop a desk reissue and send your file back to the FAA: your Examiner must defer to the AMCD or Region if \"The PSA rises at a rate above 0.75 ng/ml per year\", if \"A new treatment is initiated\", or if \"Any metastasis has occurred.\""
+    "requirementText": "At each reissue your AME needs three things, in the FAA's words: \"An Authorization granted by the FAA,\" \"A current status of the medical condition to include any testing deemed necessary,\" and \"A current PSA level performed within last 90 days.\" This checklist lists the PSA separately. The FAA publishes no template, form, page count or required specialty for that status report on its prostate cancer AASI page. What it does say is that \"The Authorization letter is accompanied by attachments that specify the information that treating physician(s) must provide for the re-issuance determination,\" so the attachments to your own Authorization letter are the list to work from. Three things stop a desk reissue and send your file back to the FAA: your Examiner must defer to the AMCD or Region if \"The PSA rises at a rate above 0.75 ng/ml per year\", if \"A new treatment is initiated\", or if \"Any metastasis has occurred.\""
   },
   {
     "cadenceRaw": "onceAtIssuance",
@@ -1051,11 +1051,11 @@
     "envelope": {
       "code": "si-cancer-lymphoma-initial",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-09-14T21:12:05Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners: Item 45. Lymphatics disposition table (updated 05/31/2023); AASI for Lymphoma and Hodgkin's Disease",
       "sourceURL": "https://www.faa.gov/ame_guide/app_process/exam_tech/item45/amd"
     },
-    "requirementText": "This one applies at the initial decision, before you hold an Authorization. The FAA's Item 45 Lymphatics table lists \"Lymphoma and Hodgkin's Disease\" for all classes with \"Submit a current status report and all pertinent medical reports. Include past and present treatment(s).\" and the disposition \"Initial Special Issuance - Requires FAA Decision\". Its AASI page for the condition says that for a first-time application \"the Examiner must defer and submit all of the documentation to the AMCD or RFS for the initial determination.\" These two pages treat Hodgkin and non-Hodgkin lymphoma as one condition. Two related conditions have rows of their own in the same table: Lymphosarcoma, which is \"Requires FAA Decision\" with no AASI named, and chronic lymphocytic leukemia or small lymphocytic lymphoma (CLL/SLL), which has its own disposition table. Once your Authorization is granted, reissue runs on the AASI list, not this one."
+    "requirementText": "This one applies at the initial decision, before you hold an Authorization. The FAA's Item 45 Lymphatics table lists \"Lymphoma and Hodgkin's Disease\" for all classes with \"Submit a current status report and all pertinent medical reports. Include past and present treatment(s).\" and the disposition \"Initial Special Issuance - Requires FAA Decision\". Its AASI page for the condition says that for a first-time application \"the Examiner must defer and submit all of the documentation to the AMCD or RFS for the initial determination.\" Both pages name the condition \"Lymphoma and Hodgkin's Disease\". Two related conditions have rows of their own in the same table: Lymphosarcoma, which is \"Requires FAA Decision\" with no AASI named, and chronic lymphocytic leukemia or small lymphocytic lymphoma (CLL/SLL), which has its own disposition table. Once your Authorization is granted, reissue runs on the AASI list, not this one."
   },
   {
     "cadenceRaw": "everyExam",
@@ -1063,7 +1063,7 @@
     "envelope": {
       "code": "si-cancer-lymphoma-reissue",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-09-14T21:12:05Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners: AASI for Lymphoma and Hodgkin's Disease",
       "sourceURL": "https://www.faa.gov/ame_guide/special_iss/all_classes/hodgkins"
     },
@@ -1075,11 +1075,11 @@
     "envelope": {
       "code": "si-cancer-breast-initial",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-09-14T23:03:40Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners: Breast Cancer disposition table, All Classes (updated 09/27/2017), row C",
       "sourceURL": "https://www.faa.gov/ame_guide/media/BreastCancerDispositionTable.pdf"
     },
-    "requirementText": "This one applies at the initial decision, before you hold an Authorization. The FAA's Breast Cancer disposition table sends one row to a possible Special Issuance: all others, including chemotherapy used, lymph node spread, metastatic disease and Stage IA or higher, marked DEFER, \"Submit the information to the FAA for a possible Special Issuance.\" For that row the FAA asks for a \"Status report or treatment records from treating oncologist that provides the following information:\" initial staging, the disease course including any recurrences, locations of metastatic disease if any, treatments used, how long the condition has been stable, and any upcoming treatment change and prognosis. It also lists a \"Medication list. Dates started and stopped.\", a description of side effects, operative notes and discharge summary if applicable, \"Copies of lab including pathology reports, tumor markers (if already performed by treating physician)\", and \"Copies of imaging such as mammogram, MRI/CT or PET scan reports that have already been performed.\" The FAA adds: \"In some cases, the actual CDs will be required in DICOM format for FAA review\". If that row does not describe your case, this is not your list: the same table sends non metastatic cancer with treatment completed less than 5 years ago to its CACI Breast Cancer Worksheet, and treatment completed 5 or more years ago with no recurrence, current problems or ongoing treatment to ISSUE. Once your Authorization is granted, reissue runs on the AASI list, not this one."
+    "requirementText": "This one applies at the initial decision, before you hold an Authorization. The FAA's Breast Cancer disposition table sends one row to a possible Special Issuance: all others, including chemotherapy used, lymph node spread, metastatic disease and Stage IA or higher, marked DEFER, \"Submit the information to the FAA for a possible Special Issuance.\" For that row the FAA asks for a \"Status report or treatment records from treating oncologist that provides the following information:\" initial staging, the disease course including any recurrences, locations of metastatic disease if any, treatments used, how long the condition has been stable, and any upcoming treatment change and prognosis. It also lists a \"Medication list. Dates started and stopped.\", a description of side effects, operative notes and discharge summary if applicable, \"Copies of lab including pathology reports, tumor markers (if already performed by treating physician)\", and \"Copies of imaging such as mammogram, MRI/CT or PET scan reports that have already been performed.\" The FAA adds: \"In some cases, the actual CDs will be required in DICOM format for FAA review\". If that row does not describe your case, this is not your list: the same table sends non metastatic cancer with treatment completed less than 5 years ago to its CACI Breast Cancer Worksheet, and treatment completed 5 or more years ago with no recurrence, current problems or ongoing treatment to ISSUE, adding \"Continued hormone treatment is allowed (tamoxifen, aromatase inhibitor)\". Once your Authorization is granted, the table says \"Follow up Issuance Will be per the airman's authorization letter.\""
   },
   {
     "cadenceRaw": "everyExam",
@@ -1087,7 +1087,7 @@
     "envelope": {
       "code": "si-cancer-breast-reissue",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-09-14T23:03:40Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners: AASI for Breast Cancer",
       "sourceURL": "https://www.faa.gov/ame_guide/special_iss/all_classes/breast_cancer"
     },
@@ -1099,7 +1099,7 @@
     "envelope": {
       "code": "si-bariatric-stability",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, Item 18.i, Stomach, liver, or intestinal trouble",
       "sourceURL": "https://www.faa.gov/ame_guide/app_process/app_history/item18/i"
     },
@@ -1111,11 +1111,11 @@
     "envelope": {
       "code": "si-bariatric-physician-letter",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, General Information, Authorization for Special Issuance and AASI",
+      "lastVerified": "2026-12-16T12:03:16Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, General Information, Authorization for Special Issuance and AASI, and Condition Not Listed disposition table",
       "sourceURL": "https://www.faa.gov/ame_guide/app_process/general/si"
     },
-    "requirementText": "The AME Guide publishes nothing about what a post-bariatric status report should contain, because bariatric surgery is not a listed condition. The FAA states that \"the Authorization letter is accompanied by attachments that specify the information that treating physician(s) must provide for the re-issuance determination,\" so your own letter is the list. Give those attachments to the physician who follows your surgery and ask for exactly what they name. For an unlisted condition the FAA's Condition Not Listed disposition table, which is written for your AME rather than for you, says that when he defers he should submit the \"most recent detailed Clinical Progress Note(s)\" and any related treatment records, so expect a current clinical note to be the core of it."
+    "requirementText": "The AME Guide publishes nothing about what a post-bariatric status report should contain, because bariatric surgery is not a listed condition. The FAA states that \"the Authorization letter is accompanied by attachments that specify the information that treating physician(s) must provide for the re-issuance determination,\" so your own letter is the list. Give those attachments to the physician who follows your surgery and ask for exactly what they name. For an unlisted condition the FAA's Condition Not Listed disposition table, which is written for your AME rather than for you, says that when he defers he should submit the \"most recent detailed Clinical Progress Note(s)\", results of recent testing already performed pertinent to the condition, and any related treatment records, so expect a current clinical note to be the core of it."
   },
   {
     "cadenceRaw": "other",
@@ -1123,7 +1123,7 @@
     "envelope": {
       "code": "si-bariatric-labs",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, Condition Not Listed disposition table",
       "sourceURL": "https://www.faa.gov/ame_guide/media/ConditionNotListed_DispositionTable.pdf"
     },
@@ -1147,11 +1147,11 @@
     "envelope": {
       "code": "si-hims-testing",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-08-14T00:00:00Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, FAA Certification Aid, Drug and Alcohol Monitoring Recertification",
+      "lastVerified": "2026-12-16T12:03:16Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, FAA Certification Aid, Drug and Alcohol Monitoring Recertification, HIMS AME Information: HIMS Step Down Plan, and HIMS AME Step Down Transition Supplement",
       "sourceURL": "https://www.faa.gov/ame_guide/media/Drug_Alcohol_Monitoring_Recertification_Aid.pdf"
     },
-    "requirementText": "Testing must be random and unannounced. The FAA says \"Urine EtG/EtS, PEth testing or a mobile alcohol monitoring system are preferred,\" and that \"At a minimum, frequency must be 14 tests over a 12-month period,\" which your HIMS AME may increase. The Step Down Plan sets the minimum by phase: 14 screens in 12 months, or a Soberlink type portable breath monitoring system with facial recognition and cellular transmission, in the Initial and Early phases, and 4 PEth tests in 12 months in the Advanced phase. For dependence on anything other than alcohol, or a polysubstance diagnosis, the Advanced phase minimum is 4 PEth tests and 4 urine drug screens every 12 months. Hair testing is not among the methods the FAA names here. Results go to your HIMS AME with each package, and the FAA requires the HIMS AME to report any positive test to the agency immediately."
+    "requirementText": "Testing must be random and unannounced. The FAA says \"Urine EtG/EtS, PEth testing or a mobile alcohol monitoring system are preferred,\" and that \"At a minimum, frequency must be 14 tests over a 12-month period,\" which your HIMS AME may increase. The Step Down Plan sets the minimum by phase: 14 screens in 12 months, or a Soberlink type portable breath monitoring system with facial recognition and cellular transmission, in the Initial and Early phases, and 4 PEth tests in 12 months in the Advanced phase. For dependence on anything other than alcohol, or a polysubstance diagnosis, the Advanced phase minimum is 4 PEth tests and 4 urine drug screens every 12 months. Hair testing is not among the methods the FAA names here. The Certification Aid lists the testing report's required interval as \"Every 6 months or per Authorization Letter,\" and says the report \"Must state if the testing is performed by\" your HIMS AME, an air carrier testing program, or another source such as return to duty testing from a substance abuse professional or a DOT/FAA drug abatement program. An air carrier \"must immediately notify the HIMS AME of any positive test,\" and your HIMS AME may require additional testing to supplement the carrier's. Results go to your HIMS AME with each package, and the FAA requires the HIMS AME to report any positive test to the agency immediately."
   },
   {
     "cadenceRaw": "quarterly",
@@ -1207,7 +1207,7 @@
     "envelope": {
       "code": "si-aneurysm-which-path",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-09-03T01:12:36Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners — Brain Aneurysm (Not Ruptured) and Brain Bleed disposition tables",
       "sourceURL": "https://www.faa.gov/ame_guide/media/Brain-Aneurysm.pdf"
     },
@@ -1219,11 +1219,11 @@
     "envelope": {
       "code": "si-aneurysm-recovery",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-09-03T01:12:36Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners — Brain Bleed disposition table, required recovery periods",
+      "lastVerified": "2026-12-16T12:03:16Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners — Brain Bleed disposition table, required recovery periods; Brain Aneurysm (Not Ruptured) disposition table",
       "sourceURL": "https://www.faa.gov/ame_guide/media/Brain-Bleed.pdf"
     },
-    "requirementText": "A waiting period applies only on the repaired or ruptured path, and the FAA ties it to the procedure rather than to the diagnosis. Its table lists \"Required recovery periods\" of \"If craniotomy performed: Two (2) years\" and \"Subarachnoid hemorrhage: One (1) year,\" and says the evaluation package is gathered \"After any required recovery period.\" Note what is and is not named. The two-year period attaches to a craniotomy, which is the open procedure. Endovascular repair, commonly called coiling, is not named on this table, so do not assume either period applies to it. That is a question for your AME or the FAA rather than one this table answers. The Brain Aneurysm table, covering an aneurysm that has not ruptured and has not been repaired, states no recovery period at all, though it notes that if the aneurysm is associated with a seizure then \"A recovery period may apply.\""
+    "requirementText": "A waiting period applies only on the repaired or ruptured path. The FAA's Brain Bleed table lists \"Required recovery periods\" of \"If craniotomy performed: Two (2) years\" and \"Subarachnoid hemorrhage: One (1) year,\" and says the evaluation package is gathered \"After any required recovery period.\" Note what is and is not named. The two-year period attaches to a craniotomy, which is the open procedure. The one-year period attaches to a subarachnoid hemorrhage, with no procedure named. Endovascular repair, commonly called coiling, is not named on this table, so the table does not say whether the craniotomy period applies to it. That is a question for your AME or the FAA rather than one this table answers. The same table points to the seizure section if the bleed is associated with a seizure and says \"An additional recovery period and testing (such as EEG) may apply.\" The Brain Aneurysm table, covering an aneurysm that has not ruptured and has not been repaired, states no recovery period at all, though it notes that if the aneurysm is associated with a seizure then \"A recovery period may apply.\""
   },
   {
     "cadenceRaw": "onceAtIssuance",
@@ -1231,11 +1231,11 @@
     "envelope": {
       "code": "si-aneurysm-neuro-eval",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-09-03T01:12:36Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners — Brain Aneurysm and Brain Bleed disposition tables; FAA Specifications for Neurologic Evaluation",
       "sourceURL": "https://www.faa.gov/ame_guide/media/NeurologicalSpecificationSheet.pdf"
     },
-    "requirementText": "Both paths require the same core document. The Brain Aneurysm table asks for \"A current, detailed neurological evaluation that meets FAA Specifications for Neurologic Evaluation\" from a clinic visit with the treating neurologist no more than \"90 days before the AME exam.\" The Brain Bleed table asks for the same thing and adds a preference, \"vascular neurologist preferred.\" The specification sheet is a separate FAA document that tells the neurologist exactly what the evaluation must contain, and it addresses the airman directly: \"To ensure the neurological evaluation meets FAA requirements, we strongly recommend that you share all pages of this specification sheet with your neurologist.\" Because the evaluation expires 90 days before the exam, getting the specification sheet to the neurologist before the appointment is what keeps it from having to be repeated."
+    "requirementText": "Both paths require the same core document. The Brain Aneurysm table asks for \"A current, detailed neurological evaluation that meets FAA Specifications for Neurologic Evaluation\" from a clinic visit with the treating neurologist no more than \"90 days before the AME exam.\" The Brain Bleed table also asks for this evaluation, \"vascular neurologist preferred.\" The specification sheet is a separate FAA document that tells the neurologist exactly what the evaluation must contain, and it addresses the airman directly: \"To ensure the neurological evaluation meets FAA requirements, we strongly recommend that you share all pages of this specification sheet with your neurologist.\" The sheet lists three criteria for the evaluation to be considered: it is current (\"must be performed within the last 90 days\"), it is performed by a board-certified physician who also holds a current board certification by the American Board of Psychiatry and Neurology or equivalent accrediting authority, and it meets the sheet's comprehensive neurological evaluation criteria. It says evaluations that do not meet those criteria \"will cause a delay in the processing of your medical application\"."
   },
   {
     "cadenceRaw": "onceAtIssuance",
@@ -1243,11 +1243,11 @@
     "envelope": {
       "code": "si-aneurysm-imaging",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-09-03T01:12:36Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners — Brain Aneurysm and Brain Bleed disposition tables, imaging requirements",
       "sourceURL": "https://www.faa.gov/ame_guide/media/Brain-Aneurysm.pdf"
     },
-    "requirementText": "On the unruptured path the FAA asks for \"CTA (preferred) or MRA\" of the head performed no more than 12 months before the AME exam, plus \"Previous Imaging\" being \"CT, MRI, CTA, MRA or cerebral catheter angiography/cath angio of the head\" performed \"at any time after the\" symptoms occurred. On the repaired or ruptured path it asks for brain imaging \"to verify bleed\" has resolved within the same 12 months, an MRI of the brain \"to include sequences sensitive to the presence of\" hemosiderin, and \"CT angiography (CTA) or MRA or angiography.\" Both tables are specific about format: submit both the report and a copy of the images on compact disc in \"DICOM readable format\" with a DICOMDIR file in the root directory of the disc. The FAA adds, \"Please verify the CD will display the images before sending.\""
+    "requirementText": "On the unruptured path the FAA asks for \"CTA (preferred) or MRA\" of the head performed no more than 12 months before the AME exam, plus \"Previous Imaging\" being \"CT, MRI, CTA, MRA or cerebral catheter angiography/cath angio of the head\" performed \"at any time after the\" symptoms occurred. On the repaired or ruptured path it asks for brain imaging \"to verify bleed\" has resolved within the same 12 months, an MRI of the brain \"to include sequences sensitive to the presence of\" hemosiderin, and \"CT angiography (CTA) or MRA or angiography. (Head required. Neck if clinically necessary)\". Both tables are specific about format: submit both the report and a copy of the images on compact disc in \"DICOM readable format\" with a DICOMDIR file in the root directory of the disc. The FAA adds, \"Please verify the CD will display the images before sending.\""
   },
   {
     "cadenceRaw": "onceAtIssuance",
@@ -1255,11 +1255,11 @@
     "envelope": {
       "code": "si-aneurysm-hospital-records",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-09-03T01:12:36Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners — Brain Bleed disposition table, hospital records",
       "sourceURL": "https://www.faa.gov/ame_guide/media/Brain-Bleed.pdf"
     },
-    "requirementText": "On the repaired or ruptured path the FAA wants \"Hospital records for each\" hospitalization related to the condition and says \"It must include\" information on surgeries and procedures. The list it gives is the admission History and Physical, the Emergency Medical Services or \"ambulance\" run sheet if applicable, hospital consultant reports, the hospital discharge summary, lab reports including all drug or alcohol testing performed, operative and procedure reports, pathology reports, and radiology reports. Two warnings are worth acting on early. The FAA states that patient portal notes or an after visit summary printed from an electronic medical record \"are NOT sufficient for pilot\" medical certification purposes, and it says do not submit \"miscellaneous hospital\" records such as flowsheets, nursing notes, physician orders, or medication administration records. It also notes that if the applicant has a \"large volume of\" records, it is recommended they bring them to the exam so the AME can help sort what the FAA does not need."
+    "requirementText": "On the repaired or ruptured path the FAA wants \"Hospital records for each\" hospitalization related to the condition and says \"It must include\" information on surgeries and procedures. The list it gives is the admission History and Physical, the Emergency Medical Services or \"ambulance\" run sheet if applicable, hospital consultant reports, the hospital discharge summary, lab reports including all drug or alcohol testing performed, operative and procedure reports, pathology reports, and radiology reports: both the interpretive reports and the images of all diagnostic imaging performed, such as CT, MRI, X-ray or ultrasound. Two warnings are worth acting on early. The FAA states that patient portal notes or an after visit summary printed from an electronic medical record \"are NOT sufficient for pilot\" medical certification purposes, and it says do not submit \"miscellaneous hospital\" records such as flowsheets, nursing notes, physician orders, or medication administration records. It also notes that if the applicant has a \"large volume of\" records, it is recommended they bring them to the exam so the AME can help sort what the FAA does not need."
   },
   {
     "cadenceRaw": "other",
@@ -1267,10 +1267,10 @@
     "envelope": {
       "code": "si-aneurysm-related-conditions",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-09-03T01:12:36Z",
+      "lastVerified": "2026-12-16T12:03:16Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners — Brain Aneurysm and Brain Bleed disposition tables, cross-references",
       "sourceURL": "https://www.faa.gov/ame_guide/media/Brain-Bleed.pdf"
     },
-    "requirementText": "Both tables point elsewhere when something else is present, and each cross-reference can add its own requirements. The Brain Aneurysm table says that if the aneurysm is \"associated with\" a seizure, see that section, and that a recovery period may apply. The Brain Bleed table is more specific about the cost: an \"additional recovery period and testing\" such as an EEG may apply. It also routes two other situations: \"If a shunt was placed\" see the Hydrocephalus section, and a bleed caused by injury rather than arising spontaneously goes to the Traumatic Brain Injury section. Finally, the FAA reserves the right to ask for more after reading your file, noting that a \"Neuropsychological (NP)\" evaluation may be required."
+    "requirementText": "Both tables point elsewhere when something else is present, and each cross-reference can add its own requirements. The Brain Aneurysm table says that if the aneurysm is \"associated with\" a seizure, see that section, and that a recovery period may apply. The Brain Bleed table says that if the bleed is associated with a seizure, see that section, and that an \"additional recovery period and testing (such as EEG) may apply.\" It also routes two other situations: \"If a shunt was placed\" see the Hydrocephalus section, and a bleed caused by injury rather than arising spontaneously goes to the Traumatic Brain Injury section. Finally, the FAA reserves the right to ask for more after reading your file, noting that a \"Neuropsychological (NP)\" evaluation may be required."
   }
 ]

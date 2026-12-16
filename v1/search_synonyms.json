@@ -254,7 +254,7 @@
       "expandsTo": [
         "bariatric"
       ],
-      "why": "'bariatric' is in CACI keywords; the surgery names are not",
+      "why": "'bariatric' is in the Bariatric surgery condition name; the surgery names are not",
       "confidence": "high",
       "weight": 1.0
     },

@@ -1,6 +1,6 @@
 {
   "contentVersion": "2026-12-13.2",
-  "generatedAt": "2026-12-13T14:54:22Z",
+  "generatedAt": "2026-12-16T12:12:08Z",
   "windowsSetupLive": true,
   "appUpdate": {
     "mac": {
@@ -35,13 +35,13 @@
     },
     {
       "filename": "basicmed_requirements.json",
-      "size": 14389,
-      "checksum": "e556536f4a9d2353f6616a09d8a473255ab55e7b3b0f45d6c90607b4e7ed5de8"
+      "size": 15415,
+      "checksum": "e5925ac50963aea0497a37738421434a26348748d735c637a8540b0826890ef7"
     },
     {
       "filename": "caci_worksheets.json",
-      "size": 23102,
-      "checksum": "3ae5417938fe30ceba35f08f797013a863958bc4775ef39fe78aa878725c53a9"
+      "size": 23083,
+      "checksum": "11c7ab7a85285ec0ec9440e5f7d28ace5f7df5dd952d779848bb6c29d8f74fc5"
     },
     {
       "filename": "cert_durations.json",
@@ -60,38 +60,38 @@
     },
     {
       "filename": "item18.json",
-      "size": 11212,
-      "checksum": "dbff7a034c88d44ceee00ed13c3604d574ed49d38591ed5dabc332e42f0473ee"
+      "size": 11386,
+      "checksum": "d3050c4a39fbb3352fdd350c6f18630b39a0420d86be7c42bb2dff77b7576745"
     },
     {
       "filename": "medications.json",
-      "size": 1009755,
-      "checksum": "84c6f38f3d677773006770d44cf9e7fb052e5b0dc15499a31679a9f7674ecaeb"
+      "size": 1012363,
+      "checksum": "421513f2d0b27de91accd064c9ff8d8c1163e66c12ef68691d521d35c32f3e51"
     },
     {
       "filename": "regulation_notices.json",
-      "size": 26931,
-      "checksum": "fd475c1397eb05eb32dff9032f5684d838897f9f4a1966b5beddf41b4de94139"
+      "size": 29289,
+      "checksum": "bc4fba47a3272d1bdb1bc20536385f18dc347baf913f2123597eef8974898bd2"
     },
     {
       "filename": "regulation_requirements.json",
-      "size": 3277,
-      "checksum": "8395622a888f621597695abc8a674fbe8ca85d51911918e993b9a9d919ade442"
+      "size": 3262,
+      "checksum": "dca4b9dbca526e6b22f9ce66987dcc4d784890c8ab6d83e840903b237f134bf3"
     },
     {
       "filename": "search_synonyms.json",
-      "size": 43451,
-      "checksum": "35e34dc817ac62d1160246ddbaaf1f62baf758817f99b910d15636c4b6935996"
+      "size": 43474,
+      "checksum": "93df124745aa071a98647de4451adfdf6f7fadeea983ce94b8ec7c3a41167f31"
     },
     {
       "filename": "si_conditions.json",
       "size": 20394,
-      "checksum": "27b6d670ab0cee7fe712a8aa0f1eae8e9a9fb40f50a4a31a845afc6da976c255"
+      "checksum": "3c4b6302f6c1a912b618dccd1d256f9ae1b531ea4309a1f36d3047e0593f3c14"
     },
     {
       "filename": "si_requirements.json",
-      "size": 181871,
-      "checksum": "4b788c398f6125f1df98d76d6cb4af9d6ac9b3a23da1e307d612128f671cc18e"
+      "size": 192274,
+      "checksum": "de8fe20b88721587a3671cd188baa42e53ec1352fa7058482fbf18a83bfd9fc9"
     },
     {
       "filename": "thresholds.json",
