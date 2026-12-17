@@ -1,15 +1,15 @@
 {
-  "contentVersion": "2026-12-16.2",
-  "generatedAt": "2026-12-16T20:30:44Z",
+  "contentVersion": "2026-12-17.1",
+  "generatedAt": "2026-12-17T16:26:02Z",
   "windowsSetupLive": true,
   "appUpdate": {
     "mac": {
-      "version": "1.4.3",
+      "version": "1.4.4",
       "minimumOS": "15.6",
       "notes": [
-        "Long summaries of FAA requirements now break into short paragraphs. No words change.",
-        "Find an AME: a state code or state name now finds that state.",
-        "Dates now come out right even when your Mac uses another calendar, like Hebrew or Islamic."
+        "A saved medication linked to its FAA entry now shows New FAA wording when we add new FAA wording for it.",
+        "Adding a doctor visit or a medication works more like a Mac: pick the doctor from a menu and the FAA entry from a short search list.",
+        "The Pre-Diabetes and Weight Loss Management worksheets are now the FAA's current versions."
       ]
     },
     "ios": {
