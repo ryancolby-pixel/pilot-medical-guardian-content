@@ -9971,8 +9971,8 @@
     "envelope": {
       "code": "med-prednisone",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-10-06T17:52:00Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, DO NOT ISSUE (DNI) Medications table, row STEROIDS HIGH DOSE (updated 06/28/2023); CACI Arthritis, Colitis and Eosinophilic Esophagitis worksheets for the 20 mg equivalent limit; CACI Asthma Worksheet for the short-course statement; Item 17.a for the continuous-treatment deferral",
+      "lastVerified": "2026-12-23T20:20:22Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, DO NOT ISSUE (DNI) Medications table, row STEROIDS HIGH DOSE (updated 09/30/2026); CACI Arthritis, Colitis and Eosinophilic Esophagitis worksheets for the 20 mg equivalent limit; CACI Asthma Worksheet for the short-course statement; Item 17.a for the continuous-treatment deferral",
       "sourceURL": "https://www.faa.gov/ame_guide/pharm/dni_dnf/"
     },
     "informationalOnly": false,
