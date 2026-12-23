@@ -123,8 +123,7 @@
     ],
     "matchKeywords": [
       "carotid",
-      "vertebral artery",
-      "stenosis"
+      "vertebral artery"
     ],
     "bundledPDFFilename": "CACI_Carotid_Stenosis.pdf",
     "worksheetURL": "https://www.faa.gov/ame_guide/media/CACI_Carotid_Stenosis.pdf",
@@ -355,8 +354,7 @@
     "item18Codes": [],
     "matchKeywords": [
       "hypothyroidism",
-      "hypothyroid",
-      "thyroid"
+      "hypothyroid"
     ],
     "bundledPDFFilename": "Hypothryroid_Hypothyroidism.pdf",
     "worksheetURL": "https://www.faa.gov/ame_guide/media/Hypothryroid_Hypothyroidism.pdf",
@@ -377,7 +375,6 @@
     "item18Codes": [],
     "matchKeywords": [
       "low testosterone",
-      "low t",
       "hypogonadism",
       "testosterone"
     ],
@@ -401,8 +398,6 @@
       "item18-gi"
     ],
     "matchKeywords": [
-      "mash",
-      "nash",
       "fatty liver",
       "steatohepatitis"
     ],
@@ -451,8 +446,7 @@
       "item18-heart"
     ],
     "matchKeywords": [
-      "mitral valve repair",
-      "mitral valve"
+      "mitral valve repair"
     ],
     "bundledPDFFilename": "Mitral_Valve_Repair_disposition_table.pdf",
     "worksheetURL": "https://www.faa.gov/ame_guide/media/Mitral_Valve_Repair_disposition_table.pdf",

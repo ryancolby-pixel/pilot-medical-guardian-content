@@ -1,6 +1,6 @@
 {
-  "contentVersion": "2026-12-22.1",
-  "generatedAt": "2026-12-22T22:29:51Z",
+  "contentVersion": "2026-12-23.3",
+  "generatedAt": "2026-12-23T18:06:28Z",
   "windowsSetupLive": true,
   "appUpdate": {
     "mac": {
@@ -39,8 +39,8 @@
     },
     {
       "filename": "caci_worksheets.json",
-      "size": 23083,
-      "checksum": "c4fdfca876a1cca0a5fc3f9c266eaf840045a613ea56669a25ee5661b31f3fda"
+      "size": 22983,
+      "checksum": "b6554507601e45e2c568bdc602172ec07fa59f2b48a77a2e849ed980739e27b6"
     },
     {
       "filename": "cert_durations.json",
@@ -64,8 +64,8 @@
     },
     {
       "filename": "medications.json",
-      "size": 1012383,
-      "checksum": "ceccda781a068c2f238379f3d8b09c60c1a4b07112571c78d19242459582fdff"
+      "size": 1019609,
+      "checksum": "80d0f05009db23473ce06df7c8c1fac6fc0e2c2a586c112ef8bdb2bbe14180db"
     },
     {
       "filename": "regulation_notices.json",
@@ -79,8 +79,8 @@
     },
     {
       "filename": "search_synonyms.json",
-      "size": 43474,
-      "checksum": "93df124745aa071a98647de4451adfdf6f7fadeea983ce94b8ec7c3a41167f31"
+      "size": 43869,
+      "checksum": "09c37a624e9c8dca8ff1bd990ba83f9494fcf8d87542ddabb38614dfbf040c3e"
     },
     {
       "filename": "si_conditions.json",
@@ -89,8 +89,8 @@
     },
     {
       "filename": "si_requirements.json",
-      "size": 192274,
-      "checksum": "de8fe20b88721587a3671cd188baa42e53ec1352fa7058482fbf18a83bfd9fc9"
+      "size": 195306,
+      "checksum": "be24c5365be3a0e1a0863bab618ca884ca61b94946ac77e8a2b9a99e16a28a14"
     },
     {
       "filename": "thresholds.json",
