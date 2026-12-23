@@ -7,7 +7,9 @@
    - [data-near]    near-me examiner finder (AME index and state pages): loads the examiner file on a tap of
                     "Use my location" or a typed ZIP, and the ZIP file only for a ZIP. The position never
                     leaves this script.
-   No framework, no storage, no network except the index file and those two data files.
+   - Everyday words (12/22): when the names match nothing, the lookup and the lists try the app's own word list,
+                    /v1/search_synonyms.json ("PTSD", "heart attack"), so the site and the app find the same FAA pages.
+   No framework, no storage, no network except the index file, the word list and those two data files.
    Nothing typed goes into a URL. */
 (function () {
   'use strict';
@@ -16,6 +18,41 @@
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
   var hashQ = location.hash.indexOf('#q=') === 0 ? decodeURIComponent(location.hash.slice(3)) : (new URLSearchParams(location.search).get('q') || '');
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- everyday words ----------
+     The app's alias file: {entries: [{aliases, expandsTo}]}. Used only when a search finds no name, so no search that
+     works today changes. A search counts when it is the whole alias; near(q) also takes the start of one (3 letters
+     up), so the answer does not blink away while a pilot types. Expansions match from the start of a word ("tia" is
+     not in "dementia"), and short ones match whole words only ("tia" is not Tiazac). NOWORD: expansions that point at
+     the app's own regulation and question records; in this index of names they would open the wrong FAA pages ("class 2"
+     found "secondary"). If the file does not load, everything works as before. */
+  var SYN = null, SP = null, NOWORD = /^(first|second|third|authorization|special issuance|vascular)$/;
+  function words() {
+    if (!SP) {
+      SP = fetch('/v1/search_synonyms.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+        var m = Object.create(null);
+        d.entries.forEach(function (x) {
+          var t = x.expandsTo.map(norm).filter(function (w) { return w && !NOWORD.test(w); });
+          if (t.length) x.aliases.forEach(function (a) { a = norm(a); if (a) m[a] = (m[a] || []).concat(t); });
+        });
+        SYN = m;
+      });
+      SP.catch(function () { SYN = Object.create(null); });
+    }
+    return SP;
+  }
+  function near(q) {
+    var out = [];
+    if (SYN && q.length > 2) for (var a in SYN) if (a.indexOf(q) === 0) out = out.concat(SYN[a]);
+    return out;
+  }
+  function hit(k, terms) { return terms.some(function (t) { return (' ' + k + ' ').indexOf(' ' + t + (t.length < 5 ? ' ' : '')) > -1; }); }
+  function findWords(arr, terms, n) {
+    return arr.filter(function (x) { return hit(x.k, terms); }).map(function (x) {
+      return [terms.some(function (t) { return x.k.indexOf(t) === 0; }) ? 0 : 1, x];
+    }).sort(function (a, b) { return a[0] - b[0] || a[1][0].length - b[1][0].length || (a[1][0] < b[1][0] ? -1 : 1); })
+      .slice(0, n).map(function (x) { return x[1]; });
+  }
 
   /* ---------- global lookup ---------- */
   var IDX = null, P = null;
@@ -69,12 +106,18 @@
         return;
       }
       last = q;
+      var fm = find(IDX.m, q, 6), fc = find(IDX.c, q, 5), ft = find(IDX.t, q, 5);
+      if (!fm.length && !fc.length) {
+        if (!SYN) words().then(function () { last = null; render(); }, function () {});
+        var w = SYN ? SYN[q] || (ft.length ? [] : near(q)) : [];
+        if (w.length) { fm = findWords(IDX.m, w, 6); fc = findWords(IDX.c, w, 5); }
+      }
       /* FAA conditions: x[3], when there, is the page on this site that copies that FAA document word for word
          (ADHD); it opens here, with no faa.gov tag. Otherwise x[2] is the faa.gov page. */
       var G = [
-        ['Medications', find(IDX.m, q, 6), function (x, n) { return opt(n, '/faa-medications/' + x[2] + '.html', cap(x[0]), x[1], false); }],
-        ['FAA conditions', find(IDX.c, q, 5), function (x, n) { return x[3] ? opt(n, x[3], x[0], x[1], false) : opt(n, x[2].indexOf('http') === 0 ? x[2] : 'https://www.faa.gov/' + x[2], x[0], x[1], true); }],
-        ['Examiners by town', find(IDX.t, q, 5), function (x, n) { return opt(n, '/aviation-medical-examiners/' + x[2] + '.html#q=' + encodeURIComponent(x[0]), x[0] + ', ' + x[1], x[3] + (x[3] === 1 ? ' examiner' : ' examiners'), false); }]
+        ['Medications', fm, function (x, n) { return opt(n, '/faa-medications/' + x[2] + '.html', cap(x[0]), x[1], false); }],
+        ['FAA conditions', fc, function (x, n) { return x[3] ? opt(n, x[3], x[0], x[1], false) : opt(n, x[2].indexOf('http') === 0 ? x[2] : 'https://www.faa.gov/' + x[2], x[0], x[1], true); }],
+        ['Examiners by town', ft, function (x, n) { return opt(n, '/aviation-medical-examiners/' + x[2] + '.html#q=' + encodeURIComponent(x[0]), x[0] + ', ' + x[1], x[3] + (x[3] === 1 ? ' examiner' : ' examiners'), false); }]
       ];
       var h = '', n = 0;
       G.forEach(function (g, gi) {
@@ -137,6 +180,11 @@
     function run() {
       var q = norm(inp.value), parts = q ? q.split(' ') : [], n = 0;
       rows.forEach(function (r) { var ok = parts.every(function (p) { return r._k.indexOf(p) > -1; }); r.hidden = !ok; if (ok) n++; });
+      if (q && !n) {
+        if (!SYN) words().then(run, function () {});
+        var w = SYN ? SYN[q] || near(q) : [];
+        if (w.length) rows.forEach(function (r) { r.hidden = !hit(r._k, w); if (!r.hidden) n++; });
+      }
       groups.forEach(function (g) { g.hidden = !g.querySelector('[data-k]:not([hidden])'); });
       cnt.textContent = q ? n + ' of ' + total.toLocaleString() + ' ' + unit : total.toLocaleString() + ' ' + unit;
       if (none) { none.hidden = n > 0; var w = none.querySelector('[data-q]'); if (w) w.textContent = inp.value.trim(); }
