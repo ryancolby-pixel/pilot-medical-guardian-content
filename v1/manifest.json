@@ -1,6 +1,6 @@
 {
-  "contentVersion": "2026-12-23.1",
-  "generatedAt": "2026-12-23T13:33:01Z",
+  "contentVersion": "2026-12-23.2",
+  "generatedAt": "2026-12-23T14:00:47Z",
   "windowsSetupLive": true,
   "appUpdate": {
     "mac": {
@@ -89,8 +89,8 @@
     },
     {
       "filename": "si_requirements.json",
-      "size": 192274,
-      "checksum": "de8fe20b88721587a3671cd188baa42e53ec1352fa7058482fbf18a83bfd9fc9"
+      "size": 195306,
+      "checksum": "be24c5365be3a0e1a0863bab618ca884ca61b94946ac77e8a2b9a99e16a28a14"
     },
     {
       "filename": "thresholds.json",
