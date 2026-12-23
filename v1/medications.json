@@ -663,11 +663,11 @@
     ],
     "category": "Digestive enzyme + antispasmodic",
     "faaStatus": "acceptable",
-    "faaStatusDescription": "Allowed in the FAA MedGuide. No wait listed after a dose.\n\nBrands: Kutrase\nUnderlying condition: Supplement\nFrequency limit: Per label directions\nInitial and subsequent wait: None\nDiscontinuation wait (after final dose): None\n\nThe FAA defines allowed as \"acceptable for use while performing flight or safety-related duties, provided the condition is stable/aeromedically acceptable and no adverse side effects are present.\"\n\nMedGuide says \"medications with minimal systemic effects may be shortened.\"\n\nMedGuide adds that \"an extended observation period may be required to verify clinical stability of the condition\" and that it is not \"the sole basis in making aeromedical determinations\".\n\nOther FAA pages add:\n\nThe FAA's CACI - Colitis Worksheet (updated 11/18/2026): \"hyoscyamine - use 1-2 times a week with no side effects and no-fly 48 hours after use\".\n\nThe same worksheet in the full AME Guide, page 217 (updated 11/18/2026): \"hyoscyamine - use 1-2 times a week with no side effects and no-fly 72 hours after use\".\n\nSource: FAA MedGuide, version 1.0, updated October 27, 2026.\n\nThat is what the FAA publishes, not a determination about you.",
+    "faaStatusDescription": "Contains hyoscyamine: no-fly 48 or 72 hours after use (FAA Colitis worksheet).\n\nCACI Colitis Worksheet, the FAA's separate PDF, updated November 18, 2026: \"hyoscyamine - use 1-2 times a week with no side effects and no-fly 48 hours after use\".\nCACI Colitis Worksheet in the full AME Guide, page 217, updated November 18, 2026: \"hyoscyamine - use 1-2 times a week with no side effects and no-fly 72 hours after use\".\n\nFAA MedGuide, updated October 27, 2026 (allowed):\n\n• Brands: Kutrase\n• Underlying condition: Supplement\n• Frequency limit: Per label directions\n• Initial and subsequent wait: None\n• Discontinuation wait (after final dose): None\n\nThe FAA defines allowed as \"acceptable for use while performing flight or safety-related duties, provided the condition is stable/aeromedically acceptable and no adverse side effects are present.\"\n\nMedGuide says \"medications with minimal systemic effects may be shortened.\"\n\nMedGuide adds that \"an extended observation period may be required to verify clinical stability of the condition\" and that it is not \"the sole basis in making aeromedical determinations\".\n\nSource: FAA MedGuide, version 1.0, updated October 27, 2026.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-amylase-lipase-protease-cellulase-hyoscyamine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-12-23T13:35:29Z",
+      "lastVerified": "2026-12-23T18:20:00Z",
       "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: CACI - Colitis Worksheet (updated 11/18/2026); FAA Guide for Aviation Medical Examiners, full PDF, Version 11/18/2026: CACI - Colitis Worksheet (p. 217, updated 11/18/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
@@ -9582,12 +9582,12 @@
       "Nicorette"
     ],
     "category": "Nicotine replacement",
-    "faaStatusDescription": "Patch: wait 24 hours in the FAA MedGuide. Gum, lozenge: no wait listed.\n\nForm: patch\nBrands: Nicoderm CQ Patch, Habitrol [INTL]\nUnderlying condition: Smoking cessation\nFrequency limit: Per label directions\nInitial wait (after first dose): 24 hours\nSubsequent wait (after each dose): None\nDiscontinuation wait (after final dose): None\n\nForm: nasal spray\nBrands: Nicotrol NS\nUnderlying condition: Smoking cessation\nFrequency limit: Per label directions\nInitial wait (after first dose): 48 hours\nSubsequent wait (after each dose): None\nDiscontinuation wait (after final dose): None\n\nThe FAA defines allowed as \"acceptable for use while performing flight or safety-related duties, provided the condition is stable/aeromedically acceptable and no adverse side effects are present.\"\n\nMedGuide adds that \"an extended observation period may be required to verify clinical stability of the condition\" and that it is not \"the sole basis in making aeromedical determinations\".\n\nSmoking Cessation Medications page, updated November 18, 2026:\nForm: gum, lozenge, patch\nInitial wait (after first dose): None\nSubsequent wait (after each dose): None\n\nSmoking Cessation Medications page, updated November 18, 2026:\nForm: nasal spray\nInitial wait (after first dose): 48 hours\nSubsequent wait (after each dose): None\n\nSource: FAA MedGuide, version 1.0, updated October 27, 2026.\n\nThat is what the FAA publishes, not a determination about you.",
+    "faaStatusDescription": "First-dose wait: nasal spray 48 hours, patch 24 hours. Another FAA page: patch, gum, lozenge none.\n\nFAA MedGuide, updated October 27, 2026 (allowed):\n\n• MedGuide lists it as: nicotine (nasal)\n• Brands: Nicotrol NS\n• Underlying condition: Smoking cessation\n• Frequency limit: Per label directions\n• Initial wait (after first dose): 48 hours\n• Subsequent wait (after each dose): None\n• Discontinuation wait (after final dose): None\n\n• MedGuide lists it as: nicotine (oral)\n• Brands: Nicoderm CQ Patch, Habitrol [INTL]\n• Underlying condition: Smoking cessation\n• Frequency limit: Per label directions\n• Initial wait (after first dose): 24 hours\n• Subsequent wait (after each dose): None\n• Discontinuation wait (after final dose): None\n\nThe FAA defines allowed as \"acceptable for use while performing flight or safety-related duties, provided the condition is stable/aeromedically acceptable and no adverse side effects are present.\"\n\nMedGuide adds that \"an extended observation period may be required to verify clinical stability of the condition\" and that it is not \"the sole basis in making aeromedical determinations\".\n\nSmoking Cessation Medications, updated November 18, 2026:\n\n• Form: nasal spray\n• Initial wait (after first dose): 48 hours\n• Subsequent wait (after each dose): None\n\n• Form: gum, lozenge, patch\n• Initial wait (after first dose): None\n• Subsequent wait (after each dose): None\n\nSource: FAA MedGuide, version 1.0, updated October 27, 2026.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-nicotine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-12-13T14:21:45Z",
-      "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
+      "lastVerified": "2026-12-23T18:20:00Z",
+      "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners, Smoking Cessation Medications (updated 11/18/2026), ACCEPTABLE Smoking Cessation Medications table",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
     "informationalOnly": false,
@@ -11627,6 +11627,27 @@
       "lastVerified": "2026-12-23T12:56:36Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners: Osteoporosis Medication (updated 08/26/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/Osteoporosis_Medication.pdf"
+    }
+  },
+  {
+    "genericName": "methyldopa",
+    "brandNames": [],
+    "category": "Centrally acting blood pressure medication",
+    "faaStatus": "notAcceptable",
+    "isCACI": false,
+    "faaStatusDescription": "FAA blood pressure list: DO NOT ISSUE.\n\nListed as \"methyldopa\" under \"UNACCEPTABLE HTN Medications\", \"(as a single agent or in any combination product)\", \"DO NOT ISSUE\".\n\nDo Not Issue table: \"guanabenz, methyldopa\", under centrally acting blood pressure medications, \"Including but not limited to\".\nFAA rule: \"If the applicant is taking any of the following medications, AMEs should DEFER the exam.\"\nFAA rule: \"AMEs cannot issue. Clearance from the FAA required.\"\n\nSource: FAA Antihypertensive, updated September 30, 2026; FAA Do Not Issue - Do Not Fly, updated September 30, 2026.\n\nThat is what the FAA publishes, not a determination about you.",
+    "links": [
+      {
+        "title": "FAA Guide for Aviation Medical Examiners, Do Not Issue - Do Not Fly (updated 09/30/2026)",
+        "url": "https://www.faa.gov/ame_guide/media/DNI_DNF_tables.pdf"
+      }
+    ],
+    "envelope": {
+      "code": "med-methyldopa",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-23T18:20:00Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners: Antihypertensive (updated 09/30/2026); FAA Guide for Aviation Medical Examiners, Do Not Issue - Do Not Fly (updated 09/30/2026)",
+      "sourceURL": "https://www.faa.gov/ame_guide/media/Pharm_Antihypertensives.pdf"
     }
   }
 ]
