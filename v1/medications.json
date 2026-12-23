@@ -416,11 +416,11 @@
     "category": "Benzodiazepine (anxiety)",
     "faaStatus": "conditional",
     "isCACI": false,
-    "faaStatusDescription": "The FAA lists ANTI-ANXIETY medications under DO NOT FLY, not Do Not Issue. It names alprazolam (Xanax), in a list the FAA marks \"Including but not limited to:\". For that table the FAA writes that \"All medications listed below may cause sedation or drowsiness, impairing cognitive function and seriously degrading pilot performance.\", that \"AMEs should caution pilots on use and provide additional No Fly wait times where applicable.\" and that \"If applicant is using the following medications routinely, AMEs should DEFER.\" Its general rule is a no-fly interval of five times the medication's maximum pharmacologic half-life.\n\nThat is what the FAA publishes, not a determination about you.",
+    "faaStatusDescription": "The FAA lists ANTI-ANXIETY medications under DO NOT FLY. It names alprazolam (Xanax), in a list the FAA marks \"Including but not limited to:\". The DO NOT ISSUE table also lists \"Anti-anxiety (some are DNF - see that section)\" and, for controlled substances in schedules I to V, \"Any open prescription for chronic use of any drug or substance with no resolution.\" For short-term use, that row points to the Do Not Fly section. For the Do Not Fly table the FAA writes that \"All medications listed below may cause sedation or drowsiness, impairing cognitive function and seriously degrading pilot performance.\", that \"AMEs should caution pilots on use and provide additional No Fly wait times where applicable.\" and that \"If applicant is using the following medications routinely, AMEs should DEFER.\" Its general rule is a no-fly interval of five times the medication's maximum pharmacologic half-life.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-alprazolam",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-10-06T17:52:00Z",
+      "lastVerified": "2026-12-23T13:42:54Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners — Do Not Issue / Do Not Fly Medications table (updated 09/30/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/DNI_DNF_tables.pdf"
     }
@@ -663,18 +663,22 @@
     ],
     "category": "Digestive enzyme + antispasmodic",
     "faaStatus": "acceptable",
-    "faaStatusDescription": "Allowed in the FAA MedGuide. No wait listed after a dose.\n\nBrands: Kutrase\nUnderlying condition: Supplement\nFrequency limit: Per label directions\nInitial and subsequent wait: None\nDiscontinuation wait (after final dose): None\n\nThe FAA defines allowed as \"acceptable for use while performing flight or safety-related duties, provided the condition is stable/aeromedically acceptable and no adverse side effects are present.\"\n\nMedGuide says \"medications with minimal systemic effects may be shortened.\"\n\nMedGuide adds that \"an extended observation period may be required to verify clinical stability of the condition\" and that it is not \"the sole basis in making aeromedical determinations\".\n\nOther FAA pages add:\n\nThe FAA's CACI - Colitis Worksheet (updated 11/18/2026): \"hyoscyamine - use 1-2 times a week with no side effects and no-fly 48 hours after use\".\n\nSource: FAA MedGuide, version 1.0, updated October 27, 2026.\n\nThat is what the FAA publishes, not a determination about you.",
+    "faaStatusDescription": "Allowed in the FAA MedGuide. No wait listed after a dose.\n\nBrands: Kutrase\nUnderlying condition: Supplement\nFrequency limit: Per label directions\nInitial and subsequent wait: None\nDiscontinuation wait (after final dose): None\n\nThe FAA defines allowed as \"acceptable for use while performing flight or safety-related duties, provided the condition is stable/aeromedically acceptable and no adverse side effects are present.\"\n\nMedGuide says \"medications with minimal systemic effects may be shortened.\"\n\nMedGuide adds that \"an extended observation period may be required to verify clinical stability of the condition\" and that it is not \"the sole basis in making aeromedical determinations\".\n\nOther FAA pages add:\n\nThe FAA's CACI - Colitis Worksheet (updated 11/18/2026): \"hyoscyamine - use 1-2 times a week with no side effects and no-fly 48 hours after use\".\n\nThe same worksheet in the full AME Guide, page 217 (updated 11/18/2026): \"hyoscyamine - use 1-2 times a week with no side effects and no-fly 72 hours after use\".\n\nSource: FAA MedGuide, version 1.0, updated October 27, 2026.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-amylase-lipase-protease-cellulase-hyoscyamine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-12-13T14:21:45Z",
-      "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: CACI - Colitis Worksheet (updated 11/18/2026)",
+      "lastVerified": "2026-12-23T13:35:29Z",
+      "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: CACI - Colitis Worksheet (updated 11/18/2026); FAA Guide for Aviation Medical Examiners, full PDF, Version 11/18/2026: CACI - Colitis Worksheet (p. 217, updated 11/18/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
     "links": [
       {
         "title": "FAA Guide for Aviation Medical Examiners: CACI - Colitis Worksheet (updated 11/18/2026)",
         "url": "https://www.faa.gov/ame_guide/media/C-CACIColitis.pdf"
+      },
+      {
+        "title": "FAA Guide for Aviation Medical Examiners, full PDF, Version 11/18/2026: CACI - Colitis Worksheet (p. 217, updated 11/18/2026)",
+        "url": "https://www.faa.gov/ame_guide/media/ame_guide.pdf"
       }
     ]
   },
@@ -1801,11 +1805,11 @@
     "category": "Muscle relaxant",
     "faaStatus": "conditional",
     "isCACI": false,
-    "faaStatusDescription": "The FAA lists MUSCLE RELAXANTS under DO NOT FLY, not Do Not Issue. It names carisoprodol (Soma), in a list the FAA marks \"Including but not limited to:\". For that table the FAA writes that \"All medications listed below may cause sedation or drowsiness, impairing cognitive function and seriously degrading pilot performance.\", that \"AMEs should caution pilots on use and provide additional No Fly wait times where applicable.\" and that \"If applicant is using the following medications routinely, AMEs should DEFER.\" Its general rule is a no-fly interval of five times the medication's maximum pharmacologic half-life.\n\nThat is what the FAA publishes, not a determination about you.",
+    "faaStatusDescription": "The FAA lists MUSCLE RELAXANTS under DO NOT FLY. It names carisoprodol (Soma), in a list the FAA marks \"Including but not limited to:\". The DO NOT ISSUE table also lists, for controlled substances in schedules I to V, \"Any open prescription for chronic use of any drug or substance with no resolution.\" For short-term use, that row points to the Do Not Fly section. For the Do Not Fly table the FAA writes that \"All medications listed below may cause sedation or drowsiness, impairing cognitive function and seriously degrading pilot performance.\", that \"AMEs should caution pilots on use and provide additional No Fly wait times where applicable.\" and that \"If applicant is using the following medications routinely, AMEs should DEFER.\" Its general rule is a no-fly interval of five times the medication's maximum pharmacologic half-life.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-carisoprodol",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-10-13T12:26:22Z",
+      "lastVerified": "2026-12-23T13:42:54Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners — Do Not Issue / Do Not Fly Medications table (updated 09/30/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/DNI_DNF_tables.pdf"
     }
@@ -3753,14 +3757,20 @@
     ],
     "category": "Antispasmodic (IBS / colitis)",
     "faaStatus": "conditional",
-    "faaStatusDescription": "Colitis CACI: 1-2 times a week, no side effects, no-fly 48 hours after use.\n\nColitis worksheet lists \"hyoscyamine - use 1-2 times a week with no side effects and no-fly 48 hours after use\" among medications for the condition.\nIt covers a cause of \"Crohn's disease, ulcerative colitis, microscopic colitis, or irritable bowel syndrome\", with \"None or mild diarrhea (less than 4 bowel movements/day)\".\nOn that worksheet: \"If the applicant meets ALL the acceptable certification criteria listed below, the AME can issue.\"\nThe AME reviews a Clinical Progress Note from a visit \"no more than 90 days prior to the AME exam\".\nHow often: annually for first or second class, and with each required exam for third class.\n\nSource: CACI Colitis Worksheet, updated November 18, 2026.\n\nThat is what the FAA publishes, not a determination about you.",
+    "faaStatusDescription": "Colitis CACI: 1-2 times a week, no side effects, and a no-fly wait after each use.\n\nCACI Colitis Worksheet, the FAA's separate PDF, updated November 18, 2026: \"hyoscyamine - use 1-2 times a week with no side effects and no-fly 48 hours after use\".\nCACI Colitis Worksheet in the full AME Guide, page 217, updated November 18, 2026: \"hyoscyamine - use 1-2 times a week with no side effects and no-fly 72 hours after use\".\nIt covers a cause of \"Crohn's disease, ulcerative colitis, microscopic colitis, or irritable bowel syndrome\", with \"None or mild diarrhea (less than 4 bowel movements/day)\".\nOn that worksheet: \"If the applicant meets ALL the acceptable certification criteria listed below, the AME can issue.\"\nThe AME reviews a Clinical Progress Note from a visit \"no more than 90 days prior to the AME exam\".\nHow often: annually for first or second class, and with each required exam for third class.\n\nSource: CACI Colitis Worksheet, updated November 18, 2026.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-hyoscyamine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-24T01:45:48Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners: CACI - Colitis Worksheet (updated 11/18/2026)",
+      "lastVerified": "2026-12-23T13:35:29Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners: CACI - Colitis Worksheet (updated 11/18/2026); FAA Guide for Aviation Medical Examiners, full PDF, Version 11/18/2026: CACI - Colitis Worksheet (p. 217, updated 11/18/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/C-CACIColitis.pdf"
-    }
+    },
+    "links": [
+      {
+        "title": "FAA Guide for Aviation Medical Examiners, full PDF, Version 11/18/2026: CACI - Colitis Worksheet (p. 217, updated 11/18/2026)",
+        "url": "https://www.faa.gov/ame_guide/media/ame_guide.pdf"
+      }
+    ]
   },
   {
     "genericName": "ibandronate",
@@ -4256,18 +4266,18 @@
     ],
     "category": "Thyroid hormone (hypothyroidism)",
     "faaStatus": "conditional",
-    "faaStatusDescription": "Hypothyroidism CACI drug; ALL worksheet criteria must be met.\n\nCACI worksheet lists \"liotrix (Thyrolar)\" among acceptable medications.\nCriteria: a normal TSH within the last year, the treating physician finds it stable with no changes recommended, and \"None of the following: fatigue, mental status impairment, or symptoms related to pulmonary, cardiac, or visual systems\".\nFor primary hypothyroidism meeting the worksheet, the FAA's table says ISSUE with no time limitation. It notes TSH up to 9.9 can be considered for CACI if other criteria are met.\nIt is DEFER if symptomatic, with \"TSH 10 mIU/L or higher\", or for central hypothyroidism.\nIf deferred, the FAA asks for a detailed Clinical Progress Note with a summary of the history, a TSH and other labs within 90 days, and copies of any imaging reports already performed.\nThe AME reviews a current Clinical Progress Note from a visit no more than 90 days before the exam, and a TSH.\nHow often: annually for first or second class, and with each required exam for third class.\n\nSource: FAA Hypothyroidism table, updated January 25, 2023; CACI Hypothyroidism Worksheet, updated November 24, 2021.\n\nThat is what the FAA publishes, not a determination about you.",
+    "faaStatusDescription": "Hypothyroidism CACI drug; ALL worksheet criteria must be met.\n\nCACI worksheet lists \"liotrix (Thyrolar)\" among acceptable medications.\nCriteria: \"TSH less than 10 (uIU/mL or mlU/L) within the last one year\", with \"10 or higher must be deferred\"; \"Treating physician finds the condition stable\"; and \"None of the following: fatigue, mental status impairment, or symptoms related to pulmonary, cardiac, or visual systems\".\nFor primary hypothyroidism meeting the worksheet, the FAA's table says ISSUE with no time limitation. It notes TSH up to 9.9 can be considered for CACI if other criteria are met.\nIt is DEFER if symptomatic, with \"TSH 10 mIU/L or higher\", or for central hypothyroidism.\nIf deferred, the FAA asks for a detailed Clinical Progress Note with a summary of the history, a TSH and other labs within 90 days, and copies of any imaging reports already performed.\nThe AME reviews a current Clinical Progress Note from a visit no more than 90 days before the exam, and a TSH.\nHow often: annually for first or second class, and with each required exam for third class.\n\nSource: FAA Hypothyroidism table, updated January 25, 2023; CACI Hypothyroidism Worksheet, updated June 28, 2023.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-liotrix",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-10-06T17:50:05Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners: Hypothyroid or Hypothyroidism, All Classes (updated 01/25/2023); FAA Guide for Aviation Medical Examiners: CACI - Hypothyroidism Worksheet (updated 11/24/2021)",
+      "lastVerified": "2026-12-23T13:35:29Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners: Hypothyroid or Hypothyroidism, All Classes (updated 01/25/2023); FAA Guide for Aviation Medical Examiners: CACI - Hypothyroidism Worksheet (updated 06/28/2023)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/Hypothryroid_Hypothyroidism.pdf"
     },
     "links": [
       {
-        "title": "FAA Guide for Aviation Medical Examiners: CACI - Hypothyroidism Worksheet (updated 11/24/2021)",
-        "url": "https://www.faa.gov/ame_guide/media/C-CACIHypothyroidism.pdf"
+        "title": "FAA Guide for Aviation Medical Examiners: CACI - Hypothyroidism Worksheet (updated 06/28/2023)",
+        "url": "https://www.faa.gov/ame_guide/media/CACI_Hypothyroidism.pdf"
       }
     ],
     "isCACI": true
@@ -5706,18 +5716,18 @@
     ],
     "category": "Thyroid hormone (hypothyroidism)",
     "faaStatus": "conditional",
-    "faaStatusDescription": "Hypothyroidism CACI drug; ALL worksheet criteria must be met.\n\nCACI worksheet lists \"porcine thyroid (Armour)\" among acceptable medications.\nCriteria: a normal TSH within the last year, the treating physician finds it stable with no changes recommended, and \"None of the following: fatigue, mental status impairment, or symptoms related to pulmonary, cardiac, or visual systems\".\nFor primary hypothyroidism meeting the worksheet, the FAA's table says ISSUE with no time limitation. It notes TSH up to 9.9 can be considered for CACI if other criteria are met.\nIt is DEFER if symptomatic, with \"TSH 10 mIU/L or higher\", or for central hypothyroidism.\nIf deferred, the FAA asks for a detailed Clinical Progress Note with a summary of the history, a TSH and other labs within 90 days, and copies of any imaging reports already performed.\nThe AME reviews a current Clinical Progress Note from a visit no more than 90 days before the exam, and a TSH.\nHow often: annually for first or second class, and with each required exam for third class.\n\nSource: FAA Hypothyroidism table, updated January 25, 2023; CACI Hypothyroidism Worksheet, updated November 24, 2021.\n\nThat is what the FAA publishes, not a determination about you.",
+    "faaStatusDescription": "Hypothyroidism CACI drug; ALL worksheet criteria must be met.\n\nCACI worksheet lists \"porcine thyroid (Armour)\" among acceptable medications.\nCriteria: \"TSH less than 10 (uIU/mL or mlU/L) within the last one year\", with \"10 or higher must be deferred\"; \"Treating physician finds the condition stable\"; and \"None of the following: fatigue, mental status impairment, or symptoms related to pulmonary, cardiac, or visual systems\".\nFor primary hypothyroidism meeting the worksheet, the FAA's table says ISSUE with no time limitation. It notes TSH up to 9.9 can be considered for CACI if other criteria are met.\nIt is DEFER if symptomatic, with \"TSH 10 mIU/L or higher\", or for central hypothyroidism.\nIf deferred, the FAA asks for a detailed Clinical Progress Note with a summary of the history, a TSH and other labs within 90 days, and copies of any imaging reports already performed.\nThe AME reviews a current Clinical Progress Note from a visit no more than 90 days before the exam, and a TSH.\nHow often: annually for first or second class, and with each required exam for third class.\n\nSource: FAA Hypothyroidism table, updated January 25, 2023; CACI Hypothyroidism Worksheet, updated June 28, 2023.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-porcine-thyroid",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-10-06T17:50:05Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners: Hypothyroid or Hypothyroidism, All Classes (updated 01/25/2023); FAA Guide for Aviation Medical Examiners: CACI - Hypothyroidism Worksheet (updated 11/24/2021)",
+      "lastVerified": "2026-12-23T13:35:29Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners: Hypothyroid or Hypothyroidism, All Classes (updated 01/25/2023); FAA Guide for Aviation Medical Examiners: CACI - Hypothyroidism Worksheet (updated 06/28/2023)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/Hypothryroid_Hypothyroidism.pdf"
     },
     "links": [
       {
-        "title": "FAA Guide for Aviation Medical Examiners: CACI - Hypothyroidism Worksheet (updated 11/24/2021)",
-        "url": "https://www.faa.gov/ame_guide/media/C-CACIHypothyroidism.pdf"
+        "title": "FAA Guide for Aviation Medical Examiners: CACI - Hypothyroidism Worksheet (updated 06/28/2023)",
+        "url": "https://www.faa.gov/ame_guide/media/CACI_Hypothyroidism.pdf"
       }
     ],
     "isCACI": true
@@ -6981,17 +6991,23 @@
       "Buspar"
     ],
     "category": "Anxiolytic (non-benzodiazepine)",
-    "faaStatusDescription": "Not individually listed in an FAA medication list — informational only; your AME determines acceptability.",
+    "faaStatusDescription": "Not named in an FAA medication list. The FAA lists anti-anxiety medications as a class.",
     "envelope": {
       "code": "med-buspirone",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-10-06T17:52:00Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners — Pharmaceuticals — general reference; this medication is not individually listed",
+      "lastVerified": "2026-12-23T13:42:54Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners — Pharmaceuticals — general reference; this medication is not individually listed; FAA Guide for Aviation Medical Examiners: Do Not Issue / Do Not Fly Medications table (updated 09/30/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/pharm/"
     },
     "treatedConditionNote": "The underlying anxiety condition is the FAA's primary interest.",
     "informationalOnly": true,
-    "informationalNote": "The FAA does not name buspirone in CACI, Do Not Issue / Do Not Fly, or the Antidepressant Protocol. Your AME determines acceptability based on your underlying condition and the cited AME Guide section. The underlying anxiety condition is the FAA's primary interest. See the broader AME Guide reference cited below; PMG does not render a status verdict for medications the FAA doesn't name."
+    "informationalNote": "The FAA does not name buspirone in CACI, Do Not Issue / Do Not Fly, or the Antidepressant Protocol. Its Do Not Issue table lists the class: \"Anti-anxiety (some are DNF - see that section)\", under the rule \"If the applicant is taking any of the following medications, AMEs should DEFER the exam.\" Its Do Not Fly table names four anti-anxiety medications, \"Including but not limited to\" alprazolam, lorazepam, temazepam and triazolam, under the rule \"If applicant is using the following medications routinely, AMEs should DEFER.\" See the broader AME Guide reference cited below; PMG does not render a status verdict for medications the FAA doesn't name.",
+    "links": [
+      {
+        "title": "FAA Guide for Aviation Medical Examiners: Do Not Issue / Do Not Fly Medications table (updated 09/30/2026)",
+        "url": "https://www.faa.gov/ame_guide/media/DNI_DNF_tables.pdf"
+      }
+    ]
   },
   {
     "genericName": "canagliflozin",
@@ -7472,11 +7488,11 @@
     "category": "Benzodiazepine (anxiety)",
     "faaStatus": "conditional",
     "isCACI": false,
-    "faaStatusDescription": "The FAA lists ANTI-ANXIETY medications under DO NOT FLY, not Do Not Issue. It names alprazolam, lorazepam, temazepam and triazolam, in a list the FAA marks \"Including but not limited to:\". For that table the FAA writes that \"All medications listed below may cause sedation or drowsiness, impairing cognitive function and seriously degrading pilot performance.\", that \"AMEs should caution pilots on use and provide additional No Fly wait times where applicable.\" and that \"If applicant is using the following medications routinely, AMEs should DEFER.\" Its general rule is a no-fly interval of five times the medication's maximum pharmacologic half-life.\n\nThat is what the FAA publishes, not a determination about you.",
+    "faaStatusDescription": "The FAA lists ANTI-ANXIETY medications under DO NOT FLY. It names alprazolam, lorazepam, temazepam and triazolam, in a list the FAA marks \"Including but not limited to:\". The DO NOT ISSUE table also lists \"Anti-anxiety (some are DNF - see that section)\" and, for controlled substances in schedules I to V, \"Any open prescription for chronic use of any drug or substance with no resolution.\" For short-term use, that row points to the Do Not Fly section. For the Do Not Fly table the FAA writes that \"All medications listed below may cause sedation or drowsiness, impairing cognitive function and seriously degrading pilot performance.\", that \"AMEs should caution pilots on use and provide additional No Fly wait times where applicable.\" and that \"If applicant is using the following medications routinely, AMEs should DEFER.\" Its general rule is a no-fly interval of five times the medication's maximum pharmacologic half-life.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-diazepam",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-10-06T17:52:00Z",
+      "lastVerified": "2026-12-23T13:42:54Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners — Do Not Issue / Do Not Fly Medications table (updated 09/30/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/DNI_DNF_tables.pdf"
     }
@@ -8506,11 +8522,11 @@
     "category": "Opioid analgesic",
     "faaStatus": "conditional",
     "isCACI": false,
-    "faaStatusDescription": "The FAA lists PAIN MEDICATION under DO NOT FLY, not Do Not Issue. It names hydrocodone (Lortab, Vicodin, etc.) among narcotic pain relievers, in a list the FAA marks \"Including but not limited to:\". For that table the FAA writes that \"All medications listed below may cause sedation or drowsiness, impairing cognitive function and seriously degrading pilot performance.\", that \"AMEs should caution pilots on use and provide additional No Fly wait times where applicable.\" and that \"If applicant is using the following medications routinely, AMEs should DEFER.\" Its general rule is a no-fly interval of five times the medication's maximum pharmacologic half-life.\n\nThat is what the FAA publishes, not a determination about you.",
+    "faaStatusDescription": "The FAA lists PAIN MEDICATION under DO NOT FLY. It names hydrocodone (Lortab, Vicodin, etc.) among narcotic pain relievers, in a list the FAA marks \"Including but not limited to:\". The DO NOT ISSUE table also lists, for controlled substances in schedules I to V, \"Any open prescription for chronic use of any drug or substance with no resolution.\" For short-term use, that row points to the Do Not Fly section. For the Do Not Fly table the FAA writes that \"All medications listed below may cause sedation or drowsiness, impairing cognitive function and seriously degrading pilot performance.\", that \"AMEs should caution pilots on use and provide additional No Fly wait times where applicable.\" and that \"If applicant is using the following medications routinely, AMEs should DEFER.\" Its general rule is a no-fly interval of five times the medication's maximum pharmacologic half-life.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-hydrocodone-acetaminophen",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-10-06T17:52:00Z",
+      "lastVerified": "2026-12-23T13:42:54Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners — Do Not Issue / Do Not Fly Medications table (updated 09/30/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/DNI_DNF_tables.pdf"
     }
@@ -8827,18 +8843,18 @@
     "faaStatus": "conditional",
     "isCACI": true,
     "treatedConditionNote": "Concern is the thyroid condition and stability, not the drug; hypothyroidism is CACI-addressed.",
-    "faaStatusDescription": "Hypothyroidism CACI drug; ALL worksheet criteria must be met.\n\nCACI worksheet lists \"Levothyroxine sodium (Synthroid, Levothyroid)\" among acceptable medications.\nCriteria: a normal TSH within the last year, the treating physician finds it stable with no changes recommended, and \"None of the following: fatigue, mental status impairment, or symptoms related to pulmonary, cardiac, or visual systems\".\nFor primary hypothyroidism meeting the worksheet, the FAA's table says ISSUE with no time limitation. It notes TSH up to 9.9 can be considered for CACI if other criteria are met.\nIt is DEFER if symptomatic, with \"TSH 10 mIU/L or higher\", or for central hypothyroidism.\nIf deferred, the FAA asks for a detailed Clinical Progress Note with a summary of the history, a TSH and other labs within 90 days, and copies of any imaging reports already performed.\nThe AME reviews a current Clinical Progress Note from a visit no more than 90 days before the exam, and a TSH.\nHow often: annually for first or second class, and with each required exam for third class.\n\nSource: FAA Hypothyroidism table, updated January 25, 2023; CACI Hypothyroidism Worksheet, updated November 24, 2021.\n\nThat is what the FAA publishes, not a determination about you.",
+    "faaStatusDescription": "Hypothyroidism CACI drug; ALL worksheet criteria must be met.\n\nCACI worksheet lists \"Levothyroxine sodium (Synthroid, Levothyroid)\" among acceptable medications.\nCriteria: \"TSH less than 10 (uIU/mL or mlU/L) within the last one year\", with \"10 or higher must be deferred\"; \"Treating physician finds the condition stable\"; and \"None of the following: fatigue, mental status impairment, or symptoms related to pulmonary, cardiac, or visual systems\".\nFor primary hypothyroidism meeting the worksheet, the FAA's table says ISSUE with no time limitation. It notes TSH up to 9.9 can be considered for CACI if other criteria are met.\nIt is DEFER if symptomatic, with \"TSH 10 mIU/L or higher\", or for central hypothyroidism.\nIf deferred, the FAA asks for a detailed Clinical Progress Note with a summary of the history, a TSH and other labs within 90 days, and copies of any imaging reports already performed.\nThe AME reviews a current Clinical Progress Note from a visit no more than 90 days before the exam, and a TSH.\nHow often: annually for first or second class, and with each required exam for third class.\n\nSource: FAA Hypothyroidism table, updated January 25, 2023; CACI Hypothyroidism Worksheet, updated June 28, 2023.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-levothyroxine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-10-06T17:52:00Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners: Hypothyroid or Hypothyroidism, All Classes (updated 01/25/2023); FAA Guide for Aviation Medical Examiners: CACI - Hypothyroidism Worksheet (updated 11/24/2021)",
+      "lastVerified": "2026-12-23T13:35:29Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners: Hypothyroid or Hypothyroidism, All Classes (updated 01/25/2023); FAA Guide for Aviation Medical Examiners: CACI - Hypothyroidism Worksheet (updated 06/28/2023)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/Hypothryroid_Hypothyroidism.pdf"
     },
     "links": [
       {
-        "title": "FAA Guide for Aviation Medical Examiners: CACI - Hypothyroidism Worksheet (updated 11/24/2021)",
-        "url": "https://www.faa.gov/ame_guide/media/C-CACIHypothyroidism.pdf"
+        "title": "FAA Guide for Aviation Medical Examiners: CACI - Hypothyroidism Worksheet (updated 06/28/2023)",
+        "url": "https://www.faa.gov/ame_guide/media/CACI_Hypothyroidism.pdf"
       }
     ]
   },
@@ -8868,19 +8884,19 @@
     "category": "Thyroid hormone (hypothyroidism)",
     "faaStatus": "conditional",
     "isCACI": true,
-    "faaStatusDescription": "Hypothyroidism CACI drug; ALL worksheet criteria must be met.\n\nCACI worksheet lists \"liothyronine sodium (Cytomel)\" among acceptable medications.\nCriteria: a normal TSH within the last year, the treating physician finds it stable with no changes recommended, and \"None of the following: fatigue, mental status impairment, or symptoms related to pulmonary, cardiac, or visual systems\".\nFor primary hypothyroidism meeting the worksheet, the FAA's table says ISSUE with no time limitation. It notes TSH up to 9.9 can be considered for CACI if other criteria are met.\nIt is DEFER if symptomatic, with \"TSH 10 mIU/L or higher\", or for central hypothyroidism.\nIf deferred, the FAA asks for a detailed Clinical Progress Note with a summary of the history, a TSH and other labs within 90 days, and copies of any imaging reports already performed.\nThe AME reviews a current Clinical Progress Note from a visit no more than 90 days before the exam, and a TSH.\nHow often: annually for first or second class, and with each required exam for third class.\n\nSource: FAA Hypothyroidism table, updated January 25, 2023; CACI Hypothyroidism Worksheet, updated November 24, 2021.\n\nThat is what the FAA publishes, not a determination about you.",
+    "faaStatusDescription": "Hypothyroidism CACI drug; ALL worksheet criteria must be met.\n\nCACI worksheet lists \"liothyronine sodium (Cytomel)\" among acceptable medications.\nCriteria: \"TSH less than 10 (uIU/mL or mlU/L) within the last one year\", with \"10 or higher must be deferred\"; \"Treating physician finds the condition stable\"; and \"None of the following: fatigue, mental status impairment, or symptoms related to pulmonary, cardiac, or visual systems\".\nFor primary hypothyroidism meeting the worksheet, the FAA's table says ISSUE with no time limitation. It notes TSH up to 9.9 can be considered for CACI if other criteria are met.\nIt is DEFER if symptomatic, with \"TSH 10 mIU/L or higher\", or for central hypothyroidism.\nIf deferred, the FAA asks for a detailed Clinical Progress Note with a summary of the history, a TSH and other labs within 90 days, and copies of any imaging reports already performed.\nThe AME reviews a current Clinical Progress Note from a visit no more than 90 days before the exam, and a TSH.\nHow often: annually for first or second class, and with each required exam for third class.\n\nSource: FAA Hypothyroidism table, updated January 25, 2023; CACI Hypothyroidism Worksheet, updated June 28, 2023.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-liothyronine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-10-06T17:52:00Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners: Hypothyroid or Hypothyroidism, All Classes (updated 01/25/2023); FAA Guide for Aviation Medical Examiners: CACI - Hypothyroidism Worksheet (updated 11/24/2021)",
+      "lastVerified": "2026-12-23T13:35:29Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners: Hypothyroid or Hypothyroidism, All Classes (updated 01/25/2023); FAA Guide for Aviation Medical Examiners: CACI - Hypothyroidism Worksheet (updated 06/28/2023)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/Hypothryroid_Hypothyroidism.pdf"
     },
     "treatedConditionNote": "Hypothyroidism",
     "links": [
       {
-        "title": "FAA Guide for Aviation Medical Examiners: CACI - Hypothyroidism Worksheet (updated 11/24/2021)",
-        "url": "https://www.faa.gov/ame_guide/media/C-CACIHypothyroidism.pdf"
+        "title": "FAA Guide for Aviation Medical Examiners: CACI - Hypothyroidism Worksheet (updated 06/28/2023)",
+        "url": "https://www.faa.gov/ame_guide/media/CACI_Hypothyroidism.pdf"
       }
     ]
   },
@@ -9041,11 +9057,11 @@
     "category": "Benzodiazepine (anxiety)",
     "faaStatus": "conditional",
     "isCACI": false,
-    "faaStatusDescription": "The FAA lists ANTI-ANXIETY medications under DO NOT FLY, not Do Not Issue. It names lorazepam (Ativan), in a list the FAA marks \"Including but not limited to:\". For that table the FAA writes that \"All medications listed below may cause sedation or drowsiness, impairing cognitive function and seriously degrading pilot performance.\", that \"AMEs should caution pilots on use and provide additional No Fly wait times where applicable.\" and that \"If applicant is using the following medications routinely, AMEs should DEFER.\" Its general rule is a no-fly interval of five times the medication's maximum pharmacologic half-life.\n\nThat is what the FAA publishes, not a determination about you.",
+    "faaStatusDescription": "The FAA lists ANTI-ANXIETY medications under DO NOT FLY. It names lorazepam (Ativan), in a list the FAA marks \"Including but not limited to:\". The DO NOT ISSUE table also lists \"Anti-anxiety (some are DNF - see that section)\" and, for controlled substances in schedules I to V, \"Any open prescription for chronic use of any drug or substance with no resolution.\" For short-term use, that row points to the Do Not Fly section. For the Do Not Fly table the FAA writes that \"All medications listed below may cause sedation or drowsiness, impairing cognitive function and seriously degrading pilot performance.\", that \"AMEs should caution pilots on use and provide additional No Fly wait times where applicable.\" and that \"If applicant is using the following medications routinely, AMEs should DEFER.\" Its general rule is a no-fly interval of five times the medication's maximum pharmacologic half-life.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-lorazepam",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-10-06T17:52:00Z",
+      "lastVerified": "2026-12-23T13:42:54Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners — Do Not Issue / Do Not Fly Medications table (updated 09/30/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/DNI_DNF_tables.pdf"
     }
@@ -9270,17 +9286,23 @@
       "Tapazole"
     ],
     "category": "Antithyroid (hyperthyroidism)",
-    "faaStatusDescription": "Not individually listed in an FAA medication list — informational only; your AME determines acceptability.",
+    "faaStatusDescription": "Not named in an FAA medication list. The FAA's Hyperthyroidism table covers the condition.",
     "envelope": {
       "code": "med-methimazole",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-10-06T17:52:00Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners — Pharmaceuticals — general reference; this medication is not individually listed",
+      "lastVerified": "2026-12-23T13:42:54Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners — Pharmaceuticals — general reference; this medication is not individually listed; FAA Guide for Aviation Medical Examiners: Hyperthyroidism, All Classes (updated 07/29/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/pharm/"
     },
     "treatedConditionNote": "The hyperthyroid condition and euthyroid status are the FAA's primary interest.",
     "informationalOnly": true,
-    "informationalNote": "The FAA does not name methimazole in CACI, Do Not Issue / Do Not Fly, or the Antidepressant Protocol. Your AME determines acceptability based on your underlying condition and the cited AME Guide section. The hyperthyroid condition and euthyroid status are the FAA's primary interest. See the broader AME Guide reference cited below; PMG does not render a status verdict for medications the FAA doesn't name."
+    "informationalNote": "The FAA does not name methimazole in CACI, Do Not Issue / Do Not Fly, or the Antidepressant Protocol. It treats hyperthyroidism. The FAA's Hyperthyroidism table (updated 07/29/2026) has one row, \"Any history\", marked DEFER: \"Submit the information to the FAA for a possible Special Issuance\". See the broader AME Guide reference cited below; PMG does not render a status verdict for medications the FAA doesn't name.",
+    "links": [
+      {
+        "title": "FAA Guide for Aviation Medical Examiners: Hyperthyroidism, All Classes (updated 07/29/2026)",
+        "url": "https://www.faa.gov/ame_guide/media/Dispo_Table_Hyperthyroidism.pdf"
+      }
+    ]
   },
   {
     "genericName": "methocarbamol",
@@ -9765,11 +9787,11 @@
     "category": "Opioid analgesic",
     "faaStatus": "conditional",
     "isCACI": false,
-    "faaStatusDescription": "The FAA lists PAIN MEDICATION under DO NOT FLY, not Do Not Issue. It names oxycodone (Percodan, Oxycontin) among narcotic pain relievers, in a list the FAA marks \"Including but not limited to:\". For that table the FAA writes that \"All medications listed below may cause sedation or drowsiness, impairing cognitive function and seriously degrading pilot performance.\", that \"AMEs should caution pilots on use and provide additional No Fly wait times where applicable.\" and that \"If applicant is using the following medications routinely, AMEs should DEFER.\" Its general rule is a no-fly interval of five times the medication's maximum pharmacologic half-life.\n\nThat is what the FAA publishes, not a determination about you.",
+    "faaStatusDescription": "The FAA lists PAIN MEDICATION under DO NOT FLY. It names oxycodone (Percodan, Oxycontin) among narcotic pain relievers, in a list the FAA marks \"Including but not limited to:\". The DO NOT ISSUE table also lists, for controlled substances in schedules I to V, \"Any open prescription for chronic use of any drug or substance with no resolution.\" For short-term use, that row points to the Do Not Fly section. For the Do Not Fly table the FAA writes that \"All medications listed below may cause sedation or drowsiness, impairing cognitive function and seriously degrading pilot performance.\", that \"AMEs should caution pilots on use and provide additional No Fly wait times where applicable.\" and that \"If applicant is using the following medications routinely, AMEs should DEFER.\" Its general rule is a no-fly interval of five times the medication's maximum pharmacologic half-life.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-oxycodone",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-10-06T17:52:00Z",
+      "lastVerified": "2026-12-23T13:42:54Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners — Do Not Issue / Do Not Fly Medications table (updated 09/30/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/DNI_DNF_tables.pdf"
     }
@@ -10018,17 +10040,23 @@
       "PTU"
     ],
     "category": "Antithyroid (hyperthyroidism)",
-    "faaStatusDescription": "Not individually listed in an FAA medication list — informational only; your AME determines acceptability.",
+    "faaStatusDescription": "Not named in an FAA medication list. The FAA's Hyperthyroidism table covers the condition.",
     "envelope": {
       "code": "med-propylthiouracil",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-10-06T17:52:00Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners — Pharmaceuticals — general reference; this medication is not individually listed",
+      "lastVerified": "2026-12-23T13:42:54Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners — Pharmaceuticals — general reference; this medication is not individually listed; FAA Guide for Aviation Medical Examiners: Hyperthyroidism, All Classes (updated 07/29/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/pharm/"
     },
     "treatedConditionNote": "The hyperthyroid condition and euthyroid status are the FAA's primary interest.",
     "informationalOnly": true,
-    "informationalNote": "The FAA does not name propylthiouracil in CACI, Do Not Issue / Do Not Fly, or the Antidepressant Protocol. Your AME determines acceptability based on your underlying condition and the cited AME Guide section. The hyperthyroid condition and euthyroid status are the FAA's primary interest. See the broader AME Guide reference cited below; PMG does not render a status verdict for medications the FAA doesn't name."
+    "informationalNote": "The FAA does not name propylthiouracil in CACI, Do Not Issue / Do Not Fly, or the Antidepressant Protocol. It treats hyperthyroidism. The FAA's Hyperthyroidism table (updated 07/29/2026) has one row, \"Any history\", marked DEFER: \"Submit the information to the FAA for a possible Special Issuance\". See the broader AME Guide reference cited below; PMG does not render a status verdict for medications the FAA doesn't name.",
+    "links": [
+      {
+        "title": "FAA Guide for Aviation Medical Examiners: Hyperthyroidism, All Classes (updated 07/29/2026)",
+        "url": "https://www.faa.gov/ame_guide/media/Dispo_Table_Hyperthyroidism.pdf"
+      }
+    ]
   },
   {
     "genericName": "pseudoephedrine",
@@ -10710,11 +10738,11 @@
     "category": "Opioid analgesic",
     "faaStatus": "conditional",
     "isCACI": false,
-    "faaStatusDescription": "The FAA lists PAIN MEDICATION under DO NOT FLY, not Do Not Issue. It names tramadol (Ultram) among non-narcotic pain relievers, in a list the FAA marks \"Including but not limited to:\". For that table the FAA writes that \"All medications listed below may cause sedation or drowsiness, impairing cognitive function and seriously degrading pilot performance.\", that \"AMEs should caution pilots on use and provide additional No Fly wait times where applicable.\" and that \"If applicant is using the following medications routinely, AMEs should DEFER.\" Its general rule is a no-fly interval of five times the medication's maximum pharmacologic half-life.\n\nThat is what the FAA publishes, not a determination about you.",
+    "faaStatusDescription": "The FAA lists PAIN MEDICATION under DO NOT FLY. It names tramadol (Ultram) among non-narcotic pain relievers, in a list the FAA marks \"Including but not limited to:\". The DO NOT ISSUE table also lists, for controlled substances in schedules I to V, \"Any open prescription for chronic use of any drug or substance with no resolution.\" For short-term use, that row points to the Do Not Fly section. For the Do Not Fly table the FAA writes that \"All medications listed below may cause sedation or drowsiness, impairing cognitive function and seriously degrading pilot performance.\", that \"AMEs should caution pilots on use and provide additional No Fly wait times where applicable.\" and that \"If applicant is using the following medications routinely, AMEs should DEFER.\" Its general rule is a no-fly interval of five times the medication's maximum pharmacologic half-life.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-tramadol",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-10-06T17:52:00Z",
+      "lastVerified": "2026-12-23T13:42:54Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners — Do Not Issue / Do Not Fly Medications table (updated 09/30/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/DNI_DNF_tables.pdf"
     }
@@ -10816,11 +10844,11 @@
     "category": "Benzodiazepine hypnotic (insomnia)",
     "faaStatus": "conditional",
     "isCACI": false,
-    "faaStatusDescription": "The FAA lists ANTI-ANXIETY medications under DO NOT FLY, not Do Not Issue. It names triazolam (Halcion), in a list the FAA marks \"Including but not limited to:\". For that table the FAA writes that \"All medications listed below may cause sedation or drowsiness, impairing cognitive function and seriously degrading pilot performance.\", that \"AMEs should caution pilots on use and provide additional No Fly wait times where applicable.\" and that \"If applicant is using the following medications routinely, AMEs should DEFER.\" Its general rule is a no-fly interval of five times the medication's maximum pharmacologic half-life.\n\nThat is what the FAA publishes, not a determination about you.",
+    "faaStatusDescription": "The FAA lists ANTI-ANXIETY medications under DO NOT FLY. It names triazolam (Halcion), in a list the FAA marks \"Including but not limited to:\". The DO NOT ISSUE table also lists \"Anti-anxiety (some are DNF - see that section)\" and, for controlled substances in schedules I to V, \"Any open prescription for chronic use of any drug or substance with no resolution.\" For short-term use, that row points to the Do Not Fly section. For the Do Not Fly table the FAA writes that \"All medications listed below may cause sedation or drowsiness, impairing cognitive function and seriously degrading pilot performance.\", that \"AMEs should caution pilots on use and provide additional No Fly wait times where applicable.\" and that \"If applicant is using the following medications routinely, AMEs should DEFER.\" Its general rule is a no-fly interval of five times the medication's maximum pharmacologic half-life.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-triazolam",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-10-13T12:26:22Z",
+      "lastVerified": "2026-12-23T13:42:54Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners — Do Not Issue / Do Not Fly Medications table (updated 09/30/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/DNI_DNF_tables.pdf"
     }

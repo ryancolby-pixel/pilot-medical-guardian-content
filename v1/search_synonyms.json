@@ -1702,6 +1702,17 @@
       "why": "12/8: the 7 retired Item 47 'Psychiatric Conditions Table of Medical Dispositions' rows were the only disposition TABLE text with 'psychiatric' or 'psychotropic', so those words would reach no FAA table; the FAA's current Item 47 documents say 'mental health'",
       "confidence": "high",
       "weight": 1.0
+    },
+    {
+      "aliases": [
+        "thyroid"
+      ],
+      "expandsTo": [
+        "hypothyroidism"
+      ],
+      "why": "12/23: 'thyroid' left the hypothyroidism worksheet's match words because it also matched hyperthyroidism and thyroid cancer in a pilot's own Item 18 note; this keeps the plain word finding the FAA documents in search",
+      "confidence": "high",
+      "weight": 1.0
     }
   ]
 }
