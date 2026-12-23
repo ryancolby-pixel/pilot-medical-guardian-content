@@ -597,6 +597,33 @@ def med_title_desc(m):
         desc = d_for(brands[0]) if len(d_for(brands[0])) <= 155 else None
     return title, desc or d_for(dnames[-1])
 
+def _cite_urls():
+    """{exact document title: its one FAA address} from the data itself: every entry's links, plus each entry that cites
+    a single document. A title seen with two addresses is left out."""
+    seen = {}
+    for x in MEDS:
+        for l in x.get("links") or []:
+            seen.setdefault(l["title"], set()).add(l["url"])
+        p = citation_parts(x["envelope"]["sourceCitation"])
+        if len(p) == 1:
+            seen.setdefault(p[0][0], set()).add(x["envelope"]["sourceURL"])
+    return {t: next(iter(u)) for t, u in seen.items() if len(u) == 1}
+
+_CITE_URLS = {}
+def citation_ld(m):
+    """The JSON-LD citation list, each document with its own address (12/22, FAA_CHANGE_LOG_2026 section 16: 156 pages
+    gave every document the first one's address). The entry's own link with that exact title comes first, then the one
+    address the title has anywhere in the data; the first document otherwise keeps the entry's sourceURL, and any other
+    unmatched document has no url (never a wrong one). Hidden data only: no visible change, so no lastmod change."""
+    if not _CITE_URLS:
+        _CITE_URLS.update(_cite_urls())
+    env, own = m["envelope"], {l["title"]: l["url"] for l in m.get("links") or []}
+    parts, out = citation_parts(env["sourceCitation"]), []
+    for i, (t, _) in enumerate(parts):
+        url = env["sourceURL"] if len(parts) == 1 else own.get(t) or _CITE_URLS.get(t) or (env["sourceURL"] if i == 0 else None)
+        out.append({"@type": "CreativeWork", "name": no_dash(t), **({"url": url} if url else {})})
+    return out
+
 def cites_mg(m):
     """The entry cites the FAA MedGuide: one of its citation parts is the MedGuide (FAA MedGuide, Guide for Aviation
     Medical Examiners ...). Its page links the MedGuide table (approvals wave 2)."""
@@ -691,7 +718,7 @@ def med_page(m):
         # Substance, not Drug: schema.org Drug is a Product subtype, so Google read every page as a
         # Product snippet missing offers/review/aggregateRating (Rich Results Test 2026-11-16). We sell nothing here.
         "about": {"@type": "Substance", "name": g, **({"alternateName": brands} if brands else {})},
-        "citation": [{"@type": "CreativeWork", "name": no_dash(t), "url": env["sourceURL"]} for t, _ in parts],
+        "citation": citation_ld(m),
         "publisher": {"@type": "Organization", "name": "Pilot Medical Guardian", "url": SITE + "/"},
     }]}
     # sitemap lastmod: the pages whose FAA box became "My note" changed for a reader on NOTE_CHANGED; no other page did.
