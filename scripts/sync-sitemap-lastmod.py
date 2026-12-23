@@ -41,6 +41,11 @@ ENTRY = re.compile(
     r"(<loc>https://pilotmedicalguardian\.com)([^<]*)</loc>(\s*)<lastmod>([^<]+)</lastmod>"
 )
 
+# gen_faa_pages.py writes these pages' dates itself, and moves one only for a change a reader can see. Their files'
+# commit dates also move for a style or script change, so this check reported 661 "stale" dates on every deploy and the
+# few real ones (hand-written pages) were buried (found 2026-12-22).
+GENERATED = ("/faa-medications/", "/faa-conditions/", "/aviation-medical-examiners/")
+
 
 class ShallowCloneError(RuntimeError):
     """The repo is shallow, so per-file history is not merely missing but WRONG."""
@@ -108,6 +113,8 @@ def main() -> int:
 
     def replace(match: re.Match) -> str:
         prefix, loc, gap, declared = match.groups()
+        if loc.startswith(GENERATED):
+            return match.group(0)
         actual = last_commit_date(loc)
         if not actual or actual == declared:
             return match.group(0)
