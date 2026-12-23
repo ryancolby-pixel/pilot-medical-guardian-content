@@ -1,6 +1,6 @@
 {
-  "contentVersion": "2026-12-23.4",
-  "generatedAt": "2026-12-23T18:14:02Z",
+  "contentVersion": "2026-12-23.5",
+  "generatedAt": "2026-12-23T18:31:24Z",
   "windowsSetupLive": true,
   "appUpdate": {
     "mac": {
@@ -49,8 +49,8 @@
     },
     {
       "filename": "disposition_tables.json",
-      "size": 165375,
-      "checksum": "5edce4027c5d63f4d26d7d57fe0dfed23ffcfca793d8f76c6c1910c0947ac817"
+      "size": 164578,
+      "checksum": "e9a5ded98714fe18b9e928f689494a660f8b47087d0d19048142b0098ecb96a5"
     },
     {
       "filename": "faa_submission_addresses.json",

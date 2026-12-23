@@ -3029,11 +3029,10 @@
   },
   "https://www.faa.gov/ame_guide/app_process/exam_tech/item42/amd": {
    "faaLastUpdated": "2026-01-28",
-   "entryCount": 3,
+   "entryCount": 2,
    "citedBy": {
     "disposition_tables.json": [
      "dispo-item42-atrophy-of-any-muscles-that-is-progressive-deformities-either-congenit",
-     "dispo-item42-osteomyelitis-acute-or-chronic-with-or-without-draining-fistula-e",
      "dispo-item42-sciatica-if-sufficient-to-interfere-with-function-or-is-likely-to-beco"
     ]
    }

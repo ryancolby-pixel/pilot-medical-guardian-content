@@ -2901,24 +2901,6 @@
   },
   {
     "envelope": {
-      "code": "dispo-item42-osteomyelitis-acute-or-chronic-with-or-without-draining-fistula-e",
-      "contentVersion": "2026.0",
-      "lastVerified": "2026-10-17T16:12:25Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Aerospace Medical Dispositions, Item 42. Upper and Lower Extremities (page last updated 01/28/2026): Osteomyelitis, acute or chronic, with or without draining fistula(e)",
-      "sourceURL": "https://www.faa.gov/ame_guide/app_process/exam_tech/item42/amd"
-    },
-    "title": "Item 42. Upper and Lower Extremities: Osteomyelitis, acute or chronic, with or without draining fistula(e)",
-    "examItems": [
-      "42"
-    ],
-    "item18Codes": [
-      "item18-neuro"
-    ],
-    "updated": "2026-01-28",
-    "dateWord": "Updated"
-  },
-  {
-    "envelope": {
       "code": "dispo-item42-sciatica-if-sufficient-to-interfere-with-function-or-is-likely-to-beco",
       "contentVersion": "2026.0",
       "lastVerified": "2026-10-17T16:12:25Z",
