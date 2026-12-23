@@ -1,6 +1,6 @@
 {
-  "contentVersion": "2026-12-23.7",
-  "generatedAt": "2026-12-23T18:44:02Z",
+  "contentVersion": "2026-12-23.8",
+  "generatedAt": "2026-12-23T20:05:02Z",
   "windowsSetupLive": true,
   "appUpdate": {
     "mac": {
@@ -49,8 +49,8 @@
     },
     {
       "filename": "disposition_tables.json",
-      "size": 164578,
-      "checksum": "e9a5ded98714fe18b9e928f689494a660f8b47087d0d19048142b0098ecb96a5"
+      "size": 177635,
+      "checksum": "ca46eef899dfd16cf3f5b0ad57629d1a647b650a5eb7314f73ef04c38b4732f0"
     },
     {
       "filename": "faa_submission_addresses.json",
@@ -79,8 +79,8 @@
     },
     {
       "filename": "search_synonyms.json",
-      "size": 43869,
-      "checksum": "09c37a624e9c8dca8ff1bd990ba83f9494fcf8d87542ddabb38614dfbf040c3e"
+      "size": 48246,
+      "checksum": "357cba3f38269931b03ffaae63357472c62de4418ae1855bcfb34e2613d6b723"
     },
     {
       "filename": "si_conditions.json",
@@ -89,8 +89,8 @@
     },
     {
       "filename": "si_requirements.json",
-      "size": 195306,
-      "checksum": "be24c5365be3a0e1a0863bab618ca884ca61b94946ac77e8a2b9a99e16a28a14"
+      "size": 227161,
+      "checksum": "00a57b033d76f33c00ae1674afbf14b6f815ffe62122920e4d28a3ed10fb512b"
     },
     {
       "filename": "thresholds.json",

@@ -451,13 +451,49 @@
   },
   {
     "envelope": {
+      "code": "dispo-diabetes-mellitus-dispo-table",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-23T18:56:04Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Aerospace Medical Dispositions, Item 48: Diabetes Mellitus Disposition Table (updated 09/27/2023)",
+      "sourceURL": "https://www.faa.gov/ame_guide/media/Diabetes_mellitus_dispo_table.pdf"
+    },
+    "title": "Diabetes Mellitus Disposition Table",
+    "examItems": [
+      "48"
+    ],
+    "item18Codes": [
+      "item18-diabetes"
+    ],
+    "updated": "2023-09-27",
+    "dateWord": "Updated"
+  },
+  {
+    "envelope": {
+      "code": "dispo-disease-prot-hiv",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-23T18:56:04Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Decision Considerations, Disease Protocols - History of Human Immunodeficiency Virus (HIV) Related Conditions (page last updated 03/23/2023)",
+      "sourceURL": "https://www.faa.gov/ame_guide/dec_cons/disease_prot/hiv"
+    },
+    "title": "Disease Protocols - History of Human Immunodeficiency Virus (HIV) Related Conditions",
+    "examItems": [
+      "48"
+    ],
+    "item18Codes": [
+      "item18-other"
+    ],
+    "updated": "2023-03-23",
+    "dateWord": "Updated"
+  },
+  {
+    "envelope": {
       "code": "dispo-other-neurologic-conditions",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-10-13T15:31:35Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Aerospace Medical Dispositions, Item 46: Atypical Facial Pain (updated 08/27/2025)",
+      "lastVerified": "2026-12-23T18:56:04Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Aerospace Medical Dispositions, Item 46: Other Neurologic Conditions (Atypical Facial Pain, Immune-related demyelinating disease, Neurosyphilis, Orthostatic Hypotension, Slow Viral Disease, Wilson’s Disease) (updated 08/27/2025)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/Other_Neurologic_Conditions.pdf"
     },
-    "title": "Atypical Facial Pain",
+    "title": "Other Neurologic Conditions (Atypical Facial Pain, Immune-related demyelinating disease, Neurosyphilis, Orthostatic Hypotension, Slow Viral Disease, Wilson’s Disease)",
     "examItems": [
       "46"
     ],
@@ -1100,6 +1136,45 @@
   },
   {
     "envelope": {
+      "code": "dispo-drugusedispositiontable",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-23T18:56:04Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Substances of Dependence/Abuse (Drugs and Alcohol): Drug Use - Past or Present - Disposition Table (updated 09/30/2026)",
+      "sourceURL": "https://www.faa.gov/ame_guide/media/DrugUseDispositionTable.pdf"
+    },
+    "title": "Drug Use - Past or Present - Disposition Table",
+    "examItems": [
+      "47"
+    ],
+    "item18Codes": [
+      "item18-substance",
+      "item18-admin-action"
+    ],
+    "updated": "2026-09-30",
+    "dateWord": "Updated"
+  },
+  {
+    "envelope": {
+      "code": "dispo-duidwi-alcohol-incidents-disposition-table",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-23T18:56:04Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Substances of Dependence/Abuse (Drugs and Alcohol): DUI/DWI/Alcohol Incidents - Disposition Table (updated 09/30/2026)",
+      "sourceURL": "https://www.faa.gov/ame_guide/media/DUIDWI_Alcohol_Incidents_Disposition_Table.pdf"
+    },
+    "title": "DUI/DWI/Alcohol Incidents - Disposition Table",
+    "examItems": [
+      "47"
+    ],
+    "item18Codes": [
+      "item18-admin-action",
+      "item18-alcohol",
+      "item18-substance"
+    ],
+    "updated": "2026-09-30",
+    "dateWord": "Updated"
+  },
+  {
+    "envelope": {
       "code": "dispo-dystonia",
       "contentVersion": "2026.0",
       "lastVerified": "2026-10-13T15:31:35Z",
@@ -1467,6 +1542,24 @@
       "sourceURL": "https://www.faa.gov/ame_guide/media/Dispo_Table_Hyperparathyroidism.pdf"
     },
     "title": "Hyperparathyroidism",
+    "examItems": [
+      "48"
+    ],
+    "item18Codes": [
+      "item18-other"
+    ],
+    "updated": "2026-07-29",
+    "dateWord": "Updated"
+  },
+  {
+    "envelope": {
+      "code": "dispo-dispo-table-hyperprolactinemia",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-23T18:56:04Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Aerospace Medical Dispositions, Item 48: Hyperprolactinemia (updated 07/29/2026)",
+      "sourceURL": "https://www.faa.gov/ame_guide/media/Dispo_Table_Hyperprolactinemia.pdf"
+    },
+    "title": "Hyperprolactinemia",
     "examItems": [
       "48"
     ],
@@ -2270,6 +2363,96 @@
   },
   {
     "envelope": {
+      "code": "dispo-item36-2nd-degree-av-block-mobitz-i",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-23T18:56:04Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Aerospace Medical Dispositions, Item 36. Heart - Arrhythmias (page last updated 03/27/2024): 2nd Degree AV Block Mobitz I",
+      "sourceURL": "https://www.faa.gov/ame_guide/app_process/exam_tech/item36/amd/arrhythmias"
+    },
+    "title": "Item 36. Heart - Arrhythmias: 2nd Degree AV Block Mobitz I",
+    "examItems": [
+      "36"
+    ],
+    "item18Codes": [
+      "item18-heart"
+    ],
+    "updated": "2024-03-27",
+    "dateWord": "Updated"
+  },
+  {
+    "envelope": {
+      "code": "dispo-item36-2nd-degree-av-block-mobitz-ii",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-23T18:56:04Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Aerospace Medical Dispositions, Item 36. Heart - Arrhythmias (page last updated 03/27/2024): 2nd Degree AV Block Mobitz II",
+      "sourceURL": "https://www.faa.gov/ame_guide/app_process/exam_tech/item36/amd/arrhythmias"
+    },
+    "title": "Item 36. Heart - Arrhythmias: 2nd Degree AV Block Mobitz II",
+    "examItems": [
+      "36"
+    ],
+    "item18Codes": [
+      "item18-heart"
+    ],
+    "updated": "2024-03-27",
+    "dateWord": "Updated"
+  },
+  {
+    "envelope": {
+      "code": "dispo-item36-3rd-degree-av-block",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-23T18:56:04Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Aerospace Medical Dispositions, Item 36. Heart - Arrhythmias (page last updated 03/27/2024): 3rd Degree AV Block",
+      "sourceURL": "https://www.faa.gov/ame_guide/app_process/exam_tech/item36/amd/arrhythmias"
+    },
+    "title": "Item 36. Heart - Arrhythmias: 3rd Degree AV Block",
+    "examItems": [
+      "36"
+    ],
+    "item18Codes": [
+      "item18-heart"
+    ],
+    "updated": "2024-03-27",
+    "dateWord": "Updated"
+  },
+  {
+    "envelope": {
+      "code": "dispo-item36-bradycardia-50-bpm",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-23T18:56:04Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Aerospace Medical Dispositions, Item 36. Heart - Arrhythmias (page last updated 03/27/2024): Bradycardia (<50 bpm)",
+      "sourceURL": "https://www.faa.gov/ame_guide/app_process/exam_tech/item36/amd/arrhythmias"
+    },
+    "title": "Item 36. Heart - Arrhythmias: Bradycardia (<50 bpm)",
+    "examItems": [
+      "36"
+    ],
+    "item18Codes": [
+      "item18-heart"
+    ],
+    "updated": "2024-03-27",
+    "dateWord": "Updated"
+  },
+  {
+    "envelope": {
+      "code": "dispo-item36-bundle-branch-block-left-and-right",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-23T18:56:04Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Aerospace Medical Dispositions, Item 36. Heart - Arrhythmias (page last updated 03/27/2024): Bundle Branch Block (Left and Right)",
+      "sourceURL": "https://www.faa.gov/ame_guide/app_process/exam_tech/item36/amd/arrhythmias"
+    },
+    "title": "Item 36. Heart - Arrhythmias: Bundle Branch Block (Left and Right)",
+    "examItems": [
+      "36"
+    ],
+    "item18Codes": [
+      "item18-heart"
+    ],
+    "updated": "2024-03-27",
+    "dateWord": "Updated"
+  },
+  {
+    "envelope": {
       "code": "dispo-item36-pvc-s-2-or-more-on-standard-ecg",
       "contentVersion": "2026.0",
       "lastVerified": "2026-10-17T16:12:25Z",
@@ -2277,6 +2460,42 @@
       "sourceURL": "https://www.faa.gov/ame_guide/app_process/exam_tech/item36/amd/arrhythmias"
     },
     "title": "Item 36. Heart - Arrhythmias: PVC's (2 or more on standard ECG)",
+    "examItems": [
+      "36"
+    ],
+    "item18Codes": [
+      "item18-heart"
+    ],
+    "updated": "2024-03-27",
+    "dateWord": "Updated"
+  },
+  {
+    "envelope": {
+      "code": "dispo-item36-radio-frequency-ablation",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-23T18:56:04Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Aerospace Medical Dispositions, Item 36. Heart - Arrhythmias (page last updated 03/27/2024): Radio Frequency Ablation",
+      "sourceURL": "https://www.faa.gov/ame_guide/app_process/exam_tech/item36/amd/arrhythmias"
+    },
+    "title": "Item 36. Heart - Arrhythmias: Radio Frequency Ablation",
+    "examItems": [
+      "36"
+    ],
+    "item18Codes": [
+      "item18-heart"
+    ],
+    "updated": "2024-03-27",
+    "dateWord": "Updated"
+  },
+  {
+    "envelope": {
+      "code": "dispo-item36-supraventricular-tachycardia",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-23T18:56:04Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Aerospace Medical Dispositions, Item 36. Heart - Arrhythmias (page last updated 03/27/2024): Supraventricular Tachycardia",
+      "sourceURL": "https://www.faa.gov/ame_guide/app_process/exam_tech/item36/amd/arrhythmias"
+    },
+    "title": "Item 36. Heart - Arrhythmias: Supraventricular Tachycardia",
     "examItems": [
       "36"
     ],
@@ -2307,6 +2526,42 @@
   },
   {
     "envelope": {
+      "code": "dispo-item36-all-other-valvular-disease",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-23T18:56:04Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Aerospace Medical Dispositions, Item 36. Heart – Valvular Disease (page last updated 01/28/2026): All Other Valvular Disease",
+      "sourceURL": "https://www.faa.gov/ame_guide/app_process/exam_tech/item36/amd/valvular"
+    },
+    "title": "Item 36. Heart – Valvular Disease: All Other Valvular Disease",
+    "examItems": [
+      "36"
+    ],
+    "item18Codes": [
+      "item18-heart"
+    ],
+    "updated": "2026-01-28",
+    "dateWord": "Updated"
+  },
+  {
+    "envelope": {
+      "code": "dispo-item36-aortic-insufficiency",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-23T18:56:04Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Aerospace Medical Dispositions, Item 36. Heart – Valvular Disease (page last updated 01/28/2026): Aortic Insufficiency",
+      "sourceURL": "https://www.faa.gov/ame_guide/app_process/exam_tech/item36/amd/valvular"
+    },
+    "title": "Item 36. Heart – Valvular Disease: Aortic Insufficiency",
+    "examItems": [
+      "36"
+    ],
+    "item18Codes": [
+      "item18-heart"
+    ],
+    "updated": "2026-01-28",
+    "dateWord": "Updated"
+  },
+  {
+    "envelope": {
       "code": "dispo-item36-multiple-valve-replacement",
       "contentVersion": "2026.0",
       "lastVerified": "2026-10-17T16:12:25Z",
@@ -2325,6 +2580,24 @@
   },
   {
     "envelope": {
+      "code": "dispo-item36-single-valve-replacement-tissue-mechanical-or-valvuloplasty",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-23T18:56:04Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Aerospace Medical Dispositions, Item 36. Heart – Valvular Disease (page last updated 01/28/2026): Single Valve Replacement (Tissue, Mechanical or Valvuloplasty)",
+      "sourceURL": "https://www.faa.gov/ame_guide/app_process/exam_tech/item36/amd/valvular"
+    },
+    "title": "Item 36. Heart – Valvular Disease: Single Valve Replacement (Tissue, Mechanical or Valvuloplasty)",
+    "examItems": [
+      "36"
+    ],
+    "item18Codes": [
+      "item18-heart"
+    ],
+    "updated": "2026-01-28",
+    "dateWord": "Updated"
+  },
+  {
+    "envelope": {
       "code": "dispo-item37-aneurysm-abdominal-or-thoracic",
       "contentVersion": "2026.0",
       "lastVerified": "2026-10-17T16:12:25Z",
@@ -2332,6 +2605,42 @@
       "sourceURL": "https://www.faa.gov/ame_guide/app_process/exam_tech/item37/amd"
     },
     "title": "Item 37. Vascular System: Aneurysm (Abdominal or Thoracic)",
+    "examItems": [
+      "37"
+    ],
+    "item18Codes": [
+      "item18-heart"
+    ],
+    "updated": "2026-08-26",
+    "dateWord": "Updated"
+  },
+  {
+    "envelope": {
+      "code": "dispo-item37-aneurysm-status-post-repair",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-23T18:56:04Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Aerospace Medical Dispositions, Item 37. Vascular System (page last updated 08/26/2026): Aneurysm (Status Post Repair)",
+      "sourceURL": "https://www.faa.gov/ame_guide/app_process/exam_tech/item37/amd"
+    },
+    "title": "Item 37. Vascular System: Aneurysm (Status Post Repair)",
+    "examItems": [
+      "37"
+    ],
+    "item18Codes": [
+      "item18-heart"
+    ],
+    "updated": "2026-08-26",
+    "dateWord": "Updated"
+  },
+  {
+    "envelope": {
+      "code": "dispo-item37-arteriosclerotic-vascular-disease-with-evidence-of-circulatory-obstruc",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-23T18:56:04Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Aerospace Medical Dispositions, Item 37. Vascular System (page last updated 08/26/2026): Arteriosclerotic Vascular disease with evidence of circulatory obstruction",
+      "sourceURL": "https://www.faa.gov/ame_guide/app_process/exam_tech/item37/amd"
+    },
+    "title": "Item 37. Vascular System: Arteriosclerotic Vascular disease with evidence of circulatory obstruction",
     "examItems": [
       "37"
     ],
@@ -2699,6 +3008,24 @@
       "item18-other"
     ],
     "updated": "2026-10-28",
+    "dateWord": "Updated"
+  },
+  {
+    "envelope": {
+      "code": "dispo-item42-amputations",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-23T18:56:04Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Aerospace Medical Dispositions, Item 42. Upper and Lower Extremities (page last updated 01/28/2026): Amputations",
+      "sourceURL": "https://www.faa.gov/ame_guide/app_process/exam_tech/item42/amd"
+    },
+    "title": "Item 42. Upper and Lower Extremities: Amputations",
+    "examItems": [
+      "42"
+    ],
+    "item18Codes": [
+      "item18-neuro"
+    ],
+    "updated": "2026-01-28",
     "dateWord": "Updated"
   },
   {
@@ -3131,6 +3458,24 @@
       "item18-mental"
     ],
     "updated": "2026-11-18",
+    "dateWord": "Updated"
+  },
+  {
+    "envelope": {
+      "code": "dispo-dispo-table-retinoschisis",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-23T18:56:04Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Aerospace Medical Dispositions, Item 32: Retinoschisis (updated 08/26/2026)",
+      "sourceURL": "https://www.faa.gov/ame_guide/media/Dispo_Table_Retinoschisis.pdf"
+    },
+    "title": "Retinoschisis",
+    "examItems": [
+      "32"
+    ],
+    "item18Codes": [
+      "item18-vision"
+    ],
+    "updated": "2026-08-26",
     "dateWord": "Updated"
   },
   {
