@@ -131,7 +131,7 @@
   <!-- FAA lookups -->
   <url>
     <loc>https://pilotmedicalguardian.com/faa-medications/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -3750,6 +3750,18 @@
   <url>
     <loc>https://pilotmedicalguardian.com/faa-medications/sumatriptan-naproxen.html</loc>
     <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://pilotmedicalguardian.com/faa-medications/guanfacine.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://pilotmedicalguardian.com/faa-medications/interferon-gamma-1b.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

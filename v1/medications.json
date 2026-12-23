@@ -11559,5 +11559,46 @@
       "sourceURL": "https://www.faa.gov/ame_guide/media/Migraine_Medication.pdf"
     },
     "treatedConditionNote": "The migraine condition itself is the FAA's primary interest."
+  },
+  {
+    "genericName": "guanfacine",
+    "brandNames": [
+      "Tenex",
+      "Intuniv"
+    ],
+    "category": "Central alpha-agonist (hypertension/ADHD)",
+    "faaStatus": "notAcceptable",
+    "isCACI": false,
+    "faaStatusDescription": "FAA blood pressure list: DO NOT ISSUE.\n\nListed as \"guanfacine/Tenex\" under \"UNACCEPTABLE HTN Medications\", \"(as a single agent or in any combination product)\", \"DO NOT ISSUE\".\n\nIntuniv is extended-release guanfacine. Its FDA label is for ADHD.\n\nDo Not Issue table: \"Attention deficit disorder (ADD) or attention deficit hyperactivity disorder\" (ADHD) medications, under \"PSYCHIATRIC OR PSYCHOTROPIC MEDICATIONS\", \"Even when used for conditions other than mental health.\"\nFAA rule: \"If the applicant is taking any of the following medications, AMEs should DEFER the exam.\"\nFAA rule: \"AMEs cannot issue. Clearance from the FAA required.\"\n\nSource: FAA Antihypertensive, updated September 30, 2026; FAA Do Not Issue - Do Not Fly, updated September 30, 2026.\n\nThat is what the FAA publishes, not a determination about you.",
+    "links": [
+      {
+        "title": "FAA Guide for Aviation Medical Examiners, Do Not Issue - Do Not Fly (updated 09/30/2026)",
+        "url": "https://www.faa.gov/ame_guide/media/DNI_DNF_tables.pdf"
+      }
+    ],
+    "envelope": {
+      "code": "med-guanfacine",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-23T12:56:36Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners: Antihypertensive (updated 09/30/2026)",
+      "sourceURL": "https://www.faa.gov/ame_guide/media/Pharm_Antihypertensives.pdf"
+    }
+  },
+  {
+    "genericName": "interferon gamma-1b",
+    "brandNames": [
+      "Actimmune"
+    ],
+    "category": "Interferon (FAA osteoporosis list)",
+    "faaStatus": "notAcceptable",
+    "isCACI": false,
+    "faaStatusDescription": "FAA osteoporosis list: UNACCEPTABLE.\n\nListed as \"interferon gamma-1b (Actimmune)\" under \"UNACCEPTABLE Osteoporosis Medications\", as an \"Interferon\".\nThe FAA's Osteoporosis Medication page: \"The applicant must report frequency and duration of symptoms, any incapacitation by the condition, treatment, and side effects.\"\n\nSource: FAA Osteoporosis Medication, updated August 26, 2026.\n\nThat is what the FAA publishes, not a determination about you.",
+    "envelope": {
+      "code": "med-interferon-gamma-1b",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-23T12:56:36Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners: Osteoporosis Medication (updated 08/26/2026)",
+      "sourceURL": "https://www.faa.gov/ame_guide/media/Osteoporosis_Medication.pdf"
+    }
   }
 ]
