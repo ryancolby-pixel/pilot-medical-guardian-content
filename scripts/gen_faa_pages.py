@@ -134,6 +134,10 @@ GTAG = """  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18
 # utm_source, Aero Crew News, AI assistants, search; the Mac listing) lives in /retag.js: no network calls, no
 # cookies. It loads on every generated page, and patch_shell() adds it to every static page with an App Store link.
 NO_GTAG = "  <!-- No Google tag on this page. App Store links are tagged by /retag.js, which makes no network calls and sets no cookies. -->"
+# These addresses name a drug, a condition or a town. Without this line the next page on this site gets the full
+# address as its referrer, and the pages that load the Google tag pass their referrer on. "strict-origin" sends the
+# site name only, so /retag.js (it reads the host) works as before.
+NO_PATH_REFERRER = '  <meta name="referrer" content="strict-origin">\n'
 ADS_TAG = '  <script defer src="/ads-conversion.js"></script>'
 RETAG_TAG = '  <script defer src="/retag.js"></script>'
 CF = """  <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "35d3d8be8292443fa9f3a2235ccc7aea"}'></script>"""
@@ -249,7 +253,7 @@ def page(path, title, desc, body, ld, ct, current=None, lastmod=None, gtag=False
 {GTAG if gtag else NO_GTAG}
 {RETAG_TAG}
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+{"" if gtag else NO_PATH_REFERRER}  <meta name="viewport" content="width=device-width, initial-scale=1">
   {OS_HINT}
   <title>{e(title)}</title>
   <meta name="description" content="{e(desc)}">
