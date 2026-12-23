@@ -21,7 +21,11 @@ WHAT IT READS. A FIXED list, never a search of faa.gov:
     Pharmaceuticals - Migraine Medications", and 8 drugs on that page were absent from our file
     with this check green (rimegepant, zolmitriptan, lasmiditan...).
 It pulls drug names the way the FAA writes them: "generic (Brand)" or "generic [Brand]"
-anywhere, plus bulleted lowercase names in the DNI/DNF tables. The generic may be capitalised
+anywhere, plus the lowercase bullets on the FAA's drug-list pages (LIST_PAGE below; `bullet_names`
+says what it takes from a line). Until 2026-12-23 only the DNI/DNF bullets were read, one word each, and
+PAIR stops at a digit, so "guanfacine/Tenex" and "methyldopa" (antihypertensive page), the second name in
+"guanabenz, methyldopa" (DNI) and "interferon gamma-1b (Actimmune)" (osteoporosis page) were never seen.
+The generic may be capitalised
 ("Rimegepant (Nurtec)") or tall-man ("ZOLMitriptan (Zomig)"); until 2026-10-06 only lowercase
 generics were read, which is how rimegepant was skipped on the migraine worksheet.
 
@@ -41,8 +45,9 @@ ignore entry is a decision, not a mute button.
 
 INSTRUMENT DISCIPLINE (GOTCHAS_VERIFY §1, §13): before any result is believed, the DNI text
 must contain a known drug, the weight-loss CACI must yield orforglipron, the migraine
-worksheet must yield the capitalised "Rimegepant", and the migraine drug list must yield the
-tall-man "ZOLMitriptan". A self-test then
+worksheet must yield the capitalised "Rimegepant", the migraine drug list must yield the
+tall-man "ZOLMitriptan", and the bullet reader must read BULLET_SAMPLE exactly (fixed lines, not a live
+page, so an ordinary FAA edit or one failed download never stops the whole check). A self-test then
 removes orforglipron from our side and requires the check to flag it. Any control failing
 exits 2 (broken instrument), never 0 or 1.
 
@@ -71,7 +76,24 @@ DRUG_LISTS = ["https://www.faa.gov/ame_guide/media/Migraine_Medication.pdf",
               "https://www.faa.gov/ame_guide/media/Biologics_Biosimilars_Non-Biologics.pdf"]
 
 PAIR = re.compile(r"\b([A-Za-z][A-Za-z\-]{3,}(?: [A-Za-z][A-Za-z\-]{3,})?)\s*\*?\s*[\(\[]\s*([A-Z][A-Za-z0-9\- ]{1,30})")
-BULLET = re.compile(r"(?m)^\s*(?:•|o|-)\s+([a-z][a-z\-]{4,})\b")
+# Bullets on the FAA's own drug lists (2026-12-23). Worksheets and disposition tables are left out: their
+# lowercase bullets are sentences ("history in Block 60"), and their drugs are read by PAIR.
+LIST_PAGE = re.compile(r"Medication|Pharm|diabetesmeds|DNI_DNF|Biologics|Vaccines")
+BULLET_LINE = re.compile(r"(?m)^\s*(?:•|▪|ᴓ|\uf0fc|o|-)\s+([a-z].*)$")
+# The route or form after a name ("azelastine nasal spray"), or a table cell: not the name.
+FORM_WORDS = re.compile(r"(?: (?:ophthalmic|nasal|spray|oral|topical|none|er|sr|xr|xl|ir|la|tablets?|capsules?|injections?|"
+                        r"patch(?:es)?|drops|solution|cream|gel|(?:extended|immediate|sustained)[- ]release))+$")
+# How the FAA writes them on the pages read 2026-12-23, and what must come out.
+BULLET_SAMPLE = ("""• guanfacine/Tenex
+     • interferon gamma-1b (Actimmune)
+o guanabenz, methyldopa
+• nitrates (nitroglycerin, isosorbide dinitrate [Imdur])
+• ergotamine + caffeine (Wigraine)
+• azelastine nasal spray (Astepro)
+- gliclazide (Diamicron) - International
+• nicotine 48 hours""",
+                 {"guanfacine", "tenex", "interferon gamma-1b", "guanabenz", "methyldopa", "nitrates", "ergotamine",
+                  "azelastine", "gliclazide", "nicotine"})
 ACRONYM = re.compile(r"^[A-Z0-9]{2,6}\b")
 # Brands (added 2026-11-28, Hub 11/23 finding): PAIR keys on the generic before the parenthesis, so a brand
 # we lacked (Sarafem for fluoxetine, Qbrelis, Isoptin SR, Covera HS) never surfaced. Read the WHOLE
@@ -100,13 +122,32 @@ def fetch_text(url: str, tmp: Path) -> str | None:
         return None
 
 
+def bullet_names(text: str) -> set[str]:
+    """The names on lowercase bullets: "guanfacine/Tenex" and "guanabenz, methyldopa" are two each, "interferon
+    gamma-1b (Actimmune)" is one, digits included. Of a combination ("a + b") the first drug, of a sentence its
+    first word: enough to put a new one in front of a person."""
+    out = set()
+    for m in BULLET_LINE.finditer(text):
+        line = m.group(1)
+        while (cut := re.sub(r"[\(\[][^\(\)\[\]]*(?:[\)\]]|$)", " ", line)) != line:   # brands, brackets inside brackets too
+            line = cut
+        line = re.split(r" [-–—] |:| \d|\+", line)[0]   # "gliclazide - International", "nicotine 48 hours"
+        for part in re.split(r"[,;/]", line):
+            name = FORM_WORDS.sub("", " ".join(part.split()).strip(" .*-").lower())
+            if len(name.split()) > 3:
+                name = name.split()[0]
+            if len(name) >= 5:
+                out.add(name)
+    return out
+
+
 def candidates(text: str, bullets: bool) -> set[str]:
     out = set()
     for m in PAIR.finditer(text):
         if not ACRONYM.match(m.group(2)):
             out.add(m.group(1).strip().lower())
     if bullets:
-        out.update(m.group(1) for m in BULLET.finditer(text))
+        out |= bullet_names(text)
     return out
 
 
@@ -197,6 +238,9 @@ def medguide_missing(meds: list[dict]) -> list[str]:
 
 
 def main() -> int:
+    if bullet_names(BULLET_SAMPLE[0]) != BULLET_SAMPLE[1]:
+        print(f"❌ CONTROL FAILED: the bullet reader reads {sorted(bullet_names(BULLET_SAMPLE[0]) ^ BULLET_SAMPLE[1])} wrong.")
+        return 2
     ignore = json.loads(IGNORE.read_text()).get("terms", {})
     caci = json.loads((ROOT / "v1" / "caci_worksheets.json").read_text())
     cited = set()
@@ -224,7 +268,7 @@ def main() -> int:
             if url == DNI_URL and DNI_CONTROL not in text.lower():
                 print(f"❌ CONTROL FAILED: '{DNI_CONTROL}' not read from {url}. Extraction is broken.")
                 return 2
-            got = candidates(text, bullets=(url == DNI_URL))
+            got = candidates(text, bullets=bool(LIST_PAGE.search(name)))
             if name == CACI_CONTROL[0] and CACI_CONTROL[1] not in got:
                 print(f"❌ CONTROL FAILED: '{CACI_CONTROL[1]}' not extracted from {name}.")
                 return 2
@@ -266,6 +310,11 @@ def main() -> int:
     if not still_in_prose or covered(PROSE_CONTROL, our_text(without)) or not covered(PROSE_CONTROL, our_text(meds)):
         print(f"❌ SELF-TEST FAILED: removing the {PROSE_CONTROL} entry did not uncover it.")
         return 2
+    # NEGATIVE CONTROL (bullets, 2026-12-23): both must come back as missing once their own entries are gone.
+    for drug in ("guanfacine", "interferon gamma-1b"):
+        if covered(drug, our_text([m for m in meds if m["genericName"] != drug])):
+            print(f"❌ SELF-TEST FAILED: removing the {drug} entry did not uncover it.")
+            return 2
     if not any(MEDGUIDE_CONTROL in ns for _, ns in medguide_rows()):
         print(f"❌ CONTROL FAILED: '{MEDGUIDE_CONTROL}' not read from the pinned MedGuide table.")
         return 2

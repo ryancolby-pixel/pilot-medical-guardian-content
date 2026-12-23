@@ -5,7 +5,8 @@ name: AME Desk FAA sources unchanged
 # them."). AME Desk's own repo has no CI, so the watch lives here beside PMG's other FAA checks. The list and what each
 # document feeds in AME Desk: .amedesk-faa-sources.json. The script: scripts/check-amedesk-sources.py.
 #
-# SHIPS QUIET ("1"): Ryan's rule, never tune a new gate in his inbox. While QUIET is "1" a finding goes to the run
+# ARMED 2026-12-22: its 12/8 and 12/15 findings were one real FAA reissue, and 12/16 and 12/21 were clean.
+# SHIPPED QUIET ("1"): Ryan's rule, never tune a new gate in his inbox. While QUIET is "1" a finding goes to the run
 # summary and a warning only: no issue, no email. To arm: let a few scheduled runs come back clean, then set QUIET to
 # "0". Armed, a finding files ONE issue and ONE email (scripts/file-finding.sh, label amedesk-source-changed) and stays
 # quiet while unchanged; a clean run closes the issue. The run is red only for a broken instrument (exit 2) or an
@@ -30,7 +31,7 @@ permissions:
   issues: write
 
 env:
-  QUIET: "1"
+  QUIET: "0"
   SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
   SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
   ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}

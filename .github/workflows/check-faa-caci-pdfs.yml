@@ -46,7 +46,7 @@ env:
   TRACK_FILE: .faa-caci-pdf-shas
   # Gates ONLY the gone-PDF finding added 2026-12-08 (see its step). The reissue PR and its email
   # are unaffected and stay live. Ships "1" (Ryan's rule: new gates ship quiet); "0" after a clean run.
-  QUIET: "1"
+  QUIET: "0"
   BRANCH_PREFIX: faa-caci-pdfs
 
 jobs:
@@ -253,8 +253,8 @@ jobs:
       #    would hold an issue open for good (or re-email weekly once closed by hand).
       # Not filed in a week where any PDF was BROKEN (the run is red anyway): a gap PDF that
       # flickers BROKEN would change the fingerprint and re-email for an unchanged finding.
-      # SHIPS QUIET ("1"), Ryan's new-check rule: the finding goes to the run summary only. After
-      # a clean run, set QUIET to "0" to file the issue and email.
+      # Shipped quiet (Ryan's new-check rule). ON since 2026-12-22, after two clean scheduled runs
+      # (12/15, 12/21: 208 PDFs unchanged, nothing cited is gone): it files the issue and emails.
       - name: Which gone PDFs are still cited
         id: gone
         if: steps.dl.outputs.gone != '' || steps.dl.outputs.soft != ''

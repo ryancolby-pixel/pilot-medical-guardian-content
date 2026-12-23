@@ -17,11 +17,11 @@
     "envelope": {
       "code": "si-htn-bp-log",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-12-16T12:03:16Z",
+      "lastVerified": "2026-12-23T14:00:46Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI Hypertension",
       "sourceURL": "https://www.faa.gov/ame_guide/special_iss/all_classes/hypertension"
     },
-    "requirementText": "Not listed among the FAA's own reissue items for this condition. The FAA asks for the Authorization plus a current status report from your treating physician detailing whether the condition is stable and for how long, any secondary cause of the hypertension, any co-morbid condition such as diabetes or obstructive sleep apnea, any history of end organ damage, and the name and dosage of your medications with any side effects. Keep your readings in case your physician or AME wants them when writing that report."
+    "requirementText": "A blood pressure log is not listed among the FAA's own reissue items for this condition. The FAA asks for the Authorization plus a current status report from your treating physician detailing whether the condition is stable and for how long, any secondary cause of the hypertension, any co-morbid condition such as diabetes or obstructive sleep apnea, any history of end organ damage, and the name and dosage of your medications with any side effects. Keep your readings in case your physician or AME wants them when writing that report."
   },
   {
     "cadenceRaw": "annual",
@@ -427,11 +427,21 @@
     "envelope": {
       "code": "si-valve-stability",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-12-16T12:03:16Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Protocol for Cardiac Valve Replacement",
+      "lastVerified": "2026-12-23T14:00:46Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Protocol for Cardiac Valve Replacement and AASI for Single Valve Replacement or Repair; Mitral Valve Repair disposition table (updated 05/29/2024)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/CardiacValveReplacementProtocol.pdf"
     },
-    "requirementText": "The FAA's Protocol for Cardiac Valve Replacement sets a post-operative waiting period, not a recurrence-free interval. For first and second class the protocol states applicants \"must have a 6-month recovery period after procedure to ensure stabilization,\" and that they \"may be reviewed by the Federal Air Surgeon's (FAS) Cardiology Panel or FAS Cardiology Consultant.\" The protocol does not mention third class anywhere, so it sets no recovery period for third class; if that is your class, go by your treating physician and by your own FAA Authorization letter rather than assuming an interval in either direction. Your AME cannot issue your first certificate after valve surgery. The AME must defer the package to the FAA for the initial decision. For all classes the protocol lists six items in that initial package: hospital records (admission history and physical, discharge summary, pathology report, and the operative report with the valve make, model, serial number and size); a current report from your treating cardiologist on the status of the valve replacement, which the protocol says \"should address your general cardiovascular condition, any symptoms of valve or heart failure, any related abnormal physical findings, and must substantiate satisfactory recovery and cardiac function without evidence of embolic phenomena, significant arrhythmia, structural abnormality, or ischemic disease\"; if you are on warfarin (Jantoven), your attending physician's confirmation of stability without complications, with dose history, schedule and monthly INR values for the past six months, which must be within acceptable range; a current 24-hour Holter monitor with select representative tracings; a current M-mode, 2-dimensional and M-mode Doppler echocardiogram showing chamber dimensions and valvular gradients, on CD-ROM in DICOM format; and, if cardiac catheterization and coronary angiography have been performed, all reports and films. Ask for the operative report before you leave the hospital."
+    "requirementText": "The FAA's Protocol for Cardiac Valve Replacement sets a post-operative waiting period, not a recurrence-free interval. For first and second class the protocol states applicants \"must have a 6-month recovery period after procedure to ensure stabilization,\" and that they \"may be reviewed by the Federal Air Surgeon's (FAS) Cardiology Panel or FAS Cardiology Consultant.\" The protocol does not mention third class anywhere, so it sets no recovery period for third class; if that is your class, go by your treating physician and by your own FAA Authorization letter rather than assuming an interval in either direction. After a valve replacement, the AME must defer the package to the FAA for the initial decision. For all classes the protocol lists six items in that initial package: hospital records (admission history and physical, discharge summary, pathology report, and the operative report with the valve make, model, serial number and size); a current report from your treating cardiologist on the status of the valve replacement, which the protocol says \"should address your general cardiovascular condition, any symptoms of valve or heart failure, any related abnormal physical findings, and must substantiate satisfactory recovery and cardiac function without evidence of embolic phenomena, significant arrhythmia, structural abnormality, or ischemic disease\"; if you are on warfarin (Jantoven), your attending physician's confirmation of stability without complications, with dose history, schedule and monthly INR values for the past six months, which must be within acceptable range; a current 24-hour Holter monitor with select representative tracings; a current M-mode, 2-dimensional and M-mode Doppler echocardiogram showing chamber dimensions and valvular gradients, on CD-ROM in DICOM format; and, if cardiac catheterization and coronary angiography have been performed, all reports and films. Ask for the operative report before you leave the hospital. Mitral valve repair has its own FAA table for all classes, the Mitral Valve Repair disposition table (updated 05/29/2024). For a repair \"5 or more years ago and no co-morbid conditions\" it says \"See CACI – Mitral Valve Repair Worksheet.\" For one \"Less than 5 years ago\" or with a listed co-morbid condition it says \"After a 3-month recovery period submit the following to the FAA for review\" and lists its own items.",
+    "links": [
+      {
+        "title": "FAA Mitral Valve Repair disposition table (updated 05/29/2024)",
+        "url": "https://www.faa.gov/ame_guide/media/Mitral_Valve_Repair_disposition_table.pdf"
+      },
+      {
+        "title": "FAA AASI for Single Valve Replacement or Repair",
+        "url": "https://www.faa.gov/ame_guide/special_iss/third_class/valve_rep"
+      }
+    ]
   },
   {
     "cadenceRaw": "everyExam",
@@ -463,11 +473,17 @@
     "envelope": {
       "code": "si-valve-med-list",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-12-16T12:03:16Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI for Single Valve Replacement or Repair, Protocol for Cardiac Valve Replacement, and Protocol for Coronary Heart Disease (1st and 2nd Class and ATCS; 3rd Class)",
+      "lastVerified": "2026-12-23T14:00:46Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI for Single Valve Replacement or Repair, Protocol for Cardiac Valve Replacement, and Protocol for Coronary Heart Disease (1st and 2nd Class and ATCS; 3rd Class); Mitral Valve Repair disposition table (updated 05/29/2024)",
       "sourceURL": "https://www.faa.gov/ame_guide/special_iss/third_class/valve_rep"
     },
-    "requirementText": "The FAA does not publish a generic medication list requirement for this condition. What it names is anticoagulation. For a mechanical valve, the AASI for Single Valve Replacement or Repair asks for \"A minimum of monthly International Normalized Ratio (INR) results for the immediate prior six months,\" which means the draws need to be happening every month across those six months, not assembled at the end. The Protocol for Cardiac Valve Replacement calls the same thing a warfarin (Jantoven) status report and says to \"Include dose; monthly INRs; any complications from treatment and subsequent actions taken.\" It applies only \"If used,\" so a tissue valve with no anticoagulation has no INR item. The AASI states the AME must defer if \"More than 20% of INR values are less than 2.5 or greater than 3.5,\" and adds that \"In select cases of a Bileaflet (St. Jude) valve in the aortic position, INR values between 2.0 and 3.0 may be accepted (check with FAA).\" Your other medications go in the cardiologist's status report, which per the CHD Protocol includes \"Current medications, dosage, and side effects (if any).\""
+    "requirementText": "For a valve replacement, the FAA does not publish a generic medication list requirement. What it names is anticoagulation. For a mitral valve repair sent to the FAA for review, the Mitral Valve Repair disposition table (updated 05/29/2024) lists \"List of medications and side effects, if any.\" For a mechanical valve, the AASI for Single Valve Replacement or Repair asks for \"A minimum of monthly International Normalized Ratio (INR) results for the immediate prior six months,\" which means the draws need to be happening every month across those six months, not assembled at the end. The Protocol for Cardiac Valve Replacement calls the same thing a warfarin (Jantoven) status report and says to \"Include dose; monthly INRs; any complications from treatment and subsequent actions taken.\" It applies only \"If used,\" so a tissue valve with no anticoagulation has no INR item. The AASI states the AME must defer if \"More than 20% of INR values are less than 2.5 or greater than 3.5,\" and adds that \"In select cases of a Bileaflet (St. Jude) valve in the aortic position, INR values between 2.0 and 3.0 may be accepted (check with FAA).\" Your other medications go in the cardiologist's status report, which per the CHD Protocol includes \"Current medications, dosage, and side effects (if any).\"",
+    "links": [
+      {
+        "title": "FAA Mitral Valve Repair disposition table (updated 05/29/2024)",
+        "url": "https://www.faa.gov/ame_guide/media/Mitral_Valve_Repair_disposition_table.pdf"
+      }
+    ]
   },
   {
     "cadenceRaw": "monthly",
@@ -563,7 +579,7 @@
     "envelope": {
       "code": "si-dm-insulin-no-hypoglycemia",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-10-22T13:43:27Z",
+      "lastVerified": "2026-12-23T14:00:46Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, Disease Protocols, Insulin Treated Diabetes Mellitus",
       "sourceURL": "https://www.faa.gov/ame_guide/dec_cons/disease_prot/itdm"
     },
@@ -581,7 +597,7 @@
         "url": "https://www.faa.gov/ame_guide/dec_cons/disease_prot/diabetes_insulin/subsequent"
       }
     ],
-    "requirementText": "The FAA does not publish a standalone \"no hypoglycemia\" letter for insulin-treated diabetes. Under the CGM option it is covered inside your endocrinologist's clinical progress note: the FAA's Certification Aid requires that note to address \"Any symptomatic episodes in the past 12 months requiring treatment or assistance by another individual, with comment on timing, awareness, frequency, causes, and treatment,\" plus \"Sustained episodes, e.g., CGM/FSBG values below 70 mg/dL for over 30 minutes or below 54 mg/dL for over 15 minutes.\" On the non-CGM third-class option, the FAA's Diabetes on Insulin Re-Certification Status Report puts it to your provider as a yes/no item: \"ANY episode of hypoglycemia in the past year REQUIRING ASSISTANCE from another person,\" and the form says that if any answer is yes, \"please attach narrative, tests, etc.\" Separate from the yearly paperwork, the FAA's non-CGM third-class re-certification page says you \"must report to the FAA immediately any hypoglycemic incidents\" and that \"With any of these occurrences, the individual must cease flying until cleared by the FAA.\""
+    "requirementText": "The FAA does not publish a standalone \"no hypoglycemia\" letter for insulin-treated diabetes. Under the CGM option it is covered inside your endocrinologist's clinical progress note: the FAA's Certification Aid requires that note to address \"Any symptomatic episodes in the past 12 months requiring treatment or assistance by another individual, with comment on timing, awareness, frequency, causes, and treatment,\" plus \"Sustained episodes, e.g., CGM/FSBG values below 70 mg/dL for over 30 minutes or below 54 mg/dL for over 15 minutes.\" On the non-CGM third-class option, the FAA's Diabetes on Insulin Re-Certification Status Report puts it to your provider as a yes/no item: \"ANY episode of hypoglycemia in the past year REQUIRING ASSISTANCE from another person,\" and the form says that if any answer is yes, \"please attach narrative, tests, etc.\" Separate from the yearly paperwork, the FAA's non-CGM third-class re-certification page says you \"must report to the FAA immediately any hypoglycemic incidents, any involvement in accidents that result in serious injury (whether or not related to hypoglycemia); and any evidence of loss of control of diabetes, change in treatment regimen, or significant diabetic complications.\" It adds: \"With any of these occurrences, the individual must cease flying until cleared by the FAA.\""
   },
   {
     "cadenceRaw": "everyExam",
@@ -745,11 +761,17 @@
     "envelope": {
       "code": "si-migraine-physician-letter",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-12-16T12:03:16Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI Migraine",
+      "lastVerified": "2026-12-23T14:00:46Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, AASI Migraine; Headache or Migraine (updated 09/24/2025), AASI for Migraines",
       "sourceURL": "https://www.faa.gov/ame_guide/special_iss/all_classes/migraine"
     },
-    "requirementText": "At reissue the FAA asks for two statements about your headaches, in its own words: \"A statement regarding the frequency of headaches and/or other associated symptoms since last followup report\" and \"A statement regarding if the characteristics of the headaches changed.\" Bring your FAA Authorization letter as well, which is the first item on the FAA's list. The only other published item is your medications with doses and side effects, which this checklist lists separately. The FAA publishes no headache-free interval, no brain imaging and no neurological evaluation for reissue, so the attachments to your own Authorization letter are what tell your treating physician exactly what to write. It does publish a deferral trigger keyed to the very statement above: \"The Examiner should defer to the AMCD or Region if: The frequency of headaches and/or other symptoms increase since the last followup report; or The applicant is placed on medication(s), such as isometheptene mucate, narcotic analgesic, tramadol, tricyclic-antidepressant medication, etc.\""
+    "requirementText": "At reissue the FAA asks for two statements about your headaches, in its own words: \"A statement regarding the frequency of headaches and/or other associated symptoms since last followup report\" and \"A statement regarding if the characteristics of the headaches changed.\" Bring your FAA Authorization letter as well, which is the first item on the FAA's list. The only other published item is your medications with doses and side effects, which this checklist lists separately. The FAA publishes no headache-free interval, no brain imaging and no neurological evaluation for reissue, so the attachments to your own Authorization letter are what tell your treating physician exactly what to write. It does publish a deferral trigger keyed to the very statement above. The AASI for Migraines in the FAA's Headache or Migraine document (updated 09/24/2025) says \"The AME must defer to the AMCD or Region if\" either of these applies: \"The frequency of headaches and/or other symptoms increase since the last follow-up report\" or \"The applicant is placed on medication(s), such as isometheptene mucate, narcotic analgesic, tramadol, tricyclic-antidepressant medication, etc.\"",
+    "links": [
+      {
+        "title": "FAA Headache or Migraine (updated 09/24/2025)",
+        "url": "https://www.faa.gov/ame_guide/media/Headache_Migraine.pdf"
+      }
+    ]
   },
   {
     "cadenceRaw": "everyExam",
@@ -1015,11 +1037,11 @@
     "envelope": {
       "code": "si-cancer-prostate-specialist-eval",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-12-16T12:03:16Z",
+      "lastVerified": "2026-12-23T14:00:46Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, Item 41. G-U System, Prostate Conditions disposition table, CACI Prostate Cancer Worksheet, and AASI for Prostate Cancer",
       "sourceURL": "https://www.faa.gov/ame_guide/app_process/exam_tech/item41/amd/nd/prostatic"
     },
-    "requirementText": "This one applies at the initial decision, before you hold an Authorization. The FAA's prostate cancer disposition table sends one row to a Special Issuance: prostate cancer \"with Metastatic disease current OR any time in the past OR Recurrence of disease including a biochemical recurrence (BCR) after prostatectomy,\" which the FAA marks \"DEFER\" and \"Initial Special Issuance.\" For that row, the FAA lists what gets submitted for FAA review: a \"Current status report from oncologist describing treatment plan, how long the condition has been stable, and prognosis\"; a \"List of medications and presence or absence of side effects with specific attention to any chemotherapy, steroids, or hormone agents and dates used\"; \"Treatment records including clinic notes or a summary letter describing initial staging, disease course, locations of metastatic disease, and stability\"; \"Operative notes and discharge summary, if applicable\"; \"Pathology report(s), if applicable\"; and \"Results of MRI/CT or PET scan reports,\" noting that \"In some cases, the actual CDs will be required in DICOM format for FAA review.\" The FAA adds: \"If the airman is currently on radiation or chemotherapy, the treatment course should be completed before medical certification can be considered.\" If that row does not describe your case, this is not your list. The FAA routes non metastatic prostate cancer elsewhere: a regular issuance if treatment finished five or more years ago with no recurrence, otherwise the CACI Prostate Cancer Worksheet. On that worksheet, the AME's own decision line for a case that does not qualify reads \"NOT CACI qualified prostate cancer. I have deferred. (Submit supporting documents.)\" That worksheet has the AME review a current, detailed Clinical Progress Note from a clinic visit with your treating physician or specialist no more than 90 days before the AME exam, and a current PSA from within the last 6 months. Once your Authorization is granted, reissue runs on the shorter AASI list, not this one. The FAA says the attachments to that Authorization letter \"specify the information that treating physician(s) must provide for the re-issuance determination.\""
+    "requirementText": "This one applies at the initial decision, before you hold an Authorization. The FAA's prostate cancer disposition table sends one row to a Special Issuance: prostate cancer \"with Metastatic disease current OR any time in the past OR Recurrence of disease including a biochemical recurrence (BCR) after prostatectomy,\" which the FAA marks \"DEFER\" and \"Initial Special Issuance.\" For that row, the FAA lists what gets submitted for FAA review: a \"Current status report from oncologist describing treatment plan, how long the condition has been stable, and prognosis\"; a \"List of medications and presence or absence of side effects with specific attention to any chemotherapy, steroids, or hormone agents and dates used\"; \"Treatment records including clinic notes or a summary letter describing initial staging, disease course, locations of metastatic disease, and stability\"; \"Operative notes and discharge summary, if applicable\"; \"Pathology report(s), if applicable\"; and \"Results of MRI/CT or PET scan reports,\" noting that \"In some cases, the actual CDs will be required in DICOM format for FAA review.\" The FAA adds: \"If the airman is currently on radiation or chemotherapy, the treatment course should be completed before medical certification can be considered.\" If that row does not describe your case, this is not your list. The FAA routes non metastatic prostate cancer elsewhere: a regular issuance if treatment finished five or more years ago with no recurrence or ongoing treatment, or the CACI Prostate Cancer Worksheet if treatment finished less than five years ago or you are on active surveillance or watchful waiting. On that worksheet, the AME's own decision line for a case that does not qualify reads \"NOT CACI qualified prostate cancer. I have deferred. (Submit supporting documents.)\" That worksheet has the AME review a current, detailed Clinical Progress Note from a clinic visit with your treating physician or specialist no more than 90 days before the AME exam, and a current PSA from within the last 6 months. Once your Authorization is granted, reissue runs on the shorter AASI list, not this one. The FAA says the attachments to that Authorization letter \"specify the information that treating physician(s) must provide for the re-issuance determination.\""
   },
   {
     "cadenceRaw": "everyExam",
@@ -1135,11 +1157,21 @@
     "envelope": {
       "code": "si-hims-sponsor-monthly",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-21T13:33:39Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, HIMS AME Checklist, Drug and Alcohol Monitoring Recertification",
+      "lastVerified": "2026-12-23T14:00:46Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, HIMS AME Checklist, Drug and Alcohol Monitoring Recertification; FAA Certification Aid - Drug and Alcohol Monitoring Recertification (Updated 5/25/2016); FAA Certification Aid - HIMS Drug and Alcohol - INITIAL (Updated 11/18/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/HIMS_Drug_Alcohol_Monitoring_Checklist.pdf"
     },
-    "requirementText": "The FAA does not list a monthly report from a sponsor. What it lists monthly are two workplace reports, and only for a pilot holding a first or second class certificate who is employed by an air carrier. The recertification checklist marks both \"N/A for third-class,\" and the certification aid heads the chief pilot row \"If the airman is 1st or 2nd class and employed by an air carrier.\" A chief pilot, flight operations supervisor, or airline management designee reports each month on your performance and competence, crew interaction, mood if available, and the presence or absence of any other concerns. A peer pilot, for example from your employer or ALPA, reports each month and must attest, to the best of their knowledge, to your continued total abstinence from drugs or alcohol. You bring the cumulative monthly reports to the HIMS AME evaluation every 6 months. The FAA's checklist carries an \"N/A\" answer for both of these items, and the N/A written into the FAA's own headings is for third class. Neither the recertification checklist nor the certification aid puts an air carrier condition on the peer pilot item, so if you hold a first- or second-class certificate and are not flying for an air carrier, do not assume there is nothing here for you to obtain. Your HIMS AME and your Authorization letter settle what applies to you. Contact with an AA sponsor appears in the FAA's documents under additional reports and treatment records, which are required only when your Authorization letter specifies them."
+    "requirementText": "The FAA does not list a monthly report from a sponsor. What it lists monthly are two workplace reports. The recertification checklist marks each one \"Required monthly for commercial pilots holding first- or second-class certificates (N/A for third-class),\" and the recertification aid heads the chief pilot row \"If the airman is 1st or 2nd class and employed by an air carrier.\" A chief pilot, flight operations supervisor, or airline management designee reports each month on your performance and competence, crew interaction, mood if available, and the presence or absence of any other concerns. A peer pilot, for example from your employer or ALPA, reports each month and must attest, to the best of their knowledge, to your continued total abstinence from drugs or alcohol. You bring the cumulative monthly reports to the HIMS AME evaluation every 6 months. The FAA's checklist carries an \"N/A\" answer for both of these items, and the N/A written into the FAA's own headings is for third class. Neither the recertification checklist nor the recertification aid puts an air carrier condition on the peer pilot item, so if you hold a first- or second-class certificate and are not flying for an air carrier, do not assume there is nothing here for you to obtain. Your HIMS AME and your Authorization letter settle what applies to you. Two FAA certification aids name AA sponsor contact. For the first package, under drug and alcohol treatment records: \"Include any applicable psychotherapy notes, therapist follow-up reports, social worker reports, AA sponsor contact, etc.\" For recertification, the aid names it in the additional providers row, marked \"Every 6 months or per Authorization Letter\" and \"Varies. See the airman's Authorization Letter.\" The recertification checklist heads its additional reports item \"Required ONLY when specified by the Authorization letter.\"",
+    "links": [
+      {
+        "title": "FAA Certification Aid - Drug and Alcohol Monitoring Recertification (updated 5/25/2016)",
+        "url": "https://www.faa.gov/ame_guide/media/Drug_Alcohol_Monitoring_Recertification_Aid.pdf"
+      },
+      {
+        "title": "FAA Certification Aid - HIMS Drug and Alcohol - INITIAL (updated 11/18/2026)",
+        "url": "https://www.faa.gov/ame_guide/media/FAA_Certification_Aid_DA_Initial.pdf"
+      }
+    ]
   },
   {
     "cadenceRaw": "other",

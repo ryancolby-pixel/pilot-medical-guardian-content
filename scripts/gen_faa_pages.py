@@ -766,6 +766,7 @@ MED_TYPE_EXACT = {
     "Antiviral (RSV, inhaled)": "antiinfective", "Antimalarial (arthritis)": "immune",
     "Corticosteroid (nasal; oral or enema for colitis)": "steroids", "BTK inhibitor (hives)": "skin",
     "Enzyme replacement (CSID)": "stomach", "Wakefulness agent": "sleep",
+    "Central alpha-agonist (hypertension/ADHD)": "heart",   # guanfacine: the FAA lists it with the blood pressure drugs
 }
 MED_TYPE_RULES = [(re.compile(rx), k) for rx, k in (
     (r"eye|glaucoma", "eyes"), (r"vaccine", "vaccines"), (r"adhd", "adhd"),
