@@ -7371,12 +7371,12 @@
     "envelope": {
       "code": "med-colchicine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-11-03T00:03:26Z",
+      "lastVerified": "2026-12-23T18:02:28Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners — Pharmaceuticals — general reference; this medication is not individually listed",
       "sourceURL": "https://www.faa.gov/ame_guide/pharm/"
     },
     "informationalOnly": true,
-    "informationalNote": "The FAA does not name colchicine in CACI, Do Not Issue / Do Not Fly, or the Antidepressant Protocol. Your AME determines acceptability based on your underlying condition and the cited AME Guide section. The underlying condition class is: Anti-gout. See the broader AME Guide reference cited below; PMG does not render a status verdict for medications the FAA doesn't name. MedGuide (October 27, 2026) lists only the combination colchicine + probenecid (Col-Probenecid), allowed for gout with a 24-hour wait after the first dose."
+    "informationalNote": "The FAA does not name colchicine in CACI, Do Not Issue / Do Not Fly, or the Antidepressant Protocol. Your AME determines acceptability based on your underlying condition and the cited AME Guide section. The underlying condition class is: Anti-gout. See the broader AME Guide reference cited below; PMG does not render a status verdict for medications the FAA doesn't name. MedGuide (October 27, 2026) lists only the combination colchicine + probenecid (Colbenemid, Col-Probenecid), allowed for gout and hyperuricemia with a 24-hour wait after the first dose."
   },
   {
     "genericName": "colesevelam",
@@ -7931,11 +7931,11 @@
       "Climara"
     ],
     "category": "Estrogen (hormone replacement)",
-    "faaStatusDescription": "The FAA does not name estradiol individually, but it addresses the class. Its contraceptives and hormone replacement page states that \"Use of Oral or Repository Contraceptives or Hormonal Replacement Therapy are not disqualifying for medical certification.\" and that \"If the applicant is experiencing no adverse symptoms or reactions to hormones and is otherwise qualified, the Examiner may issue the desired certificate\"\n\nMedGuide (October 27, 2026) names it only in combinations: estradiol + norethindrone (Activella) and estradiol + progesterone (Bijuva), each allowed for menopause with a 24-hour wait after the first dose, and estradiol + estriol (topical), with no wait listed.\n\nThat is what the FAA publishes, not a determination about you.",
+    "faaStatusDescription": "The FAA does not name estradiol individually, but it addresses the class. Its contraceptives and hormone replacement page states that \"Use of Oral or Repository Contraceptives or Hormonal Replacement Therapy are not disqualifying for medical certification.\" and that \"If the applicant is experiencing no adverse symptoms or reactions to hormones and is otherwise qualified, the Examiner may issue the desired certificate\"\n\nMedGuide (October 27, 2026) names it only in combinations: estradiol + norethindrone (Activella) and estradiol + progesterone (Bijuva), each allowed for menopause with a 24-hour wait after the first dose; elagolix + estradiol + norethindrone (Oriahnn) and relugolix + estradiol + norethindrone (Myfembree), each allowed for menstrual bleeding with a 24-hour wait after the first dose; and estradiol + estriol (topical), with no wait listed.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-estradiol",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-12-13T14:21:45Z",
+      "lastVerified": "2026-12-23T18:02:28Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners: Pharmaceuticals, Contraceptives and Hormone Replacement Therapy",
       "sourceURL": "https://www.faa.gov/ame_guide/pharm/chrt"
     },
