@@ -7274,12 +7274,12 @@
     "category": "Sedating antihistamine (allergy)",
     "faaStatus": "conditional",
     "isCACI": false,
-    "faaStatusDescription": "FAA sedating: 1-2 times a week, never daily, wait 5 days after the last dose.\n\nFAA conditionally acceptable: no flying while taking it.\n\nThe FAA's antihistamine table lists \"clemastine (No brand)\" at \"5 days\", in its \"CONDITIONALLY ACCEPTABLE (Sedating) Antihistamine Medications\" group: \"May be used occasionally (1-2 x per week) as a single agent or in any combination product\", \"NOT FOR DAILY USE\".\n\nThe FAA also requires the AME to warn that flight and safety-related duties are prohibited until after any applicable observation time.\n\nNew meds need a 48-hour ground trial; symptoms mean no flying.\n\nThe FAA's allergy table (updated 09/30/2026) lists this wait in its \"Initial observation\" column. Its Do Not Fly page says \"pilots should not fly following the last dose of any medications until a period of time has elapsed equal to\" five times the maximum pharmacologic half-life.\n\nFAA policy, not a determination about you.",
+    "faaStatusDescription": "FAA sedating: 1-2 times a week, never daily, wait 5 days after the last dose.\n\nFAA conditionally acceptable: no flying while taking it.\n\nThe FAA's antihistamine table lists \"clemastine (No brand)\" in its \"CONDITIONALLY ACCEPTABLE (Sedating) Antihistamine Medications\" group: \"May be used occasionally (1-2 x per week) as a single agent or in any combination product\", \"NOT FOR DAILY USE\".\n\nThe FAA also requires the AME to warn that flight and safety-related duties are prohibited until after any applicable observation time.\n\nNew meds need a 48-hour ground trial; symptoms mean no flying.\n\nThe FAA's OTC guide (updated 08-28-2024) prints this wait: \"5 days for both chlorpheniramine and clemastine.\" The FAA's Do Not Fly page says \"pilots should not fly following the last dose of any medications until a period of time has elapsed equal to\" five times the maximum pharmacologic half-life.\n\nFAA policy, not a determination about you.",
     "envelope": {
       "code": "med-clemastine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-12-23T20:25:00Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Pharmaceuticals: Allergy, Antihistamines and Immunotherapy Medication (updated 09/30/2026), CONDITIONALLY ACCEPTABLE (Sedating) Antihistamine Medications; FAA Over-the-Counter (OTC) Medications Reference Guide (updated 08-28-2024)",
+      "lastVerified": "2026-12-23T22:28:00Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Pharmaceuticals: Allergy, Antihistamines and Immunotherapy Medication (updated 09/30/2026), CONDITIONALLY ACCEPTABLE (Sedating) Antihistamine Medications; FAA Over-the-Counter (OTC) Medications Reference Guide, What OTC Medications Can I Take and Still Be Safe to Fly? (updated 08-28-2024)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/AllergyAntihistamineImmunotherapyMedication.pdf"
     },
     "preFlightWaitHours": 120,
@@ -7288,6 +7288,10 @@
       {
         "title": "FAA Do Not Issue - Do Not Fly",
         "url": "https://www.faa.gov/ame_guide/media/DNI_DNF_tables.pdf"
+      },
+      {
+        "title": "FAA Over-the-Counter (OTC) Medications Reference Guide, What OTC Medications Can I Take and Still Be Safe to Fly? (updated 08-28-2024)",
+        "url": "https://www.faa.gov/pilots/medical_certification/media/OTCMedicationsforPilots.pdf"
       }
     ]
   },
@@ -8537,12 +8541,12 @@
       "Cortef"
     ],
     "category": "Oral corticosteroid",
-    "faaStatusDescription": "Above 20 mg/day prednisone equivalent: Do Not Issue. Oral flare course: no flying. MedGuide topical: no wait.\n\nThe FAA sets this by dose, not by drug: Do Not Issue above \"20 mg prednisone or prednisone equivalent per day\". That is the prednisone equivalent of your dose, not 20 mg of hydrocortisone; the FAA states the figure only in prednisone terms and links a conversion calculator, so your prescriber and AME do that math. Doses at or below it, inhaled, topical and nasal corticosteroids, and a short oral or IM course during a flare all appear in FAA acceptable lists, the short course with a caution not to fly until it is finished and symptoms are gone. Any history of adrenal insufficiency (Addison's) is a DEFER for possible Special Issuance whatever the dose.\n\nTopical, in the FAA MedGuide (version 1.0, updated October 27, 2026):\n• Brands: Cortenema\n• Underlying condition: Dermatitis (Allergic/Atopic)\n• Frequency limit: Per label directions\n• Initial and subsequent wait: None\n• Discontinuation wait (after final dose): None\n\nThat is what the FAA publishes, not a determination about you.",
+    "faaStatusDescription": "Addison's: DEFER, any dose. Do Not Issue over 20 mg/day prednisone equivalent. Oral flare course: no flying.\n\nTopical: no wait in the FAA MedGuide. FAA OTC guide: GO, with a 48-hour wait for any new medicine.\n\nThe FAA sets this by dose, not by drug: Do Not Issue above \"20 mg prednisone or prednisone equivalent per day\". That is the prednisone equivalent of your dose, not 20 mg of hydrocortisone; the FAA states the figure only in prednisone terms and links a conversion calculator, so your prescriber and AME do that math. Doses at or below it, and inhaled, topical and nasal corticosteroids, appear in FAA acceptable lists. Any history of adrenal insufficiency (Addison's) is a DEFER for possible Special Issuance whatever the dose.\n\nA short course during a flare is on the FAA's Asthma worksheet, which limits oral courses to no more than 2 times per year: \"A short course of oral or IM steroids during an exacerbation is acceptable. The AME must caution airman not to fly until course of oral steroids is completed and airman is symptom free.\" The Arthritis, Colitis and Eosinophilic Esophagitis worksheets do not have that line. Item 17.a of the FAA's Guide names steroid drugs and says \"During periods in which the foregoing medications are being used for treatment of acute illnesses, the airman is under obligation to refrain from exercising the privileges of his/her airman medical certificate unless cleared by the FAA.\"\n\nTopical, in the FAA MedGuide (version 1.0, updated October 27, 2026):\n• Brands: Cortenema\n• Underlying condition: Dermatitis (Allergic/Atopic)\n• Frequency limit: Per label directions\n• Initial and subsequent wait: None\n• Discontinuation wait (after final dose): None\n\nThe FAA's OTC guide (updated 08-28-2024) lists \"Topical corticosteroid\" in its GO column for skin rash. The same guide says \"NEVER FLY AFTER TAKING A NEW MEDICATION FOR THE FIRST TIME UNTIL AT LEAST 48 HOURS HAVE PASSED AND NO SIDE EFFECTS ARE NOTED.\"\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-hydrocortisone",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-12-23T20:25:00Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Do Not Issue table, STEROIDS, HIGH DOSE (greater than 20 mg prednisone or prednisone equivalent per day), read with the CACI Colitis, Eosinophilic Esophagitis and Asthma worksheets and the Adrenal Insufficiency (Addison's Disease) disposition table; FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
+      "lastVerified": "2026-12-23T22:28:00Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Do Not Issue table, STEROIDS, HIGH DOSE (greater than 20 mg prednisone or prednisone equivalent per day), read with the CACI Arthritis, Colitis, Eosinophilic Esophagitis and Asthma worksheets, the Adrenal Insufficiency (Addison's Disease) disposition table and Item 17.a; FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Over-the-Counter (OTC) Medications Reference Guide, What OTC Medications Can I Take and Still Be Safe to Fly? (updated 08-28-2024)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/DNI_DNF_tables.pdf"
     },
     "informationalOnly": false,
@@ -8551,6 +8555,10 @@
       {
         "title": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
         "url": "https://www.faa.gov/ame_guide/medguide"
+      },
+      {
+        "title": "FAA Over-the-Counter (OTC) Medications Reference Guide, What OTC Medications Can I Take and Still Be Safe to Fly? (updated 08-28-2024)",
+        "url": "https://www.faa.gov/pilots/medical_certification/media/OTCMedicationsforPilots.pdf"
       }
     ]
   },
@@ -9161,16 +9169,22 @@
       "(supplement)"
     ],
     "category": "Sleep aid (supplement)",
-    "faaStatusDescription": "FAA OTC chart: GO. Sleep aids page: never daily; wait 5 times the maximum half-life after the last dose.\n\nThe FAA's Over-the-Counter (OTC) Medications Reference Guide lists \"melatonin (not an antihistamine)\" in its GO column for sleep aid products. It notes a \"'Hang-over effect' morning after safety concern\" and that \"Taking melatonin at the wrong time can actually worsen jetlag and cause daytime drowsiness.\"\n\nIts sleep aids page covers the class: \"All the currently available sleep aids, both prescription and over the counter, can cause impairment of mental processes and reaction times, even when the individual feels fully awake.\" It states that \"Occasional or limited use of sleep aids, such as for circadian rhythm disruption in commercial air operations, is allowable for pilots. Daily/nightly use of sleep aids is not allowed regardless of the underlying cause or reason.\" and that \"Medical conditions that chronically interfere with sleep are disqualifying regardless of whether a sleep aid is used or not.\" The same page says \"Because of the potential for impairment, we require a minimum wait time between the last dose of a sleep aid and performing pilot duties.\" and \"The minimum required wait time after the last dose of a sleep aid is 5-times the maximum elimination half life.\" Its wait time table does not list melatonin.\n\nThat is what the FAA publishes, not a determination about you.",
+    "faaStatusDescription": "FAA OTC: GO, 48-hour wait if new. Sleep aids: never daily, wait 5 times maximum half-life after last dose.\n\nThe FAA's Over-the-Counter (OTC) Medications Reference Guide lists \"melatonin (not an antihistamine)\" in its GO column for sleep aid products. It notes a \"'Hang-over effect' morning after safety concern\" and that \"Taking melatonin at the wrong time can actually worsen jetlag and cause daytime drowsiness.\" The guide also says \"NEVER FLY AFTER TAKING A NEW MEDICATION FOR THE FIRST TIME UNTIL AT LEAST 48 HOURS HAVE PASSED AND NO SIDE EFFECTS ARE NOTED.\"\n\nThe FAA's sleep aids page covers the class: \"All the currently available sleep aids, both prescription and over the counter, can cause impairment of mental processes and reaction times, even when the individual feels fully awake.\" It states that \"Occasional or limited use of sleep aids, such as for circadian rhythm disruption in commercial air operations, is allowable for pilots. Daily/nightly use of sleep aids is not allowed regardless of the underlying cause or reason.\" and that \"Medical conditions that chronically interfere with sleep are disqualifying regardless of whether a sleep aid is used or not.\" The same page says \"Because of the potential for impairment, we require a minimum wait time between the last dose of a sleep aid and performing pilot duties.\" and \"The minimum required wait time after the last dose of a sleep aid is 5-times the maximum elimination half life.\" Its wait time table does not list melatonin.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-melatonin",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-12-23T20:25:00Z",
+      "lastVerified": "2026-12-23T22:28:00Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners: Pharmaceuticals, Sleep Aids; FAA Over-the-Counter (OTC) Medications Reference Guide, What OTC Medications Can I Take and Still Be Safe to Fly? (updated 08-28-2024)",
       "sourceURL": "https://www.faa.gov/ame_guide/pharm/sleepaids"
     },
     "faaStatus": "conditional",
-    "informationalOnly": false
+    "informationalOnly": false,
+    "links": [
+      {
+        "title": "FAA Over-the-Counter (OTC) Medications Reference Guide, What OTC Medications Can I Take and Still Be Safe to Fly? (updated 08-28-2024)",
+        "url": "https://www.faa.gov/pilots/medical_certification/media/OTCMedicationsforPilots.pdf"
+      }
+    ]
   },
   {
     "genericName": "meloxicam",
@@ -9967,13 +9981,13 @@
       "Deltasone"
     ],
     "category": "Oral corticosteroid",
-    "faaStatusDescription": "Above 20 mg prednisone or prednisone equivalent per day, AMEs cannot issue without FAA clearance, per the FAA's Do Not Issue table. Below that, which FAA statement applies turns on the condition being treated: the CACI Arthritis, Colitis and Eosinophilic Esophagitis worksheets accept 20 mg per day equivalent or less for those conditions, and CACI Asthma accepts a short course during an exacerbation, no more than 2 times per year, for a pilot who otherwise qualifies, with a caution not to fly until it is finished and symptoms are gone. Continuous steroid treatment is deferred unless the FAA cleared it first.\n\nThat is what the FAA publishes, not a determination about you. Do not change a steroid on your own; ask the physician who prescribed it.",
+    "faaStatusDescription": "Above 20 mg/day: Do Not Issue. Asthma flare course: no flying until finished and symptom free.\n\nAbove 20 mg prednisone or prednisone equivalent per day, AMEs cannot issue without FAA clearance, per the FAA's Do Not Issue table. For any medication on that list it says \"AMEs should DEFER the exam.\" Below that dose, which FAA statement applies turns on the condition being treated: the CACI Arthritis, Colitis and Eosinophilic Esophagitis worksheets accept 20 mg per day equivalent or less for those conditions, and CACI Asthma accepts a short course during an exacerbation, no more than 2 times per year, for a pilot who otherwise qualifies, with a caution not to fly until it is finished and symptoms are gone. Continuous steroid treatment is deferred unless the FAA cleared it first.\n\nThat is what the FAA publishes, not a determination about you. Do not change a steroid on your own; ask the physician who prescribed it.",
     "envelope": {
       "code": "med-prednisone",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-12-23T20:20:22Z",
+      "lastVerified": "2026-12-23T22:28:00Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners, DO NOT ISSUE (DNI) Medications table, row STEROIDS HIGH DOSE (updated 09/30/2026); CACI Arthritis, Colitis and Eosinophilic Esophagitis worksheets for the 20 mg equivalent limit; CACI Asthma Worksheet for the short-course statement; Item 17.a for the continuous-treatment deferral",
-      "sourceURL": "https://www.faa.gov/ame_guide/pharm/dni_dnf/"
+      "sourceURL": "https://www.faa.gov/ame_guide/media/DNI_DNF_tables.pdf"
     },
     "informationalOnly": false,
     "faaStatus": "conditional",
