@@ -1,6 +1,6 @@
 {
-  "contentVersion": "2026-12-24.2",
-  "generatedAt": "2026-12-24T12:50:23Z",
+  "contentVersion": "2026-12-24.3",
+  "generatedAt": "2026-12-24T13:07:56Z",
   "windowsSetupLive": true,
   "appUpdate": {
     "mac": {
@@ -64,8 +64,8 @@
     },
     {
       "filename": "medications.json",
-      "size": 1028957,
-      "checksum": "2b0c150a0cffcf72489e1887ce9d14c77aa0ea22c93967062fe17800eebaf6ba"
+      "size": 1028373,
+      "checksum": "3024a25e2513b55307bd1091dc0af387108149d44582f88ae6fab198759e4188"
     },
     {
       "filename": "regulation_notices.json",

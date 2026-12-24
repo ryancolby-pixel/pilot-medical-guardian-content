@@ -522,7 +522,7 @@
     "category": "Calcium channel blocker (hypertension)",
     "faaStatus": "conditional",
     "isCACI": true,
-    "treatedConditionNote": "Concern is the hypertension, not the drug; hypertension is CACI-eligible.",
+    "treatedConditionNote": "Hypertension is CACI-eligible.",
     "faaStatusDescription": "Blood pressure: 7-day ground trial when starting; CACI on 3 or fewer drugs.\n\nFAA antihypertensive page: \"Calcium channel blockers\" are listed under \"ACCEPTABLE HTN Medications\", \"(when certification criteria are met)\".\n\"Seven-day (7) no fly/ground trial is required when starting a new hypertension (HTN) medication to verify no side effects.\"\n\"AME should issue (if otherwise qualified) if the airman is on 3 or fewer medications\"\nItem 36 table: CACI when \"Treated with 3 or fewer* acceptable medications\", counting each component (\"lisinopril/HCTZ is 2 medications\").\nDEFER, \"Submit the information to the FAA for a possible Special Issuance\", when \"Treated with 4 or more* acceptable medications\", or if \"HTN is clinically uncontrolled\", \"Unacceptable medications are used\" or \"Side effects are present\".\nCACI worksheet: office blood pressure \"Less than or equal to 155 systolic and 95 diastolic\".\nThe AME reviews a Clinical Progress Note from a visit \"no more than 90 days prior to the AME exam\", unless the AME can confirm \"stable clinical blood pressure control on the current antihypertensive medication for at least 7 days\".\nHow often: annually for first or second class, and with each required exam for third class.\n\nSource: FAA Antihypertensive, updated September 30, 2026; Item 36 Hypertension table, updated March 23, 2023; CACI Hypertension Worksheet, updated April 13, 2022.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-amlodipine",
@@ -727,12 +727,12 @@
       "Eliquis"
     ],
     "category": "Anticoagulant (DOAC)",
-    "treatedConditionNote": "Concern is the underlying condition requiring anticoagulation, not the drug alone.",
+    "treatedConditionNote": "On the condition requiring anticoagulation, the FAA's Anticoagulants page says \"Must also meet any required observation time for the underlying condition\".",
     "faaStatusDescription": "FAA: minimum 2-week observation after starting, plus any for the condition.\n\nThe FAA's Anticoagulants page addresses the class. \"For applicants who are just beginning treatment with NOAC/DOACs, the following is required:\" \"Minimum observation time of 2 weeks after initiation of therapy; AND Must also meet any required observation time for the underlying condition\". For non-valvular atrial fibrillation it points to its Emboli Mitigation page.\n\nIts AASI for venous thromboembolism names Eliquis: \"If using other types of anticoagulants such as NOAC/DOAC (i.e. Xarelto, Eliquis, Pradaxa, Savaysa, etc.), the airman should obtain a statement from their treating/prescribing physician with details of the underlying condition, tolerance of the medication to include the presence or absence of side effects, any bleeding episodes requiring medical attention, and any occurrence/recurrence of deep vein thrombosis or pulmonary embolism.\"\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-apixaban",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-12-16T12:03:16Z",
+      "lastVerified": "2026-12-24T13:07:56Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners: Pharmaceuticals, Anticoagulants; AASI for Venous Thromboembolism (VTE) - Deep Venous Thrombosis (DVT), Pulmonary Embolism (PE), and/or Hypercoagulopathies",
       "sourceURL": "https://www.faa.gov/ame_guide/pharm/anticoag"
     },
@@ -876,7 +876,7 @@
     "category": "Beta blocker (hypertension)",
     "faaStatus": "conditional",
     "isCACI": true,
-    "treatedConditionNote": "Concern is the underlying condition, not the drug.",
+    "treatedConditionNote": "Hypertension is CACI-eligible.",
     "faaStatusDescription": "Blood pressure: 7-day ground trial when starting; CACI on 3 or fewer drugs.\n\nFAA antihypertensive page: \"Beta-adrenergic blockers\" are listed under \"ACCEPTABLE HTN Medications\", \"(when certification criteria are met)\".\n\"Seven-day (7) no fly/ground trial is required when starting a new hypertension (HTN) medication to verify no side effects.\"\n\"AME should issue (if otherwise qualified) if the airman is on 3 or fewer medications\"\nIt adds: \"Use of beta-adrenergic blockers ARE allowed with insulin, meglitinides, or sulfonylureas.\"\nItem 36 table: CACI when \"Treated with 3 or fewer* acceptable medications\", counting each component (\"lisinopril/HCTZ is 2 medications\").\nDEFER, \"Submit the information to the FAA for a possible Special Issuance\", when \"Treated with 4 or more* acceptable medications\", or if \"HTN is clinically uncontrolled\", \"Unacceptable medications are used\" or \"Side effects are present\".\nCACI worksheet: office blood pressure \"Less than or equal to 155 systolic and 95 diastolic\".\nThe AME reviews a Clinical Progress Note from a visit \"no more than 90 days prior to the AME exam\", unless the AME can confirm \"stable clinical blood pressure control on the current antihypertensive medication for at least 7 days\".\nHow often: annually for first or second class, and with each required exam for third class.\n\nSource: FAA Antihypertensive, updated September 30, 2026; Item 36 Hypertension table, updated March 23, 2023; CACI Hypertension Worksheet, updated April 13, 2022.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-atenolol",
@@ -7021,11 +7021,11 @@
     "envelope": {
       "code": "med-canagliflozin",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-10-06T16:59:40Z",
+      "lastVerified": "2026-12-24T13:07:56Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners: Acceptable Combinations of Diabetes Medications (updated 09/30/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/diabetesmeds_acceptablecomb.pdf"
     },
-    "treatedConditionNote": "The FAA's concern is the diabetes itself, not the drug. Non-insulin medication-controlled Type 2 diabetes is addressed under the FAA's Diabetes Mellitus II, Medication Controlled (non-insulin) protocol; insulin-treated diabetes follows a separate protocol."
+    "treatedConditionNote": "Non-insulin medication-controlled Type 2 diabetes is addressed under the FAA's Protocol for Diabetes Mellitus Treated with Any Medication Other Than Insulin; insulin-treated diabetes follows a separate protocol."
   },
   {
     "genericName": "candesartan",
@@ -7071,7 +7071,7 @@
       "sourceCitation": "FAA Guide for Aviation Medical Examiners: Item 36. Heart - Hypertension, Aerospace Medical Dispositions (last updated 03/23/2023); FAA Guide for Aviation Medical Examiners: Antihypertensive (updated 09/30/2026); FAA Guide for Aviation Medical Examiners: CACI - Hypertension Worksheet (updated 04/13/2022)",
       "sourceURL": "https://www.faa.gov/ame_guide/app_process/exam_tech/item36/amd/hypertension"
     },
-    "treatedConditionNote": "Concern is the underlying condition (hypertension or cardiac), not the drug.",
+    "treatedConditionNote": "The underlying condition may be hypertension or cardiac.",
     "links": [
       {
         "title": "FAA Guide for Aviation Medical Examiners: Antihypertensive (updated 09/30/2026)",
@@ -7179,7 +7179,7 @@
     "category": "Thiazide-like diuretic (hypertension)",
     "faaStatus": "conditional",
     "isCACI": true,
-    "treatedConditionNote": "Concern is the hypertension, not the drug; hypertension is CACI-eligible.",
+    "treatedConditionNote": "Hypertension is CACI-eligible.",
     "faaStatusDescription": "Blood pressure: 7-day ground trial when starting; CACI on 3 or fewer drugs.\n\nFAA antihypertensive page: \"Diuretics\" are listed under \"ACCEPTABLE HTN Medications\", \"(when certification criteria are met)\".\n\"Seven-day (7) no fly/ground trial is required when starting a new hypertension (HTN) medication to verify no side effects.\"\n\"AME should issue (if otherwise qualified) if the airman is on 3 or fewer medications\"\nItem 36 table: CACI when \"Treated with 3 or fewer* acceptable medications\", counting each component (\"lisinopril/HCTZ is 2 medications\").\nDEFER, \"Submit the information to the FAA for a possible Special Issuance\", when \"Treated with 4 or more* acceptable medications\", or if \"HTN is clinically uncontrolled\", \"Unacceptable medications are used\" or \"Side effects are present\".\nCACI worksheet: office blood pressure \"Less than or equal to 155 systolic and 95 diastolic\".\nThe AME reviews a Clinical Progress Note from a visit \"no more than 90 days prior to the AME exam\", unless the AME can confirm \"stable clinical blood pressure control on the current antihypertensive medication for at least 7 days\".\nHow often: annually for first or second class, and with each required exam for third class.\n\nSource: FAA Antihypertensive, updated September 30, 2026; Item 36 Hypertension table, updated March 23, 2023; CACI Hypertension Worksheet, updated April 13, 2022.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-chlorthalidone",
@@ -7445,11 +7445,11 @@
     "envelope": {
       "code": "med-dapagliflozin",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-10-06T16:59:40Z",
+      "lastVerified": "2026-12-24T13:07:56Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners: Acceptable Combinations of Diabetes Medications (updated 09/30/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/diabetesmeds_acceptablecomb.pdf"
     },
-    "treatedConditionNote": "The FAA's concern is the diabetes itself, not the drug. Non-insulin medication-controlled Type 2 diabetes is addressed under the FAA's Diabetes Mellitus II, Medication Controlled (non-insulin) protocol; insulin-treated diabetes follows a separate protocol."
+    "treatedConditionNote": "Non-insulin medication-controlled Type 2 diabetes is addressed under the FAA's Protocol for Diabetes Mellitus Treated with Any Medication Other Than Insulin; insulin-treated diabetes follows a separate protocol."
   },
   {
     "genericName": "denosumab",
@@ -7586,7 +7586,7 @@
     "category": "Calcium channel blocker (hypertension)",
     "faaStatus": "conditional",
     "isCACI": true,
-    "treatedConditionNote": "Concern is the hypertension, not the drug; hypertension is CACI-eligible.",
+    "treatedConditionNote": "Hypertension is CACI-eligible.",
     "faaStatusDescription": "Blood pressure: 7-day ground trial when starting; CACI on 3 or fewer drugs.\n\nFAA antihypertensive page: \"Calcium channel blockers\" are listed under \"ACCEPTABLE HTN Medications\", \"(when certification criteria are met)\".\n\"Seven-day (7) no fly/ground trial is required when starting a new hypertension (HTN) medication to verify no side effects.\"\n\"AME should issue (if otherwise qualified) if the airman is on 3 or fewer medications\"\nItem 36 table: CACI when \"Treated with 3 or fewer* acceptable medications\", counting each component (\"lisinopril/HCTZ is 2 medications\").\nDEFER, \"Submit the information to the FAA for a possible Special Issuance\", when \"Treated with 4 or more* acceptable medications\", or if \"HTN is clinically uncontrolled\", \"Unacceptable medications are used\" or \"Side effects are present\".\nCACI worksheet: office blood pressure \"Less than or equal to 155 systolic and 95 diastolic\".\nThe AME reviews a Clinical Progress Note from a visit \"no more than 90 days prior to the AME exam\", unless the AME can confirm \"stable clinical blood pressure control on the current antihypertensive medication for at least 7 days\".\nHow often: annually for first or second class, and with each required exam for third class.\n\nSource: FAA Antihypertensive, updated September 30, 2026; Item 36 Hypertension table, updated March 23, 2023; CACI Hypertension Worksheet, updated April 13, 2022.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-diltiazem",
@@ -7821,12 +7821,12 @@
     "category": "SGLT2 inhibitor (Type 2 diabetes)",
     "faaStatus": "conditional",
     "isCACI": false,
-    "treatedConditionNote": "The FAA's concern is the diabetes itself, not the drug. Non-insulin medication-controlled Type 2 diabetes is addressed under the FAA's Diabetes Mellitus II, Medication Controlled (non-insulin) protocol; insulin-treated diabetes follows a separate protocol.",
+    "treatedConditionNote": "Non-insulin medication-controlled Type 2 diabetes is addressed under the FAA's Protocol for Diabetes Mellitus Treated with Any Medication Other Than Insulin; insulin-treated diabetes follows a separate protocol.",
     "faaStatusDescription": "Diabetes Group F: 30-day observation to start; FAA makes initial decision.\n\nFAA chart: \"empagliflozin (Jardiance)\" under \"SGLT2 Inhibitors\", Group F.\n\"Initial Certification/Clearance decision is made by the FAA. The AME must defer.\"\nStarting new diabetes therapy with it: 30-day observation.\nAdding it to an established Group A-G regimen: 14-day observation.\nChanging its dose or formulation, or switching within Group F: 48-hour observation.\n\"Only ONE Medication allowed from each group (A-G).\"\n\"Combinations of up to 3 non-insulin medications are considered acceptable for routine treatment\"\nThe chart says follow-up and recertification may be under the AASI program.\n\nSource: FAA Acceptable Combinations of Diabetes Medications, updated September 30, 2026.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-empagliflozin",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-10-06T16:59:40Z",
+      "lastVerified": "2026-12-24T13:07:56Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners: Acceptable Combinations of Diabetes Medications (updated 09/30/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/diabetesmeds_acceptablecomb.pdf"
     }
@@ -7839,7 +7839,7 @@
     "category": "ACE inhibitor (hypertension)",
     "faaStatus": "conditional",
     "isCACI": true,
-    "treatedConditionNote": "Concern is the hypertension, not the drug; hypertension is CACI-eligible.",
+    "treatedConditionNote": "Hypertension is CACI-eligible.",
     "faaStatusDescription": "Blood pressure: 7-day ground trial when starting; CACI on 3 or fewer drugs.\n\nFAA antihypertensive page: Angiotensin converting enzyme (ACE) inhibitors are listed under \"ACCEPTABLE HTN Medications\", \"(when certification criteria are met)\".\n\"Seven-day (7) no fly/ground trial is required when starting a new hypertension (HTN) medication to verify no side effects.\"\n\"AME should issue (if otherwise qualified) if the airman is on 3 or fewer medications\"\nItem 36 table: CACI when \"Treated with 3 or fewer* acceptable medications\", counting each component (\"lisinopril/HCTZ is 2 medications\").\nDEFER, \"Submit the information to the FAA for a possible Special Issuance\", when \"Treated with 4 or more* acceptable medications\", or if \"HTN is clinically uncontrolled\", \"Unacceptable medications are used\" or \"Side effects are present\".\nCACI worksheet: office blood pressure \"Less than or equal to 155 systolic and 95 diastolic\".\nThe AME reviews a Clinical Progress Note from a visit \"no more than 90 days prior to the AME exam\", unless the AME can confirm \"stable clinical blood pressure control on the current antihypertensive medication for at least 7 days\".\nHow often: annually for first or second class, and with each required exam for third class.\n\nSource: FAA Antihypertensive, updated September 30, 2026; Item 36 Hypertension table, updated March 23, 2023; CACI Hypertension Worksheet, updated April 13, 2022.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-enalapril",
@@ -8443,11 +8443,11 @@
     "envelope": {
       "code": "med-glimepiride",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-10-06T16:59:40Z",
+      "lastVerified": "2026-12-24T13:07:56Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners: Acceptable Combinations of Diabetes Medications (updated 09/30/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/diabetesmeds_acceptablecomb.pdf"
     },
-    "treatedConditionNote": "The FAA's concern is the diabetes itself, not the drug. Non-insulin medication-controlled Type 2 diabetes is addressed under the FAA's Diabetes Mellitus II, Medication Controlled (non-insulin) protocol; insulin-treated diabetes follows a separate protocol."
+    "treatedConditionNote": "Non-insulin medication-controlled Type 2 diabetes is addressed under the FAA's Protocol for Diabetes Mellitus Treated with Any Medication Other Than Insulin; insulin-treated diabetes follows a separate protocol."
   },
   {
     "genericName": "glipizide",
@@ -8457,12 +8457,12 @@
     "category": "Sulfonylurea (Type 2 diabetes)",
     "faaStatus": "conditional",
     "isCACI": false,
-    "treatedConditionNote": "The FAA's concern is the diabetes itself, not the drug. Non-insulin medication-controlled Type 2 diabetes is addressed under the FAA's Diabetes Mellitus II, Medication Controlled (non-insulin) protocol; insulin-treated diabetes follows a separate protocol.",
+    "treatedConditionNote": "Non-insulin medication-controlled Type 2 diabetes is addressed under the FAA's Protocol for Diabetes Mellitus Treated with Any Medication Other Than Insulin; insulin-treated diabetes follows a separate protocol.",
     "faaStatusDescription": "Diabetes Group A2: 60-day observation to start; FAA makes initial decision.\n\nFAA chart: \"glipizide (Glucotrol)\" under \"Sulfonylureas (SFU)\", Group A2.\n\"Initial Certification/Clearance decision is made by the FAA. The AME must defer.\"\nStarting new diabetes therapy with it: 60-day observation.\nAdding it to an established Group B-G regimen: 60-day observation.\nChanging its dose or formulation, or switching within Group A2: 7-day observation.\n\"Only ONE Medication allowed from each group (A-G).\"\n\"Combinations of up to 3 non-insulin medications are considered acceptable for routine treatment\"\nThe chart says follow-up and recertification may be under the AASI program.\n\nSource: FAA Acceptable Combinations of Diabetes Medications, updated September 30, 2026.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-glipizide",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-10-06T16:59:40Z",
+      "lastVerified": "2026-12-24T13:07:56Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners: Acceptable Combinations of Diabetes Medications (updated 09/30/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/diabetesmeds_acceptablecomb.pdf"
     }
@@ -8480,11 +8480,11 @@
     "envelope": {
       "code": "med-glyburide",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-10-06T16:59:40Z",
+      "lastVerified": "2026-12-24T13:07:56Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners: Acceptable Combinations of Diabetes Medications (updated 09/30/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/diabetesmeds_acceptablecomb.pdf"
     },
-    "treatedConditionNote": "The FAA's concern is the diabetes itself, not the drug. Non-insulin medication-controlled Type 2 diabetes is addressed under the FAA's Diabetes Mellitus II, Medication Controlled (non-insulin) protocol; insulin-treated diabetes follows a separate protocol."
+    "treatedConditionNote": "Non-insulin medication-controlled Type 2 diabetes is addressed under the FAA's Protocol for Diabetes Mellitus Treated with Any Medication Other Than Insulin; insulin-treated diabetes follows a separate protocol."
   },
   {
     "genericName": "hydrochlorothiazide",
@@ -8495,7 +8495,7 @@
     "category": "Thiazide diuretic (hypertension)",
     "faaStatus": "conditional",
     "isCACI": true,
-    "treatedConditionNote": "Concern is the hypertension, not the drug; hypertension is CACI-eligible.",
+    "treatedConditionNote": "Hypertension is CACI-eligible.",
     "faaStatusDescription": "Blood pressure: 7-day ground trial when starting; CACI on 3 or fewer drugs.\n\nFAA antihypertensive page: \"Diuretics\" are listed under \"ACCEPTABLE HTN Medications\", \"(when certification criteria are met)\".\n\"Seven-day (7) no fly/ground trial is required when starting a new hypertension (HTN) medication to verify no side effects.\"\n\"AME should issue (if otherwise qualified) if the airman is on 3 or fewer medications\"\nItem 36 table: CACI when \"Treated with 3 or fewer* acceptable medications\", counting each component (\"lisinopril/HCTZ is 2 medications\").\nDEFER, \"Submit the information to the FAA for a possible Special Issuance\", when \"Treated with 4 or more* acceptable medications\", or if \"HTN is clinically uncontrolled\", \"Unacceptable medications are used\" or \"Side effects are present\".\nCACI worksheet: office blood pressure \"Less than or equal to 155 systolic and 95 diastolic\".\nThe AME reviews a Clinical Progress Note from a visit \"no more than 90 days prior to the AME exam\", unless the AME can confirm \"stable clinical blood pressure control on the current antihypertensive medication for at least 7 days\".\nHow often: annually for first or second class, and with each required exam for third class.\n\nSource: FAA Antihypertensive, updated September 30, 2026; Item 36 Hypertension table, updated March 23, 2023; CACI Hypertension Worksheet, updated April 13, 2022.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-hydrochlorothiazide",
@@ -8878,11 +8878,11 @@
     "envelope": {
       "code": "med-linagliptin",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-10-06T16:59:40Z",
+      "lastVerified": "2026-12-24T13:07:56Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners: Acceptable Combinations of Diabetes Medications (updated 09/30/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/diabetesmeds_acceptablecomb.pdf"
     },
-    "treatedConditionNote": "The FAA's concern is the diabetes itself, not the drug. Non-insulin medication-controlled Type 2 diabetes is addressed under the FAA's Diabetes Mellitus II, Medication Controlled (non-insulin) protocol; insulin-treated diabetes follows a separate protocol."
+    "treatedConditionNote": "Non-insulin medication-controlled Type 2 diabetes is addressed under the FAA's Protocol for Diabetes Mellitus Treated with Any Medication Other Than Insulin; insulin-treated diabetes follows a separate protocol."
   },
   {
     "genericName": "liothyronine",
@@ -9101,7 +9101,7 @@
     "category": "ARB (hypertension)",
     "faaStatus": "conditional",
     "isCACI": true,
-    "treatedConditionNote": "Concern is the hypertension, not the drug; hypertension is CACI-eligible.",
+    "treatedConditionNote": "Hypertension is CACI-eligible.",
     "faaStatusDescription": "Blood pressure: 7-day ground trial when starting; CACI on 3 or fewer drugs.\n\nFAA antihypertensive page: \"Angiotensin II receptor antagonists (ARBs)\" are listed under \"ACCEPTABLE HTN Medications\", \"(when certification criteria are met)\".\n\"Seven-day (7) no fly/ground trial is required when starting a new hypertension (HTN) medication to verify no side effects.\"\n\"AME should issue (if otherwise qualified) if the airman is on 3 or fewer medications\"\nItem 36 table: CACI when \"Treated with 3 or fewer* acceptable medications\", counting each component (\"lisinopril/HCTZ is 2 medications\").\nDEFER, \"Submit the information to the FAA for a possible Special Issuance\", when \"Treated with 4 or more* acceptable medications\", or if \"HTN is clinically uncontrolled\", \"Unacceptable medications are used\" or \"Side effects are present\".\nCACI worksheet: office blood pressure \"Less than or equal to 155 systolic and 95 diastolic\".\nThe AME reviews a Clinical Progress Note from a visit \"no more than 90 days prior to the AME exam\", unless the AME can confirm \"stable clinical blood pressure control on the current antihypertensive medication for at least 7 days\".\nHow often: annually for first or second class, and with each required exam for third class.\n\nSource: FAA Antihypertensive, updated September 30, 2026; Item 36 Hypertension table, updated March 23, 2023; CACI Hypertension Worksheet, updated April 13, 2022.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-losartan",
@@ -9363,7 +9363,7 @@
     "category": "Beta blocker (hypertension)",
     "faaStatus": "conditional",
     "isCACI": true,
-    "treatedConditionNote": "Concern is the underlying condition (hypertension or cardiac), not the drug.",
+    "treatedConditionNote": "The underlying condition may be hypertension or cardiac.",
     "faaStatusDescription": "Blood pressure: 7-day ground trial when starting; CACI on 3 or fewer drugs.\n\nFAA antihypertensive page: \"Beta-adrenergic blockers\" are listed under \"ACCEPTABLE HTN Medications\", \"(when certification criteria are met)\".\n\"Seven-day (7) no fly/ground trial is required when starting a new hypertension (HTN) medication to verify no side effects.\"\n\"AME should issue (if otherwise qualified) if the airman is on 3 or fewer medications\"\nIt adds: \"Use of beta-adrenergic blockers ARE allowed with insulin, meglitinides, or sulfonylureas.\"\nItem 36 table: CACI when \"Treated with 3 or fewer* acceptable medications\", counting each component (\"lisinopril/HCTZ is 2 medications\").\nDEFER, \"Submit the information to the FAA for a possible Special Issuance\", when \"Treated with 4 or more* acceptable medications\", or if \"HTN is clinically uncontrolled\", \"Unacceptable medications are used\" or \"Side effects are present\".\nCACI worksheet: office blood pressure \"Less than or equal to 155 systolic and 95 diastolic\".\nThe AME reviews a Clinical Progress Note from a visit \"no more than 90 days prior to the AME exam\", unless the AME can confirm \"stable clinical blood pressure control on the current antihypertensive medication for at least 7 days\".\nHow often: annually for first or second class, and with each required exam for third class.\nThe Migraine Medication page also lists \"metoprolol succinate (Toprol XL)\" for migraine prevention: CACI ACCEPTABLE, 7-day ground trial, no no-fly time.\n\nSource: FAA Antihypertensive, updated September 30, 2026; Item 36 Hypertension table, updated March 23, 2023; CACI Hypertension Worksheet, updated April 13, 2022; FAA Migraine Medication, updated August 26, 2026.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-metoprolol",
@@ -9474,7 +9474,7 @@
     "category": "Leukotriene modifier (asthma / allergy)",
     "faaStatus": "conditional",
     "isCACI": true,
-    "treatedConditionNote": "Concern is the asthma/allergy and its control, not the drug.",
+    "treatedConditionNote": "For asthma or allergy; both FAA pages ask for controlled symptoms.",
     "faaStatusDescription": "FAA Asthma CACI and ACCEPTABLE allergy lists. New medicines need a 48-hour ground trial.\n\nFor asthma, the FAA's CACI - Asthma Worksheet lists \"leukotriene receptor antagonist, (e.g. montelukast [Singulair])\" among its acceptable medications. Its first criterion: \"Treating physician finds the condition stable on current regimen and no changes recommended.\" For symptoms to count as \"Stable and well-controlled\", its criteria include \"Frequency of symptoms - no more than 2 days per week\", rescue inhaler use \"no more than 2 times per week\", \"Use of oral corticosteroids for exacerbations - no more than 2 times per year\", and in the last year \"No in-patient hospitalizations\" and no more than 2 outpatient clinic or urgent care visits for exacerbations, with symptoms fully resolved. Spirometry must be \"Current within last 90 days\", with FEV1 and FVC both at least 80% of predicted before bronchodilators. The worksheet lists monoclonal antibodies as not acceptable for CACI.\n\n\"If the applicant meets ALL the acceptable certification criteria listed below, the AME can issue.\" The AME reviews a Clinical Progress Note from a clinic visit \"no more than 90 days prior to the AME exam\", and \"Applicants for first- or second- class must provide this information annually; applicants for third-class must provide the information with each required exam.\" A short course of oral or injected steroids during a flare is acceptable, and \"The AME must caution airman not to fly until course of oral steroids is completed and airman is symptom free.\"\n\nFor allergy, its Allergy - Antihistamine & Immunotherapy Medication page lists \"Oral: montelukast (Singulair)\" under \"ACCEPTABLE* (Non-Sedating) Antihistamine and Allergy Medications\", and says \"Airmen who are exhibiting symptoms, regardless of the treatment used, must not fly.\" A new medication carries a \"Mandatory 48-hour ground trial required after initial use.\"\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-montelukast",
@@ -10350,12 +10350,12 @@
     "category": "DPP-4 inhibitor (Type 2 diabetes)",
     "faaStatus": "conditional",
     "isCACI": false,
-    "treatedConditionNote": "The FAA's concern is the diabetes itself, not the drug. Non-insulin medication-controlled Type 2 diabetes is addressed under the FAA's Diabetes Mellitus II, Medication Controlled (non-insulin) protocol; insulin-treated diabetes follows a separate protocol.",
+    "treatedConditionNote": "Non-insulin medication-controlled Type 2 diabetes is addressed under the FAA's Protocol for Diabetes Mellitus Treated with Any Medication Other Than Insulin; insulin-treated diabetes follows a separate protocol.",
     "faaStatusDescription": "Diabetes Group D: 30-day observation to start; FAA makes initial decision.\n\nFAA chart: \"sitagliptin (Januvia)\" under \"DPP4\", Group D.\n\"Initial Certification/Clearance decision is made by the FAA. The AME must defer.\"\nStarting new diabetes therapy with it: 30-day observation.\nAdding it to an established Group A-G regimen: 14-day observation.\nChanging its dose or formulation, or switching within Group D: 48-hour observation.\n\"Only ONE Medication allowed from each group (A-G).\"\n\"Combinations of up to 3 non-insulin medications are considered acceptable for routine treatment\"\nThe chart says follow-up and recertification may be under the AASI program.\nThe chart says Group D is not allowed with meglitinides.\n\nSource: FAA Acceptable Combinations of Diabetes Medications, updated September 30, 2026.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-sitagliptin",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-10-06T16:59:40Z",
+      "lastVerified": "2026-12-24T13:07:56Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners: Acceptable Combinations of Diabetes Medications (updated 09/30/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/diabetesmeds_acceptablecomb.pdf"
     }
@@ -10643,7 +10643,7 @@
       "sourceCitation": "FAA Guide for Aviation Medical Examiners: CACI - Asthma Worksheet (updated 09/24/2025); FAA Guide for Aviation Medical Examiners: Item 35. Lungs and Chest - Asthma (last updated 09/08/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/app_process/exam_tech/item35/amd/asthma"
     },
-    "treatedConditionNote": "Concern is the underlying condition (COPD or asthma), not the drug.",
+    "treatedConditionNote": "The underlying condition may be COPD or asthma.",
     "links": [
       {
         "title": "FAA Guide for Aviation Medical Examiners: CACI - Asthma Worksheet (updated 09/24/2025)",
@@ -11108,7 +11108,7 @@
     "category": "ARB (hypertension)",
     "faaStatus": "conditional",
     "isCACI": true,
-    "treatedConditionNote": "Concern is the hypertension, not the drug; hypertension is CACI-eligible.",
+    "treatedConditionNote": "Hypertension is CACI-eligible.",
     "faaStatusDescription": "Blood pressure: 7-day ground trial when starting; CACI on 3 or fewer drugs.\n\nFAA antihypertensive page: \"Angiotensin II receptor antagonists (ARBs)\" are listed under \"ACCEPTABLE HTN Medications\", \"(when certification criteria are met)\".\n\"Seven-day (7) no fly/ground trial is required when starting a new hypertension (HTN) medication to verify no side effects.\"\n\"AME should issue (if otherwise qualified) if the airman is on 3 or fewer medications\"\nItem 36 table: CACI when \"Treated with 3 or fewer* acceptable medications\", counting each component (\"lisinopril/HCTZ is 2 medications\").\nDEFER, \"Submit the information to the FAA for a possible Special Issuance\", when \"Treated with 4 or more* acceptable medications\", or if \"HTN is clinically uncontrolled\", \"Unacceptable medications are used\" or \"Side effects are present\".\nCACI worksheet: office blood pressure \"Less than or equal to 155 systolic and 95 diastolic\".\nThe AME reviews a Clinical Progress Note from a visit \"no more than 90 days prior to the AME exam\", unless the AME can confirm \"stable clinical blood pressure control on the current antihypertensive medication for at least 7 days\".\nHow often: annually for first or second class, and with each required exam for third class.\n\nSource: FAA Antihypertensive, updated September 30, 2026; Item 36 Hypertension table, updated March 23, 2023; CACI Hypertension Worksheet, updated April 13, 2022.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-valsartan",
@@ -11346,12 +11346,12 @@
       "Jantoven"
     ],
     "category": "Anticoagulant",
-    "treatedConditionNote": "The FAA's concern is the condition requiring anticoagulation (e.g., clot, arrhythmia), not the drug alone.",
+    "treatedConditionNote": "On the condition requiring anticoagulation (e.g., clot, arrhythmia), the FAA's Anticoagulants page says \"Must also meet any required observation time for the underlying condition\".",
     "faaStatusDescription": "FAA: 6 weeks' observation and 6 INRs after starting; monthly INRs after that.\n\nThe FAA's Anticoagulants page names warfarin (Jantoven). \"For applicants who are just beginning warfarin (Jantoven) treatment the following is required: Minimum observation time of 6 weeks after initiation of warfarin therapy; Must also meet any required observation time for the underlying condition; AND 6 INRs, no more frequently than 1 per week\". For established use, the \"status report from the treating physician should address and include: Drug dose history and schedule; Comment regarding side effects; AND A minimum of monthly International Normalized Ratio (INRs) results for the immediate prior 6 months.\"\n\nFor carotid or vertebral artery stenosis, its CACI worksheet notes \"DOAC/NOAC/coumadin do not qualify for CACI\". Its AASI for venous thromboembolism tells the examiner to defer if more than 20% of INR values on warfarin are below 2.0 or above 3.0, if the applicant \"experienced any side effects or bleeding episodes requiring medical attention\", or if the applicant \"develops emboli, thrombosis, bleeding, or any other cardiac or neurologic condition previously not diagnosed or reported.\"\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-warfarin",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-12-16T12:03:16Z",
+      "lastVerified": "2026-12-24T13:07:56Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners: Pharmaceuticals, Anticoagulants; CACI - Carotid / Vertebral Artery Stenosis Worksheet (updated 01/28/2026); AASI for Venous Thromboembolism (VTE) - Deep Venous Thrombosis (DVT), Pulmonary Embolism (PE), and/or Hypercoagulopathies",
       "sourceURL": "https://www.faa.gov/ame_guide/pharm/anticoag"
     },
