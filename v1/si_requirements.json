@@ -18,7 +18,6 @@
     ]
   },
   {
-    "cadenceRaw": "annual",
     "documentTypeNeededRaw": "testResult",
     "envelope": {
       "code": "si-htn-bp-log",
@@ -30,7 +29,7 @@
     "requirementText": "A blood pressure log is not listed among the FAA's own reissue items for this condition. The FAA asks for the Authorization plus a current status report from your treating physician detailing whether the condition is stable and for how long, any secondary cause of the hypertension, any co-morbid condition such as diabetes or obstructive sleep apnea, any history of end organ damage, and the name and dosage of your medications with any side effects. Keep your readings in case your physician or AME wants them when writing that report."
   },
   {
-    "cadenceRaw": "annual",
+    "cadenceRaw": "everyExam",
     "documentTypeNeededRaw": "physicianLetter",
     "envelope": {
       "code": "si-htn-med-list",
