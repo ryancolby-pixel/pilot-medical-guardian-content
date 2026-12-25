@@ -1537,9 +1537,15 @@ def mg_entry_block(x):
             vals.append(l[2:].strip() if l.startswith("- ") else l)   # a continuation line (mg_cells) is kept whole
     return out + [MG_ENTRY_WAIT[lab] + " ".join(vals)]
 
+def mg_entry_lines(m):
+    """The entry's lines, without a leading "\u2022 ". A bulleted table is the same table: the app's search row leads with
+    the first wait line of a plain one, so an entry whose longer wait sits on another form or FAA page bullets it and
+    leads with its own first sentence instead (nicotine, Kutrase, 12/23)."""
+    return [l[2:] if l.startswith("\u2022 ") else l for l in (m.get("faaStatusDescription") or "").split("\n")]
+
 def mg_block_at(m, block):
     """Line index where the entry shows this block as a whole block, or None."""
-    T, n = (m.get("faaStatusDescription") or "").split("\n"), len(block)
+    T, n = mg_entry_lines(m), len(block)
     for i in range(len(T) - n + 1):
         if T[i:i + n] == block and not (i and T[i - 1].startswith(("Brands: ", "Underlying condition: ", "Frequency limit: "))):
             return i
@@ -1580,7 +1586,7 @@ def mg_link_ok(x, m):
     if at is None:
         return False, "the entry does not show this row's MedGuide values"
     names, brands = mg_names(x)
-    lines = (m.get("faaStatusDescription") or "").split("\n")
+    lines = mg_entry_lines(m)
     named = (("MedGuide lists it as: " + x["g"]) in lines
              or bool({_mg_norm(m["genericName"]), _mg_norm(_MG_ROUTE_RE.sub("", m["genericName"]))} & names)
              or bool({_mg_norm(s) for s in (m.get("brandNames") or [])} & brands))

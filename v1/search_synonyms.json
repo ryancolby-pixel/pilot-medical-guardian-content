@@ -616,11 +616,13 @@
         "owi",
         "drunk driving",
         "driving under the influence",
-        "motor vehicle action"
+        "motor vehicle action",
+        "breathalyzer"
       ],
       "expandsTo": [
         "motor vehicle action",
-        "arrest"
+        "arrest",
+        "dui"
       ],
       "why": "routes to BOTH item18v AND the new 61.15 record - the whole point of adding 61.15",
       "confidence": "high",
@@ -1668,7 +1670,8 @@
         "hiv prep"
       ],
       "expandsTo": [
-        "hiv"
+        "hiv",
+        "systemic human immunodeficiency virus"
       ],
       "why": "Plain words for an FAA disposition row added in the 2026-10-17 AME Guide sweep; the row's title carries only the FAA's clinical term. Single-word expandsTo (a multi-word expansion must appear contiguously in the record).",
       "confidence": "high",
@@ -1711,6 +1714,175 @@
         "hypothyroidism"
       ],
       "why": "12/23: 'thyroid' left the hypothyroidism worksheet's match words because it also matched hyperthyroidism and thyroid cancer in a pilot's own Item 18 note; this keeps the plain word finding the FAA documents in search",
+      "confidence": "high",
+      "weight": 1.0
+    },
+    {
+      "aliases": [
+        "svt",
+        "psvt"
+      ],
+      "expandsTo": [
+        "supraventricular"
+      ],
+      "why": "Plain words for an FAA table row added 12/23/2026; the row title carries only the FAA term.",
+      "confidence": "high",
+      "weight": 1.0
+    },
+    {
+      "aliases": [
+        "bbb",
+        "rbbb",
+        "lbbb"
+      ],
+      "expandsTo": [
+        "bundle branch block left"
+      ],
+      "why": "Plain words for an FAA table row added 12/23/2026; the row title carries only the FAA term.",
+      "confidence": "high",
+      "weight": 1.0
+    },
+    {
+      "aliases": [
+        "heart block"
+      ],
+      "expandsTo": [
+        "av"
+      ],
+      "why": "Plain words for an FAA table row added 12/23/2026; the row title carries only the FAA term.",
+      "confidence": "high",
+      "weight": 0.02
+    },
+    {
+      "aliases": [
+        "first degree av block",
+        "first degree heart block"
+      ],
+      "expandsTo": [
+        "1st degree av block"
+      ],
+      "why": "Plain words for an FAA table row added 12/23/2026; the row title carries only the FAA term.",
+      "confidence": "high",
+      "weight": 1.0
+    },
+    {
+      "aliases": [
+        "second degree av block",
+        "second degree heart block"
+      ],
+      "expandsTo": [
+        "2nd degree av block"
+      ],
+      "why": "Plain words for an FAA table row added 12/23/2026; the row title carries only the FAA term.",
+      "confidence": "high",
+      "weight": 1.0
+    },
+    {
+      "aliases": [
+        "third degree av block",
+        "third degree heart block",
+        "complete heart block"
+      ],
+      "expandsTo": [
+        "3rd degree av block"
+      ],
+      "why": "Plain words for an FAA table row added 12/23/2026; the row title carries only the FAA term.",
+      "confidence": "high",
+      "weight": 1.0
+    },
+    {
+      "aliases": [
+        "slow heart rate",
+        "low heart rate",
+        "slow heartbeat",
+        "slow pulse"
+      ],
+      "expandsTo": [
+        "bradycardia"
+      ],
+      "why": "Plain words for an FAA table row added 12/23/2026; the row title carries only the FAA term.",
+      "confidence": "high",
+      "weight": 1.0
+    },
+    {
+      "aliases": [
+        "racing heart",
+        "fast heart rate"
+      ],
+      "expandsTo": [
+        "tachycardia"
+      ],
+      "why": "Plain words for an FAA table row added 12/23/2026; the row title carries only the FAA term.",
+      "confidence": "high",
+      "weight": 1.0
+    },
+    {
+      "aliases": [
+        "tachycardia"
+      ],
+      "expandsTo": [
+        "tachycardia"
+      ],
+      "why": "Keeps the resting heart rate record in the results now that two table titles carry this word.",
+      "confidence": "high",
+      "weight": 0.6
+    },
+    {
+      "aliases": [
+        "wpw",
+        "pre-excitation",
+        "preexcitation"
+      ],
+      "expandsTo": [
+        "wolff"
+      ],
+      "why": "The FAA's Wolff Parkinson White table (updated 06/24/2026) covers other pre-excitation conditions too; the row title carries only the full name.",
+      "confidence": "high",
+      "weight": 1.0
+    },
+    {
+      "aliases": [
+        "amputee"
+      ],
+      "expandsTo": [
+        "amputations"
+      ],
+      "why": "Plain words for an FAA table row added 12/23/2026; the row title carries only the FAA term.",
+      "confidence": "high",
+      "weight": 1.0
+    },
+    {
+      "aliases": [
+        "prolactin"
+      ],
+      "expandsTo": [
+        "hyperprolactinemia"
+      ],
+      "why": "Plain words for an FAA table row added 12/23/2026; the row title carries only the FAA term.",
+      "confidence": "high",
+      "weight": 1.0
+    },
+    {
+      "aliases": [
+        "prolactinoma"
+      ],
+      "expandsTo": [
+        "pituitary adenoma",
+        "hyperprolactinemia"
+      ],
+      "why": "Plain words for an FAA table row added 12/23/2026; the row title carries only the FAA term.",
+      "confidence": "high",
+      "weight": 1.0
+    },
+    {
+      "aliases": [
+        "marijuana",
+        "cannabis"
+      ],
+      "expandsTo": [
+        "drug use"
+      ],
+      "why": "The FAA's Drug Use table names marijuana; its title does not. Two words, contiguous in the title.",
       "confidence": "high",
       "weight": 1.0
     }
