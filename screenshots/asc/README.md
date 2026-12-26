@@ -155,7 +155,7 @@ notifications allowed so "Turn on reminders" is not in frame). Every iPad raw wa
 - **Unchanged, kept:** iPad 1, 3, 5, 6, 8 (identical, or only the demo dates moved); 2 and 7 (no visible change in the code for this pilot);
   iPhone 6.9 and Duo inner (same screens; slot 4 there does not show the label, the slot 8 FAA text is word for word the live one).
   `build-mobile-v2.py` rebuilt every other file byte for byte.
-- **Mac slot 4 is still owed:** it shows "Annual" twice. It needs a run of the Mac app, with Ryan's OK.
+- **Mac slot 4 not re-taken (Ryan 12/26: "Skip it"):** it still shows "Annual" twice. Re-take it the next time the Mac set is shot.
 
 ### 2026-12-04 — iOS 2.5.3 (83) / Mac 1.4.3 (48): slot 8 on iPhone only (FAA summary paragraphs)
 From main `1eac8441` (Debug, fresh iPhone 17 sim on 27.2, `--time 9:41`, seeded once). FAA summaries now break into one
