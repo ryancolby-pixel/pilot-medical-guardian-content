@@ -93,6 +93,15 @@ jobs:
             echo "::warning::PMG_DASHBOARD_DISPATCH not set - dashboard not notified."
             exit 0
           fi
+          # 2026-12-26: GitHub emailed "90% of the Actions minutes used". This relay had started 324 rebuilds of the
+          # PRIVATE dashboard in December (about 460 of the 2,000 free minutes), often several within minutes of each
+          # other. So a check that did not fail waits 15 minutes here, where minutes are free (public repo), and the
+          # concurrency group above cancels it if another check finishes meanwhile: one rebuild per burst. A failed
+          # check is relayed at once. Worst case the page waits for its own 6-hourly rebuild.
+          if [ "$RESULT" != "failure" ]; then
+            echo "$SOURCE -> $RESULT: waiting 15 minutes in case another check finishes."
+            sleep "${PMG_NOTIFY_WAIT:-900}"
+          fi
           # Up to three tries, 20 s apart (Ryan 2026-10-14: "just go ahead and do that"). One GitHub API 502
           # on 10/14 turned a successful Pages deploy's relay red and sent an email; the next relays went
           # through. Three straight failures is a broken relay and stays red.
