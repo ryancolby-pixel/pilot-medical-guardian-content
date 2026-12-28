@@ -215,20 +215,29 @@
   /* ---------- examiner table ---------- */
   function Table(t) {
     var q = document.getElementById('aq'), boxes = [].slice.call(document.querySelectorAll('.ame-tools input[type=checkbox]'));
-    var rows = [].slice.call(t.tBodies[0].rows), cnt = document.getElementById('acount'), none = document.getElementById('anone'), total = rows.length;
+    var rows = [].slice.call(t.tBodies[0].rows), cnt = document.getElementById('acount'), none = document.getElementById('anone');
+    /* examiners, not listings: one examiner with two offices is two rows with one data-p */
+    function people(list) { var s = {}; list.forEach(function (r) { s[r.getAttribute('data-p') || r.getAttribute('data-n')] = 1; }); return Object.keys(s).length; }
+    var total = people(rows);
     rows.forEach(function (r) { r._k = norm(r.getAttribute('data-k')); });
     function run() {
-      var v = norm(q.value), parts = v ? v.split(' ') : [], need = boxes.filter(function (b) { return b.checked; }).map(function (b) { return b.value; }), n = 0;
+      var v = norm(q.value), parts = v ? v.split(' ') : [], need = boxes.filter(function (b) { return b.checked; }).map(function (b) { return b.value; }), shown = [], n;
       rows.forEach(function (r) {
         var ok = parts.every(function (p) { return r._k.indexOf(p) > -1; }) && need.every(function (f) { return r.hasAttribute('data-' + f); });
-        r.hidden = !ok; if (ok) n++;
+        r.hidden = !ok; if (ok) shown.push(r);
       });
+      n = people(shown);
       cnt.textContent = (n === total ? '' : n + ' of ') + total + (total === 1 ? ' examiner' : ' examiners');
       none.hidden = n > 0; t.hidden = n === 0;
     }
     q.addEventListener('input', run);
     q.addEventListener('keydown', function (e) { if (e.key === 'Escape') { q.value = ''; run(); } });
     boxes.forEach(function (b) { b.addEventListener('change', run); });
+    /* a town link under the H1 points at a row, which a filter may be hiding: show every row first */
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest || !e.target.closest('a[href^="#town-"]')) return;
+      q.value = ''; boxes.forEach(function (b) { b.checked = false; }); run();
+    });
     var ths = [].slice.call(t.tHead.rows[0].cells);
     ths.forEach(function (th) {
       var b = th.querySelector('button'); if (!b) return;

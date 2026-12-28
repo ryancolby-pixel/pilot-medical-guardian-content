@@ -761,6 +761,31 @@ def cites_mg(m):
     Medical Examiners ...). Its page links the MedGuide table (approvals wave 2)."""
     return any(t.startswith("FAA MedGuide") for t, _ in citation_parts(m["envelope"]["sourceCitation"]))
 
+# One more FAA sentence on one page (Ryan 12/28: "add the FAA's own sentence about DM / dextromethorphan products, quoted
+# exactly, with a link to the FAA source page"). Website only: the app's entry is v1/ content and is not touched here. The
+# words are the FAA OTC guide's Cough row, read from the FAA's PDF on DM_CHECKED. The dextromethorphan entry quotes the same
+# sentence and check-content-fidelity.py re-reads that one against the FAA, so when the entry no longer carries it the box
+# comes off the page (with a build warning) instead of showing old FAA words.
+DM_PAGE = "guaifenesin"
+DM_FAA = ("If the label states PM (for nighttime use) or DM (containing dextromethorphan), you should not fly while using these "
+          "medications and for at least 5 dosage intervals after the last dose (see Dosage Interval Timetable).")
+DM_URL = "https://www.faa.gov/pilots/medical_certification/media/OTCMedicationsforPilots.pdf"
+DM_CHECKED = "2026-12-28"
+DM_CHANGED = "2026-12-28"   # set it to the day the box goes live
+def dm_box(slug):
+    if slug != DM_PAGE:
+        return ""
+    entry = next((x for x in MEDS if x["genericName"] == "dextromethorphan"), None)
+    if not entry or DM_FAA.split(" (see Dosage")[0] not in entry["faaStatusDescription"] or entry["envelope"]["sourceURL"] != DM_URL:
+        print("::warning title=DM sentence::the dextromethorphan entry no longer quotes DM_FAA from DM_URL; the box is off the Mucinex page until it is re-read")
+        return ""
+    return (f'\n        <section class="also-faa" aria-labelledby="dm-h" style="margin:var(--v-3) 0 0;padding:16px 24px 4px;background:var(--v-surface);'
+            f'border:1px solid var(--v-line);border-left:4px solid var(--v-accent);border-radius:var(--v-r-l)">'
+            f'<h2 class="h-s" id="dm-h" style="margin:0 0 6px">If the label says DM (dextromethorphan)</h2>'
+            f'<p style="margin:0 0 10px;font-size:1.125rem;line-height:1.6">&quot;{e(DM_FAA)}&quot;</p>'
+            f'<p style="margin:0 0 12px;font-size:.9375rem;line-height:1.6;color:var(--v-ink-2)">Source: <a href="{e(DM_URL)}" rel="noopener">FAA Over-the-Counter (OTC) Medications Reference Guide{I_EXT}</a> '
+            f'(updated 08-28-2024), checked {iso_nice(DM_CHECKED)}. See also <a href="/faa-medications/dextromethorphan.html">Dextromethorphan (Delsym)</a>.</p></section>')
+
 def med_page(m):
     g, slug, env = m["genericName"], slugs[m["genericName"]], m["envelope"]
     G = cap1(g)
@@ -777,6 +802,9 @@ def med_page(m):
     # The FAA box, then the Add card (12/22), then its Source panel; "My note" goes below the source. With no FAA
     # text, the note takes the box's place, above the card and the source it points to ("cited below").
     top, below = (box, f"\n        {note}" if note else "") if faa else (f"        {note}", "")
+    dm = dm_box(slug)
+    if dm:   # between the FAA box and the card, so the FAA box closes on its own
+        top = top.replace('<section class="faa-text"', '<section class="faa-text" style="border-bottom:1px solid var(--v-line);border-radius:var(--v-r-l)"', 1) + dm
     # With no FAA text on the page, "This is what the FAA publishes" would not be true: the short line only.
     neutral = "Your AME decides." if not faa or "not a determination about you" in (faa + note_part(m)) else NEUTRAL
     parts = citation_parts(env["sourceCitation"])
@@ -857,6 +885,8 @@ def med_page(m):
     lastmod = max(env["lastVerified"][:10], NOTE_CHANGED) if ours_only(m) else env["lastVerified"][:10]
     if cites_mg(m):   # the MedGuide table link line (MG_LINKS_CHANGED) is a visible change on these pages only
         lastmod = max(lastmod, MG_LINKS_CHANGED)
+    if dm:
+        lastmod = max(lastmod, DM_CHANGED)
     return page(f"/faa-medications/{slug}.html", *med_meta(m), body, ld, "seo-med", "med", lastmod)
 
 # Internal links so Google finds every medication page (Hub 11/29, Ryan: "Get the SEO numbers up ASAP").
@@ -2202,7 +2232,7 @@ def ame_flags(a):
     tags = [t for t in (a.get("examStyleIndicators") or []) if t != "HIMS-trained"]
     return tags, any(t.startswith("Class I,") for t in tags), "Senior AME" in tags, bool(a.get("isHIMSTrained"))
 
-def ame_row(city, a):
+def ame_row(city, a, town, who, anchor=""):
     tags, c1, sr, hims = ame_flags(a)
     cls = " · ".join(tags)
     flags = ""
@@ -2212,7 +2242,8 @@ def ame_row(city, a):
     k = f'{a["name"]} {a.get("clinicName") or ""} {city}' + (" hims" if hims else "")
     clinic = f'<span class="a-c">{e(a["clinicName"])}</span>' if a.get("clinicName") else ""
     ph = f'<a href="tel:{tel(a["phone"])}">{e(a["phone"])}</a>' if a.get("phone") else ""
-    return (f'<tr data-k="{e(k)}" data-n="{e(sort_key(a["name"]))}" data-t="{e(sort_key(city))}"{flags}>'
+    at = f' id="{anchor}" style="scroll-margin-top:calc(var(--nav-h) + 16px)"' if anchor else ""   # clears the sticky header
+    return (f'<tr{at} data-k="{e(k)}" data-n="{e(sort_key(a["name"]))}" data-t="{e(sort_key(town))}" data-p="{who}"{flags}>'
             f'<th scope="row" class="a-n"><span class="a-nm">{e(a["name"])}</span>{clinic}</th>'
             f'<td class="a-t">{e(city)}</td><td class="a-p num">{ph}</td><td class="a-k">{e(cls)}</td>'
             f'<td class="a-h">{"HIMS" if hims else ""}</td></tr>')
@@ -2253,6 +2284,37 @@ def ame_meta(st, n, towns, top, hims):
     descs.append(f"{lead}. See phone numbers and exam classes.")
     return title, next((d for d in descs if len(d) <= 155), descs[-1])
 
+# "Nearby states" on every state page (Ryan's SEO brief 12/28): 3 to 5 neighbors each, picked so that every page also gets
+# at least one link back. Bordering states first; where fewer than 3 border, the closest others.
+NEARBY = {
+    "AL": "FL GA MS TN", "AZ": "CA NV NM UT", "AR": "LA MS MO OK TN", "CA": "AZ NV OR", "CO": "KS NE NM UT WY",
+    "CT": "MA NY RI", "DE": "MD NJ PA", "DC": "MD VA WV", "FL": "AL GA SC", "GA": "AL FL NC SC TN", "ID": "MT OR UT WA WY",
+    "IL": "IN IA KY MO WI", "IN": "IL KY MI OH", "IA": "IL MN MO NE WI", "KS": "CO MO NE OK", "KY": "IL IN OH TN WV",
+    "LA": "AR MS TX", "ME": "MA NH VT", "MD": "DE DC PA VA WV", "MA": "CT NH NY RI VT", "MI": "IN OH WI",
+    "MN": "IA ND SD WI", "MS": "AL AR LA TN", "MO": "AR IL IA KS OK", "MT": "ID ND SD WY", "NE": "CO IA KS SD WY",
+    "NV": "AZ CA ID OR UT", "NH": "ME MA VT", "NJ": "DE NY PA", "NM": "AZ CO OK TX UT", "NY": "CT MA NJ PA VT",
+    "NC": "GA SC TN VA", "ND": "MN MT SD", "OH": "IN KY MI PA WV", "OK": "AR KS MO NM TX", "OR": "CA ID NV WA",
+    "PA": "MD NJ NY OH WV", "RI": "CT MA NY", "SC": "GA NC TN", "SD": "IA MN NE ND WY", "TN": "AL GA KY MS NC",
+    "TX": "AR LA NM OK", "UT": "AZ CO ID NV WY", "VT": "MA NH NY", "VA": "DC MD NC TN WV", "WA": "ID MT OR",
+    "WV": "KY MD OH PA VA", "WI": "IL IA MI MN", "WY": "CO ID MT SD UT",
+}
+# No land neighbor in the directory: three other pages a pilot there would use next, under a heading that does not say "nearby".
+FARTHER = {"AK": "HI OR WA", "HI": "AK CA GU", "GU": "HI MH MP", "MP": "GU HI MH", "MH": "GU HI MP", "PR": "FL GA VI", "VI": "FL GA PR"}
+def state_link(st): return f'<a href="/aviation-medical-examiners/{state_slug(st)}.html">{e(STATES[st])} aviation medical examiners</a>'
+def nearby_block(st):
+    # A state with no examiner left has no page, and a new code may have no line above: never link a missing page and never
+    # stop the build (it also publishes the app's content). Say so in the build log and fill up to 3 from what is listed.
+    codes = [c for c in (NEARBY.get(st) or FARTHER.get(st, "")).split() if c in ame_by_state and c != st]
+    if len(codes) < 3:
+        print(f"::warning::{STATES[st]}: only {len(codes)} of its nearby examiner pages exist, filled up to 3; check NEARBY / FARTHER")
+        near = [d for c in codes for d in NEARBY.get(c, "").split()] + sorted(ame_by_state, key=lambda c: STATES[c])
+        for c in near:
+            if len(codes) < 3 and c in ame_by_state and c != st and c not in codes:
+                codes.append(c)
+    return (f'<section aria-labelledby="nearby-h" style="margin-top:var(--v-4)"><h2 class="dg-h-l" id="nearby-h">{"Nearby states" if st in NEARBY else "More AME directories"}</h2>'
+            f'<ul class="dense dense-cols">{"".join(f"<li>{state_link(c)}</li>" for c in codes)}</ul></section>')
+
+TOWN_MUST = {"PA": "Pittsburgh"}   # always among the town links while the directory lists it
 def town_only(t):
     """The town without a state the FAA row repeats in the town field ("Salt Lake city, Ut 84102")."""
     return re.sub(r",\s*[A-Za-z]{2}(\s+\d{5})?$", "", t)
@@ -2268,22 +2330,36 @@ def town_names(rows):
     best = {k: min(v, key=lambda t: (not t[:1].isupper(), -v[t], t)) for k, v in seen.items()}
     return {k: t.title() if t.islower() else t[:1].upper() + t[1:] for k, t in best.items()}   # "kailua-kona" as Kailua-Kona
 
+def town_links(st, top):
+    """The up to 5 towns with the most examiners, as links to the first row of each, and {town: anchor id}."""
+    pick = top[:5]
+    must = TOWN_MUST.get(st)
+    if must in top and must not in pick:
+        pick = pick[:4] + [must]
+    ids = {t: "town-" + (re.sub(r"[^a-z0-9]+", "-", sort_key(t)).strip("-") or town_key(t)) for t in pick}
+    links = ", ".join(f'<a href="#{ids[t]}">{e(t)}</a>' for t in pick)
+    return f'{"Jump to a town" if len(pick) > 1 else "Town"}: {links}', ids
+
 def ame_state(st):
     rows = ame_by_state[st]; name = STATES[st]
-    rows = sorted(rows, key=lambda r: (sort_key(r[0]), sort_key(r[1]["name"])))
-    names = town_names(rows)          # one town, however the FAA list spells it: counted once
+    names = town_names(rows)          # one town, however the FAA list spells it: counted once, its rows side by side
     town = lambda c: names[town_key(c)]
+    rows = sorted(rows, key=lambda r: (sort_key(town(r[0])), sort_key(r[1]["name"])))
     n = people(rows); towns = len(names)   # examiners, not listings: the table can be longer than n
     exam = "examiner" if n == 1 else "examiners"; town_w = "town" if towns == 1 else "towns"
     crumb_html, crumb_ld = crumbs([("Home", "/"), ("Find an AME", "/aviation-medical-examiners/"), (name, None)])
     town_n = collections.Counter(t for t, _ in {(town(c), person(a)) for c, a in rows})
     top = [c for c, _ in sorted(town_n.items(), key=lambda kv: (-kv[1], sort_key(kv[0])))]
     title, desc = ame_meta(st, n, towns, top, sum(1 for _, a in rows if a.get("isHIMSTrained")))
+    jump, ids = town_links(st, top)
+    who = {p: i for i, p in enumerate(dict.fromkeys(person(a) for _, a in rows))}   # the filter line counts these, not rows
+    trs = "".join(ame_row(c, a, town(c), who[person(a)], ids.pop(town(c), "")) for c, a in rows)   # pop: the town's first row carries the anchor
     # One search box per state page: the examiner filter (#aq) below the H1. The site lookup band
     # stays in the markup (its ids are kept) but is hidden here.
     body = tool_band(lookup_bar(), hidden=True) + "\n" + head_block(
         crumb_html, f"Aviation medical examiners in {e(name)}",
-        f'{n} {exam} in {towns} {town_w}, from the <a href="{e(LOCATOR)}" rel="noopener">FAA Designee Locator</a>, retrieved {RETRIEVED}. Call the office to confirm details before you book.')
+        f'This directory lists {n} FAA aviation medical {exam} in {e(in_state(st))}. {jump}</p>'
+        f'<p class="v2-sub">{n} {exam} in {towns} {town_w}, from the <a href="{e(LOCATOR)}" rel="noopener">FAA Designee Locator</a>, retrieved {RETRIEVED}. Call the office to confirm details before you book.')
     body += f"""
   <div class="v2-main">
     <div class="wrap wide">
@@ -2301,9 +2377,10 @@ def ame_state(st):
       <table class="ame-t">
         <caption class="sr">Aviation medical examiners in {e(name)}, from the FAA Designee Locator</caption>
         <thead><tr><th scope="col" aria-sort="none"><button type="button" data-sort="n">Name</button></th><th scope="col" aria-sort="ascending"><button type="button" data-sort="t">Town</button></th><th scope="col">Phone</th><th scope="col">Classes</th><th scope="col">HIMS</th></tr></thead>
-        <tbody>{"".join(ame_row(c, a) for c, a in rows)}</tbody>
+        <tbody>{trs}</tbody>
       </table>
       <p class="fine">Names, clinics, towns, phone numbers, classes and HIMS training are as the FAA Designee Locator lists them. I leave out street and email addresses.</p>
+      {nearby_block(st)}
       {app_block('ame', 'seo-ame')}
       {related_links(("/medxpress-checklist.html", "/faa-medical-duration.html"), ("/faa-medications/",))}
       <p class="fine"><a href="/aviation-medical-examiners/">All states and territories</a></p>
@@ -2491,7 +2568,7 @@ def ame_index():
     hims = sum(1 for v in ame_by_state.values() for _, a in v if a.get("isHIMSTrained"))
     rows = "".join(
         f'<li data-k="{e(STATES[st] + " " + st)}"><a href="/aviation-medical-examiners/{state_slug(st)}.html">'
-        f'<span class="d-m">{e(STATES[st])}</span><span class="d-r num">{len(ame_by_state[st])}</span></a></li>'
+        f'<span class="d-m">{e(STATES[st])}</span><span class="d-r num">{people(ame_by_state[st])}</span></a></li>'
         for st in sorted(ame_by_state, key=lambda s: STATES[s]))
     crumb_html, crumb_ld = crumbs([("Home", "/"), ("Find an AME", None)])
     # Ryan 11/30 "Yes, drop the tag" approved the finder's H1 and privacy line; title and description: SEO brief 12/28.
@@ -2500,7 +2577,7 @@ def ame_index():
             "See phone numbers, Class I examiners and HIMS AMEs.")
     body = tool_band(lookup_bar("Town, medication, or condition")) + "\n" + head_block(
         crumb_html, "Find an aviation medical examiner near you",
-        f'{total:,} examiner listings, {hims} of them HIMS-trained, from the <a href="{e(LOCATOR)}" rel="noopener">FAA Designee Locator</a>, retrieved {RETRIEVED}. Type a town above, or pick a state.')
+        f'{total:,} examiner listings, {hims} of them HIMS-trained, from the <a href="{e(LOCATOR)}" rel="noopener">FAA Designee Locator</a>, retrieved {RETRIEVED}. Type a town above, or pick a state. The number by each state counts examiners; some have more than one office.')
     body += f"""
   <div class="v2-main">
     <div class="wrap wide">
@@ -2538,10 +2615,8 @@ def write_index():
         c.append(cond(d["title"], item_s or "FAA disposition table", d["envelope"]["sourceURL"]))
     for s in sorted(SI, key=lambda x: sort_key(x["displayName"])):
         c.append(cond(s["displayName"], "Special Issuance", s["envelope"]["sourceURL"]))
-    cnt = collections.Counter()
-    for st, v in ame_by_state.items():
-        for city, _ in v:
-            cnt[(city, st)] += 1
+    # examiners, not listings, the same count as on the state page a town result opens
+    cnt = collections.Counter(k for k, _ in {((city, st), person(a)) for st, v in ame_by_state.items() for city, a in v})
     t = [[cty, st, state_slug(st), n] for (cty, st), n in sorted(cnt.items())]
     p = os.path.join(OUT, "faa-lookup-index.json")
     with open(p, "w", encoding="utf-8") as f:
@@ -2721,16 +2796,21 @@ def home_section(ame_total):
     # 11/30: one condition page on the homepage, the ADHD page, by its own name, right after Conditions.
     CP = "".join(f'<span aria-hidden="true">|</span><a href="{cpage_url(cp)}">{e(cp["name"])}</a>'
                  for cp in CPAGES if cp["slug"] == "adhd")
+    states = "".join(f"<li>{state_link(st)}</li>" for st in sorted(ame_by_state, key=lambda c: STATES[c]))
     return f"""
   <!-- FREE FAA LOOKUPS (preview 2026-11-14): generated by sitegen/gen_faa_pages.py -->
   <section class="lookup-home" id="lookups" aria-labelledby="lookups-h">
     <div class="wrap">
       <h2 id="lookups-h">Free FAA lookups. No account.</h2>
       {lookup_bar()}
-      <p class="lk-links"><a href="/faa-medications/"><span class="num">{len(MEDS)}</span> medications</a><span aria-hidden="true">·</span><a href="/faa-conditions/#tables"><span class="num">{len(DISPO)}</span> FAA tables</a><span aria-hidden="true">·</span><a href="/faa-conditions/#si"><span class="num">{len(SI)}</span> Special Issuance conditions</a><span aria-hidden="true">·</span><a href="/aviation-medical-examiners/"><span class="num">{ame_total:,}</span> examiners</a></p>
+      <p class="lk-links"><a href="/faa-medications/"><span class="num">{len(MEDS)}</span> medications</a><span aria-hidden="true">·</span><a href="/faa-conditions/#tables"><span class="num">{len(DISPO)}</span> FAA tables</a><span aria-hidden="true">·</span><a href="/faa-conditions/#si"><span class="num">{len(SI)}</span> Special Issuance conditions</a><span aria-hidden="true">·</span><a href="/aviation-medical-examiners/"><span class="num">{ame_total:,}</span> examiner listings</a></p>
       <p class="lk-links lk-plain"><a href="/faa-medications/">Medications</a><span aria-hidden="true">|</span><a href="/faa-conditions/">Conditions</a>{CP}<span aria-hidden="true">|</span><a href="/aviation-medical-examiners/">Find an AME</a><span aria-hidden="true">|</span><a href="/lookups.html">All free lookups &rarr;</a></p>
       {SEED_OPEN}
       {SEED_CLOSE}
+      <details class="ty" style="max-width:640px;margin:var(--v-3) auto 0;border-top:1px solid var(--v-line)">
+        <summary>Aviation medical examiners by state</summary>
+        <ul class="ty-l" style="columns:2 15rem">{states}</ul>
+      </details>
     </div>
   </section>
 """
@@ -2946,7 +3026,9 @@ def patch_med_seeds():
 # older than the pages). The wave 2 bump also keeps the sitemap in step with IndexNow, which submits every page whose
 # .html changed in the deploy.
 PAGES_CHANGED = "2026-12-28"
-AME_CHANGED = "2026-11-30"   # the near-me finder on the AME index and 56 state pages (visible change)
+# The 56 state pages and the AME index: town links, "Nearby states", and counts of examiners instead of listings. Set it to
+# the day they go live.
+AME_CHANGED = "2026-12-28"
 # The 13 medication pages whose FAA box became "My note" (ours_only). Set it to the day that change goes live: a
 # PAGES_CHANGED bump would re-date all 596 medication pages.
 NOTE_CHANGED = "2026-11-30"
@@ -3021,6 +3103,11 @@ def check():
         # The Add card (12/22; the 12/13 download card's place and rules): exactly one, directly after the FAA box (or a first My note: only whitespace
         # between them) and before Source. Its two badges carry the card's own tag and nothing else on the page does;
         # everything outside the card is seo-med (header, smart banner). Review wf_0178e8c3-061.
+        # The DM box (dm_box): exactly on its one page, word for word, right after the FAA box; the card test below reads past it.
+        dm = dm_box(slugs[m["genericName"]])
+        if doc.count('class="also-faa"') != bool(dm) or (dm and f"</section>{dm}\n" not in doc):
+            why.append("the DM box is missing, changed or on the wrong page")
+        doc = doc.replace(dm, "", 1) if dm else doc
         i_card, i_src = doc.find('<section class="app-block app-card"'), doc.find('<div class="src">')
         i_top = doc.find('class="faa-text"') if faa else doc.find('class="my-note"')
         j_top = doc.find("\n        </section>", i_top) if i_top >= 0 else -1
