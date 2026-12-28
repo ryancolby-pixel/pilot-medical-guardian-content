@@ -1,0 +1,209 @@
+{
+  "changed": "2026-12-28",
+  "desc": "FAA medication and worksheet updates in Pilot Medical Guardian, with the date and app version each one shipped in. Information, not advice.",
+  "lead": "The same updates that ship in the app. The \"New FAA wording\" mark starts with FAA wording I add after you install version 2.5.4 (1.4.4 on a Mac) or later. Updates from before then are not marked. This is not a determination about you.",
+  "releases": [
+    {
+      "ios": "2.5.5",
+      "iosDate": "2026-12-27",
+      "mac": "1.4.5",
+      "macDate": null,
+      "rows": [
+        {
+          "title": "243 corrected medication entries",
+          "text": "In December I read all 605 medication entries in the app against the FAA's pages and corrected 243 of them.",
+          "links": [
+            {
+              "href": "/faa-medications/",
+              "label": "FAA medication lookup"
+            }
+          ],
+          "note": "In December we read all 605 medication entries against the FAA's pages and corrected 243 of them. New entries: guanfacine, methyldopa and Actimmune. We also corrected or added FAA wording in 42 Special Issuance checklist items, and added 19 FAA disposition tables to FAA Reference."
+        },
+        {
+          "title": "Three new medications",
+          "text": "Guanfacine, methyldopa and Actimmune (interferon gamma-1b).",
+          "links": [
+            {
+              "med": "guanfacine",
+              "label": "Guanfacine"
+            },
+            {
+              "med": "methyldopa",
+              "label": "Methyldopa"
+            },
+            {
+              "med": "interferon-gamma-1b",
+              "label": "Interferon gamma-1b (Actimmune)"
+            }
+          ],
+          "note": "In December we read all 605 medication entries against the FAA's pages and corrected 243 of them. New entries: guanfacine, methyldopa and Actimmune. We also corrected or added FAA wording in 42 Special Issuance checklist items, and added 19 FAA disposition tables to FAA Reference."
+        },
+        {
+          "title": "Eye drops",
+          "text": "Eight eye drop entries also show the FAA's line about blurry vision next to the wait.",
+          "note": "Eight eye drop entries in FAA Reference also show the FAA's \"Do not fly\" line about blurry vision next to the wait."
+        },
+        {
+          "title": "Special Issuance checklists and disposition tables",
+          "text": "I corrected or added FAA wording in 42 Special Issuance checklist items and added 19 FAA disposition tables to FAA Reference.",
+          "links": [
+            {
+              "href": "/faa-conditions/",
+              "label": "FAA conditions and disposition tables"
+            }
+          ],
+          "note": "In December we read all 605 medication entries against the FAA's pages and corrected 243 of them. New entries: guanfacine, methyldopa and Actimmune. We also corrected or added FAA wording in 42 Special Issuance checklist items, and added 19 FAA disposition tables to FAA Reference."
+        },
+        {
+          "title": "FAA Form 8700-2 (the BasicMed CMEC)",
+          "text": "Prepare my CMEC uses the FAA's current form, which expires 09/30/2029.",
+          "note": "Prepare my CMEC uses the FAA's current Form 8700-2 (expires 09/30/2029)."
+        },
+        {
+          "title": "A withdrawn Special Issuance",
+          "text": "My Medical now says there are 60 days to ask for a review. The page said 30.",
+          "note": "My Medical: a withdrawn Special Issuance has 60 days to ask for a review. The page said 30, which is the time after an AME's denial."
+        }
+      ]
+    },
+    {
+      "ios": "2.5.4",
+      "iosDate": "2026-12-16",
+      "mac": "1.4.4",
+      "macDate": "2026-12-17",
+      "rows": [
+        {
+          "title": "The \"New FAA wording\" mark",
+          "text": "When I add new FAA wording about a saved medication that is linked to an FAA entry, the app marks it \"New FAA wording\" and Home shows one row. Open the medication (on a Mac, select it) to clear the mark. Not every change gets the mark: if I can't tie a change to a new version of the FAA's page, I update the wording without it.",
+          "note": "New: when we add new FAA wording about a saved medication that is linked to an FAA entry ... It starts with FAA wording we add after you install this update, so the FAA changes below are not marked."
+        },
+        {
+          "title": "Six new medications from the FAA's MedGuide",
+          "text": "They include Plan B and Ella.",
+          "links": [
+            {
+              "med": "levonorgestrel-oral",
+              "label": "Levonorgestrel (Plan B)"
+            },
+            {
+              "med": "ulipristal",
+              "label": "Ulipristal (Ella)"
+            },
+            {
+              "href": "/faa-medications/medguide.html",
+              "label": "FAA MedGuide medication list"
+            }
+          ],
+          "note": "Includes the FAA's latest MedGuide changes: six new medications, including Plan B and Ella."
+        },
+        {
+          "title": "Sucraid (sacrosidase)",
+          "text": "The FAA's wait after the first dose is 48 hours (FAA MedGuide, version 1.0, updated October 27, 2026).",
+          "links": [
+            {
+              "med": "sacrosidase",
+              "label": "Sacrosidase (Sucraid)"
+            }
+          ],
+          "note": "Sucraid (sacrosidase): the FAA's wait after the first dose is now 48 hours."
+        },
+        {
+          "title": "Lunesta (eszopiclone)",
+          "text": "The FAA's wait after the last dose is 36 hours (FAA Sleep Aids table, last updated December 3, 2026).",
+          "links": [
+            {
+              "med": "eszopiclone",
+              "label": "Eszopiclone (Lunesta)"
+            }
+          ],
+          "note": "Lunesta (eszopiclone): the FAA's wait after the last dose is now 36 hours."
+        },
+        {
+          "title": "82 corrected FAA summaries",
+          "text": "I re-read 156 FAA summaries in the app side by side with the FAA's current pages and corrected 82 of them, mostly to add items the FAA lists that I had left out.",
+          "note": "We re-read 156 FAA summaries side by side with the FAA's current pages and corrected 82 of them, mostly to add items the FAA lists that we had left out."
+        },
+        {
+          "title": "Pre-Diabetes and Weight Loss Management worksheets",
+          "pro": true,
+          "text": "The Pre-Diabetes CACI worksheet in the app was updated to the FAA's August 26, 2026 version, and the Weight Loss Management worksheet to the FAA's September 30, 2026 version.",
+          "links": [
+            {
+              "caci": "caci-prediabetes",
+              "label": "FAA Pre-Diabetes worksheet"
+            },
+            {
+              "caci": "caci-weight-loss-management",
+              "label": "FAA Weight Loss Management worksheet"
+            }
+          ],
+          "note": "The Pre-Diabetes and Weight Loss Management worksheets are now the FAA's current versions."
+        }
+      ]
+    },
+    {
+      "ios": "2.5.3",
+      "iosDate": "2026-12-04",
+      "mac": "1.4.3",
+      "macDate": "2026-12-04",
+      "rows": [
+        {
+          "title": "Migraine and Chronic Headache worksheet",
+          "pro": true,
+          "text": "The Migraine and Chronic Headache CACI worksheet in the app was updated to the FAA's August 26, 2026 version.",
+          "links": [
+            {
+              "caci": "caci-migraine-and-chronic-headache",
+              "label": "FAA Headache or Migraine document"
+            }
+          ],
+          "note": "Includes the FAA's updated Migraine and Chronic Headache worksheet."
+        }
+      ]
+    },
+    {
+      "ios": "2.5.2",
+      "iosDate": "2026-12-01",
+      "mac": "1.4.2",
+      "macDate": "2026-12-01",
+      "rows": [
+        {
+          "title": "Colitis worksheet",
+          "pro": true,
+          "text": "The Colitis CACI worksheet in the app was updated to the FAA's November 18, 2026 version.",
+          "links": [
+            {
+              "caci": "caci-colitis",
+              "label": "FAA Colitis worksheet"
+            }
+          ],
+          "note": "Includes the FAA's updated Colitis worksheet (November 18, 2026)."
+        }
+      ]
+    },
+    {
+      "ios": "2.5.0",
+      "iosDate": "2026-11-23",
+      "mac": "1.4.0",
+      "macDate": "2026-11-23",
+      "rows": [
+        {
+          "title": "The FAA's November 18, 2026 documents",
+          "text": "The app's FAA reference was updated to them: Special Issuance wording, Zyban's status, and the Item 47 antidepressant tables. Escitalopram (Lexapro) is conditional on a Special Issuance, and only as a single agent.",
+          "links": [
+            {
+              "med": "escitalopram",
+              "label": "Escitalopram (Lexapro)"
+            },
+            {
+              "med": "bupropion-sr-for-smoking-cessation",
+              "label": "Bupropion SR for smoking cessation (Zyban)"
+            }
+          ],
+          "note": "FAA reference updated to the FAA's November 18, 2026 documents: Special Issuance wording, Zyban's status, and the Item 47 antidepressant tables."
+        }
+      ]
+    }
+  ]
+}

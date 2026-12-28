@@ -3,7 +3,8 @@
 
 Reads this repo's validated v1/ JSON and writes static pages into the repo root
 (faa-medications/, faa-conditions/, aviation-medical-examiners/, sitemap block, homepage section), plus /faa-lookup-index.json and /faa-lookup.js,
-and the medication row (scripts/data/crawl_seeds.json) into six pages' MED SEEDS blocks.
+and the medication row (scripts/data/crawl_seeds.json) into six pages' MED SEEDS blocks, plus /what-changed.html from
+faa_pages/what-changed.json.
 FAA text is rendered VERBATIM from the JSON (html-escaped only). No verdict
 chips: any status stays inside the cited prose, in body color.
 
@@ -162,7 +163,7 @@ APP_LINKS = [("/autofill.html", "MedXPress autofill steps"),
              ("/windows.html", "Autofill on a Windows PC"),
              ("/faa-medxpress-app.html", "MedXPress autofill app")]
 SITE_LINKS = [("/features.html", "Features"), ("/pricing.html", "Pricing"),
-              ("/whats-new.html", "What's New"), ("/faq.html", "FAQ"),
+              ("/whats-new.html", "What's New"), ("/what-changed.html", "What changed"), ("/faq.html", "FAQ"),
               ("/about.html", "About these pages and sources")]   # 11/30 SEO panel plan: footer link label (DRAFT)
 
 # Phone menu helper, written once into every header by nav(). Without it the checkbox still opens and
@@ -417,25 +418,95 @@ def store_badge(ct, platform):
 # a Mac), then the Windows line Ryan approved for the duration page on 11/29, word for word, shown only on a
 # Windows computer. Android hides the badges and the header Download, on these pages only (site-v2.src.css).
 # "Free to download." stays as plain text before the privacy line (the duration page's approved fineprint words).
-BADGE_KINDS = {"med"}   # the medication list page; detail pages take med_card() (12/13)
+BADGE_KINDS = {"med"}   # the medication list page; detail pages take med_card()
 WIN_LINE = ('<p class="win-only">Doing MedXPress on this PC? Keep your records in the app on your iPhone, iPad, or Mac. '
             'A Chrome or Edge extension then fills in MedXPress here for you to review and submit. '
             '<strong>Needs Guardian Pro.</strong> <a href="/windows.html">How it works on a PC</a></p>')
 
-# Medication page download card (Ryan 12/13, spec pasted in the Support chat): one card on every medication detail
-# page, right after the FAA reference box (or My note, on a page with no FAA text) and before the Source section, so
-# the buttons sit near the top on a phone. Ryan's copy, word for word: it leads with the free medication list; the
-# app and pricing pages explain autofill and Guardian Pro. Apple's badges and the Windows line as before (12/11).
-# Its own App Store tag, shared by every medication page (the header keeps seo-med), to compare first-time downloads
-# per medication-page visit. The medication list page keeps APP_BLOCKS["med"].
+# Medication page card (Ryan 12/22, med-add-from-web spec; it replaced the 12/13 download card in the same place): one
+# card on every medication detail page, right after the FAA reference box (or My note, on a page with no FAA text) and
+# before the Source section. The same on every page except the drug's name and slug.
+# - The button opens pmg://medication/<slug> in the app (iPhone, iPad, Mac), where the pilot confirms before anything is
+#   saved. The page never knows what is on anyone's list, and nothing is sent: the link carries the slug to the app only.
+# - The address is NOT in the HTML. The link has data-med="<slug>" and no href, inside a hidden block; MED_ADD_JS gives
+#   it the pmg:// address and shows it on an Apple browser only, so a PC, an Android phone or a crawler never meets a
+#   scheme it cannot open. It reads html[data-os] (OS_HINT) first, so there is one Windows and Android test, not two.
+# - Windows gets WIN_LINE's place in words: where to add it, and what the PC extension does. Android and everything else
+#   keep the 12/13 behavior (no button; Android hides the App Store buttons). Android also reads which devices the app is for.
+# - Apple's badges and the card's own App Store tag, seo-med-card, are unchanged from 12/13.
+# - site-v2.css changed with this card WITHOUT a V bump: V sits in every page's <head>, and the spec wants the page above
+#   the card byte for byte as it was. A returning visitor can hold the old file for 10 minutes (GitHub Pages max-age 600);
+#   the button is the shared .links a.primary from site.css, so it already looks right without the new rules.
+# HELD until an app build that answers the link is live on both App Stores: before that the button only opens the app.
+# On the day it goes live set PAGES_CHANGED (sitemap dates, near the end of this file) AND "changed" in
+# faa_pages/what-changed.json to that day and rebuild.
+# iPhone and iPad went live first (2.5.5, 2026-12-27). While the newest release in what-changed.json has "macDate": null,
+# a Mac does not get the button (1.4.4 would only open), it gets one line instead, and the What changed page says the
+# Mac version is coming. The day the Mac store shows it: set macDate, PAGES_CHANGED and "changed", and rebuild.
+with open(os.path.join(HERE, "what-changed.json"), encoding="utf-8") as _f:
+    _WC0 = json.load(_f)["releases"][0]
+MAC_SOON = _WC0["mac"] if _WC0["macDate"] is None else None
 MED_CARD_CT = "seo-med-card"
-MED_CARD_H = "Keep your medication list ready for your next FAA medical."
-MED_CARD_P = ("Save your medications as they change, so your list is ready when it's time to fill out MedXPress. "
-              "Medication tracking is free. Your list stays on your devices and in your own iCloud.")
-def med_card():
-    return (f'<section class="app-block app-card" id="app" aria-labelledby="app-h"><h2 class="app-h" id="app-h">{MED_CARD_H}</h2>'
-            f'<p>{MED_CARD_P}</p><p class="app-dl">Download free</p>'
-            f'<div class="links app-badges">{store_badge(MED_CARD_CT, "iphone")}{store_badge(MED_CARD_CT, "mac")}</div>{WIN_LINE}</section>')
+MED_ADD_URL = "pmg://medication/"
+WHAT_CHANGED = "/what-changed.html"
+MED_ADD_JS = ('<script>(function(){try{var o=document.documentElement.getAttribute("data-os"),b=document.querySelector("#app .add-go"),'
+              'a=b.querySelector("[data-med]");if(o!=="win"&&o!=="android"' + ('&&o!=="mac"' if MAC_SOON else "") +
+              '&&/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent||"")){'
+              f'a.href="{MED_ADD_URL}"+a.getAttribute("data-med");b.hidden=false}}'
+              + ('else if(o==="mac")document.querySelector("#app .add-mac").hidden=false' if MAC_SOON else "") + '}catch(x){}})();</script>')
+MED_CARD_MAC = f'<p class="add-s add-mac" hidden>On a Mac, the Add button comes with version {MAC_SOON}.</p>' if MAC_SOON else ""
+MED_CARD_WIN = ('<p class="win-only">Add it on your iPhone, iPad, or Mac. On this PC, the Chrome or Edge extension fills MedXPress from that '
+                'list. It does not add medications. <strong>Needs Guardian Pro.</strong> <a href="/windows.html">How it works on a PC</a></p>')
+MED_CARD_ANDROID = '<p class="android-only">The app is for iPhone, iPad, and Mac.</p>'
+def card_name(s):
+    """A drug's name in the card. A phone may break the line after a slash, so amphetamine/dextroamphetamine and the like
+    never split inside a word."""
+    return e(s).replace("/", "/<wbr>")
+
+def med_card(m):
+    g, slug = m["genericName"], slugs[m["genericName"]]
+    return (f'<section class="app-block app-card" id="app" aria-labelledby="app-h"><h2 class="app-h" id="app-h">Add {card_name(cap1(g))} in the app</h2>'
+            f'<p>Medication tracking is free. The list stays on your devices and in your own iCloud. You confirm before it is saved. '
+            f'If {card_name(g)} is already on your list, the app opens it or asks before adding another. '
+            f'When I add new FAA wording for a saved drug, the app can mark it "New FAA wording."</p>'
+            f'<div class="add-go" hidden><div class="links"><a class="primary" data-med="{slug}">Add {card_name(cap1(g))}</a></div>'
+            f'<p class="add-s">Opens Pilot Medical Guardian. You confirm before it is saved. Needs the latest version of the app.</p></div>{MED_CARD_MAC}{MED_ADD_JS}{MED_CARD_WIN}{MED_CARD_ANDROID}'
+            f'<p class="add-more"><a href="{WHAT_CHANGED}">What changed</a></p><p class="app-dl">Download free</p>'
+            f'<div class="links app-badges">{store_badge(MED_CARD_CT, "iphone")}{store_badge(MED_CARD_CT, "mac")}</div></section>')
+
+_DATA_MED = re.compile(r'data-med="([^"]*)"')
+def add_problems(doc, slug, known):
+    """What is wrong with one medication page's Add button ([] = nothing). slug: the page's own; known: every slug that has
+    a v1/medications.json entry. Pure, so --check can also prove it catches a bad page (add_controls)."""
+    out, found = [], _DATA_MED.findall(doc)
+    if len(found) != 1:
+        out.append(f"{len(found)} Add buttons, not one")
+    out += [f"the Add button's slug has no v1/medications.json entry: {x}" for x in found if x not in known]
+    out += [f"the Add button is for {x}, not this page's drug" for x in found if x in known and x != slug]
+    if doc.count(f'<div class="add-go" hidden><div class="links"><a class="primary" data-med="{slug}">') != 1 or doc.count(MED_ADD_JS) != 1:
+        out.append("the Add button is not hidden until the Apple-only script shows it")
+    if doc.lower().count("pmg:") != doc.count(MED_ADD_JS):
+        out.append("a pmg: address outside the Apple-only script")
+    if doc.count(f'<p class="add-more"><a href="{WHAT_CHANGED}">') != 1:
+        out.append("no What changed link in the card")
+    return out
+
+def add_controls(m):
+    """Negative controls, run on every --check: add_problems passes the real card and catches each bad one."""
+    slug, good, known = slugs[m["genericName"]], med_card(m), set(slugs.values())
+    other = next(x for x in known if x != slug)
+    btn = f'data-med="{slug}"'
+    bad = {"an unknown slug": good.replace(btn, 'data-med="not-a-drug"'), "another drug's slug": good.replace(btn, f'data-med="{other}"'),
+           "a second button": good + f'<a {btn}>Add</a>', "no button": good.replace(btn, ""),
+           "a button every browser sees": good.replace(' hidden>', '>'), "an address in the HTML": good.replace(btn, f'{btn} href="{MED_ADD_URL}{slug}"'),
+           "no script": good.replace(MED_ADD_JS, "")}
+    fails = [k for k, doc in bad.items() if doc == good or not add_problems(doc, slug, known)]
+    # The entry is gone from v1/ but its page is still there.
+    if not add_problems(good, slug, known - {slug}):
+        fails.append("a page whose entry is gone")
+    if add_problems(good, slug, known):
+        fails.append("(the real card does not pass)")
+    return fails
 
 def app_block(kind, ct, **fill):
     """The approved "how the app helps" block: heading, paragraphs, then the privacy line and the store link
@@ -642,7 +713,7 @@ def med_page(m):
     faa, inner = faa_part(m), note_inner(m)
     note = f'<section class="my-note" aria-labelledby="my-note-h">\n{inner}\n        </section>' if inner else ""
     box = f'        <section class="faa-text" aria-label="FAA reference text">\n{prose(faa)}\n        </section>' if faa else ""
-    # The FAA box, then the download card (12/13), then its Source panel; "My note" goes below the source. With no FAA
+    # The FAA box, then the Add card (12/22), then its Source panel; "My note" goes below the source. With no FAA
     # text, the note takes the box's place, above the card and the source it points to ("cited below").
     top, below = (box, f"\n        {note}" if note else "") if faa else (f"        {note}", "")
     # With no FAA text on the page, "This is what the FAA publishes" would not be true: the short line only.
@@ -695,7 +766,7 @@ def med_page(m):
     <div class="wrap wide">
       <div class="answer">
 {top}
-        {med_card()}
+        {med_card(m)}
         <div class="src">
           <p class="src-h">Source</p>
           <ul class="src-list">{cites}</ul>
@@ -2393,6 +2464,159 @@ def write_assets():
     minify("faa-lookup.src.js", "faa-lookup.js")
     minify("site-v2.src.css", "site-v2.css", css=True)
 
+# ---------------------------------------------------------------- What changed (/what-changed.html, Ryan 12/22)
+# A dated list of FAA updates that shipped in the app, linked from every medication page's card and every footer. The rows
+# live in faa_pages/what-changed.json, and each one names the release note it comes from ("note", the app's own
+# DesignSystem/ReleaseNotes.swift; iOS and Mac carry the same line). RULES: a row goes in only after the release that
+# carries it is live; no before and after of two FAA rules; no verdict; every FAA fact is already on the page it links,
+# with the FAA's own date (the dates on the cards are app release dates).
+# A medication or worksheet v1/ no longer has drops out of its row with a warning, as in seed_links(): never a stop.
+WC = json.load(open(os.path.join(HERE, "what-changed.json"), encoding="utf-8"))
+WC_CT = "web-whatsnew"   # pooled with the What's New page: a tag of its own would sit under Apple's 5-download floor
+_CACI = {x["envelope"]["code"]: x for x in load("caci_worksheets.json")}
+
+def wc_link(l):
+    """("href", "label") for one row's link: a medication page by slug, an FAA worksheet by its app code, or a site path.
+    The href is None when v1/ no longer has that medication or worksheet."""
+    if "med" in l:
+        return (f'/faa-medications/{l["med"]}.html' if l["med"] in slugs.values() else None), l["label"]
+    if "caci" in l:
+        return _CACI.get(l["caci"], {}).get("worksheetURL") or None, l["label"]
+    return l["href"], l["label"]
+
+def wc_versions(r):
+    ios, mac = f'iPhone and iPad version {r["ios"]}', f'Mac version {r["mac"]}'
+    if r["macDate"] is None:
+        return f"{ios}, {mac} (coming soon)"
+    if r["iosDate"] == r["macDate"]:
+        return f"{ios}, {mac}"
+    return f'{ios} ({iso_nice(r["iosDate"])}), {mac} ({iso_nice(r["macDate"])})'
+
+def wc_row(x):
+    pro = ' <span class="pro-tag">Guardian Pro</span>' if x.get("pro") else ""
+    links = []
+    for l in x.get("links", []):
+        href, label = wc_link(l)
+        if not href:
+            continue   # wc_check warns; the dated row stays
+        ext = href.startswith("https://")
+        links.append(f'<a href="{e(href)}"{" rel=" + chr(34) + "noopener" + chr(34) if ext else ""}>{e(label)}{I_EXT if ext else ""}</a>')
+    return (f'<li><h3>{e(x["title"])}{pro}</h3>' + (f'<p>{e(x["text"])}</p>' if x.get("text") else "")
+            + (f'<p class="wc-a">{" ".join(links)}</p>' if links else "") + "</li>")
+
+def wc_body():
+    """Everything between the site header and the footer; --check requires the built page to hold exactly this."""
+    crumb_html, _ = crumbs([("Home", "/"), ("What changed", None)])
+    secs = "\n".join(
+        f'        <section class="card wc" aria-labelledby="wc-{r["iosDate"]}">\n'
+        f'          <h2 id="wc-{r["iosDate"]}"><time datetime="{r["iosDate"]}">{iso_nice(r["iosDate"])}</time></h2>\n'
+        f'          <p class="wc-v">{wc_versions(r)}</p>\n          <ul>{"".join(map(wc_row, r["rows"]))}</ul>\n        </section>'
+        for r in WC["releases"])
+    return head_block(crumb_html, "What changed", e(WC["lead"])) + f"""
+  <div class="v2-main">
+    <div class="wrap wide">
+      <div class="answer">
+{secs}
+        {related_links(("/medxpress-guide.html", "/medxpress-checklist.html"), ("/faa-medications/", "/faa-conditions/"))}
+      </div>
+    </div>
+  </div>
+  </main>"""
+
+def wc_page():
+    title = "What changed | Pilot Medical Guardian"
+    _, crumb_ld = crumbs([("Home", "/"), ("What changed", None)])
+    ld = {"@context": "https://schema.org", "@graph": [crumb_ld, {
+        "@type": "WebPage", "name": title, "description": WC["desc"], "url": SITE + WHAT_CHANGED,
+        "publisher": {"@type": "Organization", "name": "Pilot Medical Guardian", "url": SITE + "/"}}]}
+    return page(WHAT_CHANGED, title, WC["desc"], wc_body(), ld, WC_CT, None, WC["changed"])
+
+# Our own words on the page never say what a pilot may do or how the FAA will decide, and never carry a dash.
+WC_NEVER = re.compile(r"[\u2013\u2014]|\b(?:approv\w*|cleared|(?:dis)?qualif\w+|issued?|(?:in)?eligib\w+|acceptable|safe(?:ly)?|unsafe|fly(?:ing)?"
+                      r"|den(?:y|ied|ial)|allowed|permitted|grounded)\b", re.I)
+# "36 hours", "36-hour", "thirty hours", and both ends of "12 to 36 hours".
+_N = r"\d+(?:\.\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|twelve|fourteen|twenty|thirty|sixty|ninety"
+_WC_NUM = re.compile(rf"\b({_N})(?=(?:\s*(?:to|or|and|-)\s*(?:{_N}))?[\s-]*(minute|hour|day|week|month|year)s?\b)", re.I)
+def wc_nums(t): return {(n.lower(), u.lower()) for n, u in _WC_NUM.findall(t)}
+
+def wc_row_problems(x):
+    """What is wrong with one row's words ([] = nothing). Every number with a unit must be in the release note the row
+    names: a shipped note never changes, so an FAA change later cannot turn this red and hold back a content deploy."""
+    ours = [x["title"], x.get("text", "")] + [l["label"] for l in x.get("links", [])]
+    out = [f"a dash or a verdict word in: {t}" for t in ours if WC_NEVER.search(t)]
+    if not x.get("note"):
+        out.append(f'no release note named for: {x["title"]}')
+    out += [f'{n} {u}s is not in the release note for: {x["title"]}' for n, u in sorted(wc_nums(" ".join(ours)) - wc_nums(x.get("note", "")))]
+    return out
+
+def wc_controls():
+    """Negative controls, run on every --check: wc_row_problems catches each of these."""
+    ok = {"title": "Lunesta (eszopiclone)", "text": "The FAA's wait after the last dose is 36 hours.", "note": "the wait is now 36 hours."}
+    bad = ["You can fly after taking it.", "Your certificate will be issued.", "The FAA will issue it.", "You are cleared.", "You qualify.",
+           "It is not disqualifying.", "Both are acceptable.", "You are eligible.", "It is approved.", "The wait is 30 hours.",
+           "The wait is 36 days.", "A wait \u2014 36 hours.", "A 30-hour wait.", "Wait 12 to 36 hours.", "Wait thirty hours.",
+           "Wait 2 years.", "Wait 90 minutes.", "You will be denied.", "You are allowed to take it."]
+    fails = [t for t in bad if not wc_row_problems({**ok, "text": t})]
+    if not wc_row_problems({**ok, "note": ""}):
+        fails.append("a row with no release note")
+    if wc_row_problems(ok) or wc_row_problems({**ok, "text": "A 36-hour wait."}) or WC_NEVER.search("Special Issuance"):
+        fails.append("(a good row does not pass)")
+    if "<a " in wc_row({**ok, "links": [{"med": "no-such-drug", "label": "x"}, {"caci": "no-such-worksheet", "label": "x"}]}):
+        fails.append("a link to a medication or worksheet v1/ does not have")
+    return fails
+
+def wc_check():
+    """The What changed page: real dates, none in the future, newest first; every row names its release note and says no
+    number the note does not; every site link opens a page that exists; our wording has no dash and no verdict; and the
+    built page is exactly what what-changed.json renders to. What a v1/ change can cause is a ::warning:: only, because a
+    content deploy must not wait for this page: a linked medication or worksheet that is gone (the row stays, without
+    the link), and a number the linked medication entry no longer shows (the row is dated)."""
+    bad = 0
+    def no(why):
+        nonlocal bad
+        print("WHAT CHANGED", why); bad += 1
+    def day(iso, what):
+        try:
+            d = datetime.date.fromisoformat(iso)
+        except (TypeError, ValueError):
+            no(f"{what} is not a date: {iso}"); return None
+        if d > TODAY:
+            no(f"{what} is in the future: {iso}")
+        return d
+    for k in wc_controls():
+        no(f"this check is broken, it misses: {k}")
+    day(WC["changed"], "changed")
+    ios, mac = [day(r["iosDate"], "iosDate") for r in WC["releases"]], [day(r["macDate"], "macDate") for r in WC["releases"] if r is not WC["releases"][0] or r["macDate"]]
+    if None not in ios + mac and (ios != sorted(set(ios), reverse=True) or mac != sorted(mac, reverse=True)):
+        no("the releases are not newest first, one per iPhone date")
+    for t in (WC["lead"], WC["desc"]):
+        if WC_NEVER.search(t):
+            no(f"a dash or a verdict word in: {t}")
+    by_slug = {slugs[m["genericName"]]: m for m in MEDS}
+    def warn(why): print(f"::warning title=What changed::{why}")
+    for r in WC["releases"]:
+        for x in r["rows"]:
+            for why in wc_row_problems(x):
+                no(why)
+            entries = []
+            for l in x.get("links", []):
+                if not wc_link(l)[0]:
+                    warn(f'v1/ no longer has {l.get("med") or l.get("caci")}, so the row "{x["title"]}" leaves that link out')
+                elif "med" in l:
+                    entries.append(by_slug[l["med"]]["faaStatusDescription"])
+                elif "href" in l and not os.path.exists(os.path.join(OUT, l["href"].lstrip("/"))):
+                    no(f'a link opens a page that does not exist: {l["href"]}')
+            for n, u in sorted(wc_nums(x.get("text", "")) - wc_nums(" ".join(entries))) if entries else ():
+                warn(f'the row "{x["title"]}" says {n} {u}s, which its medication entry no longer does')
+    try:
+        doc = open(os.path.join(OUT, WHAT_CHANGED.lstrip("/")), encoding="utf-8").read()
+        if None in ios + mac or doc.count("<main") != 1 or wc_body() not in doc:
+            no("the built page is not what what-changed.json renders to")
+    except FileNotFoundError:
+        no("the page is missing")
+    print(f'check: What changed, {sum(len(r["rows"]) for r in WC["releases"])} rows in {len(WC["releases"])} releases, {bad} problem(s)')
+    return bad
+
 # ---------------------------------------------------------------- homepage
 def home_section(ame_total):
     # The medication row's MED SEEDS block (patch_med_seeds fills it) took the place of the 12-drug "Popular:" row,
@@ -2624,7 +2848,7 @@ def patch_med_seeds():
 # include "links on the page"), and Bing uses it to choose what to recrawl (index audit 2026-11-29: all 674 dates were
 # older than the pages). The wave 2 bump also keeps the sitemap in step with IndexNow, which submits every page whose
 # .html changed in the deploy.
-PAGES_CHANGED = "2026-12-01"
+PAGES_CHANGED = "2026-12-28"
 AME_CHANGED = "2026-11-30"   # the near-me finder on the AME index and 56 state pages (visible change)
 # The 13 medication pages whose FAA box became "My note" (ours_only). Set it to the day that change goes live: a
 # PAGES_CHANGED bump would re-date all 596 medication pages.
@@ -2654,6 +2878,13 @@ def check():
     framing sentences we write beside quoted FAA words on other pages (e.g. "That is what the FAA publishes, not a
     determination about you."), which are part of those pages' FAA part."""
     bad = n_note = n_nobox = 0
+    known = set(slugs.values())   # every slug with a v1/medications.json entry
+    for k in add_controls(MEDS[0]):
+        print("ADD BUTTON CHECK is broken, it misses:", k); bad += 1
+    # A page left behind by an entry that is gone would still offer its button.
+    for f in sorted(os.listdir(os.path.join(OUT, "faa-medications"))):
+        if f.endswith(".html") and f not in ("index.html", "medguide.html") and f[:-5] not in known:
+            print("NO ENTRY in v1/medications.json for", f); bad += 1
     for m in MEDS:
         p = os.path.join(OUT, "faa-medications", slugs[m["genericName"]] + ".html")
         try:
@@ -2690,7 +2921,7 @@ def check():
         # reference" (the 12/13 card says neither; this stays as a guard).
         if ours_only(m) and "keeps this same FAA medication reference" in doc:
             why.append('a My note page says "this same FAA medication reference"')
-        # The download card (12/13): exactly one, directly after the FAA box (or a first My note: only whitespace
+        # The Add card (12/22; the 12/13 download card's place and rules): exactly one, directly after the FAA box (or a first My note: only whitespace
         # between them) and before Source. Its two badges carry the card's own tag and nothing else on the page does;
         # everything outside the card is seo-med (header, smart banner). Review wf_0178e8c3-061.
         i_card, i_src = doc.find('<section class="app-block app-card"'), doc.find('<div class="src">')
@@ -2698,10 +2929,13 @@ def check():
         j_top = doc.find("\n        </section>", i_top) if i_top >= 0 else -1
         if (doc.count('class="app-block') != 1 or not (0 <= i_top < j_top < i_card < i_src)
                 or doc[j_top + len("\n        </section>"):i_card].strip()):
-            why.append("not exactly one download card directly after the FAA box and before Source")
+            why.append("not exactly one Add card directly after the FAA box and before Source")
         card = doc[i_card:doc.find("</section>", i_card) + len("</section>")] if i_card >= 0 else ""
         if re.findall(r"ct=([A-Za-z0-9_-]+)", card) != [MED_CARD_CT, MED_CARD_CT] or set(re.findall(r"ct=([A-Za-z0-9_-]+)", doc.replace(card, ""))) != {"seo-med"}:
             why.append(f"App Store tags: the card's two badges must be {MED_CARD_CT} and everything else seo-med")
+        if card != med_card(m):
+            why.append("the Add card is not this entry's card")
+        why += add_problems(doc, slugs[m["genericName"]], known)
         if why:
             print("DIFFERS", m["genericName"] + ":", "; ".join(why)); bad += 1
         n_note += bool(inner); n_nobox += not faa
@@ -2713,7 +2947,7 @@ def check():
     for w in dict.fromkeys(note_link_warnings):
         print(f"::warning title=My note link::{w}")
     print(f"check: {len(MEDS) - bad} of {len(MEDS)} medication pages match the JSON exactly "
-          f"(FAA box = the JSON's FAA part; {n_note} with My note, {n_nobox} with no FAA text and no FAA box)")
+          f"(FAA box = the JSON's FAA part; {n_note} with My note, {n_nobox} with no FAA text and no FAA box; one Add button each, for its own entry)")
     def flat(h):
         h = re.sub(r'<a class="on-page"[^>]*>[\s\S]*?</a>', " ", h)
         h = re.sub(r"<svg\b[\s\S]*?</svg>", "", h)
@@ -2772,15 +3006,16 @@ def check():
     print(f"check: {len(near)} near-me rows of {total} listings ({sum(1 for r in near if r[7] is None)} with no position: "
           f"{'; '.join(none) or 'none'}), {len(zf) // 3} ZIP points, {nbad} problem(s)")
     mbad = mg_check()
+    wbad = wc_check()
     fbad = footer_check()
     tbad = tag_free_check()
-    return 1 if bad or cbad or nbad or mbad or fbad or tbad else 0
+    return 1 if bad or cbad or nbad or mbad or wbad or fbad or tbad else 0
 
 # Pages that never load the Google tag: every generated lookup page (gtag=False, see NO_GTAG) and the hand-written
 # about.html. Nothing rewrites about.html's head, and the about-page branch once carried /ads-conversion.js there
 # (e151fb1c line 10, caught by hand), so this proves it at every deploy (review 11/30).
 TAG_FREE_DIRS = ("faa-medications", "faa-conditions", "aviation-medical-examiners")
-TAG_FREE_PAGES = ("about.html",)
+TAG_FREE_PAGES = ("about.html", "what-changed.html")
 GOOGLE_TAG_RE = re.compile(r"googletagmanager|gtag\(|ads-conversion\.js")
 
 def tag_free_check():
@@ -2804,8 +3039,9 @@ def tag_free_check():
     return bad
 
 def footer_check():
-    """Every built or hand-written page with the site footer carries the About link and the MedGuide table link in it,
-    once each (approvals wave 2: "About these pages and sources" on every footer; the MedGuide table in the footer)."""
+    """Every built or hand-written page with the site footer carries the About link, the MedGuide table link and the What
+    changed link in it, once each (approvals wave 2: "About these pages and sources" on every footer; the MedGuide table
+    in the footer; What changed 12/22)."""
     skip = {".git", ".github", "scripts", "audit", "condition-pages", "v1", "node_modules", "_site"}
     n = bad = 0
     for root, dirs, files in os.walk(OUT):
@@ -2820,9 +3056,10 @@ def footer_check():
             n += 1
             ft = feet[0]
             if (len(feet) != 1 or ft.count('<a href="/about.html">About these pages and sources</a>') != 1
-                    or ft.count(f'<a href="{MG_PATH}">{e(MG_LINK)}</a>') != 1):
-                print("FOOTER", os.path.relpath(os.path.join(root, f), OUT), "lacks the About or MedGuide table link"); bad += 1
-    print(f"check: {n} pages with the site footer, {bad} without the About and MedGuide table links")
+                    or ft.count(f'<a href="{MG_PATH}">{e(MG_LINK)}</a>') != 1
+                    or ft.count(f'<a href="{WHAT_CHANGED}">What changed</a>') != 1):
+                print("FOOTER", os.path.relpath(os.path.join(root, f), OUT), "lacks the About, MedGuide table or What changed link"); bad += 1
+    print(f"check: {n} pages with the site footer, {bad} without the About, MedGuide table and What changed links")
     return bad
 
 def main():
@@ -2840,6 +3077,7 @@ def main():
         print(f"::warning title=My note link::{w}")
     urls.append((cond_index(), "0.8"))
     urls += [(cond_page(cp), "0.7") for cp in CPAGES]
+    urls.append((wc_page(), "0.5"))
     url, total, hims = ame_index()
     urls.append((url, "0.8"))
     urls += [(ame_state(st), "0.6") for st in sorted(ame_by_state)]
