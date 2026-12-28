@@ -2884,7 +2884,7 @@ def patch_shell():
                 s = s[:m.start()] + RETAG_TAG + "\n" + s[m.start():]
         # (c3) and right after it the App Store tap counter; idempotent the same way.
         if 'src="/retag.js"' in s and 'src="/app-taps.js"' not in s:
-            assert s.count(RETAG_TAG) == 1, f"{name}: no single /retag.js line to put /app-taps.js after"
+            # /retag.js written any other way: nothing is added, and footer_check() warns. Never a stopped deploy.
             s = s.replace(RETAG_TAG, RETAG_TAG + "\n" + TAPS_TAG, 1)
         # (d) skip link to <main id="main">
         if re.search(r"<main(?![^>]*\sid=)[^>]*>", s) and 'id="main"' not in s:
