@@ -776,7 +776,8 @@ def dm_box(slug):
     if slug != DM_PAGE:
         return ""
     entry = next((x for x in MEDS if x["genericName"] == "dextromethorphan"), None)
-    if not entry or DM_FAA.split(" (see Dosage")[0] not in entry["faaStatusDescription"] or entry["envelope"]["sourceURL"] != DM_URL:
+    if not entry or DM_FAA.split(" (see Dosage")[0] not in entry["faaStatusDescription"] or entry["envelope"]["sourceURL"] != DM_URL \
+            or "08-28-2024" not in entry["envelope"]["sourceCitation"]:   # the date the box prints
         print("::warning title=DM sentence::the dextromethorphan entry no longer quotes DM_FAA from DM_URL; the box is off the Mucinex page until it is re-read")
         return ""
     return (f'\n        <section class="also-faa" aria-labelledby="dm-h" style="margin:var(--v-3) 0 0;padding:16px 24px 4px;background:var(--v-surface);'
@@ -785,6 +786,15 @@ def dm_box(slug):
             f'<p style="margin:0 0 10px;font-size:1.125rem;line-height:1.6">&quot;{e(DM_FAA)}&quot;</p>'
             f'<p style="margin:0 0 12px;font-size:.9375rem;line-height:1.6;color:var(--v-ink-2)">Source: <a href="{e(DM_URL)}" rel="noopener">FAA Over-the-Counter (OTC) Medications Reference Guide{I_EXT}</a> '
             f'(updated 08-28-2024), checked {iso_nice(DM_CHECKED)}. See also <a href="/faa-medications/dextromethorphan.html">Dextromethorphan (Delsym)</a>.</p></section>')
+
+# "Get the app" near the top and at the bottom of the six most visited medication pages (Ryan 12/28: the 10 highest-traffic
+# pages). The other four of the ten are hand-written; home and the MedXPress guide already had a store button in both places.
+# One tag for all six: Apple hides a campaign with fewer than five downloads, so a tag per drug would show nothing. retag.js
+# turns web-med into seo-med for a visit from a search, the row these pages already report under.
+GET_APP = {"oseltamivir", "azithromycin", "amoxicillin", "doxycycline", "guaifenesin", "finasteride"}
+GET_APP_LINK = ('<a class="primary get-app" href="https://apps.apple.com/app/apple-store/id6772534988?pt=YOUR_PROVIDER_ID&amp;ct=web-med&amp;mt=8">'
+                'Get the app</a>')
+def get_app(slug): return f'<div class="links get-app-row">{GET_APP_LINK}</div>' if slug in GET_APP else ""
 
 def med_page(m):
     g, slug, env = m["genericName"], slugs[m["genericName"]], m["envelope"]
@@ -849,7 +859,7 @@ def med_page(m):
         related += "".join(f'<p class="related"><span class="t-k">FAA documents</span> <a href="{cpage_url(cp)}">{e(cp["h1"])}</a></p>' for cp in cps)
     if cites_mg(m):   # approvals wave 2: every entry that cites the MedGuide links the MedGuide table, same line format
         related += f'<p class="related"><span class="t-k">FAA documents</span> <a href="{MG_PATH}">{e(MG_LINK)}</a></p>'
-    body = tool_band(lookup_bar()) + "\n" + head_block(crumb_html, e(title), extra=f'<p class="meta-line">{e(meta)}</p>{trust}{mx}')
+    body = tool_band(lookup_bar()) + "\n" + head_block(crumb_html, e(title), extra=f'<p class="meta-line">{e(meta)}</p>{trust}{mx}{get_app(slug)}')
     body += f"""
   <div class="v2-main">
     <div class="wrap wide">
@@ -867,7 +877,7 @@ def med_page(m):
         {links}
         {related}
         {nearby}
-        {related_links(("/medxpress-guide.html", "/medxpress-checklist.html"), ("/aviation-medical-examiners/",))}
+        {related_links(("/medxpress-guide.html", "/medxpress-checklist.html"), ("/aviation-medical-examiners/",))}{get_app(slug)}
       </div>
     </div>
   </div>
@@ -3108,6 +3118,11 @@ def check():
         if doc.count('class="also-faa"') != bool(dm) or (dm and f"</section>{dm}\n" not in doc):
             why.append("the DM box is missing, changed or on the wrong page")
         doc = doc.replace(dm, "", 1) if dm else doc
+        # "Get the app": twice on each GET_APP page, nowhere else; the store tag test below reads past it.
+        ga = get_app(slugs[m["genericName"]])
+        if doc.count("get-app") != (4 if ga else 0) or (ga and doc.count(ga) != 2):
+            why.append("the Get the app buttons are missing, changed or on the wrong page")
+        doc = doc.replace(ga, "") if ga else doc
         i_card, i_src = doc.find('<section class="app-block app-card"'), doc.find('<div class="src">')
         i_top = doc.find('class="faa-text"') if faa else doc.find('class="my-note"')
         j_top = doc.find("\n        </section>", i_top) if i_top >= 0 else -1

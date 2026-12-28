@@ -460,7 +460,7 @@ html[data-os="android"] .app-block .android-only { display: block; margin: 10px 
    Medication pages only (the pages with the badge row); every other page keeps its links (review 12/11). Android
    tablets in Chrome's default "desktop site" mode report Linux and are not detected: they see today's page. */
 html[data-os="android"] body:has(.app-badges) .nav-cta-sm, html[data-os="android"] body:has(.app-badges) .nav-links .nav-cta, html[data-os="android"] .app-block .app-badges { display: none !important; }
-html[data-os="android"] .app-block .app-dl { display: none !important; }
+html[data-os="android"] .app-block .app-dl, html[data-os="android"] .get-app-row { display: none !important; }
 /* Medication page card (12/13 place, 12/22 content): it sits between the FAA box (or a first My note) and the Source panel, so
    those two close on their own instead of joining, and the card runs the full width of the answer. */
 .answer > .faa-text:has(+ .app-card), .answer > .my-note:first-child:has(+ .app-card) { border-bottom: 1px solid var(--v-line); border-radius: var(--v-r-l); }
