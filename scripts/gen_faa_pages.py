@@ -668,6 +668,67 @@ def med_title_desc(m):
         desc = d_for(brands[0]) if len(d_for(brands[0])) <= 155 else None
     return title, desc or d_for(dnames[-1])
 
+# Search template 2 (Ryan's SEO brief 12/28): brand first, "FAA Guidance", for the <title>, description and og tags of the
+# pages listed in MED_META_PAGES only. The H1, the page text and the MedicalWebPage data keep med_title_desc()'s wording.
+# To extend it, add slugs to MED_META_PAGES (or set it to "all"); every rule below still applies. No wait time and no
+# allowed / not allowed wording may enter here: FAA sources quoted on one page can list different waits.
+MED_META_PAGES = {"guaifenesin", "pseudoephedrine", "tadalafil", "cyclobenzaprine", "dextromethorphan", "atorvastatin",
+                  "naproxen", "cetirizine", "ibuprofen"}
+MED_META_NEVER = {"oseltamivir"}   # the comparison page: keeps the first template even under "all"
+MED_META_OWN = {   # written for one page; these win over the template
+    "guaifenesin": ("Can Pilots Take Mucinex (Guaifenesin)? FAA Guidance",
+                    "Looking up Mucinex (guaifenesin) before a flight? See the FAA MedGuide listing, the FAA's notes on "
+                    "combination products, and links to the sources."),
+    "pseudoephedrine": ("Sudafed (Pseudoephedrine) for Pilots: FAA Guidance",
+                        "What does the FAA say about pilots taking Sudafed (pseudoephedrine)? Read the FAA MedGuide and "
+                        "allergy guidance, with links to the original sources."),
+}
+def med_meta_new(m):
+    """(title, description, "") from template 2, or (None, None, why) when the page has to keep its own."""
+    g, own, brands, purpose = med_name_parts(m)
+    old_title = med_title_desc(m)[0]
+    if purpose or is_unlisted(m):
+        return None, None, "a condition in the title, or an AME Guide Reference page"
+    if own:
+        return None, None, "a formulation or note in the name"
+    used = [b for b in brands if b in old_title]          # the brand the title already shows comes first
+    brand = (used or brands or [None])[0]
+    names = [f"{brand} ({cap1(g)}) for Pilots: FAA Guidance", f"{brand} ({cap1(g)}) for Pilots"] if brand else [f"{cap1(g)} for Pilots: FAA Guidance"]
+    title = next((t for t in names if len(t) <= 60), old_title)
+    who = f"{brand} ({g})" if brand else g
+    desc = next((d for d in (
+        f"See the FAA guidance for pilots on {who}, including any listed wait times and cautions. From FAA sources; not medical advice.",
+        f"See the FAA guidance for pilots on {who}, including any listed wait times. From FAA sources; not medical advice.",
+        f"FAA guidance for pilots on {who}, with links to FAA sources. Not medical advice.") if len(d) <= 155), None)
+    return (title, desc, "") if desc else (None, None, "no description fits 155 characters")
+
+_MED_META, med_meta_kept = {}, []
+def med_meta(m):
+    """The <title> and description of one medication page. A page on template 2 goes back to its own title and description
+    when the new ones would repeat another page's (med_meta_kept lists every page that kept its own, and why)."""
+    if not _MED_META:
+        old = {slugs[x["genericName"]]: med_title_desc(x) for x in MEDS}
+        new = {}
+        for x in MEDS:
+            k = slugs[x["genericName"]]
+            if k in MED_META_NEVER or not (MED_META_PAGES == "all" or k in MED_META_PAGES):
+                continue
+            t, d, why = (*MED_META_OWN[k], "") if k in MED_META_OWN else med_meta_new(x)
+            if why:
+                med_meta_kept.append((k, why))
+            else:
+                new[k] = (t, d)
+        while True:   # drop every page of a clash, then look again, until nothing repeats
+            now = {**old, **new}
+            ts, ds = collections.Counter(t for t, _ in now.values()), collections.Counter(d for _, d in now.values())
+            clash = [k for k in new if ts[new[k][0]] > 1 or ds[new[k][1]] > 1]
+            if not clash:
+                break
+            for k in clash:
+                del new[k]; med_meta_kept.append((k, "the new title or description would repeat another page's"))
+        _MED_META.update({**old, **new})
+    return _MED_META[slugs[m["genericName"]]]
+
 def _cite_urls():
     """{exact document title: its one FAA address} from the data itself: every entry's links, plus each entry that cites
     a single document. A title seen with two addresses is left out."""
@@ -796,7 +857,7 @@ def med_page(m):
     lastmod = max(env["lastVerified"][:10], NOTE_CHANGED) if ours_only(m) else env["lastVerified"][:10]
     if cites_mg(m):   # the MedGuide table link line (MG_LINKS_CHANGED) is a visible change on these pages only
         lastmod = max(lastmod, MG_LINKS_CHANGED)
-    return page(f"/faa-medications/{slug}.html", title, desc, body, ld, "seo-med", "med", lastmod)
+    return page(f"/faa-medications/{slug}.html", *med_meta(m), body, ld, "seo-med", "med", lastmod)
 
 # Internal links so Google finds every medication page (Hub 11/29, Ryan: "Get the SEO numbers up ASAP").
 # URL Inspection 11/29: only 204 of 597 medication pages indexed; 282 "Discovered, not indexed", 111 unknown.
@@ -1001,7 +1062,7 @@ def cond_index():
         f'<span class="d-x">{"PDF" if s["envelope"]["sourceURL"].lower().endswith(".pdf") else "Page"}{I_EXT}</span></a></li>'
         for s in sorted(SI, key=lambda x: sort_key(x["displayName"])))
     crumb_html, crumb_ld = crumbs([("Home", "/"), ("FAA conditions", None)])
-    title = "FAA AME Guide Disposition Tables and Special Issuance, A to Z"
+    title = "FAA AME Guide and Special Issuance Conditions, A to Z"
     desc = (f"All {len(DISPO)} FAA AME Guide disposition tables and {len(SI)} Special Issuance conditions, A to Z: ADHD, sleep apnea, "
             "syncope and more. Each opens the FAA document.")
     body = tool_band(filter_bar("cl", "cl-none", "Filter FAA conditions by name or exam item", "Filter by condition or exam item", len(DISPO) + len(SI), "entries"))
@@ -2156,32 +2217,68 @@ def ame_row(city, a):
             f'<td class="a-t">{e(city)}</td><td class="a-p num">{ph}</td><td class="a-k">{e(cls)}</td>'
             f'<td class="a-h">{"HIMS" if hims else ""}</td></tr>')
 
+STATE_THE = {"DC", "MH", "MP", "VI"}   # "in the District of Columbia"
+def in_state(st): return ("the " if st in STATE_THE else "") + STATES[st]
+
+# The FAA's own designee number tells two examiners with one name apart (Florida lists two Robert Collins Greers, 12/28) and
+# keeps one examiner with two offices as one. Most codes carry it (ame-faa-<number>-<zip>); the 241 older ame-hims-NNN codes
+# get it from the frozen list the directory build keeps.
+_LEGACY_AME = {v: k for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "legacy_ame_codes.json"),
+                                             encoding="utf-8")).items()}
+def person(a):
+    """One examiner, however many offices the FAA lists: the designee number, or the name when a code carries none."""
+    code = a["envelope"]["code"]
+    m = re.match(r"ame-faa-(\d+)-", _LEGACY_AME.get(code, code))
+    return m.group(1) if m else sort_key(a["name"])
+def people(rows): return len({person(a) for _, a in rows})
+
+def ame_meta(st, n, towns, top, hims):
+    """Title (60 characters at most) and description (155) of a state page, from the same rows as its table, so both follow
+    every directory refresh (Ryan's SEO brief 12/28). n counts examiners, not listings (Ryan 12/28). top: the towns, most examiners first. HIMS is named only when the page
+    lists a HIMS examiner."""
+    name, ames = STATES[st], "AME" if n == 1 else "AMEs"
+    title = next(t for t in (f"{name} Aviation Medical Examiners: {n} FAA {ames}", f"{name} Aviation Medical Examiners",
+                             f"{name} FAA Medical Examiners (AMEs)") if len(t) <= 60)
+    lead = f"Find an FAA aviation medical examiner in {in_state(st)}"
+    if st == "PA" and hims and "Pittsburgh" in top:
+        return title, f"{lead}. Browse {n} {ames} in {towns} towns, including Pittsburgh, with phone numbers and HIMS filters."
+    if towns == 1:   # one examiner with offices in two towns takes the general sentence below
+        return title, next((d for d in (f"{lead}: {n} {ames} in {top[0]}, from the FAA Designee Locator. See phone numbers and exam classes.",
+                                        f"{lead}: {n} {ames} in {top[0]}. See phone numbers and exam classes.") if len(d) <= 155),
+                           f"{lead}. See phone numbers and exam classes.")
+    lead += f": {n} {ames} in {towns} towns"
+    descs = [f"{lead}, including {top[0]} and {top[1]}. See phone numbers and exam classes."]
+    if hims:
+        descs.append(f"{lead}. See phone numbers, exam classes and which examiners are HIMS trained.")
+    descs.append(f"{lead}. See phone numbers and exam classes.")
+    return title, next((d for d in descs if len(d) <= 155), descs[-1])
+
+def town_only(t):
+    """The town without a state the FAA row repeats in the town field ("Salt Lake city, Ut 84102")."""
+    return re.sub(r",\s*[A-Za-z]{2}(\s+\d{5})?$", "", t)
+def town_key(t):
+    """One key for the ways the FAA list spells one town: St Louis, st. Louis, Saint Louis; Sea Tac, Seatac; "Green bay, Wi"."""
+    w = re.sub(r"[.'\u2019]", " ", sort_key(town_only(t))).split()
+    return re.sub(r"[^a-z0-9]", "", "".join({"st": "saint", "ste": "sainte", "ft": "fort", "mt": "mount"}.get(x, x) for x in w))
+def town_names(rows):
+    """{key: the spelling to show}: a capitalized one first, then the most used, then alphabetical."""
+    seen = collections.defaultdict(collections.Counter)
+    for c, _ in rows:
+        seen[town_key(c)][town_only(c)] += 1
+    best = {k: min(v, key=lambda t: (not t[:1].isupper(), -v[t], t)) for k, v in seen.items()}
+    return {k: t.title() if t.islower() else t[:1].upper() + t[1:] for k, t in best.items()}   # "kailua-kona" as Kailua-Kona
+
 def ame_state(st):
     rows = ame_by_state[st]; name = STATES[st]
     rows = sorted(rows, key=lambda r: (sort_key(r[0]), sort_key(r[1]["name"])))
-    n = len(rows); towns = len({c.lower() for c, _ in rows})
+    names = town_names(rows)          # one town, however the FAA list spells it: counted once
+    town = lambda c: names[town_key(c)]
+    n = people(rows); towns = len(names)   # examiners, not listings: the table can be longer than n
     exam = "examiner" if n == 1 else "examiners"; town_w = "town" if towns == 1 else "towns"
     crumb_html, crumb_ld = crumbs([("Home", "/"), ("Find an AME", "/aviation-medical-examiners/"), (name, None)])
-    ames = "AME" if n == 1 else "AMEs"
-    title = f"Aviation Medical Examiners in {name}: {n} FAA {ames} by Town"
-    if len(title) > 60 or towns < 3:
-        title = f"Aviation Medical Examiners in {name}: {n} FAA {ames}"
-    if len(title) > 60:
-        title = f"{name} Aviation Medical Examiners: {n} FAA {ames}"
-    if len(title) > 60:
-        title = f"Aviation Medical Examiners in {name}"
-    town_n = collections.Counter(c for c, _ in rows)
-    top = [c for c, _ in sorted(town_n.items(), key=lambda kv: (-kv[1], sort_key(kv[0])))[:2]]
-    h = sum(1 for _, a in rows if a.get("isHIMSTrained"))
-    if towns == 1:
-        pl = "" if n == 1 else "s"
-        desc = (f"Find an AME for your FAA flight physical in {name}: {n} {exam} in {top[0]}, from the FAA Designee Locator. "
-                f"Phone number{pl} and classes.")
-    else:
-        lead = f"Find an AME for your FAA flight physical in {name}: {n} {exam} in {towns} towns, including {top[0]} and {top[1]}."
-        tails = ([f" Phone numbers, classes and {h} HIMS {'AME' if h == 1 else 'AMEs'}.", f" Phone numbers and HIMS {'AME' if h == 1 else 'AMEs'}."]
-                 if h else [" Phone numbers and classes."]) + [" Phone numbers."]
-        desc = next((lead + t for t in tails if len(lead + t) <= 155), lead + tails[-1])
+    town_n = collections.Counter(t for t, _ in {(town(c), person(a)) for c, a in rows})
+    top = [c for c, _ in sorted(town_n.items(), key=lambda kv: (-kv[1], sort_key(kv[0])))]
+    title, desc = ame_meta(st, n, towns, top, sum(1 for _, a in rows if a.get("isHIMSTrained")))
     # One search box per state page: the examiner filter (#aq) below the H1. The site lookup band
     # stays in the markup (its ids are kept) but is hidden here.
     body = tool_band(lookup_bar(), hidden=True) + "\n" + head_block(
@@ -2397,10 +2494,10 @@ def ame_index():
         f'<span class="d-m">{e(STATES[st])}</span><span class="d-r num">{len(ame_by_state[st])}</span></a></li>'
         for st in sorted(ame_by_state, key=lambda s: STATES[s]))
     crumb_html, crumb_ld = crumbs([("Home", "/"), ("Find an AME", None)])
-    # Ryan 11/30 "Yes, drop the tag" approved the finder wording: title, description, H1, privacy line.
-    title = "Aviation Medical Examiner Near Me: Find an FAA AME"
-    desc = (f"Find an FAA aviation medical examiner near you: the nearest AMEs by distance, or search {total:,} listings "
-            "by town or state. Phone numbers, Class I and HIMS.")
+    # Ryan 11/30 "Yes, drop the tag" approved the finder's H1 and privacy line; title and description: SEO brief 12/28.
+    title = "Find an FAA Medical Examiner Near You: AME Directory"
+    desc = ("Find an FAA aviation medical examiner near you by ZIP code or location, or browse by state and town. "
+            "See phone numbers, Class I examiners and HIMS AMEs.")
     body = tool_band(lookup_bar("Town, medication, or condition")) + "\n" + head_block(
         crumb_html, "Find an aviation medical examiner near you",
         f'{total:,} examiner listings, {hims} of them HIMS-trained, from the <a href="{e(LOCATOR)}" rel="noopener">FAA Designee Locator</a>, retrieved {RETRIEVED}. Type a town above, or pick a state.')
@@ -3091,6 +3188,9 @@ def main():
     sitemap(urls)
     print(f"meds {len(MEDS)}, conditions 1 ({len(DISPO)} tables, {len(SI)} SI) + {len(CPAGES)} condition page(s), AME index + {len(ame_by_state)} states "
           f"({total} listings, {n_near} in the near-me file, {n_placed} with a position), sitemap +{len(urls)} urls")
+    print(f"search template 2: {len(_MED_META) and sum(_MED_META[k] != med_title_desc(x) for x in MEDS for k in [slugs[x['genericName']]])} medication pages")
+    for k, why in med_meta_kept:
+        print(f"  kept its own title and description: {k} ({why})")
     if ame_oddities:
         print("AME location oddities:", ame_oddities)
     print("Near-me positions:", near_positions()[1])
