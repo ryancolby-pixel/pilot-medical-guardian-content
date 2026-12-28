@@ -134,13 +134,16 @@ GTAG = """  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18
 # list item 6.4), because their addresses name a health topic. App Store link tagging (ct from a Google ad,
 # utm_source, Aero Crew News, AI assistants, search; the Mac listing) lives in /retag.js: no network calls, no
 # cookies. It loads on every generated page, and patch_shell() adds it to every static page with an App Store link.
-NO_GTAG = "  <!-- No Google tag on this page. App Store links are tagged by /retag.js, which makes no network calls and sets no cookies. -->"
+NO_GTAG = "  <!-- No Google tag on this page. App Store links are tagged by /retag.js, which makes no network calls and sets no cookies. /app-taps.js counts a tap on one: the page and which store, no cookies. -->"
 # These addresses name a drug, a condition or a town. Without this line the next page on this site gets the full
 # address as its referrer, and the pages that load the Google tag pass their referrer on. "strict-origin" sends the
 # site name only, so /retag.js (it reads the host) works as before.
 NO_PATH_REFERRER = '  <meta name="referrer" content="strict-origin">\n'
 ADS_TAG = '  <script defer src="/ads-conversion.js"></script>'
 RETAG_TAG = '  <script defer src="/retag.js"></script>'
+# The App Store tap counter (Ryan 12/28): the page and which store, no cookies (app-taps.js says what it sends). Its own file,
+# so /retag.js keeps its promise of no network calls. On every page with an App Store link; footer_check() warns when one lacks it.
+TAPS_TAG = '  <script defer src="/app-taps.js"></script>'
 CF = """  <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "35d3d8be8292443fa9f3a2235ccc7aea"}'></script>"""
 
 def appstore(ct):
@@ -253,6 +256,7 @@ def page(path, title, desc, body, ld, ct, current=None, lastmod=None, gtag=False
 <head>
 {GTAG if gtag else NO_GTAG}
 {RETAG_TAG}
+{TAPS_TAG}
   <meta charset="utf-8">
 {"" if gtag else NO_PATH_REFERRER}  <meta name="viewport" content="width=device-width, initial-scale=1">
   {OS_HINT}
@@ -792,7 +796,7 @@ def dm_box(slug):
 # One tag for all six: Apple hides a campaign with fewer than five downloads, so a tag per drug would show nothing. retag.js
 # turns web-med into seo-med for a visit from a search, the row these pages already report under.
 GET_APP = {"oseltamivir", "azithromycin", "amoxicillin", "doxycycline", "guaifenesin", "finasteride"}
-GET_APP_LINK = ('<a class="primary get-app" href="https://apps.apple.com/app/apple-store/id6772534988?pt=YOUR_PROVIDER_ID&amp;ct=web-med&amp;mt=8">'
+GET_APP_LINK = ('<a class="primary get-app" href="https://apps.apple.com/app/apple-store/id6772534988?pt=128922811&amp;ct=web-med&amp;mt=8">'
                 'Get the app</a>')
 def get_app(slug): return f'<div class="links get-app-row">{GET_APP_LINK}</div>' if slug in GET_APP else ""
 
@@ -2878,6 +2882,10 @@ def patch_shell():
                 m = re.search(r'^[ \t]*<meta charset=', s, re.M)
                 assert m, f"{name}: App Store links but no charset line to put /retag.js before"
                 s = s[:m.start()] + RETAG_TAG + "\n" + s[m.start():]
+        # (c3) and right after it the App Store tap counter; idempotent the same way.
+        if 'src="/retag.js"' in s and 'src="/app-taps.js"' not in s:
+            assert s.count(RETAG_TAG) == 1, f"{name}: no single /retag.js line to put /app-taps.js after"
+            s = s.replace(RETAG_TAG, RETAG_TAG + "\n" + TAPS_TAG, 1)
         # (d) skip link to <main id="main">
         if re.search(r"<main(?![^>]*\sid=)[^>]*>", s) and 'id="main"' not in s:
             s = re.sub(r"<main(?![^>]*\sid=)([^>]*)>", r'<main\1 id="main">', s, count=1)
@@ -3242,7 +3250,7 @@ def footer_check():
     changed link in it, once each (approvals wave 2: "About these pages and sources" on every footer; the MedGuide table
     in the footer; What changed 12/22)."""
     skip = {".git", ".github", "scripts", "audit", "condition-pages", "v1", "node_modules", "_site"}
-    n = bad = 0
+    n = bad = uncounted = 0
     for root, dirs, files in os.walk(OUT):
         dirs[:] = [d for d in dirs if d not in skip and not d.startswith(".")]
         for f in files:
@@ -3258,7 +3266,11 @@ def footer_check():
                     or ft.count(f'<a href="{MG_PATH}">{e(MG_LINK)}</a>') != 1
                     or ft.count(f'<a href="{WHAT_CHANGED}">What changed</a>') != 1):
                 print("FOOTER", os.path.relpath(os.path.join(root, f), OUT), "lacks the About, MedGuide table or What changed link"); bad += 1
-    print(f"check: {n} pages with the site footer, {bad} without the About, MedGuide table and What changed links")
+            # The two counters, once each (12/28: faa-form-8700-2.html had gone without Cloudflare's from the start). A
+            # warning, never a stopped deploy: this deploy also carries the app's content.
+            if doc.count("cloudflareinsights.com/beacon") != 1 or doc.count(TAPS_TAG) != ("apps.apple.com" in doc):
+                print(f"::warning title=Page not counted::{os.path.relpath(os.path.join(root, f), OUT)}: Cloudflare's counter or /app-taps.js is missing or doubled"); uncounted += 1
+    print(f"check: {n} pages with the site footer, {bad} without the About, MedGuide table and What changed links; {uncounted} not counted by Cloudflare or /app-taps.js")
     return bad
 
 def main():
