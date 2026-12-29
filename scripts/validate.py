@@ -157,9 +157,24 @@ if "si_conditions.json" in loaded and "si_requirements.json" in loaded:
             if rc not in req_codes:
                 errors.append(f"si_conditions.json:{cc} references missing requirement '{rc}'")
 
+# A link is a title and a url, plus `audience` below, and nothing else: the app cannot decode the whole file if one
+# link has no title or url, and a misspelled key is ignored without a word.
+for req in loaded.get("si_requirements.json") or []:
+    for link in (req.get("links") or []) if isinstance(req, dict) else []:
+        where = f"si_requirements.json:{req.get('envelope', {}).get('code', '?')} link {link!r}"
+        for key in ("title", "url"):
+            if not (isinstance(link.get(key), str) and link[key].strip()):
+                errors.append(f"{where}: no {key}")
+        for key in set(link) - {"title", "url", "audience"}:
+            errors.append(f"{where}: unknown key '{key}'")
+
 # A link's optional `audience` key (2026-12-29): "doctor" puts the link in the app's always-visible row "FAA sheet
 # for your doctor". Any other value would quietly show as an ordinary link, so a typo fails here. Only an FAA
 # document whose own words send it to the treating doctor or provider gets it, never an AME-only sheet.
+# The row is always in view and cannot tell cases apart. So a form the FAA wants only from some of an item's pilots
+# (the neurologic specifications: a first application after a stroke, not a renewal; a severe brain injury, not a mild
+# one) or from someone other than the treating doctor (the Mental Health History Checklist, unless the prescriber is a
+# psychiatrist) stays an ordinary link, unless its own title says who it is for ("NON CGM - Third Class Option").
 for req in loaded.get("si_requirements.json") or []:
     for link in (req.get("links") or []) if isinstance(req, dict) else []:
         if "audience" not in link:
@@ -169,6 +184,31 @@ for req in loaded.get("si_requirements.json") or []:
             errors.append(f"{where}: audience {link['audience']!r} is not a value the app knows (only \"doctor\")")
         elif not str(link.get("url", "")).startswith("https://www.faa.gov/"):
             errors.append(f"{where}: a doctor sheet must be a https://www.faa.gov/ link")
+
+# One form, one title: a form in the doctor row carries the same title everywhere a checklist links it. On 12/29 two
+# items gave the diabetes forms titles the FAA does not use, beside items that had them right.
+_sheet_titles = {}
+_req_links = [(req, link) for req in loaded.get("si_requirements.json") or [] if isinstance(req, dict)
+              for link in req.get("links") or []]
+_sheet_urls = {link.get("url") for _, link in _req_links if link.get("audience") == "doctor"}
+for req, link in _req_links:
+    if link.get("url") in _sheet_urls:
+        _sheet_titles.setdefault(link["url"], {}).setdefault(link.get("title"), []).append(
+            req.get("envelope", {}).get("code", "?"))
+for url, titles in _sheet_titles.items():
+    if len(titles) > 1:
+        errors.append(f"si_requirements.json: {url} has {len(titles)} titles, use the FAA's own on all: "
+                      + "; ".join(f"'{t}' ({', '.join(c)})" for t, c in titles.items()))
+
+# One row per form in a condition: the same doctor sheet on two items of one checklist is a repeat.
+_marked = {}
+for req, link in _req_links:
+    if link.get("audience") == "doctor":
+        _marked.setdefault(req.get("envelope", {}).get("code"), []).append(link.get("url"))
+for cond in loaded.get("si_conditions.json") or []:
+    urls = [u for rc in cond.get("requirementCodes") or [] for u in _marked.get(rc, [])]
+    for url in sorted({u for u in urls if urls.count(u) > 1}):
+        errors.append(f"si_conditions.json:{cond.get('envelope', {}).get('code', '?')} shows the doctor sheet {url} more than once")
 
 # Manifest sanity: listed files exist and (if checksum/size present) match.
 if manifest:

@@ -148,7 +148,7 @@
     },
     "links": [
       {
-        "title": "FAA Diabetes Mellitus or Hyperglycemia on Medication Status Report",
+        "title": "FAA Diabetes or Hyperglycemia on Medications Status Report (updated 01/28/2026)",
         "url": "https://www.faa.gov/ame_guide/media/diabetes_or_hyperglycemia_on_meds_report.pdf"
       }
     ],
@@ -213,8 +213,7 @@
     "links": [
       {
         "title": "FAA Mental Health History Checklist (updated 11/18/2026)",
-        "url": "https://www.faa.gov/ame_guide/media/Mental_Health_History_Checklist.pdf",
-        "audience": "doctor"
+        "url": "https://www.faa.gov/ame_guide/media/Mental_Health_History_Checklist.pdf"
       },
       {
         "title": "FAA Anxiety, Depression, and Related Conditions (On Treatment) Disposition Table (updated 11/18/2026)",
@@ -660,7 +659,7 @@
     },
     "links": [
       {
-        "title": "FAA Diabetes on Insulin Re-Certification Status Report (updated 06/29/2022)",
+        "title": "FAA Diabetes on Insulin Re-Certification Status Report, NON CGM - Third Class Option (updated 06/29/2022)",
         "url": "https://www.faa.gov/ame_guide/media/Diabetes_Insulin_Re-Certification_Status_Report.pdf"
       }
     ],
@@ -824,8 +823,7 @@
     "links": [
       {
         "title": "FAA Specifications for Neurologic Evaluation (updated 03/27/2024)",
-        "url": "https://www.faa.gov/ame_guide/media/NeurologicalSpecificationSheet.pdf",
-        "audience": "doctor"
+        "url": "https://www.faa.gov/ame_guide/media/NeurologicalSpecificationSheet.pdf"
       }
     ],
     "requirementText": "Once you hold an Authorization this is an annual item. The FAA's AASI requires an \"Annual current, detailed Clinical Progress Note generated from a clinic visit with the treating neurologist no more than 90 days before the AME exam.\" It must include \"a detailed interim summary; current medications, dosage, and side effects (if any); physical exam findings; results of all testing performed; diagnosis; assessment and plan (prognosis); and follow-up,\" and it must \"specifically describe if there has been any change in symptoms, exam findings, or control of risk factors.\" Book the neurology visit first and the AME exam second, so the note stays inside that 90 day window. The same AASI then tells your Examiner what to do if that note or the exam turns something up: \"AME must defer and describe in Block 60 what item(s) caused the deferral if the neurologist evaluation or AME exam identifies any of the following: An interval change or worsening of the condition; New neurologic symptom(s), diagnosis, or episode - focal or non-focal including a new CVA/Stroke/TIA based on symptoms or imaging; Atrial fibrillation or atrial flutter - new onset or not previously reported; Bleeding which required medical intervention; New or not previously reported neurologic diagnosis or disqualifying medical condition or therapy; Physical exam changes identified by either the neurologist or AME; and/or Inadequate risk factor control - new risk factor identified OR inadequate control of known risk factors such as hypertension, hyperlipidemia, diabetes, smoking, hypercoagulable conditions, and/or obstructive sleep apnea.\" For a first application, before any Authorization exists, the FAA instead requires \"a detailed neurological evaluation that meets FAA Specifications for Neurologic Evaluation,\" also from a visit within 90 days. That specification sheet requires a neurologist holding current board certification from the American Board of Psychiatry and Neurology or an equivalent authority, and a mental status screen using the MoCA, the Kokmen Short Test of Mental Status, or SLUMS. That screen \"is not required if a current comprehensive neuropsychological assessment has been performed,\" and in that case \"The neuropsychological report and testing scores must be submitted.\" The specification sheet states the Folstein MMSE \"is NOT acceptable,\" and that an evaluation which does not meet its criteria will \"cause a delay in the processing of your medical application.\" The FAA recommends sharing all pages of that specification sheet with your neurologist."
@@ -922,8 +920,7 @@
     "links": [
       {
         "title": "FAA Specifications for Neurologic Evaluation (updated 03/27/2024)",
-        "url": "https://www.faa.gov/ame_guide/media/NeurologicalSpecificationSheet.pdf",
-        "audience": "doctor"
+        "url": "https://www.faa.gov/ame_guide/media/NeurologicalSpecificationSheet.pdf"
       }
     ],
     "requirementText": "What the FAA asks for depends on how severe the injury was, and the two documents are not interchangeable.\n\nMild brain injury or concussion within the past 4 years (Row B2): \"A current, detailed Clinical Progress Note generated from a clinic visit with the treating physician or neurologist no more than 90 days before the AME exam.\" A neurologist is not required at this tier, and the FAA does not ask for a formal neurological evaluation here. The note must include a detailed history of the condition, current medications with dosage and side effects, physical exam findings, results of any testing, diagnosis, assessment and plan, and follow-up. It must specifically address any evidence of seizure, any post-traumatic amnesia or mental fogginess, any post-concussive symptoms such as headache, dizziness or irritability, any change in vision, any focal deficit, and any imaging performed. The FAA's Head Injury or Brain Injury table (updated 09/30/2026) also wants the note to say whether a CT or MRI was negative, and to cover \"Any clinical indication for further brain imaging.\"\n\nModerate or severe brain injury (Rows C and D): \"A current, detailed neurological evaluation, in accordance with the FAA Specifications for Neurologic Evaluation, that is generated from a clinic visit with the treating neurologist no more than 90 days before the AME exam.\" That specification sheet requires a board-certified neurologist, requires the evaluation be \"performed within the last 90 days\", and lists an evaluation that does not meet its criteria under \"The following will cause a delay in the processing of your medical application.\" It speaks to the pilot directly: \"we strongly recommend that you share all pages of this specification sheet with your neurologist.\"\n\nThe evaluation is not the whole package. At every deferral tier the FAA also requires records from any hospitalization for the injury, including the admission history and physical, discharge summary, consultant and operative reports, radiology interpretive reports with images on CD in DICOM format, labs including any drug or alcohol testing, and the EMS run sheet. The FAA notes that a patient portal note or After Visit Summary is typically not sufficient. At Rows C and D it also requires an MRI of the brain with hemosiderin-sensitive sequences. Those rows also ask for \"Progress notes from ALL clinic follow-up visits related to this condition\" and \"Other tests already performed or clinically indicated.\" For those rows the neurological evaluation \"must specifically include if there is (or is NOT) any concern or history of seizure(s),\" and the FAA wants EEG (brain wave test) results \"only if a seizure occurred and an EEG was obtained\". Work from the FAA's table itself, not from this one item."
