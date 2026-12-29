@@ -994,14 +994,20 @@
     "category": "Anticholinergic",
     "faaStatus": "notAcceptable",
     "isCACI": false,
-    "faaStatusDescription": "On the FAA's Do Not Issue list: the AME cannot issue, and FAA clearance is required.\n\nListed as: \"atropine\"\nUnder: oral anticholinergics\nFAA rule: \"If the applicant is taking any of the following medications, AMEs should DEFER the exam.\"\nFAA rule: \"AMEs cannot issue. Clearance from the FAA required.\"\n\nSource: FAA Do Not Issue - Do Not Fly, updated September 30, 2026.\n\nThat is what the FAA publishes, not a determination about you.",
+    "faaStatusDescription": "On the FAA's Do Not Issue list: the AME cannot issue, and FAA clearance is required.\n\nListed as: \"atropine\"\nUnder: oral anticholinergics\nFAA rule: \"If the applicant is taking any of the following medications, AMEs should DEFER the exam.\"\nFAA rule: \"AMEs cannot issue. Clearance from the FAA required.\"\nThe FAA's Eye Medication page lists atropine eye drops (Isopto Atropine). They have their own entry: atropine (ophthalmic).\n\nSource: FAA Do Not Issue - Do Not Fly, updated September 30, 2026; FAA Eye Medication, updated April 27, 2022.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-atropine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-10-13T12:26:22Z",
-      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Do Not Issue - Do Not Fly (updated 09/30/2026)",
+      "lastVerified": "2026-12-29T13:10:46Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Do Not Issue - Do Not Fly (updated 09/30/2026); FAA Guide for Aviation Medical Examiners: Eye Medication (updated 04/27/2022)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/DNI_DNF_tables.pdf"
-    }
+    },
+    "links": [
+      {
+        "title": "FAA Guide for Aviation Medical Examiners: Eye Medication (updated 04/27/2022)",
+        "url": "https://www.faa.gov/ame_guide/media/EyeMedication.pdf"
+      }
+    ]
   },
   {
     "genericName": "azathioprine",
@@ -1526,16 +1532,17 @@
   {
     "genericName": "brimonidine",
     "brandNames": [
-      "Alphagan"
+      "Alphagan",
+      "Alphagan P"
     ],
     "category": "Alpha-agonist eye drop (glaucoma)",
     "faaStatus": "conditional",
     "isCACI": true,
-    "faaStatusDescription": "Glaucoma CACI drug; ALL worksheet criteria must be met.\n\nGlaucoma worksheet lists \"Alpha agonist (Alphagan)\" among acceptable medications, and \"Combination eye drops are acceptable\".\nNOT acceptable for CACI: \"Pilocarpine or other miotics, cycloplegics (Atropine), or oral medications.\"\nAcceptable types include \"Open Angle being monitored and stable\" and ocular hypertension or glaucoma suspect being monitored and stable.\nAge at diagnosis: 40 or older. Intraocular pressure: 23 mm Hg or less in both eyes.\nNot acceptable types include normal tension glaucoma and secondary glaucoma, for example from inflammation or trauma.\nNo documented nerve damage or trabeculectomy, no medication side effects, and the treating ophthalmologist finds it stable on the current regimen with no changes recommended.\nVisual fields: no defect and no unreliable results, on an acceptable formal test such as Humphrey 24-2 or 30-2.\nThe AME needs FAA Form 8500-14 or an equivalent treating physician report.\nOn the worksheet: \"If the applicant meets ALL the acceptable certification criteria listed below, the AME can issue.\"\nThe AME reviews a Clinical Progress Note from a visit \"no more than 90 days prior to the AME exam\".\nHow often: annually for first or second class, and with each required exam for third class.\n\nSource: CACI Glaucoma Worksheet, updated April 13, 2022.\n\nThat is what the FAA publishes, not a determination about you.",
+    "faaStatusDescription": "Glaucoma CACI drug; ALL worksheet criteria must be met.\n\nGlaucoma worksheet lists \"Alpha agonist (Alphagan)\" among acceptable medications, and \"Combination eye drops are acceptable\".\nNOT acceptable for CACI: \"Pilocarpine or other miotics, cycloplegics (Atropine), or oral medications.\"\nAcceptable types: \"Open Angle being monitored and stable\", \"Ocular Hypertension or Glaucoma Suspect being monitored and stable\", or \"previous history of Narrow Angle/Angle Closure Glaucoma which has been treated with iridectomy/iridotomy (surgical or laser) and is currently stable\".\nAge at diagnosis: 40 or older. Intraocular pressure: 23 mm Hg or less in both eyes.\nNot acceptable types include normal tension glaucoma and secondary glaucoma, for example from inflammation or trauma.\nNo documented nerve damage or trabeculectomy, no medication side effects, and the treating ophthalmologist finds it stable on the current regimen with no changes recommended.\nVisual fields: no defect and no unreliable results, on an acceptable formal test such as Humphrey 24-2 or 30-2.\nThe AME needs FAA Form 8500-14 or an equivalent treating physician report.\nOn the worksheet: \"If the applicant meets ALL the acceptable certification criteria listed below, the AME can issue.\"\nIf not, the worksheet has the AME note: \"NOT CACI qualified glaucoma. I have deferred. (Submit supporting documents.)\"\nThe AME reviews a Clinical Progress Note from a visit \"no more than 90 days prior to the AME exam\".\nHow often: annually for first or second class, and with each required exam for third class.\n\nSource: CACI Glaucoma Worksheet, updated April 13, 2022.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-brimonidine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-12-24T14:58:36Z",
+      "lastVerified": "2026-12-29T13:10:46Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/C-CACIGlaucoma.pdf"
     },
@@ -3346,14 +3353,20 @@
     ],
     "category": "Topical corticosteroid",
     "faaStatus": "acceptable",
-    "faaStatusDescription": "Allowed in the FAA MedGuide. No wait listed after a dose.\n\nBrands: Capex, Derma-Smoothe, Synalar\nUnderlying condition: Dermatitis (Allergic/Atopic), Plaque psoriasis\nFrequency limit: As prescribed\nInitial and subsequent wait: None\nDiscontinuation wait (after final dose): None\n\nThe FAA defines allowed as \"acceptable for use while performing flight or safety-related duties, provided the condition is stable/aeromedically acceptable and no adverse side effects are present.\"\n\nMedGuide says \"medications with minimal systemic effects may be shortened.\"\n\nMedGuide adds that \"an extended observation period may be required to verify clinical stability of the condition\" and that it is not \"the sole basis in making aeromedical determinations\".\n\nSource: FAA MedGuide, version 1.0, updated October 27, 2026.\n\nThat is what the FAA publishes, not a determination about you.",
+    "faaStatusDescription": "Allowed in the FAA MedGuide. No wait listed after a dose.\n\nBrands: Capex, Derma-Smoothe, Synalar\nUnderlying condition: Dermatitis (Allergic/Atopic), Plaque psoriasis\nFrequency limit: As prescribed\nInitial and subsequent wait: None\nDiscontinuation wait (after final dose): None\n\nThe FAA defines allowed as \"acceptable for use while performing flight or safety-related duties, provided the condition is stable/aeromedically acceptable and no adverse side effects are present.\"\n\nMedGuide says \"medications with minimal systemic effects may be shortened.\"\n\nMedGuide adds that \"an extended observation period may be required to verify clinical stability of the condition\" and that it is not \"the sole basis in making aeromedical determinations\".\n\nThe FAA's Eye Medication page lists fluocinolone eye implants (Iluvien, Retisert, Yutiq) under \"UNACCEPTABLE Medications due to the underlying condition\". They have their own entry: fluocinolone (ophthalmic).\n\nSource: FAA MedGuide, version 1.0, updated October 27, 2026; FAA Eye Medication, updated April 27, 2022.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-fluocinolone-topical",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-12-13T14:21:45Z",
-      "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
+      "lastVerified": "2026-12-29T13:10:46Z",
+      "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Eye Medication (updated 04/27/2022)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
-    }
+    },
+    "links": [
+      {
+        "title": "FAA Guide for Aviation Medical Examiners: Eye Medication (updated 04/27/2022)",
+        "url": "https://www.faa.gov/ame_guide/media/EyeMedication.pdf"
+      }
+    ]
   },
   {
     "genericName": "fluorouracil (topical)",
@@ -5636,18 +5649,22 @@
     ],
     "category": "Decongestant",
     "faaStatus": "conditional",
-    "faaStatusDescription": "FAA OTC chart: GO for nasal congestion, with a heart caution. New medicines need a 48-hour trial.\n\nListed as \"phenylephrine (Sudafed PE)\" in the GO column for nasal decongestants.\nIts caution: Sudafed-like medications can speed up your heart rate, so use caution if you have an underlying heart condition.\nMedGuide lists the combination \"guaiFENesin + phenylephrine\" (Deconex IR) as allowed for congestion, with a 24-hour wait after the first dose.\nThe FAA's OTC chart: \"NEVER FLY AFTER TAKING A NEW MEDICATION FOR THE FIRST TIME UNTIL AT LEAST 48 HOURS HAVE PASSED AND NO SIDE EFFECTS ARE NOTED.\"\n\nSource: FAA OTC Medications Reference Guide, updated August 28, 2024; FAA MedGuide, version 1.0, updated October 27, 2026.\n\nThat is what the FAA publishes, not a determination about you.",
+    "faaStatusDescription": "FAA OTC chart: GO for nasal congestion, with a heart caution. New medicines need a 48-hour trial.\n\nListed as \"phenylephrine (Sudafed PE)\" in the GO column for nasal decongestants.\nIts caution: Sudafed-like medications can speed up your heart rate, so use caution if you have an underlying heart condition.\nMedGuide lists the combination \"guaiFENesin + phenylephrine\" (Deconex IR) as allowed for congestion, with a 24-hour wait after the first dose.\nThe FAA's OTC chart: \"NEVER FLY AFTER TAKING A NEW MEDICATION FOR THE FIRST TIME UNTIL AT LEAST 48 HOURS HAVE PASSED AND NO SIDE EFFECTS ARE NOTED.\"\nThe FAA's Eye Medication page lists phenylephrine eye drops (Altafrin). They have their own entry: phenylephrine (ophthalmic).\n\nSource: FAA OTC Medications Reference Guide, updated August 28, 2024; FAA MedGuide, version 1.0, updated October 27, 2026; FAA Eye Medication, updated April 27, 2022.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-phenylephrine",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-12-23T20:25:00Z",
-      "sourceCitation": "FAA Over-the-Counter (OTC) Medications Reference Guide, What OTC Medications Can I Take and Still Be Safe to Fly? (updated 08-28-2024); FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
+      "lastVerified": "2026-12-29T13:10:46Z",
+      "sourceCitation": "FAA Over-the-Counter (OTC) Medications Reference Guide, What OTC Medications Can I Take and Still Be Safe to Fly? (updated 08-28-2024); FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: Eye Medication (updated 04/27/2022)",
       "sourceURL": "https://www.faa.gov/pilots/medical_certification/media/OTCMedicationsforPilots.pdf"
     },
     "links": [
       {
         "title": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026)",
         "url": "https://www.faa.gov/ame_guide/medguide"
+      },
+      {
+        "title": "FAA Guide for Aviation Medical Examiners: Eye Medication (updated 04/27/2022)",
+        "url": "https://www.faa.gov/ame_guide/media/EyeMedication.pdf"
       }
     ]
   },
@@ -5675,18 +5692,26 @@
     ],
     "category": "Saliva stimulant (dry mouth)",
     "faaStatus": "acceptable",
-    "faaStatusDescription": "Allowed in the FAA MedGuide. Wait 48 hours after the first dose.\n\nBrands: Salagen\nUnderlying condition: Xerostomia (dry mouth), Sjogren's syndrome\nFrequency limit: As prescribed\nInitial wait (after first dose): 48 hours\nSubsequent wait (after each dose): None\nDiscontinuation wait (after final dose): None\n\nThe FAA defines allowed as \"acceptable for use while performing flight or safety-related duties, provided the condition is stable/aeromedically acceptable and no adverse side effects are present.\"\n\nMedGuide adds that \"an extended observation period may be required to verify clinical stability of the condition\" and that it is not \"the sole basis in making aeromedical determinations\".\n\nOther FAA pages add:\n\nThe FAA's CACI - Glaucoma Worksheet (updated 04/13/2022): \"NOT acceptable for CACI: Pilocarpine or other miotics, cycloplegics (Atropine), or oral medications.\"\n\nSource: FAA MedGuide, version 1.0, updated October 27, 2026.\n\nThat is what the FAA publishes, not a determination about you.",
+    "faaStatusDescription": "Allowed in the FAA MedGuide. Wait 48 hours after the first dose.\n\nBrands: Salagen\nUnderlying condition: Xerostomia (dry mouth), Sjogren's syndrome\nFrequency limit: As prescribed\nInitial wait (after first dose): 48 hours\nSubsequent wait (after each dose): None\nDiscontinuation wait (after final dose): None\n\nThe FAA defines allowed as \"acceptable for use while performing flight or safety-related duties, provided the condition is stable/aeromedically acceptable and no adverse side effects are present.\"\n\nMedGuide adds that \"an extended observation period may be required to verify clinical stability of the condition\" and that it is not \"the sole basis in making aeromedical determinations\".\n\nOther FAA pages add:\n\nThe FAA's CACI - Glaucoma Worksheet (updated 04/13/2022): \"NOT acceptable for CACI: Pilocarpine or other miotics, cycloplegics (Atropine), or oral medications.\"\n\nFor glaucoma, the FAA's Glaucoma and Ocular Hypertension Medications page (updated 08/27/2025): \"pilocarpine (Salagen, Isopto Carpine)\" under \"UNACCEPTABLE Glaucoma Medications\".\n\nFor glaucoma, AME Guide page 661 (Version 11/18/2026): \"pilocarpine (Isopto Carpine, Vuity)\" under \"UNACCEPTABLE Glaucoma Medications\".\n\nPilocarpine eye drops have their own entry: pilocarpine (ophthalmic).\n\nSource: FAA MedGuide, version 1.0, updated October 27, 2026; CACI Glaucoma Worksheet, updated April 13, 2022; FAA Glaucoma and Ocular Hypertension Medications, updated August 27, 2025; AME Guide, page 661, Version November 18, 2026.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-pilocarpine-oral",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-12-24T14:58:36Z",
-      "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022)",
+      "lastVerified": "2026-12-29T13:10:46Z",
+      "sourceCitation": "FAA MedGuide, Guide for Aviation Medical Examiners (version 1.0, updated 10-27-2026); FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022); FAA Guide for Aviation Medical Examiners: Glaucoma and Ocular Hypertension Medications (updated 08/27/2025); FAA Guide for Aviation Medical Examiners, full PDF, Version 11/18/2026: Glaucoma and Ocular Hypertension Medications (p. 661)",
       "sourceURL": "https://www.faa.gov/ame_guide/medguide"
     },
     "links": [
       {
         "title": "FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022)",
         "url": "https://www.faa.gov/ame_guide/media/C-CACIGlaucoma.pdf"
+      },
+      {
+        "title": "FAA Guide for Aviation Medical Examiners: Glaucoma and Ocular Hypertension Medications (updated 08/27/2025)",
+        "url": "https://www.faa.gov/ame_guide/media/GlaucomaOcularHypertensionMedications.pdf"
+      },
+      {
+        "title": "FAA Guide for Aviation Medical Examiners, full PDF, Version 11/18/2026: Glaucoma and Ocular Hypertension Medications (p. 661)",
+        "url": "https://www.faa.gov/ame_guide/media/ame_guide.pdf"
       }
     ]
   },
@@ -7827,11 +7852,11 @@
     "category": "Carbonic anhydrase inhibitor eye drop (glaucoma)",
     "faaStatus": "conditional",
     "isCACI": true,
-    "faaStatusDescription": "Glaucoma CACI drug; ALL worksheet criteria must be met.\n\nGlaucoma worksheet lists \"Carbonic anhydrase inhibitor (Trusopt and Azopt)\" among acceptable medications, and \"Combination eye drops are acceptable\".\nNOT acceptable for CACI: \"Pilocarpine or other miotics, cycloplegics (Atropine), or oral medications.\"\nAcceptable types include \"Open Angle being monitored and stable\" and ocular hypertension or glaucoma suspect being monitored and stable.\nAge at diagnosis: 40 or older. Intraocular pressure: 23 mm Hg or less in both eyes.\nNot acceptable types include normal tension glaucoma and secondary glaucoma, for example from inflammation or trauma.\nNo documented nerve damage or trabeculectomy, no medication side effects, and the treating ophthalmologist finds it stable on the current regimen with no changes recommended.\nVisual fields: no defect and no unreliable results, on an acceptable formal test such as Humphrey 24-2 or 30-2.\nThe AME needs FAA Form 8500-14 or an equivalent treating physician report.\nOn the worksheet: \"If the applicant meets ALL the acceptable certification criteria listed below, the AME can issue.\"\nThe AME reviews a Clinical Progress Note from a visit \"no more than 90 days prior to the AME exam\".\nHow often: annually for first or second class, and with each required exam for third class.\n\nSource: CACI Glaucoma Worksheet, updated April 13, 2022.\n\nThat is what the FAA publishes, not a determination about you.",
+    "faaStatusDescription": "Glaucoma CACI drug; ALL worksheet criteria must be met.\n\nGlaucoma worksheet lists \"Carbonic anhydrase inhibitor (Trusopt and Azopt)\" among acceptable medications, and \"Combination eye drops are acceptable\".\nNOT acceptable for CACI: \"Pilocarpine or other miotics, cycloplegics (Atropine), or oral medications.\"\nAcceptable types: \"Open Angle being monitored and stable\", \"Ocular Hypertension or Glaucoma Suspect being monitored and stable\", or \"previous history of Narrow Angle/Angle Closure Glaucoma which has been treated with iridectomy/iridotomy (surgical or laser) and is currently stable\".\nAge at diagnosis: 40 or older. Intraocular pressure: 23 mm Hg or less in both eyes.\nNot acceptable types include normal tension glaucoma and secondary glaucoma, for example from inflammation or trauma.\nNo documented nerve damage or trabeculectomy, no medication side effects, and the treating ophthalmologist finds it stable on the current regimen with no changes recommended.\nVisual fields: no defect and no unreliable results, on an acceptable formal test such as Humphrey 24-2 or 30-2.\nThe AME needs FAA Form 8500-14 or an equivalent treating physician report.\nOn the worksheet: \"If the applicant meets ALL the acceptable certification criteria listed below, the AME can issue.\"\nIf not, the worksheet has the AME note: \"NOT CACI qualified glaucoma. I have deferred. (Submit supporting documents.)\"\nThe AME reviews a Clinical Progress Note from a visit \"no more than 90 days prior to the AME exam\".\nHow often: annually for first or second class, and with each required exam for third class.\n\nSource: CACI Glaucoma Worksheet, updated April 13, 2022.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-dorzolamide",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-12-24T14:58:36Z",
+      "lastVerified": "2026-12-29T13:10:46Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/C-CACIGlaucoma.pdf"
     },
@@ -8963,11 +8988,11 @@
     "category": "Prostaglandin analog (glaucoma)",
     "faaStatus": "conditional",
     "isCACI": true,
-    "faaStatusDescription": "Glaucoma CACI drug; ALL worksheet criteria must be met.\n\nGlaucoma worksheet lists \"Prostaglandin analogs (Xalatan, Lumigan, Travatan or Travatan Z)\" among acceptable medications, and \"Combination eye drops are acceptable\".\nNOT acceptable for CACI: \"Pilocarpine or other miotics, cycloplegics (Atropine), or oral medications.\"\nAcceptable types include \"Open Angle being monitored and stable\" and ocular hypertension or glaucoma suspect being monitored and stable.\nAge at diagnosis: 40 or older. Intraocular pressure: 23 mm Hg or less in both eyes.\nNot acceptable types include normal tension glaucoma and secondary glaucoma, for example from inflammation or trauma.\nNo documented nerve damage or trabeculectomy, no medication side effects, and the treating ophthalmologist finds it stable on the current regimen with no changes recommended.\nVisual fields: no defect and no unreliable results, on an acceptable formal test such as Humphrey 24-2 or 30-2.\nThe AME needs FAA Form 8500-14 or an equivalent treating physician report.\nOn the worksheet: \"If the applicant meets ALL the acceptable certification criteria listed below, the AME can issue.\"\nThe AME reviews a Clinical Progress Note from a visit \"no more than 90 days prior to the AME exam\".\nHow often: annually for first or second class, and with each required exam for third class.\n\nSource: CACI Glaucoma Worksheet, updated April 13, 2022.\n\nThat is what the FAA publishes, not a determination about you.",
+    "faaStatusDescription": "Glaucoma CACI drug; ALL worksheet criteria must be met.\n\nGlaucoma worksheet lists \"Prostaglandin analogs (Xalatan, Lumigan, Travatan or Travatan Z)\" among acceptable medications, and \"Combination eye drops are acceptable\".\nNOT acceptable for CACI: \"Pilocarpine or other miotics, cycloplegics (Atropine), or oral medications.\"\nAcceptable types: \"Open Angle being monitored and stable\", \"Ocular Hypertension or Glaucoma Suspect being monitored and stable\", or \"previous history of Narrow Angle/Angle Closure Glaucoma which has been treated with iridectomy/iridotomy (surgical or laser) and is currently stable\".\nAge at diagnosis: 40 or older. Intraocular pressure: 23 mm Hg or less in both eyes.\nNot acceptable types include normal tension glaucoma and secondary glaucoma, for example from inflammation or trauma.\nNo documented nerve damage or trabeculectomy, no medication side effects, and the treating ophthalmologist finds it stable on the current regimen with no changes recommended.\nVisual fields: no defect and no unreliable results, on an acceptable formal test such as Humphrey 24-2 or 30-2.\nThe AME needs FAA Form 8500-14 or an equivalent treating physician report.\nOn the worksheet: \"If the applicant meets ALL the acceptable certification criteria listed below, the AME can issue.\"\nIf not, the worksheet has the AME note: \"NOT CACI qualified glaucoma. I have deferred. (Submit supporting documents.)\"\nThe AME reviews a Clinical Progress Note from a visit \"no more than 90 days prior to the AME exam\".\nHow often: annually for first or second class, and with each required exam for third class.\n\nSource: CACI Glaucoma Worksheet, updated April 13, 2022.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-latanoprost",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-12-24T14:58:36Z",
+      "lastVerified": "2026-12-29T13:10:46Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/C-CACIGlaucoma.pdf"
     },
@@ -11020,11 +11045,11 @@
     "category": "Beta blocker eye drop (glaucoma)",
     "faaStatus": "conditional",
     "isCACI": true,
-    "faaStatusDescription": "Glaucoma CACI drug; ALL worksheet criteria must be met.\n\nGlaucoma worksheet lists \"Beta blockers (Timoptic, etc)\" among acceptable medications, and \"Combination eye drops are acceptable\".\nNOT acceptable for CACI: \"Pilocarpine or other miotics, cycloplegics (Atropine), or oral medications.\"\nAcceptable types include \"Open Angle being monitored and stable\" and ocular hypertension or glaucoma suspect being monitored and stable.\nAge at diagnosis: 40 or older. Intraocular pressure: 23 mm Hg or less in both eyes.\nNot acceptable types include normal tension glaucoma and secondary glaucoma, for example from inflammation or trauma.\nNo documented nerve damage or trabeculectomy, no medication side effects, and the treating ophthalmologist finds it stable on the current regimen with no changes recommended.\nVisual fields: no defect and no unreliable results, on an acceptable formal test such as Humphrey 24-2 or 30-2.\nThe AME needs FAA Form 8500-14 or an equivalent treating physician report.\nOn the worksheet: \"If the applicant meets ALL the acceptable certification criteria listed below, the AME can issue.\"\nThe AME reviews a Clinical Progress Note from a visit \"no more than 90 days prior to the AME exam\".\nHow often: annually for first or second class, and with each required exam for third class.\n\nSource: CACI Glaucoma Worksheet, updated April 13, 2022.\n\nThat is what the FAA publishes, not a determination about you.",
+    "faaStatusDescription": "Glaucoma CACI drug; ALL worksheet criteria must be met.\n\nGlaucoma worksheet lists \"Beta blockers (Timoptic, etc)\" among acceptable medications, and \"Combination eye drops are acceptable\".\nNOT acceptable for CACI: \"Pilocarpine or other miotics, cycloplegics (Atropine), or oral medications.\"\nAcceptable types: \"Open Angle being monitored and stable\", \"Ocular Hypertension or Glaucoma Suspect being monitored and stable\", or \"previous history of Narrow Angle/Angle Closure Glaucoma which has been treated with iridectomy/iridotomy (surgical or laser) and is currently stable\".\nAge at diagnosis: 40 or older. Intraocular pressure: 23 mm Hg or less in both eyes.\nNot acceptable types include normal tension glaucoma and secondary glaucoma, for example from inflammation or trauma.\nNo documented nerve damage or trabeculectomy, no medication side effects, and the treating ophthalmologist finds it stable on the current regimen with no changes recommended.\nVisual fields: no defect and no unreliable results, on an acceptable formal test such as Humphrey 24-2 or 30-2.\nThe AME needs FAA Form 8500-14 or an equivalent treating physician report.\nOn the worksheet: \"If the applicant meets ALL the acceptable certification criteria listed below, the AME can issue.\"\nIf not, the worksheet has the AME note: \"NOT CACI qualified glaucoma. I have deferred. (Submit supporting documents.)\"\nThe AME reviews a Clinical Progress Note from a visit \"no more than 90 days prior to the AME exam\".\nHow often: annually for first or second class, and with each required exam for third class.\n\nSource: CACI Glaucoma Worksheet, updated April 13, 2022.\n\nThat is what the FAA publishes, not a determination about you.",
     "envelope": {
       "code": "med-timolol-ophthalmic",
       "contentVersion": "2026.0",
-      "lastVerified": "2026-12-24T14:58:36Z",
+      "lastVerified": "2026-12-29T13:10:46Z",
       "sourceCitation": "FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/C-CACIGlaucoma.pdf"
     },
@@ -12104,5 +12129,784 @@
       "sourceCitation": "FAA Guide for Aviation Medical Examiners: Antihypertensive (updated 09/30/2026); FAA Guide for Aviation Medical Examiners, Do Not Issue - Do Not Fly (updated 09/30/2026)",
       "sourceURL": "https://www.faa.gov/ame_guide/media/Pharm_Antihypertensives.pdf"
     }
+  },
+  {
+    "genericName": "betaxolol (ophthalmic)",
+    "brandNames": [
+      "Betoptic S"
+    ],
+    "category": "Beta blocker eye drop (glaucoma)",
+    "faaStatus": "conditional",
+    "isCACI": true,
+    "faaStatusDescription": "Glaucoma CACI drug; ALL worksheet criteria must be met.\n\nFAA Glaucoma and Ocular Hypertension Medications page: \"betaxolol (Kerlone)\" under \"CACI Glaucoma Medications\", \"(as a single agent or in a combination product)\", as a \"Beta-Blocker\".\nCACI worksheet, acceptable medications: \"None or Prostaglandin analogs (Xalatan, Lumigan, Travatan or Travatan Z), Carbonic anhydrase inhibitor (Trusopt and Azopt), Beta blockers (Timoptic, etc), or Alpha agonist (Alphagan). Combination eye drops are acceptable\".\nNOT acceptable for CACI: \"Pilocarpine or other miotics, cycloplegics (Atropine), or oral medications.\"\nAcceptable types: \"Open Angle being monitored and stable\", \"Ocular Hypertension or Glaucoma Suspect being monitored and stable\", or \"previous history of Narrow Angle/Angle Closure Glaucoma which has been treated with iridectomy/iridotomy (surgical or laser) and is currently stable\".\nAge at diagnosis: 40 or older. Intraocular pressure: 23 mm Hg or less in both eyes.\nNot acceptable types include normal tension glaucoma and secondary glaucoma, for example from inflammation or trauma.\nNo documented nerve damage or trabeculectomy, no medication side effects, and the treating ophthalmologist finds it stable on the current regimen with no changes recommended.\nVisual fields: no defect and no unreliable results, on an acceptable formal test such as Humphrey 24-2 or 30-2.\nThe AME needs FAA Form 8500-14 or an equivalent treating physician report.\nOn the worksheet: \"If the applicant meets ALL the acceptable certification criteria listed below, the AME can issue.\"\nIf not, the worksheet has the AME note: \"NOT CACI qualified glaucoma. I have deferred. (Submit supporting documents.)\"\nThe AME reviews a Clinical Progress Note from a visit \"no more than 90 days prior to the AME exam\".\nHow often: annually for first or second class, and with each required exam for third class.\nBetoptic S is the eye drop. Kerlone is a tablet for high blood pressure (FDA label), with its own entry: betaxolol (oral).\n\nSource: FAA Glaucoma and Ocular Hypertension Medications, updated August 27, 2025; CACI Glaucoma Worksheet, updated April 13, 2022.\n\nThat is what the FAA publishes, not a determination about you.",
+    "envelope": {
+      "code": "med-betaxolol-ophthalmic",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-29T13:10:46Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners: Glaucoma and Ocular Hypertension Medications (updated 08/27/2025); FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022)",
+      "sourceURL": "https://www.faa.gov/ame_guide/media/GlaucomaOcularHypertensionMedications.pdf"
+    },
+    "treatedConditionNote": "Glaucoma / ocular hypertension",
+    "links": [
+      {
+        "title": "FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022)",
+        "url": "https://www.faa.gov/ame_guide/media/C-CACIGlaucoma.pdf"
+      }
+    ]
+  },
+  {
+    "genericName": "betaxolol (oral)",
+    "brandNames": [
+      "Kerlone"
+    ],
+    "category": "Beta blocker (hypertension)",
+    "faaStatus": "conditional",
+    "isCACI": true,
+    "treatedConditionNote": "Hypertension is CACI-eligible.",
+    "faaStatusDescription": "Blood pressure: 7-day ground trial when starting; CACI if ALL criteria are met.\n\nFAA antihypertensive page: \"Beta-adrenergic blockers\" are listed under \"ACCEPTABLE HTN Medications\", \"(when certification criteria are met)\".\n\"Seven-day (7) no fly/ground trial is required when starting a new hypertension (HTN) medication to verify no side effects.\"\n\"AME should issue (if otherwise qualified) if the airman is on 3 or fewer medications\"\nIt adds: \"Use of beta-adrenergic blockers ARE allowed with insulin, meglitinides, or sulfonylureas.\"\nItem 36 table: the AME follows the CACI worksheet when \"Treated with 3 or fewer* acceptable medications\", counting each component (\"lisinopril/HCTZ is 2 medications\").\nDEFER, \"Submit the information to the FAA for a possible Special Issuance\", when \"Treated with 4 or more* acceptable medications\", or if \"HTN is clinically uncontrolled\", \"Unacceptable medications are used\", \"Side effects are present\", \"Medical status of the airman is unclear\" or \"Certification has been specifically reserved to the FAA\".\nCACI worksheet, all criteria must be met: the treating physician or the AME \"finds the condition stable on current regimen for at least 7 days and no changes recommended\"; no symptoms; office blood pressure \"Less than or equal to 155 systolic and 95 diastolic\"; up to 3 medications from its list of allowed classes (\"NOT acceptable: Centrally acting antihypertensive\"); and no side effects from medications.\nThe AME must review \"a current, detailed Clinical Progress Note generated from a clinic visit with the treating physician or specialist no more than 90 days prior to the AME exam\", unless the AME \"can otherwise determine that the applicant has had stable clinical blood pressure control on the current antihypertensive medication for at least 7 days, without symptoms from the hypertension or adverse medication side-effects, and no treatment changes are recommended\".\nHow often: annually for first or second class, and with each required exam for third class.\nFor glaucoma, the FAA's Glaucoma and Ocular Hypertension Medications page (updated 08/27/2025) lists \"betaxolol (Kerlone)\" under \"CACI Glaucoma Medications\", and \"Oral medications\" under \"CONDITIONALLY ACCEPTABLE Glaucoma Medications (Requires SI)\". Betaxolol eye drops have their own entry: betaxolol (ophthalmic).\n\nSource: FAA Antihypertensive, updated September 30, 2026; Item 36 Hypertension table, updated March 23, 2023; CACI Hypertension Worksheet, updated April 13, 2022; FAA Glaucoma and Ocular Hypertension Medications, updated August 27, 2025.\n\nThat is what the FAA publishes, not a determination about you.",
+    "envelope": {
+      "code": "med-betaxolol-oral",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-29T13:10:46Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners: Item 36. Heart - Hypertension, Aerospace Medical Dispositions (last updated 03/23/2023); FAA Guide for Aviation Medical Examiners: Antihypertensive (updated 09/30/2026); FAA Guide for Aviation Medical Examiners: CACI - Hypertension Worksheet (updated 04/13/2022); FAA Guide for Aviation Medical Examiners: Glaucoma and Ocular Hypertension Medications (updated 08/27/2025)",
+      "sourceURL": "https://www.faa.gov/ame_guide/app_process/exam_tech/item36/amd/hypertension"
+    },
+    "links": [
+      {
+        "title": "FAA Guide for Aviation Medical Examiners: Antihypertensive (updated 09/30/2026)",
+        "url": "https://www.faa.gov/ame_guide/media/Pharm_Antihypertensives.pdf"
+      },
+      {
+        "title": "FAA Guide for Aviation Medical Examiners: CACI - Hypertension Worksheet (updated 04/13/2022)",
+        "url": "https://www.faa.gov/ame_guide/media/CACI_Hypertension.pdf"
+      },
+      {
+        "title": "FAA Guide for Aviation Medical Examiners: Glaucoma and Ocular Hypertension Medications (updated 08/27/2025)",
+        "url": "https://www.faa.gov/ame_guide/media/GlaucomaOcularHypertensionMedications.pdf"
+      }
+    ]
+  },
+  {
+    "genericName": "brinzolamide",
+    "brandNames": [
+      "Azopt"
+    ],
+    "category": "Carbonic anhydrase inhibitor eye drop (glaucoma)",
+    "faaStatus": "conditional",
+    "isCACI": true,
+    "faaStatusDescription": "Glaucoma CACI drug; ALL worksheet criteria must be met.\n\nFAA Glaucoma and Ocular Hypertension Medications page: \"brinzolamide (Azopt)\" under \"CACI Glaucoma Medications\", \"(as a single agent or in a combination product)\", as a \"Carbonic Anhydrase Inhibitor\".\nCACI worksheet, acceptable medications: \"None or Prostaglandin analogs (Xalatan, Lumigan, Travatan or Travatan Z), Carbonic anhydrase inhibitor (Trusopt and Azopt), Beta blockers (Timoptic, etc), or Alpha agonist (Alphagan). Combination eye drops are acceptable\".\nNOT acceptable for CACI: \"Pilocarpine or other miotics, cycloplegics (Atropine), or oral medications.\"\nAcceptable types: \"Open Angle being monitored and stable\", \"Ocular Hypertension or Glaucoma Suspect being monitored and stable\", or \"previous history of Narrow Angle/Angle Closure Glaucoma which has been treated with iridectomy/iridotomy (surgical or laser) and is currently stable\".\nAge at diagnosis: 40 or older. Intraocular pressure: 23 mm Hg or less in both eyes.\nNot acceptable types include normal tension glaucoma and secondary glaucoma, for example from inflammation or trauma.\nNo documented nerve damage or trabeculectomy, no medication side effects, and the treating ophthalmologist finds it stable on the current regimen with no changes recommended.\nVisual fields: no defect and no unreliable results, on an acceptable formal test such as Humphrey 24-2 or 30-2.\nThe AME needs FAA Form 8500-14 or an equivalent treating physician report.\nOn the worksheet: \"If the applicant meets ALL the acceptable certification criteria listed below, the AME can issue.\"\nIf not, the worksheet has the AME note: \"NOT CACI qualified glaucoma. I have deferred. (Submit supporting documents.)\"\nThe AME reviews a Clinical Progress Note from a visit \"no more than 90 days prior to the AME exam\".\nHow often: annually for first or second class, and with each required exam for third class.\n\nSource: FAA Glaucoma and Ocular Hypertension Medications, updated August 27, 2025; CACI Glaucoma Worksheet, updated April 13, 2022.\n\nThat is what the FAA publishes, not a determination about you.",
+    "envelope": {
+      "code": "med-brinzolamide",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-29T13:10:46Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners: Glaucoma and Ocular Hypertension Medications (updated 08/27/2025); FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022)",
+      "sourceURL": "https://www.faa.gov/ame_guide/media/GlaucomaOcularHypertensionMedications.pdf"
+    },
+    "treatedConditionNote": "Glaucoma / ocular hypertension",
+    "links": [
+      {
+        "title": "FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022)",
+        "url": "https://www.faa.gov/ame_guide/media/C-CACIGlaucoma.pdf"
+      }
+    ]
+  },
+  {
+    "genericName": "carteolol",
+    "brandNames": [
+      "Ocupress"
+    ],
+    "category": "Beta blocker eye drop (glaucoma)",
+    "faaStatus": "conditional",
+    "isCACI": true,
+    "faaStatusDescription": "Glaucoma CACI drug; ALL worksheet criteria must be met.\n\nFAA Glaucoma and Ocular Hypertension Medications page: \"carteolol\" (Ocupress) under \"CACI Glaucoma Medications\", \"(as a single agent or in a combination product)\", as a \"Beta-Blocker\".\nCACI worksheet, acceptable medications: \"None or Prostaglandin analogs (Xalatan, Lumigan, Travatan or Travatan Z), Carbonic anhydrase inhibitor (Trusopt and Azopt), Beta blockers (Timoptic, etc), or Alpha agonist (Alphagan). Combination eye drops are acceptable\".\nNOT acceptable for CACI: \"Pilocarpine or other miotics, cycloplegics (Atropine), or oral medications.\"\nAcceptable types: \"Open Angle being monitored and stable\", \"Ocular Hypertension or Glaucoma Suspect being monitored and stable\", or \"previous history of Narrow Angle/Angle Closure Glaucoma which has been treated with iridectomy/iridotomy (surgical or laser) and is currently stable\".\nAge at diagnosis: 40 or older. Intraocular pressure: 23 mm Hg or less in both eyes.\nNot acceptable types include normal tension glaucoma and secondary glaucoma, for example from inflammation or trauma.\nNo documented nerve damage or trabeculectomy, no medication side effects, and the treating ophthalmologist finds it stable on the current regimen with no changes recommended.\nVisual fields: no defect and no unreliable results, on an acceptable formal test such as Humphrey 24-2 or 30-2.\nThe AME needs FAA Form 8500-14 or an equivalent treating physician report.\nOn the worksheet: \"If the applicant meets ALL the acceptable certification criteria listed below, the AME can issue.\"\nIf not, the worksheet has the AME note: \"NOT CACI qualified glaucoma. I have deferred. (Submit supporting documents.)\"\nThe AME reviews a Clinical Progress Note from a visit \"no more than 90 days prior to the AME exam\".\nHow often: annually for first or second class, and with each required exam for third class.\n\nSource: FAA Glaucoma and Ocular Hypertension Medications, updated August 27, 2025; CACI Glaucoma Worksheet, updated April 13, 2022.\n\nThat is what the FAA publishes, not a determination about you.",
+    "envelope": {
+      "code": "med-carteolol",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-29T13:10:46Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners: Glaucoma and Ocular Hypertension Medications (updated 08/27/2025); FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022)",
+      "sourceURL": "https://www.faa.gov/ame_guide/media/GlaucomaOcularHypertensionMedications.pdf"
+    },
+    "treatedConditionNote": "Glaucoma / ocular hypertension",
+    "links": [
+      {
+        "title": "FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022)",
+        "url": "https://www.faa.gov/ame_guide/media/C-CACIGlaucoma.pdf"
+      }
+    ]
+  },
+  {
+    "genericName": "levobunolol",
+    "brandNames": [
+      "Betagan"
+    ],
+    "category": "Beta blocker eye drop (glaucoma)",
+    "faaStatus": "conditional",
+    "isCACI": true,
+    "faaStatusDescription": "Glaucoma CACI drug; ALL worksheet criteria must be met.\n\nFAA Glaucoma and Ocular Hypertension Medications page: \"levobunolol (Betagan)\" under \"CACI Glaucoma Medications\", \"(as a single agent or in a combination product)\", as a \"Beta-Blocker\".\nCACI worksheet, acceptable medications: \"None or Prostaglandin analogs (Xalatan, Lumigan, Travatan or Travatan Z), Carbonic anhydrase inhibitor (Trusopt and Azopt), Beta blockers (Timoptic, etc), or Alpha agonist (Alphagan). Combination eye drops are acceptable\".\nNOT acceptable for CACI: \"Pilocarpine or other miotics, cycloplegics (Atropine), or oral medications.\"\nAcceptable types: \"Open Angle being monitored and stable\", \"Ocular Hypertension or Glaucoma Suspect being monitored and stable\", or \"previous history of Narrow Angle/Angle Closure Glaucoma which has been treated with iridectomy/iridotomy (surgical or laser) and is currently stable\".\nAge at diagnosis: 40 or older. Intraocular pressure: 23 mm Hg or less in both eyes.\nNot acceptable types include normal tension glaucoma and secondary glaucoma, for example from inflammation or trauma.\nNo documented nerve damage or trabeculectomy, no medication side effects, and the treating ophthalmologist finds it stable on the current regimen with no changes recommended.\nVisual fields: no defect and no unreliable results, on an acceptable formal test such as Humphrey 24-2 or 30-2.\nThe AME needs FAA Form 8500-14 or an equivalent treating physician report.\nOn the worksheet: \"If the applicant meets ALL the acceptable certification criteria listed below, the AME can issue.\"\nIf not, the worksheet has the AME note: \"NOT CACI qualified glaucoma. I have deferred. (Submit supporting documents.)\"\nThe AME reviews a Clinical Progress Note from a visit \"no more than 90 days prior to the AME exam\".\nHow often: annually for first or second class, and with each required exam for third class.\n\nSource: FAA Glaucoma and Ocular Hypertension Medications, updated August 27, 2025; CACI Glaucoma Worksheet, updated April 13, 2022.\n\nThat is what the FAA publishes, not a determination about you.",
+    "envelope": {
+      "code": "med-levobunolol",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-29T13:10:46Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners: Glaucoma and Ocular Hypertension Medications (updated 08/27/2025); FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022)",
+      "sourceURL": "https://www.faa.gov/ame_guide/media/GlaucomaOcularHypertensionMedications.pdf"
+    },
+    "treatedConditionNote": "Glaucoma / ocular hypertension",
+    "links": [
+      {
+        "title": "FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022)",
+        "url": "https://www.faa.gov/ame_guide/media/C-CACIGlaucoma.pdf"
+      }
+    ]
+  },
+  {
+    "genericName": "methazolamide",
+    "brandNames": [],
+    "category": "Carbonic anhydrase inhibitor, oral (glaucoma)",
+    "faaStatus": "conditional",
+    "faaStatusDescription": "On the FAA's \"CACI Glaucoma Medications\" list. Same page, \"Oral medications\": \"Requires SI\".\n\nFAA Glaucoma and Ocular Hypertension Medications page, updated 08/27/2025: \"methazolamide\" under \"CACI Glaucoma Medications\", \"(as a single agent or in a combination product)\", as a \"Carbonic Anhydrase Inhibitor\".\nThe same page lists \"Oral medications\" under \"CONDITIONALLY ACCEPTABLE Glaucoma Medications (Requires SI)\".\nCACI - Glaucoma Worksheet, updated 04/13/2022, NOT acceptable for CACI: \"Pilocarpine or other miotics, cycloplegics (Atropine), or oral medications.\"\nCACI worksheet criteria:\nAcceptable types: \"Open Angle being monitored and stable\", \"Ocular Hypertension or Glaucoma Suspect being monitored and stable\", or \"previous history of Narrow Angle/Angle Closure Glaucoma which has been treated with iridectomy/iridotomy (surgical or laser) and is currently stable\".\nAge at diagnosis: 40 or older. Intraocular pressure: 23 mm Hg or less in both eyes.\nNot acceptable types include normal tension glaucoma and secondary glaucoma, for example from inflammation or trauma.\nNo documented nerve damage or trabeculectomy, no medication side effects, and the treating ophthalmologist finds it stable on the current regimen with no changes recommended.\nVisual fields: no defect and no unreliable results, on an acceptable formal test such as Humphrey 24-2 or 30-2.\nThe AME needs FAA Form 8500-14 or an equivalent treating physician report.\nOn the worksheet: \"If the applicant meets ALL the acceptable certification criteria listed below, the AME can issue.\"\nIf not, the worksheet has the AME note: \"NOT CACI qualified glaucoma. I have deferred. (Submit supporting documents.)\"\nThe AME reviews a Clinical Progress Note from a visit \"no more than 90 days prior to the AME exam\".\nHow often: annually for first or second class, and with each required exam for third class.\nAME Guide, page 93, on glaucoma: \"Applicants using miotic or mydriatic eye drops or taking an oral medication for glaucoma may be considered for Special Issuance certification following their demonstration of adequate control. These medications DO NOT qualify for the CACI program.\"\nMethazolamide is a tablet (FDA label).\n\nSource: FAA Glaucoma and Ocular Hypertension Medications, updated August 27, 2025; CACI Glaucoma Worksheet, updated April 13, 2022; AME Guide, page 93, Version November 18, 2026.\n\nThat is what the FAA publishes, not a determination about you.",
+    "envelope": {
+      "code": "med-methazolamide",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-29T13:10:46Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners: Glaucoma and Ocular Hypertension Medications (updated 08/27/2025); FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022); FAA Guide for Aviation Medical Examiners, full PDF, Version 11/18/2026: Items 31-34, Eye, Glaucoma (p. 93)",
+      "sourceURL": "https://www.faa.gov/ame_guide/media/GlaucomaOcularHypertensionMedications.pdf"
+    },
+    "treatedConditionNote": "Glaucoma / ocular hypertension",
+    "links": [
+      {
+        "title": "FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022)",
+        "url": "https://www.faa.gov/ame_guide/media/C-CACIGlaucoma.pdf"
+      },
+      {
+        "title": "FAA Guide for Aviation Medical Examiners, full PDF, Version 11/18/2026: Items 31-34, Eye, Glaucoma (p. 93)",
+        "url": "https://www.faa.gov/ame_guide/media/ame_guide.pdf"
+      }
+    ]
+  },
+  {
+    "genericName": "apraclonidine",
+    "brandNames": [
+      "Iopidine"
+    ],
+    "category": "Alpha-agonist eye drop (glaucoma)",
+    "faaStatus": "conditional",
+    "isCACI": true,
+    "faaStatusDescription": "Glaucoma CACI drug; ALL worksheet criteria must be met.\n\nFAA Glaucoma and Ocular Hypertension Medications page: \"apraclonidine (Iopidine)\" under \"CACI Glaucoma Medications\", \"(as a single agent or in a combination product)\", as an \"Alpha2 Agonist\".\nCACI worksheet, acceptable medications: \"None or Prostaglandin analogs (Xalatan, Lumigan, Travatan or Travatan Z), Carbonic anhydrase inhibitor (Trusopt and Azopt), Beta blockers (Timoptic, etc), or Alpha agonist (Alphagan). Combination eye drops are acceptable\".\nNOT acceptable for CACI: \"Pilocarpine or other miotics, cycloplegics (Atropine), or oral medications.\"\nAcceptable types: \"Open Angle being monitored and stable\", \"Ocular Hypertension or Glaucoma Suspect being monitored and stable\", or \"previous history of Narrow Angle/Angle Closure Glaucoma which has been treated with iridectomy/iridotomy (surgical or laser) and is currently stable\".\nAge at diagnosis: 40 or older. Intraocular pressure: 23 mm Hg or less in both eyes.\nNot acceptable types include normal tension glaucoma and secondary glaucoma, for example from inflammation or trauma.\nNo documented nerve damage or trabeculectomy, no medication side effects, and the treating ophthalmologist finds it stable on the current regimen with no changes recommended.\nVisual fields: no defect and no unreliable results, on an acceptable formal test such as Humphrey 24-2 or 30-2.\nThe AME needs FAA Form 8500-14 or an equivalent treating physician report.\nOn the worksheet: \"If the applicant meets ALL the acceptable certification criteria listed below, the AME can issue.\"\nIf not, the worksheet has the AME note: \"NOT CACI qualified glaucoma. I have deferred. (Submit supporting documents.)\"\nThe AME reviews a Clinical Progress Note from a visit \"no more than 90 days prior to the AME exam\".\nHow often: annually for first or second class, and with each required exam for third class.\n\nSource: FAA Glaucoma and Ocular Hypertension Medications, updated August 27, 2025; CACI Glaucoma Worksheet, updated April 13, 2022.\n\nThat is what the FAA publishes, not a determination about you.",
+    "envelope": {
+      "code": "med-apraclonidine",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-29T13:10:46Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners: Glaucoma and Ocular Hypertension Medications (updated 08/27/2025); FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022)",
+      "sourceURL": "https://www.faa.gov/ame_guide/media/GlaucomaOcularHypertensionMedications.pdf"
+    },
+    "treatedConditionNote": "Glaucoma / ocular hypertension",
+    "links": [
+      {
+        "title": "FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022)",
+        "url": "https://www.faa.gov/ame_guide/media/C-CACIGlaucoma.pdf"
+      }
+    ]
+  },
+  {
+    "genericName": "netarsudil",
+    "brandNames": [
+      "Rhopressa"
+    ],
+    "category": "Rho kinase inhibitor eye drop (glaucoma)",
+    "faaStatus": "conditional",
+    "isCACI": true,
+    "faaStatusDescription": "Glaucoma CACI drug; ALL worksheet criteria must be met.\n\nFAA Glaucoma and Ocular Hypertension Medications page: \"netarsudil (Rhopressa)\" under \"CACI Glaucoma Medications\", \"(as a single agent or in a combination product)\", as a \"Rho Kinase Inhibitor\".\nCACI worksheet, acceptable medications: \"None or Prostaglandin analogs (Xalatan, Lumigan, Travatan or Travatan Z), Carbonic anhydrase inhibitor (Trusopt and Azopt), Beta blockers (Timoptic, etc), or Alpha agonist (Alphagan). Combination eye drops are acceptable\".\nNOT acceptable for CACI: \"Pilocarpine or other miotics, cycloplegics (Atropine), or oral medications.\"\nAcceptable types: \"Open Angle being monitored and stable\", \"Ocular Hypertension or Glaucoma Suspect being monitored and stable\", or \"previous history of Narrow Angle/Angle Closure Glaucoma which has been treated with iridectomy/iridotomy (surgical or laser) and is currently stable\".\nAge at diagnosis: 40 or older. Intraocular pressure: 23 mm Hg or less in both eyes.\nNot acceptable types include normal tension glaucoma and secondary glaucoma, for example from inflammation or trauma.\nNo documented nerve damage or trabeculectomy, no medication side effects, and the treating ophthalmologist finds it stable on the current regimen with no changes recommended.\nVisual fields: no defect and no unreliable results, on an acceptable formal test such as Humphrey 24-2 or 30-2.\nThe AME needs FAA Form 8500-14 or an equivalent treating physician report.\nOn the worksheet: \"If the applicant meets ALL the acceptable certification criteria listed below, the AME can issue.\"\nIf not, the worksheet has the AME note: \"NOT CACI qualified glaucoma. I have deferred. (Submit supporting documents.)\"\nThe AME reviews a Clinical Progress Note from a visit \"no more than 90 days prior to the AME exam\".\nHow often: annually for first or second class, and with each required exam for third class.\n\nSource: FAA Glaucoma and Ocular Hypertension Medications, updated August 27, 2025; CACI Glaucoma Worksheet, updated April 13, 2022.\n\nThat is what the FAA publishes, not a determination about you.",
+    "envelope": {
+      "code": "med-netarsudil",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-29T13:10:46Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners: Glaucoma and Ocular Hypertension Medications (updated 08/27/2025); FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022)",
+      "sourceURL": "https://www.faa.gov/ame_guide/media/GlaucomaOcularHypertensionMedications.pdf"
+    },
+    "treatedConditionNote": "Glaucoma / ocular hypertension",
+    "links": [
+      {
+        "title": "FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022)",
+        "url": "https://www.faa.gov/ame_guide/media/C-CACIGlaucoma.pdf"
+      }
+    ]
+  },
+  {
+    "genericName": "bimatoprost",
+    "brandNames": [
+      "Lumigan",
+      "Latisse"
+    ],
+    "category": "Prostaglandin analog (glaucoma)",
+    "faaStatus": "conditional",
+    "isCACI": true,
+    "faaStatusDescription": "Glaucoma CACI drug; ALL worksheet criteria must be met.\n\nFAA Glaucoma and Ocular Hypertension Medications page: \"bimatoprost (Latisse; Lumigan)\" under \"CACI Glaucoma Medications\", \"(as a single agent or in a combination product)\", as a \"Prostaglandin\".\nCACI worksheet, acceptable medications: \"None or Prostaglandin analogs (Xalatan, Lumigan, Travatan or Travatan Z), Carbonic anhydrase inhibitor (Trusopt and Azopt), Beta blockers (Timoptic, etc), or Alpha agonist (Alphagan). Combination eye drops are acceptable\".\nNOT acceptable for CACI: \"Pilocarpine or other miotics, cycloplegics (Atropine), or oral medications.\"\nAcceptable types: \"Open Angle being monitored and stable\", \"Ocular Hypertension or Glaucoma Suspect being monitored and stable\", or \"previous history of Narrow Angle/Angle Closure Glaucoma which has been treated with iridectomy/iridotomy (surgical or laser) and is currently stable\".\nAge at diagnosis: 40 or older. Intraocular pressure: 23 mm Hg or less in both eyes.\nNot acceptable types include normal tension glaucoma and secondary glaucoma, for example from inflammation or trauma.\nNo documented nerve damage or trabeculectomy, no medication side effects, and the treating ophthalmologist finds it stable on the current regimen with no changes recommended.\nVisual fields: no defect and no unreliable results, on an acceptable formal test such as Humphrey 24-2 or 30-2.\nThe AME needs FAA Form 8500-14 or an equivalent treating physician report.\nOn the worksheet: \"If the applicant meets ALL the acceptable certification criteria listed below, the AME can issue.\"\nIf not, the worksheet has the AME note: \"NOT CACI qualified glaucoma. I have deferred. (Submit supporting documents.)\"\nThe AME reviews a Clinical Progress Note from a visit \"no more than 90 days prior to the AME exam\".\nHow often: annually for first or second class, and with each required exam for third class.\nThese pages cover glaucoma. Latisse is bimatoprost for eyelash growth (FDA label).\n\nSource: FAA Glaucoma and Ocular Hypertension Medications, updated August 27, 2025; CACI Glaucoma Worksheet, updated April 13, 2022.\n\nThat is what the FAA publishes, not a determination about you.",
+    "envelope": {
+      "code": "med-bimatoprost",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-29T13:10:46Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners: Glaucoma and Ocular Hypertension Medications (updated 08/27/2025); FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022)",
+      "sourceURL": "https://www.faa.gov/ame_guide/media/GlaucomaOcularHypertensionMedications.pdf"
+    },
+    "treatedConditionNote": "Glaucoma / ocular hypertension",
+    "links": [
+      {
+        "title": "FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022)",
+        "url": "https://www.faa.gov/ame_guide/media/C-CACIGlaucoma.pdf"
+      }
+    ]
+  },
+  {
+    "genericName": "latanoprostene bunod",
+    "brandNames": [
+      "Vyzulta"
+    ],
+    "category": "Prostaglandin analog (glaucoma)",
+    "faaStatus": "conditional",
+    "isCACI": true,
+    "faaStatusDescription": "Glaucoma CACI drug; ALL worksheet criteria must be met.\n\nFAA Glaucoma and Ocular Hypertension Medications page: \"latanoprostene bunod (Vyzulta)\" under \"CACI Glaucoma Medications\", \"(as a single agent or in a combination product)\", as a \"Prostaglandin\".\nCACI worksheet, acceptable medications: \"None or Prostaglandin analogs (Xalatan, Lumigan, Travatan or Travatan Z), Carbonic anhydrase inhibitor (Trusopt and Azopt), Beta blockers (Timoptic, etc), or Alpha agonist (Alphagan). Combination eye drops are acceptable\".\nNOT acceptable for CACI: \"Pilocarpine or other miotics, cycloplegics (Atropine), or oral medications.\"\nAcceptable types: \"Open Angle being monitored and stable\", \"Ocular Hypertension or Glaucoma Suspect being monitored and stable\", or \"previous history of Narrow Angle/Angle Closure Glaucoma which has been treated with iridectomy/iridotomy (surgical or laser) and is currently stable\".\nAge at diagnosis: 40 or older. Intraocular pressure: 23 mm Hg or less in both eyes.\nNot acceptable types include normal tension glaucoma and secondary glaucoma, for example from inflammation or trauma.\nNo documented nerve damage or trabeculectomy, no medication side effects, and the treating ophthalmologist finds it stable on the current regimen with no changes recommended.\nVisual fields: no defect and no unreliable results, on an acceptable formal test such as Humphrey 24-2 or 30-2.\nThe AME needs FAA Form 8500-14 or an equivalent treating physician report.\nOn the worksheet: \"If the applicant meets ALL the acceptable certification criteria listed below, the AME can issue.\"\nIf not, the worksheet has the AME note: \"NOT CACI qualified glaucoma. I have deferred. (Submit supporting documents.)\"\nThe AME reviews a Clinical Progress Note from a visit \"no more than 90 days prior to the AME exam\".\nHow often: annually for first or second class, and with each required exam for third class.\n\nSource: FAA Glaucoma and Ocular Hypertension Medications, updated August 27, 2025; CACI Glaucoma Worksheet, updated April 13, 2022.\n\nThat is what the FAA publishes, not a determination about you.",
+    "envelope": {
+      "code": "med-latanoprostene-bunod",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-29T13:10:46Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners: Glaucoma and Ocular Hypertension Medications (updated 08/27/2025); FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022)",
+      "sourceURL": "https://www.faa.gov/ame_guide/media/GlaucomaOcularHypertensionMedications.pdf"
+    },
+    "treatedConditionNote": "Glaucoma / ocular hypertension",
+    "links": [
+      {
+        "title": "FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022)",
+        "url": "https://www.faa.gov/ame_guide/media/C-CACIGlaucoma.pdf"
+      }
+    ]
+  },
+  {
+    "genericName": "omidenepag isopropyl",
+    "brandNames": [
+      "Omlonti"
+    ],
+    "category": "Prostaglandin eye drop (glaucoma)",
+    "faaStatus": "conditional",
+    "isCACI": true,
+    "faaStatusDescription": "Glaucoma CACI drug; ALL worksheet criteria must be met.\n\nFAA Glaucoma and Ocular Hypertension Medications page: \"omidenepag isopropyl (Omlonti)\" under \"CACI Glaucoma Medications\", \"(as a single agent or in a combination product)\", as a \"Prostaglandin\".\nCACI worksheet, acceptable medications: \"None or Prostaglandin analogs (Xalatan, Lumigan, Travatan or Travatan Z), Carbonic anhydrase inhibitor (Trusopt and Azopt), Beta blockers (Timoptic, etc), or Alpha agonist (Alphagan). Combination eye drops are acceptable\".\nNOT acceptable for CACI: \"Pilocarpine or other miotics, cycloplegics (Atropine), or oral medications.\"\nAcceptable types: \"Open Angle being monitored and stable\", \"Ocular Hypertension or Glaucoma Suspect being monitored and stable\", or \"previous history of Narrow Angle/Angle Closure Glaucoma which has been treated with iridectomy/iridotomy (surgical or laser) and is currently stable\".\nAge at diagnosis: 40 or older. Intraocular pressure: 23 mm Hg or less in both eyes.\nNot acceptable types include normal tension glaucoma and secondary glaucoma, for example from inflammation or trauma.\nNo documented nerve damage or trabeculectomy, no medication side effects, and the treating ophthalmologist finds it stable on the current regimen with no changes recommended.\nVisual fields: no defect and no unreliable results, on an acceptable formal test such as Humphrey 24-2 or 30-2.\nThe AME needs FAA Form 8500-14 or an equivalent treating physician report.\nOn the worksheet: \"If the applicant meets ALL the acceptable certification criteria listed below, the AME can issue.\"\nIf not, the worksheet has the AME note: \"NOT CACI qualified glaucoma. I have deferred. (Submit supporting documents.)\"\nThe AME reviews a Clinical Progress Note from a visit \"no more than 90 days prior to the AME exam\".\nHow often: annually for first or second class, and with each required exam for third class.\n\nSource: FAA Glaucoma and Ocular Hypertension Medications, updated August 27, 2025; CACI Glaucoma Worksheet, updated April 13, 2022.\n\nThat is what the FAA publishes, not a determination about you.",
+    "envelope": {
+      "code": "med-omidenepag-isopropyl",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-29T13:10:46Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners: Glaucoma and Ocular Hypertension Medications (updated 08/27/2025); FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022)",
+      "sourceURL": "https://www.faa.gov/ame_guide/media/GlaucomaOcularHypertensionMedications.pdf"
+    },
+    "treatedConditionNote": "Glaucoma / ocular hypertension",
+    "links": [
+      {
+        "title": "FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022)",
+        "url": "https://www.faa.gov/ame_guide/media/C-CACIGlaucoma.pdf"
+      }
+    ]
+  },
+  {
+    "genericName": "tafluprost",
+    "brandNames": [
+      "Zioptan"
+    ],
+    "category": "Prostaglandin analog (glaucoma)",
+    "faaStatus": "conditional",
+    "isCACI": true,
+    "faaStatusDescription": "Glaucoma CACI drug; ALL worksheet criteria must be met.\n\nFAA Glaucoma and Ocular Hypertension Medications page: \"tafluprost (Zioptan)\" under \"CACI Glaucoma Medications\", \"(as a single agent or in a combination product)\", as a \"Prostaglandin\".\nCACI worksheet, acceptable medications: \"None or Prostaglandin analogs (Xalatan, Lumigan, Travatan or Travatan Z), Carbonic anhydrase inhibitor (Trusopt and Azopt), Beta blockers (Timoptic, etc), or Alpha agonist (Alphagan). Combination eye drops are acceptable\".\nNOT acceptable for CACI: \"Pilocarpine or other miotics, cycloplegics (Atropine), or oral medications.\"\nAcceptable types: \"Open Angle being monitored and stable\", \"Ocular Hypertension or Glaucoma Suspect being monitored and stable\", or \"previous history of Narrow Angle/Angle Closure Glaucoma which has been treated with iridectomy/iridotomy (surgical or laser) and is currently stable\".\nAge at diagnosis: 40 or older. Intraocular pressure: 23 mm Hg or less in both eyes.\nNot acceptable types include normal tension glaucoma and secondary glaucoma, for example from inflammation or trauma.\nNo documented nerve damage or trabeculectomy, no medication side effects, and the treating ophthalmologist finds it stable on the current regimen with no changes recommended.\nVisual fields: no defect and no unreliable results, on an acceptable formal test such as Humphrey 24-2 or 30-2.\nThe AME needs FAA Form 8500-14 or an equivalent treating physician report.\nOn the worksheet: \"If the applicant meets ALL the acceptable certification criteria listed below, the AME can issue.\"\nIf not, the worksheet has the AME note: \"NOT CACI qualified glaucoma. I have deferred. (Submit supporting documents.)\"\nThe AME reviews a Clinical Progress Note from a visit \"no more than 90 days prior to the AME exam\".\nHow often: annually for first or second class, and with each required exam for third class.\n\nSource: FAA Glaucoma and Ocular Hypertension Medications, updated August 27, 2025; CACI Glaucoma Worksheet, updated April 13, 2022.\n\nThat is what the FAA publishes, not a determination about you.",
+    "envelope": {
+      "code": "med-tafluprost",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-29T13:10:46Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners: Glaucoma and Ocular Hypertension Medications (updated 08/27/2025); FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022)",
+      "sourceURL": "https://www.faa.gov/ame_guide/media/GlaucomaOcularHypertensionMedications.pdf"
+    },
+    "treatedConditionNote": "Glaucoma / ocular hypertension",
+    "links": [
+      {
+        "title": "FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022)",
+        "url": "https://www.faa.gov/ame_guide/media/C-CACIGlaucoma.pdf"
+      }
+    ]
+  },
+  {
+    "genericName": "travoprost",
+    "brandNames": [
+      "Travatan",
+      "Travatan Z"
+    ],
+    "category": "Prostaglandin analog (glaucoma)",
+    "faaStatus": "conditional",
+    "isCACI": true,
+    "faaStatusDescription": "Glaucoma CACI drug; ALL worksheet criteria must be met.\n\nFAA Glaucoma and Ocular Hypertension Medications page: \"travoprost (Travatan)\" under \"CACI Glaucoma Medications\", \"(as a single agent or in a combination product)\", as a \"Prostaglandin\".\nCACI worksheet, acceptable medications: \"None or Prostaglandin analogs (Xalatan, Lumigan, Travatan or Travatan Z), Carbonic anhydrase inhibitor (Trusopt and Azopt), Beta blockers (Timoptic, etc), or Alpha agonist (Alphagan). Combination eye drops are acceptable\".\nNOT acceptable for CACI: \"Pilocarpine or other miotics, cycloplegics (Atropine), or oral medications.\"\nAcceptable types: \"Open Angle being monitored and stable\", \"Ocular Hypertension or Glaucoma Suspect being monitored and stable\", or \"previous history of Narrow Angle/Angle Closure Glaucoma which has been treated with iridectomy/iridotomy (surgical or laser) and is currently stable\".\nAge at diagnosis: 40 or older. Intraocular pressure: 23 mm Hg or less in both eyes.\nNot acceptable types include normal tension glaucoma and secondary glaucoma, for example from inflammation or trauma.\nNo documented nerve damage or trabeculectomy, no medication side effects, and the treating ophthalmologist finds it stable on the current regimen with no changes recommended.\nVisual fields: no defect and no unreliable results, on an acceptable formal test such as Humphrey 24-2 or 30-2.\nThe AME needs FAA Form 8500-14 or an equivalent treating physician report.\nOn the worksheet: \"If the applicant meets ALL the acceptable certification criteria listed below, the AME can issue.\"\nIf not, the worksheet has the AME note: \"NOT CACI qualified glaucoma. I have deferred. (Submit supporting documents.)\"\nThe AME reviews a Clinical Progress Note from a visit \"no more than 90 days prior to the AME exam\".\nHow often: annually for first or second class, and with each required exam for third class.\n\nSource: FAA Glaucoma and Ocular Hypertension Medications, updated August 27, 2025; CACI Glaucoma Worksheet, updated April 13, 2022.\n\nThat is what the FAA publishes, not a determination about you.",
+    "envelope": {
+      "code": "med-travoprost",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-29T13:10:46Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners: Glaucoma and Ocular Hypertension Medications (updated 08/27/2025); FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022)",
+      "sourceURL": "https://www.faa.gov/ame_guide/media/GlaucomaOcularHypertensionMedications.pdf"
+    },
+    "treatedConditionNote": "Glaucoma / ocular hypertension",
+    "links": [
+      {
+        "title": "FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022)",
+        "url": "https://www.faa.gov/ame_guide/media/C-CACIGlaucoma.pdf"
+      }
+    ]
+  },
+  {
+    "genericName": "acetazolamide",
+    "brandNames": [
+      "Diamox"
+    ],
+    "category": "Carbonic anhydrase inhibitor, oral (glaucoma)",
+    "faaStatus": "caseByCase",
+    "isCACI": false,
+    "faaStatusDescription": "Glaucoma: Special Issuance required. Not acceptable for CACI, as an oral medication.\n\nFAA Glaucoma and Ocular Hypertension Medications page: \"acetazolamide (Diamox)\" as an example of \"Oral medications\" under \"CONDITIONALLY ACCEPTABLE Glaucoma Medications (Requires SI)\", \"(as a single agent or in a combination product)\".\nCACI - Glaucoma Worksheet, NOT acceptable for CACI: \"Pilocarpine or other miotics, cycloplegics (Atropine), or oral medications.\"\nAME Guide, page 93, on glaucoma: \"Applicants using miotic or mydriatic eye drops or taking an oral medication for glaucoma may be considered for Special Issuance certification following their demonstration of adequate control. These medications DO NOT qualify for the CACI program.\"\nWhat the FAA asks for: \"a current, detailed Clinical Progress Note from the treating physician generated from a clinic visit no more than 90 days prior to the AME exam. It must include a summary of the history of the condition; current medications, dosages, and side effects (if any); clinical exam findings; results of any testing performed; diagnosis; assessment; plan (prognosis); and follow-up.\"\nThese pages cover glaucoma.\n\nSource: FAA Glaucoma and Ocular Hypertension Medications, updated August 27, 2025; CACI Glaucoma Worksheet, updated April 13, 2022; AME Guide, page 93, Version November 18, 2026.\n\nThat is what the FAA publishes, not a determination about you.",
+    "envelope": {
+      "code": "med-acetazolamide",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-29T13:10:46Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners: Glaucoma and Ocular Hypertension Medications (updated 08/27/2025); FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022); FAA Guide for Aviation Medical Examiners, full PDF, Version 11/18/2026: Items 31-34, Eye, Glaucoma (p. 93)",
+      "sourceURL": "https://www.faa.gov/ame_guide/media/GlaucomaOcularHypertensionMedications.pdf"
+    },
+    "treatedConditionNote": "Glaucoma / ocular hypertension",
+    "links": [
+      {
+        "title": "FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022)",
+        "url": "https://www.faa.gov/ame_guide/media/C-CACIGlaucoma.pdf"
+      },
+      {
+        "title": "FAA Guide for Aviation Medical Examiners, full PDF, Version 11/18/2026: Items 31-34, Eye, Glaucoma (p. 93)",
+        "url": "https://www.faa.gov/ame_guide/media/ame_guide.pdf"
+      }
+    ]
+  },
+  {
+    "genericName": "brimonidine + timolol",
+    "brandNames": [
+      "Combigan"
+    ],
+    "category": "Alpha-agonist + beta blocker eye drop (glaucoma)",
+    "faaStatus": "conditional",
+    "isCACI": true,
+    "faaStatusDescription": "Glaucoma CACI drug; ALL worksheet criteria must be met.\n\nFAA Glaucoma and Ocular Hypertension Medications page: \"brimonidine + timolol (Combigan)\" under \"CACI Glaucoma Medications\", \"(as a single agent or in a combination product)\", as a \"Combination\".\nCACI worksheet, acceptable medications: \"None or Prostaglandin analogs (Xalatan, Lumigan, Travatan or Travatan Z), Carbonic anhydrase inhibitor (Trusopt and Azopt), Beta blockers (Timoptic, etc), or Alpha agonist (Alphagan). Combination eye drops are acceptable\".\nNOT acceptable for CACI: \"Pilocarpine or other miotics, cycloplegics (Atropine), or oral medications.\"\nAcceptable types: \"Open Angle being monitored and stable\", \"Ocular Hypertension or Glaucoma Suspect being monitored and stable\", or \"previous history of Narrow Angle/Angle Closure Glaucoma which has been treated with iridectomy/iridotomy (surgical or laser) and is currently stable\".\nAge at diagnosis: 40 or older. Intraocular pressure: 23 mm Hg or less in both eyes.\nNot acceptable types include normal tension glaucoma and secondary glaucoma, for example from inflammation or trauma.\nNo documented nerve damage or trabeculectomy, no medication side effects, and the treating ophthalmologist finds it stable on the current regimen with no changes recommended.\nVisual fields: no defect and no unreliable results, on an acceptable formal test such as Humphrey 24-2 or 30-2.\nThe AME needs FAA Form 8500-14 or an equivalent treating physician report.\nOn the worksheet: \"If the applicant meets ALL the acceptable certification criteria listed below, the AME can issue.\"\nIf not, the worksheet has the AME note: \"NOT CACI qualified glaucoma. I have deferred. (Submit supporting documents.)\"\nThe AME reviews a Clinical Progress Note from a visit \"no more than 90 days prior to the AME exam\".\nHow often: annually for first or second class, and with each required exam for third class.\n\nSource: FAA Glaucoma and Ocular Hypertension Medications, updated August 27, 2025; CACI Glaucoma Worksheet, updated April 13, 2022.\n\nThat is what the FAA publishes, not a determination about you.",
+    "envelope": {
+      "code": "med-brimonidine-timolol",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-29T13:10:46Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners: Glaucoma and Ocular Hypertension Medications (updated 08/27/2025); FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022)",
+      "sourceURL": "https://www.faa.gov/ame_guide/media/GlaucomaOcularHypertensionMedications.pdf"
+    },
+    "treatedConditionNote": "Glaucoma / ocular hypertension",
+    "links": [
+      {
+        "title": "FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022)",
+        "url": "https://www.faa.gov/ame_guide/media/C-CACIGlaucoma.pdf"
+      }
+    ]
+  },
+  {
+    "genericName": "brinzolamide + brimonidine",
+    "brandNames": [
+      "Simbrinza"
+    ],
+    "category": "Carbonic anhydrase inhibitor + alpha-agonist eye drop (glaucoma)",
+    "faaStatus": "conditional",
+    "isCACI": true,
+    "faaStatusDescription": "Glaucoma CACI drug; ALL worksheet criteria must be met.\n\nFAA Glaucoma and Ocular Hypertension Medications page: \"brinzolamide + brimonidine tartrate\" (Simbrinza) under \"CACI Glaucoma Medications\", \"(as a single agent or in a combination product)\", as a \"Combination\".\nCACI worksheet, acceptable medications: \"None or Prostaglandin analogs (Xalatan, Lumigan, Travatan or Travatan Z), Carbonic anhydrase inhibitor (Trusopt and Azopt), Beta blockers (Timoptic, etc), or Alpha agonist (Alphagan). Combination eye drops are acceptable\".\nNOT acceptable for CACI: \"Pilocarpine or other miotics, cycloplegics (Atropine), or oral medications.\"\nAcceptable types: \"Open Angle being monitored and stable\", \"Ocular Hypertension or Glaucoma Suspect being monitored and stable\", or \"previous history of Narrow Angle/Angle Closure Glaucoma which has been treated with iridectomy/iridotomy (surgical or laser) and is currently stable\".\nAge at diagnosis: 40 or older. Intraocular pressure: 23 mm Hg or less in both eyes.\nNot acceptable types include normal tension glaucoma and secondary glaucoma, for example from inflammation or trauma.\nNo documented nerve damage or trabeculectomy, no medication side effects, and the treating ophthalmologist finds it stable on the current regimen with no changes recommended.\nVisual fields: no defect and no unreliable results, on an acceptable formal test such as Humphrey 24-2 or 30-2.\nThe AME needs FAA Form 8500-14 or an equivalent treating physician report.\nOn the worksheet: \"If the applicant meets ALL the acceptable certification criteria listed below, the AME can issue.\"\nIf not, the worksheet has the AME note: \"NOT CACI qualified glaucoma. I have deferred. (Submit supporting documents.)\"\nThe AME reviews a Clinical Progress Note from a visit \"no more than 90 days prior to the AME exam\".\nHow often: annually for first or second class, and with each required exam for third class.\n\nSource: FAA Glaucoma and Ocular Hypertension Medications, updated August 27, 2025; CACI Glaucoma Worksheet, updated April 13, 2022.\n\nThat is what the FAA publishes, not a determination about you.",
+    "envelope": {
+      "code": "med-brinzolamide-brimonidine",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-29T13:10:46Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners: Glaucoma and Ocular Hypertension Medications (updated 08/27/2025); FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022)",
+      "sourceURL": "https://www.faa.gov/ame_guide/media/GlaucomaOcularHypertensionMedications.pdf"
+    },
+    "treatedConditionNote": "Glaucoma / ocular hypertension",
+    "links": [
+      {
+        "title": "FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022)",
+        "url": "https://www.faa.gov/ame_guide/media/C-CACIGlaucoma.pdf"
+      }
+    ]
+  },
+  {
+    "genericName": "netarsudil + latanoprost",
+    "brandNames": [
+      "Rocklatan"
+    ],
+    "category": "Rho kinase inhibitor + prostaglandin analog eye drop (glaucoma)",
+    "faaStatus": "conditional",
+    "isCACI": true,
+    "faaStatusDescription": "Glaucoma CACI drug; ALL worksheet criteria must be met.\n\nFAA Glaucoma and Ocular Hypertension Medications page: \"netarsudil + latanoprost (Rocklatan)\" under \"CACI Glaucoma Medications\", \"(as a single agent or in a combination product)\", as a \"Combination\".\nCACI worksheet, acceptable medications: \"None or Prostaglandin analogs (Xalatan, Lumigan, Travatan or Travatan Z), Carbonic anhydrase inhibitor (Trusopt and Azopt), Beta blockers (Timoptic, etc), or Alpha agonist (Alphagan). Combination eye drops are acceptable\".\nNOT acceptable for CACI: \"Pilocarpine or other miotics, cycloplegics (Atropine), or oral medications.\"\nAcceptable types: \"Open Angle being monitored and stable\", \"Ocular Hypertension or Glaucoma Suspect being monitored and stable\", or \"previous history of Narrow Angle/Angle Closure Glaucoma which has been treated with iridectomy/iridotomy (surgical or laser) and is currently stable\".\nAge at diagnosis: 40 or older. Intraocular pressure: 23 mm Hg or less in both eyes.\nNot acceptable types include normal tension glaucoma and secondary glaucoma, for example from inflammation or trauma.\nNo documented nerve damage or trabeculectomy, no medication side effects, and the treating ophthalmologist finds it stable on the current regimen with no changes recommended.\nVisual fields: no defect and no unreliable results, on an acceptable formal test such as Humphrey 24-2 or 30-2.\nThe AME needs FAA Form 8500-14 or an equivalent treating physician report.\nOn the worksheet: \"If the applicant meets ALL the acceptable certification criteria listed below, the AME can issue.\"\nIf not, the worksheet has the AME note: \"NOT CACI qualified glaucoma. I have deferred. (Submit supporting documents.)\"\nThe AME reviews a Clinical Progress Note from a visit \"no more than 90 days prior to the AME exam\".\nHow often: annually for first or second class, and with each required exam for third class.\n\nSource: FAA Glaucoma and Ocular Hypertension Medications, updated August 27, 2025; CACI Glaucoma Worksheet, updated April 13, 2022.\n\nThat is what the FAA publishes, not a determination about you.",
+    "envelope": {
+      "code": "med-netarsudil-latanoprost",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-29T13:10:46Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners: Glaucoma and Ocular Hypertension Medications (updated 08/27/2025); FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022)",
+      "sourceURL": "https://www.faa.gov/ame_guide/media/GlaucomaOcularHypertensionMedications.pdf"
+    },
+    "treatedConditionNote": "Glaucoma / ocular hypertension",
+    "links": [
+      {
+        "title": "FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022)",
+        "url": "https://www.faa.gov/ame_guide/media/C-CACIGlaucoma.pdf"
+      }
+    ]
+  },
+  {
+    "genericName": "dorzolamide + timolol",
+    "brandNames": [
+      "Cosopt"
+    ],
+    "category": "Carbonic anhydrase inhibitor + beta blocker eye drop (glaucoma)",
+    "faaStatus": "conditional",
+    "isCACI": true,
+    "faaStatusDescription": "Glaucoma CACI drug; ALL worksheet criteria must be met.\n\nFAA Glaucoma and Ocular Hypertension Medications page: \"dorzolamide + timolol (Cosopt)\" under \"CACI Glaucoma Medications\", \"(as a single agent or in a combination product)\", as a \"Combination\".\nCACI worksheet, acceptable medications: \"None or Prostaglandin analogs (Xalatan, Lumigan, Travatan or Travatan Z), Carbonic anhydrase inhibitor (Trusopt and Azopt), Beta blockers (Timoptic, etc), or Alpha agonist (Alphagan). Combination eye drops are acceptable\".\nNOT acceptable for CACI: \"Pilocarpine or other miotics, cycloplegics (Atropine), or oral medications.\"\nAcceptable types: \"Open Angle being monitored and stable\", \"Ocular Hypertension or Glaucoma Suspect being monitored and stable\", or \"previous history of Narrow Angle/Angle Closure Glaucoma which has been treated with iridectomy/iridotomy (surgical or laser) and is currently stable\".\nAge at diagnosis: 40 or older. Intraocular pressure: 23 mm Hg or less in both eyes.\nNot acceptable types include normal tension glaucoma and secondary glaucoma, for example from inflammation or trauma.\nNo documented nerve damage or trabeculectomy, no medication side effects, and the treating ophthalmologist finds it stable on the current regimen with no changes recommended.\nVisual fields: no defect and no unreliable results, on an acceptable formal test such as Humphrey 24-2 or 30-2.\nThe AME needs FAA Form 8500-14 or an equivalent treating physician report.\nOn the worksheet: \"If the applicant meets ALL the acceptable certification criteria listed below, the AME can issue.\"\nIf not, the worksheet has the AME note: \"NOT CACI qualified glaucoma. I have deferred. (Submit supporting documents.)\"\nThe AME reviews a Clinical Progress Note from a visit \"no more than 90 days prior to the AME exam\".\nHow often: annually for first or second class, and with each required exam for third class.\n\nSource: FAA Glaucoma and Ocular Hypertension Medications, updated August 27, 2025; CACI Glaucoma Worksheet, updated April 13, 2022.\n\nThat is what the FAA publishes, not a determination about you.",
+    "envelope": {
+      "code": "med-dorzolamide-timolol",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-29T13:10:46Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners: Glaucoma and Ocular Hypertension Medications (updated 08/27/2025); FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022)",
+      "sourceURL": "https://www.faa.gov/ame_guide/media/GlaucomaOcularHypertensionMedications.pdf"
+    },
+    "treatedConditionNote": "Glaucoma / ocular hypertension",
+    "links": [
+      {
+        "title": "FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022)",
+        "url": "https://www.faa.gov/ame_guide/media/C-CACIGlaucoma.pdf"
+      }
+    ]
+  },
+  {
+    "genericName": "cyclopentolate",
+    "brandNames": [
+      "Cyclogyl"
+    ],
+    "category": "Mydriatic eye drop (widens the pupil)",
+    "faaStatus": "conditional",
+    "faaStatusDescription": "FAA eye list: 24-hour no-fly, and acceptable only if the underlying condition is.\n\nFAA Eye Medication page: \"cyclopentolate (Cyclogyl)\" with a \"24 hour no-fly\", among its acceptable mydriatics, \"if the underlying condition is acceptable\", \"(as a single agent or combination product)\".\n\"For applicants using eye drops in the ACCEPTABLE category (below), determination will depend on whether the underlying condition for use is acceptable or disqualifying.\"\nCyclopentolate is also a cycloplegic (FDA label). FAA Glaucoma and Ocular Hypertension Medications page, updated 08/27/2025: \"Cycloplegics\", \"e.g. atropine\", under \"UNACCEPTABLE Glaucoma Medications\".\nCACI - Glaucoma Worksheet, updated 04/13/2022, NOT acceptable for CACI: \"Pilocarpine or other miotics, cycloplegics (Atropine), or oral medications.\"\nAME Guide, page 93, on glaucoma: \"Applicants using miotic or mydriatic eye drops or taking an oral medication for glaucoma may be considered for Special Issuance certification following their demonstration of adequate control. These medications DO NOT qualify for the CACI program.\"\n\nSource: FAA Eye Medication, updated April 27, 2022; FAA Glaucoma and Ocular Hypertension Medications, updated August 27, 2025; CACI Glaucoma Worksheet, updated April 13, 2022; AME Guide, page 93, Version November 18, 2026.\n\nThat is what the FAA publishes, not a determination about you.",
+    "envelope": {
+      "code": "med-cyclopentolate",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-29T13:10:46Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners: Eye Medication (updated 04/27/2022); FAA Guide for Aviation Medical Examiners: Glaucoma and Ocular Hypertension Medications (updated 08/27/2025); FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022); FAA Guide for Aviation Medical Examiners, full PDF, Version 11/18/2026: Items 31-34, Eye, Glaucoma (p. 93)",
+      "sourceURL": "https://www.faa.gov/ame_guide/media/EyeMedication.pdf"
+    },
+    "preFlightWaitHours": 24,
+    "links": [
+      {
+        "title": "FAA Guide for Aviation Medical Examiners: Glaucoma and Ocular Hypertension Medications (updated 08/27/2025)",
+        "url": "https://www.faa.gov/ame_guide/media/GlaucomaOcularHypertensionMedications.pdf"
+      },
+      {
+        "title": "FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022)",
+        "url": "https://www.faa.gov/ame_guide/media/C-CACIGlaucoma.pdf"
+      },
+      {
+        "title": "FAA Guide for Aviation Medical Examiners, full PDF, Version 11/18/2026: Items 31-34, Eye, Glaucoma (p. 93)",
+        "url": "https://www.faa.gov/ame_guide/media/ame_guide.pdf"
+      }
+    ]
+  },
+  {
+    "genericName": "tropicamide",
+    "brandNames": [
+      "Mydriacyl"
+    ],
+    "category": "Mydriatic eye drop (widens the pupil)",
+    "faaStatus": "conditional",
+    "faaStatusDescription": "FAA eye list: 8-hour no-fly, and acceptable only if the underlying condition is.\n\nFAA Eye Medication page: \"tropicamide (Mydriacyl)\" with a \"8 hour no-fly\", among its acceptable mydriatics, \"if the underlying condition is acceptable\", \"(as a single agent or combination product)\".\n\"For applicants using eye drops in the ACCEPTABLE category (below), determination will depend on whether the underlying condition for use is acceptable or disqualifying.\"\nTropicamide is also a cycloplegic (FDA label). FAA Glaucoma and Ocular Hypertension Medications page, updated 08/27/2025: \"Cycloplegics\", \"e.g. atropine\", under \"UNACCEPTABLE Glaucoma Medications\".\nCACI - Glaucoma Worksheet, updated 04/13/2022, NOT acceptable for CACI: \"Pilocarpine or other miotics, cycloplegics (Atropine), or oral medications.\"\nAME Guide, page 93, on glaucoma: \"Applicants using miotic or mydriatic eye drops or taking an oral medication for glaucoma may be considered for Special Issuance certification following their demonstration of adequate control. These medications DO NOT qualify for the CACI program.\"\n\nSource: FAA Eye Medication, updated April 27, 2022; FAA Glaucoma and Ocular Hypertension Medications, updated August 27, 2025; CACI Glaucoma Worksheet, updated April 13, 2022; AME Guide, page 93, Version November 18, 2026.\n\nThat is what the FAA publishes, not a determination about you.",
+    "envelope": {
+      "code": "med-tropicamide",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-29T13:10:46Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners: Eye Medication (updated 04/27/2022); FAA Guide for Aviation Medical Examiners: Glaucoma and Ocular Hypertension Medications (updated 08/27/2025); FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022); FAA Guide for Aviation Medical Examiners, full PDF, Version 11/18/2026: Items 31-34, Eye, Glaucoma (p. 93)",
+      "sourceURL": "https://www.faa.gov/ame_guide/media/EyeMedication.pdf"
+    },
+    "preFlightWaitHours": 8,
+    "links": [
+      {
+        "title": "FAA Guide for Aviation Medical Examiners: Glaucoma and Ocular Hypertension Medications (updated 08/27/2025)",
+        "url": "https://www.faa.gov/ame_guide/media/GlaucomaOcularHypertensionMedications.pdf"
+      },
+      {
+        "title": "FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022)",
+        "url": "https://www.faa.gov/ame_guide/media/C-CACIGlaucoma.pdf"
+      },
+      {
+        "title": "FAA Guide for Aviation Medical Examiners, full PDF, Version 11/18/2026: Items 31-34, Eye, Glaucoma (p. 93)",
+        "url": "https://www.faa.gov/ame_guide/media/ame_guide.pdf"
+      }
+    ]
+  },
+  {
+    "genericName": "phenylephrine (ophthalmic)",
+    "brandNames": [
+      "Altafrin",
+      "Mydfrin"
+    ],
+    "category": "Mydriatic eye drop (widens the pupil)",
+    "faaStatus": "conditional",
+    "faaStatusDescription": "FAA eye list: 8-hour no-fly, and acceptable only if the underlying condition is.\n\nFAA Eye Medication page: \"phenylephrine (Altafrin)\" with a \"8 hour no-fly\", among its acceptable mydriatics, \"if the underlying condition is acceptable\", \"(as a single agent or combination product)\".\n\"For applicants using eye drops in the ACCEPTABLE category (below), determination will depend on whether the underlying condition for use is acceptable or disqualifying.\"\nAME Guide, page 93, on glaucoma: \"Applicants using miotic or mydriatic eye drops or taking an oral medication for glaucoma may be considered for Special Issuance certification following their demonstration of adequate control. These medications DO NOT qualify for the CACI program.\"\nPhenylephrine taken by mouth has its own entry: phenylephrine.\n\nSource: FAA Eye Medication, updated April 27, 2022; AME Guide, page 93, Version November 18, 2026.\n\nThat is what the FAA publishes, not a determination about you.",
+    "envelope": {
+      "code": "med-phenylephrine-ophthalmic",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-29T13:10:46Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners: Eye Medication (updated 04/27/2022); FAA Guide for Aviation Medical Examiners, full PDF, Version 11/18/2026: Items 31-34, Eye, Glaucoma (p. 93)",
+      "sourceURL": "https://www.faa.gov/ame_guide/media/EyeMedication.pdf"
+    },
+    "preFlightWaitHours": 8,
+    "links": [
+      {
+        "title": "FAA Guide for Aviation Medical Examiners, full PDF, Version 11/18/2026: Items 31-34, Eye, Glaucoma (p. 93)",
+        "url": "https://www.faa.gov/ame_guide/media/ame_guide.pdf"
+      }
+    ]
+  },
+  {
+    "genericName": "cenegermin",
+    "brandNames": [
+      "Oxervate"
+    ],
+    "category": "Nerve growth factor eye drop",
+    "faaStatus": "notAcceptable",
+    "isCACI": false,
+    "faaStatusDescription": "FAA eye list: UNACCEPTABLE, due to the condition it treats.\n\nFAA Eye Medication page: \"cenegermin (Oxervate)\" under \"UNACCEPTABLE Medications due to the underlying condition\", as a \"Recombinant Human Nerve Growth Factor\".\n\nSource: FAA Eye Medication, updated April 27, 2022.\n\nThat is what the FAA publishes, not a determination about you.",
+    "envelope": {
+      "code": "med-cenegermin",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-29T13:10:46Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners: Eye Medication (updated 04/27/2022)",
+      "sourceURL": "https://www.faa.gov/ame_guide/media/EyeMedication.pdf"
+    }
+  },
+  {
+    "genericName": "atropine (ophthalmic)",
+    "brandNames": [
+      "Isopto Atropine"
+    ],
+    "category": "Mydriatic eye drop (widens the pupil)",
+    "faaStatus": "notAcceptable",
+    "isCACI": false,
+    "faaStatusDescription": "FAA eye list: UNACCEPTABLE, due to the condition it treats.\n\nFAA Eye Medication page: \"atropine (Isopto Atropine)\" under \"UNACCEPTABLE Medications due to the underlying condition\".\nFAA Glaucoma and Ocular Hypertension Medications page: \"Cycloplegics\", \"e.g. atropine\", under \"UNACCEPTABLE Glaucoma Medications\".\nCACI - Glaucoma Worksheet, NOT acceptable for CACI: \"Pilocarpine or other miotics, cycloplegics (Atropine), or oral medications.\"\nAME Guide, page 93, on glaucoma: \"Applicants using miotic or mydriatic eye drops or taking an oral medication for glaucoma may be considered for Special Issuance certification following their demonstration of adequate control. These medications DO NOT qualify for the CACI program.\"\nAtropine taken by mouth has its own entry: atropine.\n\nSource: FAA Eye Medication, updated April 27, 2022; FAA Glaucoma and Ocular Hypertension Medications, updated August 27, 2025; CACI Glaucoma Worksheet, updated April 13, 2022; AME Guide, page 93, Version November 18, 2026.\n\nThat is what the FAA publishes, not a determination about you.",
+    "envelope": {
+      "code": "med-atropine-ophthalmic",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-29T13:10:46Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners: Eye Medication (updated 04/27/2022); FAA Guide for Aviation Medical Examiners: Glaucoma and Ocular Hypertension Medications (updated 08/27/2025); FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022); FAA Guide for Aviation Medical Examiners, full PDF, Version 11/18/2026: Items 31-34, Eye, Glaucoma (p. 93)",
+      "sourceURL": "https://www.faa.gov/ame_guide/media/EyeMedication.pdf"
+    },
+    "links": [
+      {
+        "title": "FAA Guide for Aviation Medical Examiners: Glaucoma and Ocular Hypertension Medications (updated 08/27/2025)",
+        "url": "https://www.faa.gov/ame_guide/media/GlaucomaOcularHypertensionMedications.pdf"
+      },
+      {
+        "title": "FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022)",
+        "url": "https://www.faa.gov/ame_guide/media/C-CACIGlaucoma.pdf"
+      },
+      {
+        "title": "FAA Guide for Aviation Medical Examiners, full PDF, Version 11/18/2026: Items 31-34, Eye, Glaucoma (p. 93)",
+        "url": "https://www.faa.gov/ame_guide/media/ame_guide.pdf"
+      }
+    ]
+  },
+  {
+    "genericName": "pilocarpine (ophthalmic)",
+    "brandNames": [
+      "Vuity",
+      "Isopto Carpine",
+      "Qlosi"
+    ],
+    "category": "Miotic eye drop (narrows the pupil)",
+    "faaStatus": "notAcceptable",
+    "isCACI": false,
+    "faaStatusDescription": "FAA eye list: UNACCEPTABLE. It can affect visual acuity and night vision.\n\nFAA Eye Medication page: \"Since medication and the availability of ambient lighting impact visual acuity, pilocarpine is unacceptable.\"\nIt says of pilocarpine for presbyopia: \"There are overt FDA-required warnings from the manufacturer regarding night vision and operating machinery.\"\nFAA Glaucoma and Ocular Hypertension Medications page, updated 08/27/2025: \"pilocarpine (Salagen, Isopto Carpine)\" under \"UNACCEPTABLE Glaucoma Medications\". \"Cholinergic agonists cause pupillary constriction which can interfere with visual acuity and night vision.\"\nCACI - Glaucoma Worksheet, NOT acceptable for CACI: \"Pilocarpine or other miotics, cycloplegics (Atropine), or oral medications.\"\nAME Guide, page 661, Version 11/18/2026: \"pilocarpine (Isopto Carpine, Vuity)\" under \"UNACCEPTABLE Glaucoma Medications\".\nAME Guide, page 93, on glaucoma: \"Applicants using miotic or mydriatic eye drops or taking an oral medication for glaucoma may be considered for Special Issuance certification following their demonstration of adequate control. These medications DO NOT qualify for the CACI program.\"\nThe same page: \"Miotics such as pilocarpine cause pupillary constriction and could conceivably interfere with night vision. Although the FAA no longer routinely prohibits pilots who use such medications from flying at night, it may be worthwhile for the AME to discuss this aspect of the use of miotics with applicants. If considerable disturbance in night vision is documented, the FAA may limit the medical certificate: NOT VALID FOR NIGHT FLYING.\"\nPilocarpine tablets (Salagen) have their own entry: pilocarpine (oral).\n\nSource: FAA Eye Medication, updated April 27, 2022; FAA Glaucoma and Ocular Hypertension Medications, updated August 27, 2025; CACI Glaucoma Worksheet, updated April 13, 2022; AME Guide, pages 93 and 661, Version November 18, 2026.\n\nThat is what the FAA publishes, not a determination about you.",
+    "envelope": {
+      "code": "med-pilocarpine-ophthalmic",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-29T13:10:46Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners: Eye Medication (updated 04/27/2022); FAA Guide for Aviation Medical Examiners: Glaucoma and Ocular Hypertension Medications (updated 08/27/2025); FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022); FAA Guide for Aviation Medical Examiners, full PDF, Version 11/18/2026: Items 31-34, Eye, Glaucoma (p. 93); Glaucoma and Ocular Hypertension Medications (p. 661)",
+      "sourceURL": "https://www.faa.gov/ame_guide/media/EyeMedication.pdf"
+    },
+    "links": [
+      {
+        "title": "FAA Guide for Aviation Medical Examiners: Glaucoma and Ocular Hypertension Medications (updated 08/27/2025)",
+        "url": "https://www.faa.gov/ame_guide/media/GlaucomaOcularHypertensionMedications.pdf"
+      },
+      {
+        "title": "FAA Guide for Aviation Medical Examiners: CACI - Glaucoma Worksheet (updated 04/13/2022)",
+        "url": "https://www.faa.gov/ame_guide/media/C-CACIGlaucoma.pdf"
+      },
+      {
+        "title": "FAA Guide for Aviation Medical Examiners, full PDF, Version 11/18/2026: Items 31-34, Eye, Glaucoma (p. 93); Glaucoma and Ocular Hypertension Medications (p. 661)",
+        "url": "https://www.faa.gov/ame_guide/media/ame_guide.pdf"
+      }
+    ]
+  },
+  {
+    "genericName": "fluocinolone (ophthalmic)",
+    "brandNames": [
+      "Iluvien",
+      "Retisert",
+      "Yutiq"
+    ],
+    "category": "Steroid eye implant",
+    "faaStatus": "notAcceptable",
+    "isCACI": false,
+    "faaStatusDescription": "FAA eye list: UNACCEPTABLE, due to the condition it treats.\n\nFAA Eye Medication page: \"fluocinolone (Iluvien; Retisert; Yutiq)\" under \"UNACCEPTABLE Medications due to the underlying condition\", as a \"Steroid intravitreal implant\".\nFluocinolone for the skin has its own entry: fluocinolone (topical).\n\nSource: FAA Eye Medication, updated April 27, 2022.\n\nThat is what the FAA publishes, not a determination about you.",
+    "envelope": {
+      "code": "med-fluocinolone-ophthalmic",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-29T13:10:46Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners: Eye Medication (updated 04/27/2022)",
+      "sourceURL": "https://www.faa.gov/ame_guide/media/EyeMedication.pdf"
+    }
+  },
+  {
+    "genericName": "nirmatrelvir + ritonavir",
+    "brandNames": [
+      "Paxlovid"
+    ],
+    "category": "Antiviral (COVID-19)",
+    "faaStatus": "conditional",
+    "faaStatusDescription": "No flying while taking it, then 24 hours after the last dose and the FAA's other COVID steps.\n\nFAA COVID-19 Medication page: \"nirmatrelvir + ritonavir\" (Paxlovid) under \"Conditionally ACCEPTABLE\".\n\"You cannot take a COVID-19 medication and fly or perform safety-related duties.\"\nALL of these before returning to flight status or safety-related duties:\n1. \"Wait 24 hours after the last dose of COVID-19 medication\"\n2. \"Be free of significant side effects after COVID-19 medication\"\n3. \"Meet the current CDC/FAA guidelines for recovery from COVID disease or exposure\"\n4. Meet the requirements on the FAA's COVID-19 Disposition Table (updated 10/30/2024). It says \"ISSUE if otherwise qualified\" when \"Fully recovered. No residual symptoms or clinical findings.\" It says DEFER after \"Hospitalization, requiring ICU care with or without ventilator\", and for \"Long COVID\", \"Post-COVID\" or ongoing symptoms.\n\"NO flying or safety-related duties permitted DURING COVID-19 infection.\"\n\"14 CFR 61.53 applies after any medication use or illness.\"\n\nSource: FAA COVID-19 Medication, updated September 27, 2023; FAA COVID-19 Infections table, updated October 30, 2024.\n\nThat is what the FAA publishes, not a determination about you.",
+    "envelope": {
+      "code": "med-nirmatrelvir-ritonavir",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-29T13:10:46Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners: COVID-19 Medication (updated 09/27/2023); FAA Guide for Aviation Medical Examiners: COVID-19 Infections (updated 10/30/2024)",
+      "sourceURL": "https://www.faa.gov/ame_guide/media/COVID-19Medication.pdf"
+    },
+    "treatedConditionNote": "COVID-19",
+    "preFlightWaitHours": 24,
+    "links": [
+      {
+        "title": "FAA Guide for Aviation Medical Examiners: COVID-19 Infections (updated 10/30/2024)",
+        "url": "https://www.faa.gov/ame_guide/media/COVID-19_disposition_table.pdf"
+      }
+    ]
+  },
+  {
+    "genericName": "molnupiravir",
+    "brandNames": [
+      "Lagevrio"
+    ],
+    "category": "Antiviral (COVID-19)",
+    "faaStatus": "conditional",
+    "faaStatusDescription": "No flying while taking it, then 24 hours after the last dose and the FAA's other COVID steps.\n\nFAA COVID-19 Medication page: \"molnupiravir\" under \"Conditionally ACCEPTABLE\".\n\"You cannot take a COVID-19 medication and fly or perform safety-related duties.\"\nALL of these before returning to flight status or safety-related duties:\n1. \"Wait 24 hours after the last dose of COVID-19 medication\"\n2. \"Be free of significant side effects after COVID-19 medication\"\n3. \"Meet the current CDC/FAA guidelines for recovery from COVID disease or exposure\"\n4. Meet the requirements on the FAA's COVID-19 Disposition Table (updated 10/30/2024). It says \"ISSUE if otherwise qualified\" when \"Fully recovered. No residual symptoms or clinical findings.\" It says DEFER after \"Hospitalization, requiring ICU care with or without ventilator\", and for \"Long COVID\", \"Post-COVID\" or ongoing symptoms.\n\"NO flying or safety-related duties permitted DURING COVID-19 infection.\"\n\"14 CFR 61.53 applies after any medication use or illness.\"\n\nSource: FAA COVID-19 Medication, updated September 27, 2023; FAA COVID-19 Infections table, updated October 30, 2024.\n\nThat is what the FAA publishes, not a determination about you.",
+    "envelope": {
+      "code": "med-molnupiravir",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-29T13:10:46Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners: COVID-19 Medication (updated 09/27/2023); FAA Guide for Aviation Medical Examiners: COVID-19 Infections (updated 10/30/2024)",
+      "sourceURL": "https://www.faa.gov/ame_guide/media/COVID-19Medication.pdf"
+    },
+    "treatedConditionNote": "COVID-19",
+    "preFlightWaitHours": 24,
+    "links": [
+      {
+        "title": "FAA Guide for Aviation Medical Examiners: COVID-19 Infections (updated 10/30/2024)",
+        "url": "https://www.faa.gov/ame_guide/media/COVID-19_disposition_table.pdf"
+      }
+    ]
+  },
+  {
+    "genericName": "remdesivir",
+    "brandNames": [
+      "Veklury"
+    ],
+    "category": "Antiviral infusion (COVID-19)",
+    "faaStatus": "conditional",
+    "faaStatusDescription": "No flying while taking it, then 24 hours after the last dose and the FAA's other COVID steps.\n\nFAA COVID-19 Medication page: \"remdesivir\" (Veklury) under \"Conditionally ACCEPTABLE\".\n\"You cannot take a COVID-19 medication and fly or perform safety-related duties.\"\nALL of these before returning to flight status or safety-related duties:\n1. \"Wait 24 hours after the last dose of COVID-19 medication\"\n2. \"Be free of significant side effects after COVID-19 medication\"\n3. \"Meet the current CDC/FAA guidelines for recovery from COVID disease or exposure\"\n4. Meet the requirements on the FAA's COVID-19 Disposition Table (updated 10/30/2024). It says \"ISSUE if otherwise qualified\" when \"Fully recovered. No residual symptoms or clinical findings.\" It says DEFER after \"Hospitalization, requiring ICU care with or without ventilator\", and for \"Long COVID\", \"Post-COVID\" or ongoing symptoms.\n\"NO flying or safety-related duties permitted DURING COVID-19 infection.\"\n\"14 CFR 61.53 applies after any medication use or illness.\"\n\nSource: FAA COVID-19 Medication, updated September 27, 2023; FAA COVID-19 Infections table, updated October 30, 2024.\n\nThat is what the FAA publishes, not a determination about you.",
+    "envelope": {
+      "code": "med-remdesivir",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-29T13:10:46Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners: COVID-19 Medication (updated 09/27/2023); FAA Guide for Aviation Medical Examiners: COVID-19 Infections (updated 10/30/2024)",
+      "sourceURL": "https://www.faa.gov/ame_guide/media/COVID-19Medication.pdf"
+    },
+    "treatedConditionNote": "COVID-19",
+    "preFlightWaitHours": 24,
+    "links": [
+      {
+        "title": "FAA Guide for Aviation Medical Examiners: COVID-19 Infections (updated 10/30/2024)",
+        "url": "https://www.faa.gov/ame_guide/media/COVID-19_disposition_table.pdf"
+      }
+    ]
+  },
+  {
+    "genericName": "isotretinoin",
+    "brandNames": [
+      "Accutane",
+      "Absorica",
+      "Amnesteem",
+      "Claravis",
+      "Zenatane"
+    ],
+    "category": "Oral retinoid (acne)",
+    "faaStatus": "conditional",
+    "isCACI": false,
+    "faaStatusDescription": "2-week wait before certificate consideration. If issued: \"NOT VALID FOR NIGHT FLYING\".\n\nFAA Acne Medications page: \"For applicants using oral isotretinoin (Accutane), there is a mandatory 2-week waiting period after starting isotretinoin prior to consideration.\"\n\"This medication can be associated with vision and psychiatric side effects of aeromedical concern - specifically decreased night vision/ night blindness and depression\".\n\"These side-effects can occur even after cessation of isotretinoin.\"\n\"A report must be provided with detailed, specific comment on presence or absence of psychiatric and vision side-effects.\"\n\"Some applicants will have to be deferred.\"\nFor applicants issued, there must be a \"NOT VALID FOR NIGHT FLYING\" restriction on the medical certificate.\nItem 40 skin table: \"Any history of psychiatric side-effect requires FAA Decision.\" It says \"Issue with restriction\" only \"If there is no vision, psychiatric, or other aeromedically unacceptable side-effects\".\nTo remove the restriction, all three:\n1. Isotretinoin \"must be permanently discontinued for at least 2 weeks prior to consideration date (confirmed by the prescribing physician)\".\n2. An eye evaluation \"in accordance with specifications in 8500-7\".\n3. A signed statement of discontinuation that confirms \"the absence of any visual disturbances and psychiatric symptoms\" and acknowledges the \"requirement to notify the FAA and obtain clearance prior to performing any aviation safety-related duties if use of isotretinoin is resumed\".\n\nSource: FAA Acne Medications, last updated June 23, 2015; AME Guide, Item 40 skin table, pages 244-245, updated September 24, 2025.\n\nThat is what the FAA publishes, not a determination about you.",
+    "envelope": {
+      "code": "med-isotretinoin",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-29T13:10:46Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners: Acne Medications (last updated 06/23/2015); FAA Guide for Aviation Medical Examiners, full PDF, Version 11/18/2026: Item 40, Skin (pp. 244-245, updated 09/24/2025)",
+      "sourceURL": "https://www.faa.gov/ame_guide/pharm/acne"
+    },
+    "treatedConditionNote": "Acne",
+    "links": [
+      {
+        "title": "FAA Guide for Aviation Medical Examiners, full PDF, Version 11/18/2026: Item 40, Skin (pp. 244-245, updated 09/24/2025)",
+        "url": "https://www.faa.gov/ame_guide/media/ame_guide.pdf"
+      }
+    ]
+  },
+  {
+    "genericName": "primidone",
+    "brandNames": [
+      "Mysoline"
+    ],
+    "category": "Anticonvulsant (seizure/tremor)",
+    "faaStatus": "notAcceptable",
+    "isCACI": false,
+    "faaStatusDescription": "Do Not Issue: seizure medications, even when used for other conditions.\n\nDo Not Issue table: \"SEIZURE MEDICATIONS\", \"Even if used for non-seizure conditions (e.g., migraines)\".\nPrimidone is an anti-seizure medication, so this applies even when it is prescribed for tremor.\nFAA rule: \"If the applicant is taking any of the following medications, AMEs should DEFER the exam.\"\nThe table defines Do Not Issue: \"AMEs cannot issue. Clearance from the FAA required.\"\nCACI - Essential Tremor Worksheet: \"Gabapentin, primidone (Mysoline), and other potentially sedating medications are not acceptable for aeromedical purposes.\"\nTremor table: \"Most medication to treat tremor is not acceptable\", with primidone (Mysoline) as an example.\nFor essential tremor, the table says \"Acceptable medication for CACI is NONE or a beta-blocker.\" For all others it says DEFER and submit the information to the FAA \"for a possible Special Issuance\", with a neurological evaluation, an MRI and/or CT of the brain and an EEG.\n\nSource: FAA Do Not Issue - Do Not Fly, updated September 30, 2026; FAA Tremor table, updated January 25, 2023; CACI Essential Tremor Worksheet, AME Guide, page 381, updated July 26, 2023.\n\nThat is what the FAA publishes, not a determination about you.",
+    "envelope": {
+      "code": "med-primidone",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-29T13:10:46Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners, Do Not Issue - Do Not Fly (updated 09/30/2026); FAA Guide for Aviation Medical Examiners: Tremor (updated 01/25/2023); FAA Guide for Aviation Medical Examiners, full PDF, Version 11/18/2026: CACI - Essential Tremor Worksheet (p. 381, updated 07/26/2023)",
+      "sourceURL": "https://www.faa.gov/ame_guide/media/DNI_DNF_tables.pdf"
+    },
+    "links": [
+      {
+        "title": "FAA Guide for Aviation Medical Examiners: Tremor (updated 01/25/2023)",
+        "url": "https://www.faa.gov/ame_guide/media/Tremor.pdf"
+      },
+      {
+        "title": "FAA Guide for Aviation Medical Examiners, full PDF, Version 11/18/2026: CACI - Essential Tremor Worksheet (p. 381, updated 07/26/2023)",
+        "url": "https://www.faa.gov/ame_guide/media/ame_guide.pdf"
+      }
+    ]
+  },
+  {
+    "genericName": "betahistine",
+    "brandNames": [
+      "Serc",
+      "Betaserc"
+    ],
+    "category": "Histamine analog (vertigo)",
+    "faaStatus": "notAcceptable",
+    "isCACI": false,
+    "faaStatusDescription": "FAA Meniere's disease table: \"NOT allowed\".\n\nMeniere's disease table: \"Medication: Betahistine (Serc, Beta-Serc) is NOT allowed.\"\n\"Pilot duties must be discontinued while symptomatic or on medication for vertigo.\"\nThe table on the condition: \"The medical certificate should not be issued for any class until condition is fully resolved and reviewed by the FAA.\"\nThe first time it is reported to the FAA: DEFER, for a \"possible Special Issuance\", after \"a recovery period of six (6) months\" showing \"Control of vertigo\", \"No further vertiginous attacks\" and \"Hearing remains within standards\".\nWhat it asks for then: an ear, nose and throat (ENT) evaluation and a clinical audiogram, each \"performed within the past 90 days\", a typed personal statement, any other tests done and all treatment records. The ENT evaluation \"must address if active disease exists\". The statement covers family history, attacks, hearing loss, medication and surgery.\n\"14 CFR 61.53 applies.\"\n\nSource: FAA Meniere's Disease table, updated November 29, 2023.\n\nThat is what the FAA publishes, not a determination about you.",
+    "envelope": {
+      "code": "med-betahistine",
+      "contentVersion": "2026.0",
+      "lastVerified": "2026-12-29T13:10:46Z",
+      "sourceCitation": "FAA Guide for Aviation Medical Examiners: Meniere's Disease (updated 11/29/2023)",
+      "sourceURL": "https://www.faa.gov/ame_guide/media/menieres_disease.pdf"
+    },
+    "treatedConditionNote": "Vertigo / Meniere's disease"
   }
 ]
