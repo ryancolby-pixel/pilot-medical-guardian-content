@@ -465,6 +465,14 @@
         "title": "FAA Non-Valvular Atrial Fibrillation (AFIB)/A-Flutter Status Summary (updated 03/27/2024)",
         "url": "https://www.faa.gov/ame_guide/media/nonvalvularAFIB_Status_summary.pdf",
         "audience": "doctor"
+      },
+      {
+        "title": "FAA Atrial Flutter / Typical Atrial Flutter disposition table (updated 04/29/2026)",
+        "url": "https://www.faa.gov/ame_guide/media/Atrial_Flutter_Typical_AF_Dispo_Table.pdf"
+      },
+      {
+        "title": "FAA Typical Atrial Flutter Treated with Ablation Status Summary (updated 01/28/2026)",
+        "url": "https://www.faa.gov/ame_guide/media/TypicalAtrialFlutterStatusSummary.pdf"
       }
     ]
   },

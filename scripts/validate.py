@@ -188,7 +188,8 @@ for req in [r for r in loaded.get("si_requirements.json") or [] if isinstance(r,
 # form is "NON CGM - Third Class Option", and first class, second class and CGM pilots never use it at any stage.
 # Looked at and kept (12/29): the neurologic specifications on seizure and brain aneurysm (every deferred row of the
 # FAA's tables asks for it) and the AFib/A-Flutter summary (the item itself asks for that form; typical flutter, which
-# search also sends to the AFib checklist, has a list of its own at the FAA).
+# search also sends to the AFib checklist, has a list of its own at the FAA. Its two documents are ordinary links on
+# that item: the form is only for typical flutter ablated 2 or more years ago).
 # Its address is a file the weekly PDF check watches: a mistyped or dead address fails here, and a new edition is noticed.
 _media = "https://www.faa.gov/ame_guide/media/"
 _watched = {line.split()[1] for line in (ROOT / ".faa-caci-pdf-shas").read_text().splitlines() if len(line.split()) > 1}
