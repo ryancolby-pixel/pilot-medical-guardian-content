@@ -157,6 +157,19 @@ if "si_conditions.json" in loaded and "si_requirements.json" in loaded:
             if rc not in req_codes:
                 errors.append(f"si_conditions.json:{cc} references missing requirement '{rc}'")
 
+# A link's optional `audience` key (2026-12-29): "doctor" puts the link in the app's always-visible row "FAA sheet
+# for your doctor". Any other value would quietly show as an ordinary link, so a typo fails here. Only an FAA
+# document whose own words send it to the treating doctor or provider gets it, never an AME-only sheet.
+for req in loaded.get("si_requirements.json") or []:
+    for link in (req.get("links") or []) if isinstance(req, dict) else []:
+        if "audience" not in link:
+            continue
+        where = f"si_requirements.json:{req.get('envelope', {}).get('code', '?')} link '{link.get('title', '?')}'"
+        if link["audience"] != "doctor":
+            errors.append(f"{where}: audience {link['audience']!r} is not a value the app knows (only \"doctor\")")
+        elif not str(link.get("url", "")).startswith("https://www.faa.gov/"):
+            errors.append(f"{where}: a doctor sheet must be a https://www.faa.gov/ link")
+
 # Manifest sanity: listed files exist and (if checksum/size present) match.
 if manifest:
     listed = {e.get("filename"): e for e in manifest.get("files", [])}
