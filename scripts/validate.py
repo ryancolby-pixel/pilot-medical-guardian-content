@@ -189,6 +189,9 @@ for req in [r for r in loaded.get("si_requirements.json") or [] if isinstance(r,
 # Looked at and kept (12/29): the neurologic specifications on seizure and brain aneurysm (every deferred row of the
 # FAA's tables asks for it) and the AFib/A-Flutter summary (the item itself asks for that form; typical flutter, which
 # search also sends to the AFib checklist, has a list of its own at the FAA).
+# Its address is a file the weekly PDF check watches: a mistyped or dead address fails here, and a new edition is noticed.
+_media = "https://www.faa.gov/ame_guide/media/"
+_watched = {line.split()[1] for line in (ROOT / ".faa-caci-pdf-shas").read_text().splitlines() if len(line.split()) > 1}
 for req in loaded.get("si_requirements.json") or []:
     for link in (req.get("links") or []) if isinstance(req, dict) else []:
         if "audience" not in link:
@@ -196,8 +199,9 @@ for req in loaded.get("si_requirements.json") or []:
         where = f"si_requirements.json:{req.get('envelope', {}).get('code', '?')} link '{link.get('title', '?')}'"
         if link["audience"] != "doctor":
             errors.append(f"{where}: audience {link['audience']!r} is not a value the app knows (only \"doctor\")")
-        elif not str(link.get("url", "")).startswith("https://www.faa.gov/"):
-            errors.append(f"{where}: a doctor sheet must be a https://www.faa.gov/ link")
+        elif not (str(link.get("url", "")).startswith(_media) and link["url"][len(_media):] in _watched):
+            errors.append(f"{where}: a doctor sheet must be {_media} plus a file name in .faa-caci-pdf-shas, "
+                          f"not {link.get('url')!r}")
 
 # One form, one title: a form in the doctor row carries the same title everywhere a checklist links it. On 12/29 two
 # items gave the diabetes forms titles the FAA does not use, beside items that had them right.
