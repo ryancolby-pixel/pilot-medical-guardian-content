@@ -16,6 +16,7 @@ WHAT IT READS. A FIXED list, never a search of faa.gov:
     2026-10-06, when the OTC chart and five FAA drug pages turned out to name 57 drugs we lacked). (Until 2026-10-06 only the
     sourceURL was read, and the arthritis entry's sourceURL is the disposition TABLE, so the
     arthritis WORKSHEET and its 22 drugs were never read; 11 of them were missing.)
+  - the AME Guide's own medication pages, and no other page of it (2026-12-28, GUIDE_PAGE below)
   - the detailed drug lists those worksheets send the AME to (DRUG_LISTS below). Added
     2026-10-06: Headache_Migraine.pdf says "Detailed list of migraine medications can be found
     Pharmaceuticals - Migraine Medications", and 8 drugs on that page were absent from our file
@@ -73,7 +74,15 @@ CASE_CONTROLS = (("Headache_Migraine.pdf", "rimegepant"), ("Migraine_Medication.
 DRUG_LISTS = ["https://www.faa.gov/ame_guide/media/Migraine_Medication.pdf",
               # The FAA's list for the biologic/targeted drugs on the arthritis, colitis and EoE
               # worksheets; it also names 11 drugs no worksheet does (added 2026-10-06).
-              "https://www.faa.gov/ame_guide/media/Biologics_Biosimilars_Non-Biologics.pdf"]
+              "https://www.faa.gov/ame_guide/media/Biologics_Biosimilars_Non-Biologics.pdf",
+              # The whole AME Guide, but ONLY its medication pages (GUIDE_PAGE). On 2026-12-23 two entries
+              # began citing this 958-page file, so the 12/28 run read all of it as a drug list and mailed 340
+              # "drugs" ("birth", "arrest report"). Its medication pages also cover the FAA pages that are
+              # web pages, not PDFs, and the eye, glaucoma and COVID pages nothing here had ever read.
+              "https://www.faa.gov/ame_guide/media/ame_guide.pdf"]
+GUIDE = "ame_guide.pdf"
+GUIDE_PAGE = re.compile(r"PHARMACEUTICAL\s+CONSIDERATIONS")
+GUIDE_CONTROL = "bimatoprost"   # Glaucoma and Ocular Hypertension Medications, bulleted there only
 
 PAIR = re.compile(r"\b([A-Za-z][A-Za-z\-]{3,}(?: [A-Za-z][A-Za-z\-]{3,})?)\s*\*?\s*[\(\[]\s*([A-Z][A-Za-z0-9\- ]{1,30})")
 # Bullets on the FAA's own drug lists (2026-12-23). Worksheets and disposition tables are left out: their
@@ -116,7 +125,10 @@ def fetch_text(url: str, tmp: Path) -> str | None:
         print("❌ pypdf is required: pip install pypdf")
         sys.exit(2)
     try:
-        return "\n".join((p.extract_text() or "") for p in PdfReader(str(dest)).pages)
+        pages = [(p.extract_text() or "") for p in PdfReader(str(dest)).pages]
+        if url.rsplit("/", 1)[-1] == GUIDE:
+            pages = [p for p in pages if GUIDE_PAGE.search(p)]
+        return "\n".join(pages)
     except Exception as ex:  # noqa: BLE001
         print(f"  could not read {url}: {ex}")
         return None
@@ -268,7 +280,10 @@ def main() -> int:
             if url == DNI_URL and DNI_CONTROL not in text.lower():
                 print(f"❌ CONTROL FAILED: '{DNI_CONTROL}' not read from {url}. Extraction is broken.")
                 return 2
-            got = candidates(text, bullets=bool(LIST_PAGE.search(name)))
+            got = candidates(text, bullets=name == GUIDE or bool(LIST_PAGE.search(name)))
+            if name == GUIDE and GUIDE_CONTROL not in got:
+                print(f"❌ CONTROL FAILED: '{GUIDE_CONTROL}' not read from the guide's medication pages.")
+                return 2
             if name == CACI_CONTROL[0] and CACI_CONTROL[1] not in got:
                 print(f"❌ CONTROL FAILED: '{CACI_CONTROL[1]}' not extracted from {name}.")
                 return 2
