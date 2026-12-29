@@ -660,7 +660,7 @@
     "links": [
       {
         "title": "FAA Diabetes on Insulin Re-Certification Status Report, NON CGM - Third Class Option (updated 06/29/2022)",
-        "url": "https://www.faa.gov/ame_guide/media/Diabetes_Insulin_Re-Certification_Status_Report.pdf"
+        "url": "https://www.faa.gov/ame_guide/media/Diabetes_on_Insulin_Re-Certification_Status_Report_NON_CGM_Third_Class_Option.pdf"
       }
     ],
     "requirementText": "Every 12 months the FAA's CGM renewal sheet requires \"ITEM #2 - Lab - Annual comprehensive panel.\" The FAA's Certification Aid sets what that panel contains, drawn \"within the past 90 days\": A1c from the last 90 days plus \"all prior values from the preceding 12 months\"; CBC; lipids (total, LDL, HDL, cholesterol, and triglycerides); liver function tests; microalbumin or a spot urinary albumin-to-creatinine ratio; renal function (serum creatinine, BUN, eGFR); TSH; vitamin B12 when clinically indicated; and serum potassium when clinically indicated or when you take an ACE inhibitor, an ARB, or a diuretic. If you are third class on the non-CGM option instead, the FAA's Diabetes on Insulin Re-Certification Status Report has a table for four quarterly A1c values with dates, and states that \"A1c's must be done > 30 days after meds change and < 90 days of recertification.\""
@@ -748,8 +748,7 @@
     "links": [
       {
         "title": "FAA Diabetes on Insulin Re-Certification Status Report, NON CGM - Third Class Option (updated 06/29/2022)",
-        "url": "https://www.faa.gov/ame_guide/media/Diabetes_Insulin_Re-Certification_Status_Report.pdf",
-        "audience": "doctor"
+        "url": "https://www.faa.gov/ame_guide/media/Diabetes_on_Insulin_Re-Certification_Status_Report_NON_CGM_Third_Class_Option.pdf"
       },
       {
         "title": "FAA ITDM CGM Certification Aid (updated 09/30/2026)",

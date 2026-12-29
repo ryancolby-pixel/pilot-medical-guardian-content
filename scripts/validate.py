@@ -157,14 +157,23 @@ if "si_conditions.json" in loaded and "si_requirements.json" in loaded:
             if rc not in req_codes:
                 errors.append(f"si_conditions.json:{cc} references missing requirement '{rc}'")
 
-# A link is a title and a url, plus `audience` below, and nothing else: the app cannot decode the whole file if one
-# link has no title or url, and a misspelled key is ignored without a word.
-for req in loaded.get("si_requirements.json") or []:
-    for link in (req.get("links") or []) if isinstance(req, dict) else []:
-        where = f"si_requirements.json:{req.get('envelope', {}).get('code', '?')} link {link!r}"
+# `links` is a list, or left out. A link is a title and a url, plus `audience` below, and nothing else: the app cannot
+# decode the whole file, and falls back to the copy it shipped with, if `links` is anything else or one link has no
+# title or url. A misspelled key is ignored without a word, and an address with a space in it opens nothing.
+for req in [r for r in loaded.get("si_requirements.json") or [] if isinstance(r, dict)]:
+    code = f"si_requirements.json:{req.get('envelope', {}).get('code', '?')}"
+    links = req.get("links")
+    if links is not None and not (isinstance(links, list) and all(isinstance(link, dict) for link in links)):
+        errors.append(f"{code}: links must be a list of links, not {links!r}")
+        req["links"] = None   # the checks below read a list
+        continue
+    for link in links or []:
+        where = f"{code} link {link!r}"
         for key in ("title", "url"):
             if not (isinstance(link.get(key), str) and link[key].strip()):
                 errors.append(f"{where}: no {key}")
+            elif link[key] != link[key].strip() or (key == "url" and len(link[key].split()) > 1):
+                errors.append(f"{where}: a stray space in the {key}")
         for key in set(link) - {"title", "url", "audience"}:
             errors.append(f"{where}: unknown key '{key}'")
 
@@ -174,7 +183,12 @@ for req in loaded.get("si_requirements.json") or []:
 # The row is always in view and cannot tell cases apart. So a form the FAA wants only from some of an item's pilots
 # (the neurologic specifications: a first application after a stroke, not a renewal; a severe brain injury, not a mild
 # one) or from someone other than the treating doctor (the Mental Health History Checklist, unless the prescriber is a
-# psychiatrist) stays an ordinary link, unless its own title says who it is for ("NON CGM - Third Class Option").
+# psychiatrist) stays an ordinary link. The one exception is a form whose own title names its stage and that every
+# pilot on the item comes to ("Recertification Status Summary"). A title that names a group is not enough: the insulin
+# form is "NON CGM - Third Class Option", and first class, second class and CGM pilots never use it at any stage.
+# Looked at and kept (12/29): the neurologic specifications on seizure and brain aneurysm (every deferred row of the
+# FAA's tables asks for it) and the AFib/A-Flutter summary (the item itself asks for that form; typical flutter, which
+# search also sends to the AFib checklist, has a list of its own at the FAA).
 for req in loaded.get("si_requirements.json") or []:
     for link in (req.get("links") or []) if isinstance(req, dict) else []:
         if "audience" not in link:
