@@ -38,11 +38,11 @@ on:
       # the actual `name:` lines, not typed from memory.
       - "Content fidelity check"
       - "Content re-verification deadline"
-      - "Check secure link server"   # 2026-11-11, check-securelink.yml (name verified against its name: line)
       # 2026-12-04: the 11/12 line read "Check AME request sheet quotes", which matched nothing (the real name: line
       # is below), so the sheet guard never refreshed the dashboard. Fixed, and the four checks added since then that
       # were missing. Every string below copied from its workflow's name: line, not typed from memory.
-      - "Guard the AME request sheet's FAA quotes"   # check-sheet-quotes.yml
+      # 2026-12-30: "Check secure link server" and "Guard the AME request sheet's FAA quotes" taken out: the PMG 3.0
+      # secure link servers they read were taken down (Ryan 12/30).
       - "Archive FAA sources"                         # archive-faa-sources.yml
       - "AME Desk FAA sources unchanged"              # check-amedesk-sources.yml
       - "Check what the FAA names that we do not"     # check-faa-additions.yml

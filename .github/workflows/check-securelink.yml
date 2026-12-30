@@ -19,8 +19,9 @@ name: Check secure link server
 # No push trigger, deliberately (see check-source-links.yml): it checks a server, not this repo's files.
 
 on:
-  schedule:
-    - cron: "40 13 * * *"
+  # OFF 2026-12-30: the PMG 3.0 secure link servers (test and prod) were taken down (Ryan 12/30: "Yes, shut it
+  # down"). Nothing is left for this check to read, so it has no schedule; the weekly watchdog no longer expects it.
+  # It ran daily at 13:40 UTC. Do not write a cron line in a comment here: check-watchdog.py matches the pattern anywhere.
   workflow_dispatch: {}
 
 permissions:
