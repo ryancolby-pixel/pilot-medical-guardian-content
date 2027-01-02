@@ -1,5 +1,5 @@
 {
-  "changed": "2026-12-28",
+  "changed": "2027-01-01",
   "desc": "FAA medication and worksheet updates in Pilot Medical Guardian, with the date and app version each one shipped in. Information, not advice.",
   "lead": "The same updates that ship in the app. The \"New FAA wording\" mark starts with FAA wording I add after you install version 2.5.4 (1.4.4 on a Mac) or later. Updates from before then are not marked. This is not a determination about you.",
   "releases": [
@@ -7,7 +7,7 @@
       "ios": "2.5.5",
       "iosDate": "2026-12-27",
       "mac": "1.4.5",
-      "macDate": null,
+      "macDate": "2027-01-01",
       "rows": [
         {
           "title": "243 corrected medication entries",

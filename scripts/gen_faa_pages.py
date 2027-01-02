@@ -3044,7 +3044,7 @@ def patch_med_seeds():
 # include "links on the page"), and Bing uses it to choose what to recrawl (index audit 2026-11-29: all 674 dates were
 # older than the pages). The wave 2 bump also keeps the sitemap in step with IndexNow, which submits every page whose
 # .html changed in the deploy.
-PAGES_CHANGED = "2026-12-28"
+PAGES_CHANGED = "2027-01-01"
 # The 56 state pages and the AME index: town links, "Nearby states", and counts of examiners instead of listings. Set it to
 # the day they go live.
 AME_CHANGED = "2026-12-28"
