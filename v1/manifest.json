@@ -1,15 +1,15 @@
 {
-  "contentVersion": "2026-12-29.2",
-  "generatedAt": "2026-12-29T15:42:41Z",
+  "contentVersion": "2027-01-01.1",
+  "generatedAt": "2027-01-02T00:51:52Z",
   "windowsSetupLive": true,
   "appUpdate": {
     "mac": {
-      "version": "1.4.4",
+      "version": "1.4.5",
       "minimumOS": "15.6",
       "notes": [
-        "A saved medication linked to its FAA entry now shows New FAA wording when we add new FAA wording for it.",
-        "Adding a doctor visit or a medication works more like a Mac: pick the doctor from a menu and the FAA entry from a short search list.",
-        "The Pre-Diabetes and Weight Loss Management worksheets are now the FAA's current versions."
+        "Fixed: medications imported from Apple Health on your iPhone or iPad could have a shortened name or the wrong FAA entry. Please check yours after you update.",
+        "New: add a medication from its page on our website.",
+        "Updated FAA content and other fixes."
       ]
     },
     "ios": {
